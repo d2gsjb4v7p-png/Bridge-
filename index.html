@@ -2043,6 +2043,20 @@ body .hero{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 12px))}
 .deck-adulte .dk-text p{font-family:"Cormorant Garamond",Georgia,serif;font-size:17.5px;line-height:1.42;color:#24302e}
 .deck-adulte .dk-text p::first-letter{font-family:"Federo",serif;color:#1e6a6a;font-size:3.6em;line-height:.8;margin:6px 8px 0 0;text-shadow:0 1px 0 #c9a35a}
 .deck-adulte .dk-role{color:#1e6a6a;letter-spacing:.2em}
+
+/* v194 : sous la zone floutée d'iOS 26 (appli installée) */
+:root{--iosx:0px}
+html.iosapp{--iosx:calc(env(safe-area-inset-top,0px) + 50px)}
+html.iosapp .top{padding-top:var(--iosx)!important}
+html.iosapp body .hero{padding-top:calc(var(--iosx) + 8px)!important}
+html.iosapp .agepage{padding-top:var(--iosx)!important}
+html.iosapp .deco-hero{padding-top:calc(var(--iosx) + 8px)!important}
+html.iosapp .projwait{padding-top:var(--iosx)}
+html.iosapp .teach{padding-top:var(--iosx)!important}
+html.iosapp .dx{padding-top:var(--iosx)!important}
+html.iosapp .tpalert{top:var(--iosx)!important}
+html.iosapp .wrap.exw > .card:first-child,html.iosapp .wrap.wide2>.rp{top:calc(var(--iosx) + 8px)!important}
+html.iosapp .celeb,html.iosapp .rkover{padding-top:var(--iosx)!important}
 </style>
 </head>
 <body>
@@ -6817,7 +6831,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v193';
+const APP_V = 'v194';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16596,6 +16610,17 @@ function frTypo(root) {
   for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue; if (!/[?!:;»«]/.test(t)) continue; const u = t.replace(NBSP_RE1, ' $1').replace(NBSP_RE2, '« '); if (u !== t) n.nodeValue = u; }
 }
 { let pend = false; new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; try { frTypo(app); } catch (e) { } }); }).observe(app, { childList: true, subtree: true }); try { frTypo(app); } catch (e) { } }
+
+// ====================================================================
+//  v194 — iPhone (iOS 26) : la zone floutée sous la barre d'état
+//  Sur l'appli installée sur l'écran d'accueil, iOS floute le haut de l'écran (heure, batterie
+//  et une bande en dessous). Tout ce qui commence en haut d'une page est donc décalé sous cette zone.
+// ====================================================================
+(function () { try {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (ios && standalone) document.documentElement.classList.add('iosapp');
+} catch (e) { } })();
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
