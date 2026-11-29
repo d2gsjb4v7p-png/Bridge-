@@ -2060,6 +2060,41 @@ html.iosapp .celeb,html.iosapp .rkover{padding-top:var(--iosx)!important}
 
 /* v195 : le bouton théorie des batteries */
 .m2th{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* v197 : le chemin */
+body{--pa:#b07d10;--pa2:#0e5a43}body[data-th=enfant]{--pa:#7a5cd6;--pa2:#4a3aa8}body[data-th=ado]{--pa:#6b8a2e;--pa2:#4d3a1f}
+.chemin{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px 16px 10px;margin:4px 0 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.chemin::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--pa),var(--gold))}
+.chh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.chh small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}.chh h2{margin:2px 0 0;font-family:var(--f-disp);font-size:24px}
+.chc{font-weight:800;color:var(--pa);font-size:15px;white-space:nowrap}
+.chbar{height:7px;border-radius:9px;background:var(--soft);margin:10px 0 14px;overflow:hidden}.chbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pa),var(--gold));transition:width .6s}
+.pgo{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,var(--pa2),var(--pa));color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
+.pgo .pgoi{font-size:32px;line-height:1}.pgo span:nth-child(2){flex:1;display:flex;flex-direction:column}.pgo small{opacity:.85;font-size:12.5px}.pgo b{font-size:18px;line-height:1.25;font-family:var(--f-disp);font-weight:400}.pgo em{font-style:normal;font-size:13.5px;opacity:.95;margin-top:3px}.pgo .chev{font-size:28px;opacity:.8}
+.pgo:active{transform:scale(.985)}
+.ptabs{display:flex;gap:6px;margin:14px 0 4px;overflow-x:auto;padding-bottom:2px}.ptabs button{flex:0 0 auto;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.ptabs button.on{background:var(--pa2);border-color:var(--pa2);color:#fff}.ptabs button.ok:not(.on){color:var(--ok);border-color:var(--ok)}.ptabs button:disabled{opacity:.5;cursor:default}
+.pmap{position:relative;display:flex;flex-direction:column;gap:9px;padding:12px 0 6px}
+.pmap::before{content:"";position:absolute;left:50%;top:18px;bottom:18px;border-left:3px dotted var(--line);transform:translateX(-1.5px)}
+.pnode{position:relative;z-index:1;width:84%;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px 5px 5px;font:inherit;cursor:pointer}
+.pnode.r{margin-left:auto;flex-direction:row-reverse;text-align:right;padding:5px 5px 5px 14px}
+.pnodeb{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--soft);color:var(--muted);border:2px solid var(--line)}
+.pnodet{flex:1;display:flex;flex-direction:column;min-width:0}.pnodet b{font-size:14.5px;line-height:1.25;font-weight:700}.pnodet small{color:var(--muted);font-size:12.5px}
+.pnode.ok .pnodeb{background:var(--ok);border-color:var(--ok);color:#fff}.pnode.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.pnode.cur{border-color:var(--pa);box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 22%,transparent)}.pnode.cur .pnodeb{background:var(--pa);border-color:var(--pa);color:#fff;animation:pnpulse 2s ease-in-out infinite}
+.pnode.op .pnodeb{color:var(--pa);border-color:var(--pa)}.pnode.lk{opacity:.62}.pnode.lk .pnodeb{font-size:15px}
+.pnode.exam{width:100%;border-style:dashed;border-color:var(--gold)}.pnode.exam .pnodeb{background:var(--on);border-color:var(--gold);font-size:20px}.pnode.exam.ok .pnodeb{background:var(--ok)}
+@keyframes pnpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pa) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.pnode.cur .pnodeb{animation:none}}
+.chfoot{text-align:center;margin:8px 0 0}.hubtit{margin:4px 2px 10px;font-family:var(--f-disp);font-weight:400;color:var(--muted)}
+.psteps{display:flex;gap:6px;margin:2px 0 12px}.pst{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--paper);min-width:0}
+.pst .psn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted);font-weight:800;font-size:13px;margin-bottom:3px}.pst b{font-size:13.5px;line-height:1.2}.pst small{font-size:11.5px;color:var(--muted)}
+.pst.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.pst.done .psn{background:var(--ok);color:#fff}.pst.cur{border-color:var(--pa);box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 18%,transparent)}.pst.cur .psn{background:var(--pa);color:#fff}
+.pcta{border-left:5px solid var(--pa)}.pcta h3{margin:0 0 4px}.pcta.done{border-left-color:var(--ok)}
+.plock{display:flex;flex-direction:column;gap:6px;border-left:5px solid var(--gold)}.plock .btn{align-self:flex-start}
+details.ptools{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:4px 12px}details.ptools summary{cursor:pointer;padding:9px 0;font-weight:700}details.ptools summary small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}details.ptools .csteps{margin:4px 0 10px}
+.psbar{padding:12px 14px}.psdots{display:flex;gap:7px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}.psdots span{width:18px;height:18px;border-radius:50%;background:var(--soft);border:2px solid var(--line);transition:all .3s}.psdots span.on{background:var(--ok);border-color:var(--ok);transform:scale(1.06)}.psdots span.cur{border-color:var(--pa)}
+.psbar .small{text-align:center}.pslab{color:var(--muted)}
+.psq .q{margin:12px 0 10px;font-weight:700}.psopts{display:flex;flex-direction:column;gap:8px}.psopts .btn{text-align:left;white-space:normal;justify-content:flex-start}
+.psrel{border-left:5px solid var(--gold)}.pexam h2{margin-top:0}
 </style>
 </head>
 <body>
@@ -6834,7 +6869,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v195';
+const APP_V = 'v197';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -15657,7 +15692,7 @@ const DISTX = () => `<div class="dx-in"><button class="dx-x" data-distclose aria
 <h3>3. Quand surtout ne pas compter</h3>
 <ul><li><b>Pas de fit</b> : seulement les points d'honneur, même avec une chicane.</li>
 <li><b>Pour jouer à Sans-Atout</b> (ouvrir 1SA, répondre 2SA ou 3SA) : on ne coupe pas à Sans-Atout, donc les H seuls.</li>
-<li><b>Pour ouvrir</b> : on ouvre sur les points d'honneur (12 H). La distribution vient après, quand le fit est trouvé.</li>
+<li><b>Pour ouvrir</b> : on ouvre sur les points d'honneur (12 H). À partir de la saison 2, avec 10 ou 11 H et deux longues couleurs, la <b>règle des 20</b> permet d'ouvrir aussi. Les points de distribution, eux, viennent après, quand le fit est trouvé.</li>
 <li><b>Avant d'être sûr du fit</b> : un fit « probable » n'est pas un fit.</li>
 <li><b>Deux fois la même couleur</b> : un singleton vaut 2, pas « doubleton + singleton ».</li></ul>
 <h3>4. Les trois questions, dans l'ordre</h3>
@@ -16657,6 +16692,320 @@ function ouvMk(C) {
     { id: 'ouvb', ic: '🚧', t: 'Les ouvertures de barrage', d: 'Au palier 2, 3 ou 4… ou passe.', goal: 8, th: [['data-chap="fortes"', '📖 La fiche : barrages'], ['data-cch="d4"', '📚 Le chapitre du cours']], mk: () => ouvMk(OUV_BARR) }); }
 // le bouton « La théorie » sur chaque donne
 { const _r = m2Render; m2Render = function (fb) { const r = _r.apply(this, arguments); try { const [, b] = m2Bat(M2.id); if (b && b.th) { const c = app.querySelector('.wrap.m2 > .card'); if (c && !app.querySelector('.m2th')) c.insertAdjacentHTML('beforeend', `<div class="m2th">${b.th.map(([a, t]) => `<button class="btn small sec" ${a}>${t}</button>`).join('')}</div>`); } } catch (e) { } return r; }; }
+
+// ====================================================================
+//  v196 — OUVRIR AVEC 10-11 H : LA RÈGLE DES 20 (et ses garde-fous), LES POINTS DE LONGUEUR,
+//  LA RÈGLE DE 15 EN 4e POSITION — et la question du comptage seulement quand elle a un sens.
+//  Saison 1 : 12 H. Saison 2 (chapitre « Les deux faibles et les barrages ») : les mains de 10-11 H.
+// ====================================================================
+const QT_OF = h => SU.reduce((t, s) => { const c = h[s], A = c.includes(14), K = c.includes(13), Q = c.includes(12);
+  return t + (A && K ? 2 : A && Q ? 1.5 : A ? 1 : K && Q ? 1 : K && c.length >= 2 ? .5 : 0); }, 0);
+function r20Info(h) {
+  const v = hcp(h), ord = SU.slice().sort((a, b) => n(h, b) - n(h, a) || hcp({ S: [], H: [], D: [], C: [], [b]: h[b] }) - hcp({ S: [], H: [], D: [], C: [], [a]: h[a] }));
+  const two = ord.slice(0, 2), sum = v + n(h, two[0]) + n(h, two[1]);
+  const inLong = two.reduce((a, s) => a + h[s].reduce((x, r) => x + Math.max(0, r - 10), 0), 0);
+  const qt = QT_OF(h), flat = SU.map(s => n(h, s)).sort().join('') === '3334';
+  const ok = v >= 10 && v <= 11 && sum >= 20 && qt >= 2 && !flat && inLong >= Math.ceil(v * .6);
+  return { v, two, sum, inLong, qt, flat, ok };
+}
+function r20Why(h, bid) {
+  const I = r20Info(h), [a, b] = I.two, la = n(h, a), lb = n(h, b);
+  const calc = `${I.v} H + ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${I.sum}</b>`;
+  if (I.v >= 12) return `${I.v} H : 12 et plus, on ouvre.`;
+  if (I.sum < 20) return `Règle des 20 : ${calc}, moins de 20 → <b>passe</b>.`;
+  if (I.flat) return `Règle des 20 : ${calc}… mais la main est plate (4-3-3-3) : jamais d'ouverture légère avec une main plate → <b>passe</b>.`;
+  if (I.qt < 2) return `Règle des 20 : ${calc}, mais seulement ${String(I.qt).replace('.', ',')} levée${I.qt > 1 ? 's' : ''} de défense (il en faut 2 : un As et un Roi, par exemple). Votre partenaire compterait sur vous pour contrer : <b>passe</b>.`;
+  if (!I.ok) return `Règle des 20 : ${calc}, mais vos points sont surtout hors de vos longues couleurs (${I.inLong} H sur ${I.v}) : ils ne feront pas de levées de longueur → <b>passe</b>.`;
+  return `Règle des 20 : ${calc} ≥ 20, avec ${String(I.qt).replace('.', ',')} levées de défense et vos honneurs dans vos longues couleurs → on ouvre <b>${B(bid)}</b>, comme avec 12 H : votre plus longue couleur.`;
+}
+// le moteur : l'ouverture légère (sauf pour les enfants, qui restent à 12 H)
+{ const _o = openingOf; openingOf = function (h) {
+  const o = _o.apply(this, arguments);
+  try { if (typeof tone === 'function' && tone() === 'enfant') return o; const v = hcp(h); if (v < 10 || v > 11) return o;
+    const I = r20Info(h); if (!I.ok) return o;
+    const s = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0];
+    return { bid: '1' + s, key: '1' + s, line: { S: 3, H: 4, D: 6, C: 7 }[s], r20: true };
+  } catch (e) { return o; } }; }
+{ const _s = C_OUVRIR.solve; C_OUVRIR.solve = function (h, c) {
+  const r = _s.apply(this, arguments); if (!r) return r;
+  try { const v = hcp(h), st = r.steps[0]; if (v === 10 || v === 11) { const w = r20Why(h, st.bid); const old = st.why; st.why = w; if (st.explain) st.explain = st.explain.replace(old, w); } } catch (e) { }
+  return r; }; }
+// la question « comment comptez-vous ? » seulement quand elle a un sens (un fit, ou une courte qui tente)
+{ const _r = render; render = function () {
+  try { if (X && X.phase === 'count') { const st = X.ex.steps[X.si], h = X.ex.hand;
+    if (!st.count) X.phase = 'bid';
+    else if (!st.count.useful && !SU.some(s => n(h, s) <= 1)) X.phase = 'bid'; } } catch (e) { }
+  return _r.apply(this, arguments); }; }
+
+// ---------------------------------------------------------------- l'entraînement : j'ouvre ou je passe ?
+function genOuv20() {
+  const T = pick(['ok', 'ok', 'ok', 'ok', 'sum', 'flat', 'qt', 'out', 'r15', 'r15']);
+  if (T === 'r15') {
+    const wantOpen = Math.random() < .5;
+    const h = chGen({ hcp: wantOpen ? [11, 12] : [12, 13] }, h => { const t = hcp(h) + n(h, 'S'); return (wantOpen ? t >= 15 : t < 15) && !SU.some(s => n(h, s) >= 6); }); if (!h) return genOuv20();
+    const t = hcp(h) + n(h, 'S'), op = openingOf(h), ob = op && op.bid !== 'P' ? op.bid : n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C';
+    const good = t >= 15 ? ob : 'P';
+    const why = `<b>En 4e position, la règle de 15</b> : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre ${B(ob)}.` : `Moins de 15 : on passe, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} (En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.)`;
+    return { p: `<span class="chtag chtag-lire">4e position</span><br>Les trois autres joueurs ont passé. C'est à vous.${chHand(h)}Que dites-vous ?`, o: [...new Set([good, 'P', ob])].slice(0, 3).map(b => [B(b), b === good ? 1 : 0, (b === good ? '' : 'Non. ') + why]) };
+  }
+  let h = null;
+  for (let t = 0; t < 3000 && !h; t++) {
+    const x = genHand({ hcp: [10, 11] }); if (!x) continue; const I = r20Info(x);
+    if (T === 'ok' && I.ok && !(openingOf(x).bid || '').match(/^[234]/)) h = x;
+    else if (T === 'sum' && I.sum < 20 && I.sum >= 18 && (openingOf(x) || {}).bid === 'P') h = x;
+    else if (T === 'flat' && I.flat && (openingOf(x) || {}).bid === 'P') h = x;
+    else if (T === 'qt' && I.sum >= 20 && !I.flat && I.qt < 2 && (openingOf(x) || {}).bid === 'P') h = x;
+    else if (T === 'out' && I.sum >= 20 && !I.flat && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6) && (openingOf(x) || {}).bid === 'P') h = x;
+  }
+  if (!h) return genOuv20();
+  const o = openingOf(h), good = o.bid, I = r20Info(h);
+  const longest = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0];
+  const why = r20Why(h, good) + ` <span class="small">(Les points de longueur HL donnent souvent la même réponse : ${I.v} H + ${SU.reduce((a, s) => a + Math.max(0, n(h, s) - 4), 0)} L = ${I.v + SU.reduce((a, s) => a + Math.max(0, n(h, s) - 4), 0)} HL.)</span>`;
+  const opts = [...new Set([good, 'P', '1' + longest, o.key && /^B/.test(o.key) ? o.bid : null].filter(Boolean))].slice(0, 3);
+  return { p: `<span class="chtag chtag-faire">Donneur</span><br>Vous êtes le donneur, personne n'a encore parlé.${chHand(h)}J'ouvre ou je passe ?`, o: opts.map(b => [B(b), b === good ? 1 : 0, (b === good ? '' : 'Non. ') + why]) };
+}
+T2_BATS.ouv20 = { ic: '⚖️', t: 'J\'ouvre ou je passe ? (10-11 H)', d: 'La règle des 20, ses garde-fous, et la règle de 15 en 4e position', gen: genOuv20 };
+(LES_T2.d4 = LES_T2.d4 || []).unshift(['t2', 'ouv20']);
+{ const P = T2_PATH.find(s => /ench/i.test(s.t)); if (P && !P.it.some(x => x[1] === 'ouv20')) P.it.push(['t2', 'ouv20']); }
+// ---------------------------------------------------------------- la théorie
+const thPatch = (c, k, fn) => { const d = Object.getOwnPropertyDescriptor(c, k); const g = d && d.get ? d.get : (() => d && d.value); const v0 = d && !d.get ? d.value : null;
+  Object.defineProperty(c, k, { configurable: true, get() { const x = d && d.get ? g.call(c) : v0; return tone() === 'enfant' ? x : fn(x); }, set(v) { } }); };
+{ const ch = COURS.flatMap(L => L.ch).find(c => c.id === 'd4');
+  if (ch && !/règle des 20/.test(ch.th)) {
+    const sec = `<h3>Ouvrir avec 10 ou 11 H : la règle des 20</h3>
+<p>Avec 12 H, on ouvre toujours. Avec <b>10 ou 11 H</b>, on ouvre si la distribution compense : additionnez vos <b>points d'honneur</b> et le <b>nombre de cartes de vos deux couleurs les plus longues</b>. À <b>20 ou plus</b>, vous ouvrez au palier 1, comme avec 12 H.</p>
+<div class="ex">♠ A R 10 8 4 ♥ D V 9 6 3 ♦ 7 ♣ 5 2 : 10 + 5 + 5 = <b>20</b> → 1♠. &nbsp; ♠ R D 10 8 6 4 ♥ A 9 3 ♦ V 7 ♣ 8 5 : 10 + 6 + 3 = 19 → pas d'ouverture au palier 1 (mais 2♠ faible).</div>
+<p><b>Les trois garde-fous</b> des bons joueurs :</p>
+${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b>', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent'], ['<b>Jamais une main plate</b> (4-3-3-3)', 'sans longue couleur, 11 H ne font pas 7 levées']])}
+<h3>Les points de longueur (L)</h3>
+<p>Beaucoup de cours comptent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), et ouvrent à 12 ou 13 points « HL ». Avec 11 H et 6 cartes, cela fait 13 HL : on ouvre. C'est la même idée que la règle des 20 : <b>une longue couleur fait des levées</b>, même sans gros honneurs. Retenez-la pour comprendre un partenaire formé ainsi ; nous, nous utilisons la règle des 20.</p>
+<h3>En 3e et en 4e position</h3>
+<p><b>En 3e position</b> (le partenaire a passé), on peut ouvrir un peu plus léger, pour gêner et indiquer une entame. <b>En 4e position</b> (trois passes), on applique la <b>règle de 15</b> : H + nombre de piques ≥ 15 → on ouvre ; sinon, on passe et la donne est annulée. Celui qui a les piques gagne la bataille du partiel.</p>
+${KEEP('12 H : j\'ouvre. 10-11 H : règle des 20 (H + mes deux plus longues ≥ 20), avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. En 4e position : H + piques ≥ 15.')}`;
+    thPatch(ch, 'th', h => /<div class="keep/.test(h) ? h.replace(/<div class="keep/, m => sec + m) : h + sec);
+    const Q = [['♠ A R 9 7 5 ♥ R V 8 6 4 ♦ 6 ♣ 4 3 (11 H). Vous êtes donneur :', ['1♠ : 11 + 5 + 5 = 21', 'Passe : moins de 12 H', '2♠'], 0, 'Règle des 20, deux levées de défense, honneurs dans les longues.'], ['♠ D 6 4 ♥ R 8 3 ♦ D V 5 ♣ R 9 4 2 (11 H) :', ['Passe', '1♣'], 0, 'Main plate : jamais d\'ouverture légère.'], ['4e position, ♠ A 9 7 4 ♥ R 6 ♦ D 9 8 4 ♣ R 7 3 (12 H) :', ['1♦ : 12 + 4 = 16', 'Passe'], 0, 'Règle de 15 : on ouvre, et comme d\'habitude 1♦ (pas de majeure 5e).']]; thPatch(ch, 'qs', q => (q || []).concat(Q));
+  } }
+{ const c5 = COURS.flatMap(L => L.ch).find(c => c.id === 'c5'); if (c5 && !/règle des 20/.test(c5.th)) thPatch(c5, 'th', h => h.replace(/<div class="keep/, m => `<p class="small">Plus tard (saison 2) : avec 10 ou 11 H et une belle distribution, on peut aussi ouvrir, grâce à la <b>règle des 20</b>.</p>` + m)); }
+// la page des points de distribution : les points de longueur et l'ouverture
+{ const _d = distOpen; distOpen = function () { _d.apply(this, arguments); const o = document.getElementById('distx'); if (!o) return; const h3 = [...o.querySelectorAll('h3')].find(x => /^4\. Les trois questions/.test(x.textContent)); if (h3 && !o.querySelector('.dxL')) h3.insertAdjacentHTML('beforebegin', colorize(`<div class="dxL"><h3>Et les points de longueur (L) ?</h3><p>Certains cours ajoutent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), dès l'ouverture : ce sont les points « HL ». Nous n'ajoutons pas de L dans le compte : la longueur s'exprime autrement — par la <b>règle des 20</b> (ouvrir avec 10-11 H, saison 2), par le <b>palier du barrage</b> (longueur − 4), par les <b>levées de jeu</b> de l'unicolore fort, et par les <b>atouts en surplus</b> du soutien.</p></div>`)); }; }
+// la recherche
+if (typeof SR_TOP !== 'undefined') {
+  SR_TOP.push({ k: 'regle des 20 vingt ouvrir onze 11 dix 10 points leger', t: 'La règle des 20', a: 'Avec 10 ou 11 H : points d\'honneur + cartes des deux plus longues couleurs ≥ 20 → on ouvre au palier 1. Garde-fous : 2 levées de défense, honneurs dans les longues, jamais une main plate.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
+  SR_TOP.push({ k: 'points longueur hl l cinquieme carte', t: 'Les points de longueur (HL)', a: '+1 par carte au-delà de la 4e dans une couleur. Certains cours ouvrent à 12-13 HL ; nous utilisons la règle des 20, qui exprime la même idée.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
+  SR_TOP.push({ k: 'regle de 15 quinze quatrieme position piques', t: 'La règle de 15 (4e position)', a: 'Après trois passes : H + nombre de piques ≥ 15 → on ouvre, sinon on passe.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
+}
+// le comptage à l'ouverture : toujours les H seuls ; avec 10-11 H, la longueur passe par la règle des 20
+{ const _c = COUNTS.ouvrir; COUNTS.ouvrir = function (e) { const r = _c.apply(this, arguments); try { const v = hcp(e.hand); if (v >= 10 && v <= 11 && tone() !== 'enfant') r.why += ' Avec 10 ou 11 H, la longueur ne s\'ajoute pas en points : elle compte dans la règle des 20 (H + vos deux plus longues couleurs ≥ 20).'; } catch (x) { } return r; }; }
+
+// ====================================================================
+//  v197 — LE CHEMIN
+//  Une seule colonne vertébrale : saison → leçon → 1. Lire  2. S'exercer (8 d'affilée, 4 pour les enfants)
+//  3. Leçon validée → la suivante s'ouvre. En fin de saison : l'examen, 8 exercices mélangés d'affilée.
+//  « Je connais déjà » : un test (la même série) valide une leçon sans passer par la théorie ;
+//  l'examen d'une saison la valide en entier.
+// ====================================================================
+const PATH_GOAL = () => tone() === 'enfant' ? 4 : 8;
+const PS = () => { ST.path = ST.path || {}; const P = ST.path; P.read = P.read || {}; P.ok = P.ok || {}; P.s = P.s || {}; P.ex = P.ex || {}; return P; };
+const PTU = () => tone() !== 'adulte';
+const M2_OF = { c5: ['ouv'], c6: ['repM', 'repm'], c7: ['redM', 'redm'], d1: ['ouvf'], d2: ['repSA', 'redSA'], d4: ['ouvb', 'ouv20'] };
+const PATH_MORE = { cas: 1, sec: 1, ecole: 1 };
+const pLevels = () => COURS.filter(L => L.ch && L.ch.length);
+const pChapLevel = id => pLevels().find(L => L.ch.some(c => c.id === id));
+// ---------------------------------------------------------------- les sources d'exercices d'une leçon
+const pShuf = a => shuffle(a.slice());
+function pFixed(c) {
+  const out = []; const tu = PTU();
+  (c.qs || []).forEach(q => out.push(() => ({ kind: 'mc', prompt: q[0], opts: q[1].map((t, i) => ({ t, ok: i === q[2], why: '' })), why: q[3] || '', lab: tu ? '❓ Question sur la leçon' : '❓ Question sur la théorie' })));
+  (c.ex || []).concat(c.hw || []).forEach(x => out.push(() => ({ kind: 'mc', html: x[1] ? cH(x[1], tu ? 'Ta main' : 'Votre main') : '', prompt: x[0], opts: x[2].map((t, i) => ({ t, ok: i === x[3], why: '' })), why: x[4] || '', lab: '🃏 Exercice de la leçon' })));
+  return out;
+}
+function pFromEx(e, lab) {
+  if (!e) return null; const st = e.steps && e.steps[0]; if (!st) return null;
+  if (e.kind === 'lead') {
+    const H = e.hand || (e.hands && e.hands.O); if (!H || !st.card) return null;
+    const cs = []; SU.forEach(s => (H[s] || []).forEach(r => cs.push(s + r))); const good = st.card; if (!cs.includes(good)) return null;
+    const others = pShuf(cs.filter(x => x !== good)); const pickO = [good]; for (const x of others) { if (pickO.length >= 4) break; if (!pickO.some(y => y[0] === x[0] && Math.abs(+y.slice(1) - +x.slice(1)) === 0)) pickO.push(x); }
+    const nm = x => rk(+x.slice(1)) + SYM[x[0]];
+    return { kind: 'mc', html: `<div class="label">Contrat : ${B(e.contract)} · joué par Sud</div>${e.calls && e.calls.length ? aucSimple(e.dealer || 'S', e.calls, 'O') : ''}<div class="label" style="margin-top:8px">${PTU() ? 'Ta main' : 'Votre main'} · Ouest</div>${handBlock(H)}`, prompt: st.q || 'Quelle carte entamez-vous ?', opts: pShuf(pickO).map(x => ({ t: nm(x), ok: x === good, why: '' })), why: st.why, lab };
+  }
+  if (e.kind === 'count') return { kind: 'num', max: 40, html: handBlock(e.hand), prompt: st.q, value: st.value, why: st.explain || st.why || '', lab };
+  const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(e.dealer || 'S'), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
+  let legal; try { legal = legalCalls(ev, 'S').filter(c => c !== 'XX'); } catch (x) { return null; }
+  return { kind: 'bid', e, html: `<div class="label">${PTU() ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(e.dealer, e.calls, 'S', true)}` : `<p class="small">${PTU() ? 'Tu es le donneur : tu parles le premier.' : 'Vous êtes le donneur : vous parlez le premier.'}</p>`}`, prompt: PTU() ? 'Ton enchère ?' : 'Votre enchère ?', legal, accept: st.accept || [st.bid], bid: st.bid, why: st.why, lab };
+}
+function pGens(c) {
+  const out = [], kid = tone() === 'enfant', id = c.kidOf || c.id, seen = new Set();
+  const add = (k, v) => { const key = k + ':' + v; if (seen.has(key)) return; seen.add(key);
+    if (k === 't2') { const B = T2_BATS[v]; if (kid || !B || v === 'champtest' || v === 'rev') return; if (!B.gen && !(B.bank && B.bank.length)) return;
+      out.push(() => { const q = B.gen ? B.gen() : pick(B.bank); if (!q) return null; return { kind: 'mc', prompt: q.p, opts: q.o.map(x => ({ t: x[0], ok: !!x[1], why: x[2] || '' })), why: '', lab: `${B.ic} ${B.t}`, t2: v }; }); }
+    else if (k === 'mini') { const M = MINI[v]; if (!M) return; out.push(() => { const q = M.gen(); if (!q) return null; return q.kind === 'num' ? { kind: 'num', max: q.max || 13, html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, value: q.value, why: q.expl || '', lab: '🎲 ' + M.t } : { kind: 'mc', html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, opts: q.opts.map((t, i) => ({ t, ok: i === q.a, why: '' })), why: q.expl || '', lab: '🎲 ' + M.t }; }); }
+    else if (k === 'case') { const C = CASES.find(x => x.id === v); if (!C) return; out.push(() => pFromEx(makeExercise(C), '🃏 ' + (C.short || C.title))); }
+    else if (k === 'm2b') { const r = m2Bat(v), b = r && r[1]; if (!b) return; out.push(() => pFromEx(b.mk(), `${b.ic} ${b.t}`)); }
+  };
+  (M2_OF[id] || []).forEach(v => add('m2b', v));
+  (LES_T2[id] || []).forEach(([k, v]) => { if (k !== 'm2' && !PATH_MORE[k]) add(k, v); });
+  if (c.mini) add('mini', c.mini); if (c.case) add('case', c.case);
+  return out;
+}
+const pMore = c => (LES_T2[c.kidOf || c.id] || []).filter(([k]) => PATH_MORE[k]);
+const pHasEx = c => pFixed(c).length + pGens(c).length > 0;
+function pDraw(c, used) {
+  const F = pFixed(c), G = pGens(c);
+  for (let t = 0; t < 12; t++) {
+    const useF = F.length && (!G.length || Math.random() < .3);
+    if (useF) { const free = F.map((_, i) => i).filter(i => !used.has(c.id + ':' + i)); if (!free.length) { [...used].filter(x => x.startsWith(c.id + ':')).forEach(x => used.delete(x)); continue; } const i = pick(free); used.add(c.id + ':' + i); const q = F[i](); if (q) return Object.assign(q, { cid: c.id }); }
+    else if (G.length) { try { const q = pick(G)(); if (q) return Object.assign(q, { cid: c.id }); } catch (e) { } }
+  }
+  return null;
+}
+// ---------------------------------------------------------------- l'état du chemin
+function pStartSeason() {
+  if (tone() === 'enfant' || tone() === 'ado') return { debutant: 1, joue: 2, confirme: 3, champion: 4 }[ST.opt.niv] || 1;
+  return { adulte: 1, confirme: 2, expert: 3, champion: 4 }[ST.prof] || 1;
+}
+const pSeasonDone = L => !!PS().ex[L.n] || L.ch.every(c => PS().ok[c.id]);
+const pSeasonOpen = L => { const st = Math.min(pStartSeason(), Math.max(...pLevels().map(x => x.n))); if (L.n <= st) return true; const prev = pLevels().find(x => x.n === L.n - 1); return !prev || pSeasonDone(prev); };
+const pLesOk = id => { const L = pChapLevel(id); return !!PS().ok[id] || !!(L && PS().ex[L.n]); };
+function pLesOpen(id) { const L = pChapLevel(id); if (!L || !pSeasonOpen(L)) return false; const k = L.ch.findIndex(c => c.id === id); return k === 0 || pLesOk(L.ch[k - 1].id) || pLesOk(id); }
+function pCurSeason() { const Ls = pLevels(), st = pStartSeason(); return Ls.find(L => L.n >= st && !pSeasonDone(L)) || Ls.find(L => L.n >= st) || Ls[Ls.length - 1]; }
+function pNext() {
+  const L = pCurSeason(); if (!L) return null; const c = L.ch.find(x => !pLesOk(x.id));
+  if (c) return { L, c, step: PS().read[c.id] && pHasEx(c) ? 'ex' : 'read' };
+  return { L, exam: true };
+}
+// ---------------------------------------------------------------- la série
+let SER = null;
+function pSeries(mode, id) {
+  const goal = PATH_GOAL(); let L = null, c = null;
+  if (mode === 'exam') { L = pLevels().find(x => String(x.n) === String(id)); if (!L) return; }
+  else { [L, c] = cFind(id); if (!c) return; if (mode === 'les') PS().read[id] = 1; save(); }
+  SER = { mode, id: String(id), L, c, goal, k: mode === 'les' ? Math.min(PS().s[id] || 0, goal - 1) : 0, fails: 0, used: new Set(), q: null, fb: null };
+  pSerNext();
+}
+function pSerNext() {
+  const pool = SER.mode === 'exam' ? SER.L.ch.filter(pHasEx) : [SER.c];
+  let q = null; for (let t = 0; t < 20 && !q; t++) q = pDraw(pick(pool), SER.used);
+  if (!q) { if (SER.mode !== 'exam') { PS().ok[SER.id] = 1; save(); } return coursChap(SER.c ? SER.c.id : SER.L.ch[0].id); }
+  if (q.opts) q.opts = q.opts.length > 2 && !/^(Oui|Non)/.test(q.opts[0].t) ? pShuf(q.opts) : q.opts;
+  SER.q = q; SER.fb = null; SER.done = false; pSerRender();
+}
+function pSerTitle() { const tu = PTU(); return SER.mode === 'exam' ? [`🎓 ${tu ? 'L\'examen' : 'L\'examen'} de la saison ${SER.L.n}`, cLvlName(SER.L)] : SER.mode === 'test' ? [`⚡ Le test : ${SER.c.t}`, tu ? 'Tu connais déjà ? Prouve-le !' : 'Vous connaissez déjà ? Validez la leçon'] : [`${SER.c.ic} ${SER.c.t}`, tu ? 'Je m\'exerce' : 'S\'exercer']; }
+function pSerRender() {
+  const q = SER.q, [t, sub] = pSerTitle(), fb = SER.fb, tu = PTU();
+  let inter = '';
+  if (!fb) {
+    if (q.kind === 'mc') inter = `<div class="psopts">${q.opts.map((o, i) => `<button class="btn sec" data-psa="${i}">${o.t}</button>`).join('')}</div>`;
+    else if (q.kind === 'num') inter = keypad('data-psn', q.max || 13);
+    else if (q.kind === 'bid') inter = bidGrid(q.legal, 'data-psb');
+  }
+  show(`${topBar(t, sub, SER.mode === 'exam' ? 'menu' : 'cchap')}<div class="wrap pser">
+  <div class="card psbar"><div class="psdots">${Array.from({ length: SER.goal }, (_, i) => `<span class="${i < SER.k ? 'on' : ''}${i === SER.k && !fb ? ' cur' : ''}"></span>`).join('')}</div>
+   <div class="small">${tu ? 'Série' : 'Série'} : <b>${SER.k} / ${SER.goal}</b> d'affilée · <span class="pslab">${q.lab || ''}</span></div></div>
+  <div class="card psq">${q.html || ''}<div class="q">${q.prompt}</div>${inter}</div>
+  ${fb || ''}</div>`);
+  try { app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); }); } catch (e) { }
+}
+function pSerAnswer(kind, v) {
+  if (!SER || SER.done) return; SER.done = true; const q = SER.q, tu = PTU();
+  let ok, said, good, why = q.why || '';
+  if (kind === 'mc') { const o = q.opts[v]; ok = o.ok; said = o.t; const g = q.opts.filter(x => x.ok); good = g.map(x => x.t).join(' ou '); why = (ok ? o.why : '') || why; if (!ok) why = (o.why ? `<b>${tu ? 'Ton' : 'Votre'} choix :</b> ${o.why}<br>` : '') + g.map(x => x.why ? `<b>${x.t} :</b> ${x.why}` : '').join(' ') + (q.why ? ' ' + q.why : ''); if (q.t2 && !ok) try { errAddQ({ p: q.prompt, o: q.opts }, q.t2); } catch (e) { } }
+  else if (kind === 'num') { ok = +v === q.value; said = v; good = q.value; }
+  else { ok = q.accept.includes(v); said = BC(v); good = BC(q.bid); if (!ok) { try { why = `<b>${tu ? 'Ton enchère' : 'Votre enchère'} veut dire :</b> ${m2Mean(q.e.calls, v)}.<br><b>Pourquoi ${BC(q.bid)} :</b> ${q.why}`; } catch (e) { } } }
+  const P = PS(); let tail = '';
+  if (ok) { SER.k++; } else { SER.k = 0; SER.fails++; }
+  if (SER.mode === 'les') { P.s[SER.id] = SER.k; }
+  const won = SER.k >= SER.goal;
+  if (won) {
+    if (SER.mode === 'exam') { P.ex[SER.L.n] = 1; SER.L.ch.forEach(c => { P.ok[c.id] = 1; }); }
+    else { P.ok[SER.id] = 1; P.s[SER.id] = 0; if (SER.mode === 'test') P.read[SER.id] = 1; }
+    save();
+    const nx = pNext(); const msg = SER.mode === 'exam' ? (tu ? `Toute la saison ${SER.L.n} est validée !` : `La saison ${SER.L.n} est validée.`) : (tu ? `${SER.goal} bonnes réponses d'affilée : la leçon est validée !` : `${SER.goal} bonnes réponses d'affilée : leçon validée.`);
+    try { celebrate(SER.mode === 'exam' ? '🎓 Examen réussi' : '✅ Leçon validée', msg); } catch (e) { }
+    tail = `<div class="card win pswin"><h2>${SER.mode === 'exam' ? '🎓' : '🏅'} ${msg}</h2>${nx ? `<p>${tu ? 'La suite' : 'La suite'} : <b>${nx.exam ? `l'examen de la saison ${nx.L.n}` : `${nx.c.ic} ${nx.c.t}`}</b>.</p>` : ''}<div class="acts"><button class="btn" data-pscont="1">${tu ? 'Continuer mon chemin' : 'Continuer le chemin'} ›</button><button class="btn sec" data-nav="menu">🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</button></div></div>`;
+  } else {
+    const rel = SER.fails && SER.fails % 3 === 0 && !ok;
+    const rc = SER.mode === 'exam' ? q.cid : SER.id;
+    tail = `${rel ? `<div class="card psrel">📖 ${tu ? 'Trois séries interrompues : relis la règle, puis repars, ce sera plus facile.' : 'Trois séries interrompues : relisez la règle, puis repartez, ce sera plus facile.'}</div>` : ''}<div class="acts"><button class="btn" data-psnext="1">${ok ? 'Suivant' : (tu ? 'On recommence la série' : 'Recommencer la série')} ›</button><button class="btn sec" data-pschap="${rc}">📖 ${tu ? 'Revoir la règle' : 'Revoir la règle'}</button></div>`;
+  }
+  SER.fb = `<div class="card ${ok ? 'win' : 'lose'} psfb"><h3>${ok ? `✅ ${pick(praise())}` : `❌ ${tu ? 'Tu as répondu' : 'Vous avez répondu'} ${said}. ${tu ? 'Il fallait' : 'Il fallait'} : <b>${good}</b>`}</h3>${why ? `<p>${why}</p>` : ''}</div>${tail}`;
+  pSerRender();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-psa],[data-psn],[data-psb],[data-psnext],[data-psgo],[data-pschap],[data-pscont],[data-psread],[data-psseason]'); if (!t || t.disabled || !app.contains(t)) return; e.stopPropagation(); e.preventDefault(); const d = t.dataset;
+  if (d.psa != null) return pSerAnswer('mc', +d.psa); if (d.psn != null) return pSerAnswer('num', +d.psn); if (d.psb) return pSerAnswer('bid', d.psb);
+  if (d.psnext) return pSerNext();
+  if (d.pschap) { SER = null; return coursChap(d.pschap); }
+  if (d.psread) { PS().read[d.psread] = 1; PS().ok[d.psread] = 1; save(); return pGoNext(); }
+  if (d.pscont) return pGoNext();
+  if (d.psseason) { ST.opt.pathSeason = +d.psseason; save(); return menu(); }
+  if (d.psgo) { const [m, id] = d.psgo.split(':'); return pSeries(m, id); }
+}, true);
+function pGoNext() { const nx = pNext(); if (!nx) return menu(); if (nx.exam) return pExamPage(nx.L); return coursChap(nx.c.id); }
+function pExamPage(L) {
+  const tu = PTU(), g = PATH_GOAL(), done = PS().ex[L.n];
+  show(`${topBar(`🎓 ${tu ? 'L\'examen' : 'L\'examen'} de la saison ${L.n}`, cLvlName(L), 'menu')}<div class="wrap"><div class="card pexam"><h2>${done ? '✅ ' : ''}${tu ? 'Tout est-il acquis ?' : 'Tout est-il acquis ?'}</h2>
+  <p>${tu ? `${g} exercices d'affilée, tirés au hasard dans toutes les leçons de la saison. Une erreur et la série repart de zéro, avec l'explication.` : `${g} exercices d'affilée, tirés au hasard dans toutes les leçons de la saison. Une erreur, et la série repart de zéro, avec l'explication.`}</p>
+  <p class="small">${tu ? 'Réussi, il valide toute la saison, même les leçons que tu n\'as pas encore faites.' : 'Réussi, il valide toute la saison, y compris les leçons que vous n\'avez pas encore suivies.'}</p>
+  <div class="acts"><button class="btn" data-psgo="exam:${L.n}">${done ? (tu ? 'Repasser l\'examen' : 'Repasser l\'examen') : (tu ? 'Passer l\'examen' : 'Passer l\'examen')} ›</button></div></div></div>`);
+}
+// ---------------------------------------------------------------- la page de la leçon : les trois étapes
+{ const _cc = coursChap; coursChap = function (id) {
+  const r = _cc.apply(this, arguments);
+  try {
+    if (ST.prof === 'enseignant') return r; const [L, c] = cFind(id); if (!c) return r;
+    const P = PS(), read = !!P.read[id] || pLesOk(id), ok = pLesOk(id), hasEx = pHasEx(c), g = PATH_GOAL(), k = P.s[id] || 0, tu = PTU(), open = pLesOpen(id);
+    const w = app.querySelector('.wrap'); if (!w) return r;
+    app.querySelectorAll('.t2lesson').forEach(x => x.remove());
+    const stp = (n, ic, t, s, st) => `<div class="pst ${st}"><span class="psn">${st === 'done' ? '✓' : n}</span><b>${ic} ${t}</b><small>${s}</small></div>`;
+    w.insertAdjacentHTML('afterbegin', `<div class="psteps">${stp(1, '📖', tu ? 'Je lis' : 'Lire', read ? 'lu' : 'la théorie', read ? 'done' : 'cur')}${hasEx ? stp(2, '🎯', tu ? 'Je m\'exerce' : 'S\'exercer', ok ? 'réussi' : `${k} / ${g} d'affilée`, ok ? 'done' : read ? 'cur' : '') : ''}${stp(hasEx ? 3 : 2, '🏅', tu ? 'Validée' : 'Validée', ok ? 'bravo !' : 'la suite s\'ouvre', ok ? 'done' : '')}</div>
+    ${!open && !ok ? `<div class="card plock"><b>🧭 ${tu ? 'Cette leçon vient plus tard sur ton chemin.' : 'Cette leçon vient plus tard sur le chemin.'}</b><span class="small">${tu ? 'Tu peux la lire, ou, si tu la connais déjà, la valider tout de suite avec le test.' : 'Vous pouvez la lire, ou, si vous la connaissez déjà, la valider tout de suite avec le test.'}</span>${hasEx ? `<button class="btn small" data-psgo="test:${id}">⚡ ${tu ? 'Je connais déjà : le test' : 'Je connais déjà : le test'}</button>` : ''}</div>` : ''}`);
+    const th = w.querySelector('.card.th');
+    const cta = ok ? `<div class="card pcta done"><h3>🏅 ${tu ? 'Leçon validée' : 'Leçon validée'}</h3><div class="acts"><button class="btn" data-pscont="1">${tu ? 'Continuer mon chemin' : 'Continuer le chemin'} ›</button>${hasEx ? `<button class="btn sec" data-psgo="les:${id}">🎯 ${tu ? 'Une série pour le plaisir' : 'Refaire une série'}</button>` : ''}</div></div>`
+      : hasEx ? `<div class="card pcta"><h3>🎯 ${read ? (tu ? 'Je m\'exerce' : 'S\'exercer') : (tu ? 'Tu as lu ? À toi de jouer !' : 'Lu ? Place aux exercices')}</h3><p class="small">${tu ? `${g} bonnes réponses d'affilée et la leçon est validée. Une erreur ? La série repart, avec l'explication.` : `${g} bonnes réponses d'affilée valident la leçon. Une erreur, et la série repart de zéro, avec l'explication.`}${k ? ` <b>${tu ? 'Ta' : 'Votre'} série en cours : ${k} / ${g}.</b>` : ''}</p><div class="acts"><button class="btn" data-psgo="les:${id}">${read ? (k ? (tu ? 'Je reprends ma série' : 'Reprendre la série') : (tu ? 'Je m\'exerce' : 'S\'exercer')) : (tu ? 'J\'ai lu : je m\'exerce' : 'J\'ai lu : s\'exercer')} ›</button>${!read ? `<button class="btn sec" data-psgo="test:${id}">⚡ ${tu ? 'Je connais déjà' : 'Je connais déjà'}</button>` : ''}</div></div>`
+      : `<div class="card pcta"><div class="acts"><button class="btn" data-psread="${id}">✓ ${tu ? 'J\'ai lu cette leçon' : 'J\'ai lu cette leçon'} ›</button></div></div>`;
+    if (th) th.insertAdjacentHTML('afterend', cta);
+    const cs = w.querySelector('.csteps'); const more = pMore(c);
+    if (cs) { const det = document.createElement('details'); det.className = 'ptools'; det.innerHTML = `<summary>🧰 ${tu ? 'Les outils de la leçon' : 'Les outils de la leçon'} <small>diaporama, questions, exercices du cahier${more.length ? ', donnes pour aller plus loin' : ''}</small></summary>`; cs.parentNode.insertBefore(det, cs); det.appendChild(cs);
+      if (more.length && typeof t2PathItem === 'function') det.insertAdjacentHTML('beforeend', `<div class="t2bs">${more.map(t2PathItem).join('')}</div>`); }
+  } catch (e) { console.log('chemin', e); }
+  return r; }; }
+// ---------------------------------------------------------------- l'accueil : le chemin
+function cheminHtml() {
+  const Ls = pLevels(); if (!Ls.length) return ''; const tu = PTU(), P = PS(), nx = pNext(), g = PATH_GOAL();
+  const view = Ls.find(L => L.n === ST.opt.pathSeason && pSeasonOpen(L)) || (nx && nx.L) || Ls[0];
+  const okN = view.ch.filter(c => pLesOk(c.id)).length;
+  let go = '';
+  if (nx) { if (nx.exam) go = `<button class="pgo" data-psgo="exam:${nx.L.n}"><span class="pgoi">🎓</span><span><small>${tu ? 'Prochaine étape' : 'Prochaine étape'}</small><b>${tu ? 'L\'examen' : 'L\'examen'} de la saison ${nx.L.n}</b><em>${g} exercices mélangés d'affilée</em></span><span class="chev">›</span></button>`;
+    else { const k = P.s[nx.c.id] || 0, no = nx.L.ch.indexOf(nx.c) + 1; go = `<button class="pgo" ${nx.step === 'ex' ? `data-psgo="les:${nx.c.id}"` : `data-cch="${nx.c.id}"`}><span class="pgoi">${nx.c.ic}</span><span><small>${tu ? 'Continuer' : 'Continuer'} · ${tu ? 'leçon' : 'leçon'} ${no}</small><b>${nx.c.t}</b><em>${nx.step === 'ex' ? `🎯 ${tu ? 'Je m\'exerce' : 'S\'exercer'} · ${k} / ${g}` : `📖 ${tu ? 'Je lis la leçon' : 'Lire la leçon'}`}</em></span><span class="chev">›</span></button>`; } }
+  const node = (c, i) => { const ok = pLesOk(c.id), op = pLesOpen(c.id), cur = nx && !nx.exam && nx.c.id === c.id, acc = typeof lessonOpen !== 'function' || lessonOpen(c.id);
+    return `<button class="pnode ${ok ? 'ok' : cur ? 'cur' : op ? 'op' : 'lk'} ${i % 2 ? 'r' : 'l'}" ${acc ? `data-cch="${c.id}"` : `data-pslater="${c.id}"`}><span class="pnodeb">${ok ? '✓' : op || cur ? i + 1 : '🔒'}</span><span class="pnodet"><b>${c.t}</b>${cur ? `<small>${P.read[c.id] ? `🎯 ${P.s[c.id] || 0} / ${g}` : (tu ? '📖 à lire' : '📖 à lire')}</small>` : ''}</span></button>`; };
+  const exOk = !!P.ex[view.n], exOp = view.ch.every(c => pLesOk(c.id));
+  const tabs = Ls.length > 1 ? `<div class="ptabs">${Ls.map(L => { const op = pSeasonOpen(L); return `<button class="${L.n === view.n ? 'on' : ''}${pSeasonDone(L) ? ' ok' : ''}" ${op ? `data-psseason="${L.n}"` : 'disabled'}>${op ? '' : '🔒 '}${pSeasonDone(L) ? '✓ ' : ''}${tone() === 'enfant' ? 'Étape' : 'Saison'} ${L.n}</button>`; }).join('')}</div>` : '';
+  return `<section class="chemin"><div class="chh"><div><small>${cLvlName(view)}</small><h2>🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</h2></div><span class="chc">${okN} / ${view.ch.length}</span></div>
+  <div class="chbar"><i style="width:${Math.round(100 * okN / view.ch.length)}%"></i></div>${go}${tabs}
+  <div class="pmap">${view.ch.map(node).join('')}<button class="pnode exam ${exOk ? 'ok' : exOp ? 'cur' : 'op'}" ${exOk || exOp ? `data-psgo="exam:${view.n}"` : `data-psexam="${view.n}"`}><span class="pnodeb">🎓</span><span class="pnodet"><b>${tu ? 'L\'examen' : 'L\'examen'} de la saison</b><small>${exOk ? (tu ? 'réussi !' : 'réussi') : `${g} ${tu ? 'exercices mélangés' : 'exercices mélangés'}${exOp ? '' : (tu ? ' · ou tout de suite, si tu connais déjà' : ' · ou dès maintenant, pour valider la saison')}`}</small></span></button></div>
+  <p class="small chfoot"><button class="btn small sec" data-agegate="1">${tu ? 'Changer de niveau' : 'Changer de niveau'}</button></p></section>`;
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-psexam]'); if (!t) return; e.stopPropagation(); const L = pLevels().find(x => String(x.n) === t.dataset.psexam); if (L) pExamPage(L); }, true);
+new MutationObserver(() => { try {
+  if (ST.prof === 'enseignant') return; const g = app.querySelector('.wrap > .hubg'); if (!g || app.querySelector('.chemin')) return;
+  try { syncCours(); } catch (e) { }
+  app.querySelectorAll('.nivhero').forEach(x => x.remove());
+  g.insertAdjacentHTML('beforebegin', cheminHtml() + `<h3 class="hubtit">${PTU() ? 'Et aussi' : 'Et aussi'}</h3>`);
+} catch (e) { console.log('chemin', e); } }).observe(app, { childList: true });
+if (typeof SR_TOP !== 'undefined') SR_TOP.push({ k: 'chemin progression valider lecon serie affilee examen saison test', t: 'Le chemin', a: 'Chaque leçon : lire, puis s\'exercer jusqu\'à 8 bonnes réponses d\'affilée (4 pour les enfants). La leçon suivante s\'ouvre alors. En fin de saison, l\'examen mélange toutes les leçons. « Je connais déjà » : le test valide une leçon directement.', th: [], ex: [] });
+
+// le chemin ouvre les leçons : une leçon atteinte (ou validée) n'a plus besoin de clé ; la clé du professeur reste pour aller plus vite en classe
+if (typeof lessonOpen === 'function') { const _lo = lessonOpen; lessonOpen = function (id) { try { if (ST.prof !== 'enseignant' && pChapLevel(id) && (pLesOpen(id) || pLesOk(id))) return true; } catch (e) { } return _lo.apply(this, arguments); }; }
+function pLaterPage(id) {
+  const [L, c] = cFind(id); if (!c) return menu(); const tu = PTU(), nx = pNext(), has = pHasEx(c);
+  show(`${topBar(`${c.ic} ${c.t}`, cLvlName(L), 'menu')}<div class="wrap"><div class="card plock"><h2>🔒 ${tu ? 'Pas encore sur ton chemin' : 'Pas encore sur le chemin'}</h2>
+  <p>${tu ? 'Cette leçon s\'ouvrira quand tu auras validé celles d\'avant.' : 'Cette leçon s\'ouvrira quand les précédentes seront validées.'}${nx && !nx.exam ? ` ${tu ? 'Ta leçon du moment' : 'La leçon du moment'} : <b>${nx.c.ic} ${nx.c.t}</b>.` : ''}</p>
+  ${has ? `<p class="small">${tu ? 'Tu la connais déjà ? Le test la valide tout de suite :' : 'Vous la connaissez déjà ? Le test la valide tout de suite :'} ${PATH_GOAL()} ${tu ? 'bonnes réponses d\'affilée.' : 'bonnes réponses d\'affilée.'}</p>` : ''}
+  <div class="acts">${has ? `<button class="btn" data-psgo="test:${id}">⚡ ${tu ? 'Je connais déjà : le test' : 'Je connais déjà : le test'}</button>` : ''}<button class="btn sec" data-pscont="1">🧭 ${tu ? 'Ma leçon du moment' : 'La leçon du moment'}</button></div></div>
+  ${typeof keyCard === 'function' ? keyCard() : ''}</div>`);
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-pslater]'); if (!t) return; e.stopPropagation(); pLaterPage(t.dataset.pslater); }, true);
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
