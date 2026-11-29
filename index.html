@@ -2139,6 +2139,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .qc,.qc .k{color:#1a1a1a!important}.qc.red,.qc.red .r{color:#c3132f!important}
 .qhand{display:grid;gap:1px;margin:6px 0 8px;padding:6px 12px;border-radius:12px;background:var(--soft);width:max-content;max-width:100%;font-weight:700;letter-spacing:.04em}
 .qhand .hl{white-space:nowrap}
+.qhandc{display:block;margin:6px 0 8px}.hcards{margin:4px 0}
 .qctx{display:block;font-weight:400;line-height:1.55}.qask{display:block;margin-top:10px;font-weight:800}
 .trk-h .hl{font-weight:800;letter-spacing:.05em;font-size:17px}
 </style>
@@ -6923,7 +6924,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v202';
+const APP_V = 'v203';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17265,6 +17266,21 @@ function qLines(t) {
   return `<span class="qctx">${parts.join('<br>')}</span>${q ? `<span class="qask">${q}</span>` : ''}`;
 }
 { const _r = pSerRender; pSerRender = function () { try { if (SER && SER.q && !SER.q._ql) { SER.q.prompt = qLines(SER.q.prompt); SER.q._ql = 1; } } catch (e) { } return _r.apply(this, arguments); }; }
+// ====================================================================
+//  v203 — LA MAIN EN VRAIES CARTES, rangée pique, cœur, carreau, trèfle
+//  Dans tous les exercices, la main s'affiche comme on la tient : une rangée de cartes par couleur.
+// ====================================================================
+const cardsHand = (h, big) => `<div class="hand hcards">${drawHand(h, big === false ? '' : 'big')}</div>`;
+handBlock = function (h) { return cardsHand(h); };
+handHtml = function (h) { return cardsHand(h) + (ST.opt.showH ? `<div class="hcp">${hcp(h)} points d'honneur</div>` : ''); };
+// les mains écrites dans le texte des questions (« ♠ A R 9 7 5 ♥ … ») deviennent aussi des cartes
+{ const FR = { A: 14, R: 13, D: 12, V: 11, K: 13, Q: 12, J: 11 };
+  qpHand = function (m) { const H = {}; m.replace(new RegExp(`([♠♥♦♣])\\s?${QP_HOLD}`, 'g'), (x, su, h) => { H[su] = h; return x; }); if (Object.keys(H).length !== 4) return m;
+    const SY = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }, hand = { S: [], H: [], D: [], C: [] };
+    for (const su in H) hand[SY[su]] = String(H[su]).trim().replace(/^[-—]$/, '').split(/\s+/).filter(Boolean).map(t => FR[t] || +t).filter(x => x >= 2 && x <= 14);
+    return `<span class="qhandc">${drawHand(hand, 'big')}</span>`; }; }
+// les exercices de la leçon écrits « AK52.QJ63.K8642. » : en cartes aussi
+{ const _f = pFixed; pFixed = function (c) { return _f.apply(this, arguments).map(g => () => { const q = g(); if (q && q.html && /class="chand"/.test(q.html)) { const x = (c.ex || []).concat(c.hw || []).find(e => q.prompt === e[0]); if (x && x[1]) q.html = `<div class="label">${PTU() ? 'Ta main' : 'Votre main'}</div>${cardsHand(H7(x[1]))}`; } return q; }); }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
