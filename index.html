@@ -2095,6 +2095,41 @@ details.ptools{margin:10px 0;border:1px solid var(--line);border-radius:14px;bac
 .psbar .small{text-align:center}.pslab{color:var(--muted)}
 .psq .q{margin:12px 0 10px;font-weight:700}.psopts{display:flex;flex-direction:column;gap:8px}.psopts .btn{text-align:left;white-space:normal;justify-content:flex-start}
 .psrel{border-left:5px solid var(--gold)}.pexam h2{margin-top:0}
+
+/* v198 : les onglets */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.tabbar button{position:relative;flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;color:var(--muted);font:inherit;padding:5px 2px 3px;border-radius:14px;cursor:pointer}
+.tabbar button span{font-size:22px;line-height:1.1;filter:grayscale(.6);opacity:.8;transition:transform .2s}.tabbar button b{font-size:11.5px;font-weight:700;letter-spacing:.01em}
+.tabbar button.on{color:var(--pa2);background:color-mix(in srgb,var(--pa) 13%,transparent)}.tabbar button.on span{filter:none;opacity:1;transform:translateY(-1px) scale(1.08)}
+.tabbar button i{position:absolute;top:2px;right:calc(50% - 22px);min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center;padding:0 4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabbar button.on{color:var(--ink)}}:root[data-theme="dark"] .tabbar button.on{color:var(--ink)}
+body.hastabs .wrap.tabbed{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tabv[hidden]{display:none!important}.tabv .nivhero{display:none}
+.tabsec{margin:16px 0 6px}.tabh{font-family:var(--f-disp);font-size:19px;margin:0 2px 10px}
+.tablinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-6px 0 16px}
+details.tabold{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:4px 12px}details.tabold summary{cursor:pointer;padding:10px 0;font-weight:700}details.tabold summary small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.revday{display:flex;gap:14px;align-items:flex-start;border-left:5px solid var(--pa)}.revday.done{border-left-color:var(--ok)}.revday h2{margin:0 0 4px}.revday .btn{margin-top:8px}.revic{font-size:34px;line-height:1}
+.revcar .t2err{margin:0}.revles{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}.chip:hover{border-color:var(--pa)}
+.moicard{display:flex;gap:14px;align-items:center}.moicard h2{margin:0}.moiav{font-size:44px;line-height:1;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--soft);overflow:hidden}.moiav img{width:100%;height:100%;object-fit:cover}
+.moistats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.moistats div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}.moistats b{display:block;font-size:26px;font-family:var(--f-disp);font-weight:400;color:var(--pa2)}.moistats small{color:var(--muted);font-size:12px;line-height:1.25;display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .moistats b{color:var(--gold)}}:root[data-theme="dark"] .moistats b{color:var(--gold)}
+.moilv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:8px 2px}.moilv span{font-size:13.5px;font-weight:700}.moilv .chbar{grid-column:1/-1;margin:0;order:3}.moilv small{color:var(--muted)}
+.moiacts{margin:14px 0}
+.pprof{display:flex;gap:12px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--soft)}.pprofav{font-size:32px;line-height:1;width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;overflow:hidden}.pprofav img{width:100%;height:100%;object-fit:cover}.pprof b{display:block;font-size:13px;color:var(--muted)}.pprof q{font-style:italic;font-family:var(--f-disp)}
+.hero.heroslim .in p{display:none}
+/* v198 : la carte du chemin, illustrée selon le monde */
+body[data-th=enfant] .chemin{background:radial-gradient(circle at 12% 18%,rgba(122,92,214,.10) 0 2px,transparent 3px) 0 0/38px 38px,radial-gradient(circle at 70% 60%,rgba(201,148,25,.14) 0 1.5px,transparent 2.5px) 0 0/52px 52px,var(--paper)}
+body[data-th=enfant] .pmap::after{content:"🏰";position:absolute;right:4px;top:-8px;font-size:30px;opacity:.55}
+body[data-th=enfant] .pnode .pnodeb{border-radius:14px;transform:rotate(-4deg)}body[data-th=enfant] .pnode.r .pnodeb{transform:rotate(4deg)}
+body[data-th=enfant] .pmap::before{border-left:3px dashed color-mix(in srgb,var(--pa) 35%,var(--line))}
+body[data-th=ado] .chemin{background:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--pa) 7%,transparent)),var(--paper)}
+body[data-th=ado] .pmap::after{content:"🌲⛰️";position:absolute;right:4px;top:-8px;font-size:24px;opacity:.5;letter-spacing:-4px}
+body[data-th=ado] .pnode .pnodeb{border-radius:10px 50% 10px 50%}
+body[data-th=ado] .pmap::before{border-left:3px dotted color-mix(in srgb,#7a5a32 45%,var(--line))}
+body[data-th=adulte] .chemin{background:repeating-linear-gradient(170deg,transparent 0 22px,color-mix(in srgb,var(--gold) 5%,transparent) 22px 24px),var(--paper)}
+body[data-th=adulte] .pmap::after{content:"🌴🔺";position:absolute;right:4px;top:-8px;font-size:22px;opacity:.5}
+body[data-th=adulte] .pmap::before{border-left:3px solid color-mix(in srgb,#2b5fb4 25%,var(--line))}
+body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}
 </style>
 </head>
 <body>
@@ -6869,7 +6904,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v197';
+const APP_V = 'v198';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16878,18 +16913,19 @@ let SER = null;
 function pSeries(mode, id) {
   const goal = PATH_GOAL(); let L = null, c = null;
   if (mode === 'exam') { L = pLevels().find(x => String(x.n) === String(id)); if (!L) return; }
+  else if (mode === 'rev') { if (!pRevPool().length) return; }
   else { [L, c] = cFind(id); if (!c) return; if (mode === 'les') PS().read[id] = 1; save(); }
   SER = { mode, id: String(id), L, c, goal, k: mode === 'les' ? Math.min(PS().s[id] || 0, goal - 1) : 0, fails: 0, used: new Set(), q: null, fb: null };
   pSerNext();
 }
 function pSerNext() {
-  const pool = SER.mode === 'exam' ? SER.L.ch.filter(pHasEx) : [SER.c];
+  const pool = SER.mode === 'exam' ? SER.L.ch.filter(pHasEx) : SER.mode === 'rev' ? pRevPool() : [SER.c];
   let q = null; for (let t = 0; t < 20 && !q; t++) q = pDraw(pick(pool), SER.used);
   if (!q) { if (SER.mode !== 'exam') { PS().ok[SER.id] = 1; save(); } return coursChap(SER.c ? SER.c.id : SER.L.ch[0].id); }
   if (q.opts) q.opts = q.opts.length > 2 && !/^(Oui|Non)/.test(q.opts[0].t) ? pShuf(q.opts) : q.opts;
   SER.q = q; SER.fb = null; SER.done = false; pSerRender();
 }
-function pSerTitle() { const tu = PTU(); return SER.mode === 'exam' ? [`🎓 ${tu ? 'L\'examen' : 'L\'examen'} de la saison ${SER.L.n}`, cLvlName(SER.L)] : SER.mode === 'test' ? [`⚡ Le test : ${SER.c.t}`, tu ? 'Tu connais déjà ? Prouve-le !' : 'Vous connaissez déjà ? Validez la leçon'] : [`${SER.c.ic} ${SER.c.t}`, tu ? 'Je m\'exerce' : 'S\'exercer']; }
+function pSerTitle() { const tu = PTU(); if (SER.mode === 'rev') return ['🔁 ' + (tu ? 'Ma série du jour' : 'La série du jour'), tu ? 'Tout ce que tu as déjà validé, mélangé' : 'Tout ce que vous avez validé, mélangé']; return SER.mode === 'exam' ? [`🎓 ${tu ? 'L\'examen' : 'L\'examen'} de la saison ${SER.L.n}`, cLvlName(SER.L)] : SER.mode === 'test' ? [`⚡ Le test : ${SER.c.t}`, tu ? 'Tu connais déjà ? Prouve-le !' : 'Vous connaissez déjà ? Validez la leçon'] : [`${SER.c.ic} ${SER.c.t}`, tu ? 'Je m\'exerce' : 'S\'exercer']; }
 function pSerRender() {
   const q = SER.q, [t, sub] = pSerTitle(), fb = SER.fb, tu = PTU();
   let inter = '';
@@ -16898,7 +16934,7 @@ function pSerRender() {
     else if (q.kind === 'num') inter = keypad('data-psn', q.max || 13);
     else if (q.kind === 'bid') inter = bidGrid(q.legal, 'data-psb');
   }
-  show(`${topBar(t, sub, SER.mode === 'exam' ? 'menu' : 'cchap')}<div class="wrap pser">
+  show(`${topBar(t, sub, SER.mode === 'exam' || SER.mode === 'rev' ? 'menu' : 'cchap')}<div class="wrap pser">
   <div class="card psbar"><div class="psdots">${Array.from({ length: SER.goal }, (_, i) => `<span class="${i < SER.k ? 'on' : ''}${i === SER.k && !fb ? ' cur' : ''}"></span>`).join('')}</div>
    <div class="small">${tu ? 'Série' : 'Série'} : <b>${SER.k} / ${SER.goal}</b> d'affilée · <span class="pslab">${q.lab || ''}</span></div></div>
   <div class="card psq">${q.html || ''}<div class="q">${q.prompt}</div>${inter}</div>
@@ -16915,16 +16951,20 @@ function pSerAnswer(kind, v) {
   if (ok) { SER.k++; } else { SER.k = 0; SER.fails++; }
   if (SER.mode === 'les') { P.s[SER.id] = SER.k; }
   const won = SER.k >= SER.goal;
-  if (won) {
+  if (won && SER.mode === 'rev') {
+    const D = pToday(); if (P.day !== D) { P.days = P.lastDay === D - 1 ? (P.days || 0) + 1 : 1; P.lastDay = D; P.day = D; } save();
+    try { celebrate('🔁 ' + (tu ? 'Série du jour réussie' : 'Série du jour réussie'), `${P.days > 1 ? `🔥 ${P.days} ${tu ? 'jours de suite !' : 'jours de suite.'} ` : ''}${pProfLine()}`); } catch (e) { }
+    tail = `<div class="card win pswin"><h2>🔁 ${tu ? 'Série du jour réussie !' : 'Série du jour réussie.'}</h2>${pProfCard()}<p>${P.days > 1 ? `🔥 <b>${P.days} ${tu ? 'jours de suite' : 'jours de suite'}</b>. ` : ''}${tu ? 'À demain pour la suivante !' : 'À demain pour la suivante.'}</p><div class="acts"><button class="btn" data-nav="menu">🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</button><button class="btn sec" data-psgo="rev:x">${tu ? 'Encore une série' : 'Encore une série'}</button></div></div>`;
+  } else if (won) {
     if (SER.mode === 'exam') { P.ex[SER.L.n] = 1; SER.L.ch.forEach(c => { P.ok[c.id] = 1; }); }
     else { P.ok[SER.id] = 1; P.s[SER.id] = 0; if (SER.mode === 'test') P.read[SER.id] = 1; }
     save();
     const nx = pNext(); const msg = SER.mode === 'exam' ? (tu ? `Toute la saison ${SER.L.n} est validée !` : `La saison ${SER.L.n} est validée.`) : (tu ? `${SER.goal} bonnes réponses d'affilée : la leçon est validée !` : `${SER.goal} bonnes réponses d'affilée : leçon validée.`);
-    try { celebrate(SER.mode === 'exam' ? '🎓 Examen réussi' : '✅ Leçon validée', msg); } catch (e) { }
-    tail = `<div class="card win pswin"><h2>${SER.mode === 'exam' ? '🎓' : '🏅'} ${msg}</h2>${nx ? `<p>${tu ? 'La suite' : 'La suite'} : <b>${nx.exam ? `l'examen de la saison ${nx.L.n}` : `${nx.c.ic} ${nx.c.t}`}</b>.</p>` : ''}<div class="acts"><button class="btn" data-pscont="1">${tu ? 'Continuer mon chemin' : 'Continuer le chemin'} ›</button><button class="btn sec" data-nav="menu">🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</button></div></div>`;
+    try { celebrate(SER.mode === 'exam' ? '🎓 Examen réussi' : '✅ Leçon validée', msg + ' ' + pProfLine()); } catch (e) { }
+    tail = `<div class="card win pswin"><h2>${SER.mode === 'exam' ? '🎓' : '🏅'} ${msg}</h2>${pProfCard()}${nx ? `<p>${tu ? 'La suite' : 'La suite'} : <b>${nx.exam ? `l'examen de la saison ${nx.L.n}` : `${nx.c.ic} ${nx.c.t}`}</b>.</p>` : ''}<div class="acts"><button class="btn" data-pscont="1">${tu ? 'Continuer mon chemin' : 'Continuer le chemin'} ›</button><button class="btn sec" data-nav="menu">🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</button></div></div>`;
   } else {
     const rel = SER.fails && SER.fails % 3 === 0 && !ok;
-    const rc = SER.mode === 'exam' ? q.cid : SER.id;
+    const rc = SER.mode === 'exam' || SER.mode === 'rev' ? q.cid : SER.id;
     tail = `${rel ? `<div class="card psrel">📖 ${tu ? 'Trois séries interrompues : relis la règle, puis repars, ce sera plus facile.' : 'Trois séries interrompues : relisez la règle, puis repartez, ce sera plus facile.'}</div>` : ''}<div class="acts"><button class="btn" data-psnext="1">${ok ? 'Suivant' : (tu ? 'On recommence la série' : 'Recommencer la série')} ›</button><button class="btn sec" data-pschap="${rc}">📖 ${tu ? 'Revoir la règle' : 'Revoir la règle'}</button></div>`;
   }
   SER.fb = `<div class="card ${ok ? 'win' : 'lose'} psfb"><h3>${ok ? `✅ ${pick(praise())}` : `❌ ${tu ? 'Tu as répondu' : 'Vous avez répondu'} ${said}. ${tu ? 'Il fallait' : 'Il fallait'} : <b>${good}</b>`}</h3>${why ? `<p>${why}</p>` : ''}</div>${tail}`;
@@ -17006,6 +17046,103 @@ function pLaterPage(id) {
   ${typeof keyCard === 'function' ? keyCard() : ''}</div>`);
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-pslater]'); if (!t) return; e.stopPropagation(); pLaterPage(t.dataset.pslater); }, true);
+
+// ---------------------------------------------------------------- v198 : la série du jour, et le mot du professeur
+const pToday = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const pRevPool = () => pLevels().flatMap(L => L.ch).filter(c => pLesOk(c.id) && pHasEx(c));
+const PROF_LINES = {
+  enfant: ['Par ma barbe étoilée, quel sortilège réussi !', 'Dix points pour ta maison… euh, pour ta table !', 'Même mon hibou n\'aurait pas fait mieux.', 'Tes cartes t\'obéissent, petit sorcier.', 'Abracadabridge : leçon réussie !'],
+  ado: ['Les runes l\'avaient prédit : tu progresses.', 'Même Borbak n\'y a vu que du feu.', 'Vaelmor en a laissé tomber son atout.', 'Une victoire digne des chants de la Comté.', 'Orlavin a disparu de jalousie.'],
+  adulte: ['Hum… Délicat… Acceptable.', 'Hum… Délicat… Presque élégant.', 'Le colonel lui-même n\'aurait pas fait mieux. Ce qui n\'est pas difficile.', 'Nour l\'a dit à sa momie : vous progressez.', 'Hum… Délicat… Très délicat… Remarquable.']
+};
+const pTh = () => tone() === 'enfant' || tone() === 'ado' ? tone() : 'adulte';
+const pProfLine = () => pick(PROF_LINES[pTh()]);
+function pProfCard() { let av = '🎓', nm = ''; try { av = PROF_AV(); nm = CAST_TXT[pTh()].P[0]; } catch (e) { } return `<div class="pprof"><span class="pprofav">${av}</span><div><b>${nm}</b><q>${pProfLine()}</q></div></div>`; }
+// les badges suivent le chemin
+if (typeof cMastered === 'function') { const _cm = cMastered; cMastered = function (id) { try { if (pLesOk(id)) return true; } catch (e) { } return _cm.apply(this, arguments); }; }
+
+// ====================================================================
+//  v198 — QUATRE ONGLETS, TOUJOURS EN BAS DE L'ÉCRAN
+//  🧭 Le chemin · 🔁 Réviser · 🃏 Jouer · 👤 Moi — à la place des « quatre portes ».
+//  Chaque chose a une seule adresse : apprendre, c'est le chemin ; réviser, c'est ce qui est acquis ;
+//  jouer, ce sont les donnes, les jeux et les tournois ; Moi, c'est la progression et les réglages.
+// ====================================================================
+let TAB = 'chemin';
+const TABS = () => { const tu = PTU(); return [['chemin', '🧭', tu ? 'Mon chemin' : 'Le chemin'], ['reviser', '🔁', 'Réviser'], ['jouer', '🃏', 'Jouer'], ['moi', '👤', 'Moi']]; };
+const tabBar = () => `<nav class="tabbar" aria-label="Navigation">${TABS().map(([k, ic, t]) => `<button class="${k === TAB ? 'on' : ''}" data-tab="${k}"${k === TAB ? ' aria-current="page"' : ''}><span>${ic}</span><b>${t}</b>${k === 'reviser' && revBadge() ? `<i>${revBadge()}</i>` : ''}</button>`).join('')}</nav>`;
+function revBadge() { try { const P = PS(); const due = (typeof errDue === 'function' ? errDue().length : 0); return (pRevPool().length && P.day !== pToday() ? 1 : 0) + (due ? 1 : 0) || ''; } catch (e) { return ''; } }
+const TAB_SEL = {
+  jouer: [['🃏 ' + 'Jouer des donnes', '.esclad,[data-play="menu"],[data-minib],[data-rk],.pbtop,[data-cas="list"],[data-sec="libres"],[data-sec="donnes"]'], ['⚡ Les petits jeux', '[data-sec="jeux"],[data-game],[data-mini]'], ['🏆 Tournois et duplicates', '[data-sec="tournoi"],[data-dmode]']],
+};
+function tabRestructure() {
+  const w = app.querySelector('.wrap'); if (!w || w.querySelector('.tabv') || ST.prof === 'enseignant') return;
+  const tu = PTU(), mk = (cls, html) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; return d; };
+  const V = {}; ['chemin', 'reviser', 'jouer', 'moi'].forEach(k => { V[k] = mk('tabv'); V[k].dataset.tabv = k; });
+  const take = sel => [...w.querySelectorAll(sel)].filter(x => !x.closest('.tabv'));
+  const menuOf = (els, title) => { if (!els.length) return null; const box = mk('tabsec'); if (title) box.appendChild(mk('tabh', title)); const m = mk('menu'); els.forEach(e => { if (e.classList.contains('tile') || e.tagName === 'BUTTON') m.appendChild(e); else box.appendChild(e); }); if (m.children.length) box.appendChild(m); return box; };
+  // 🧭 le chemin
+  if (!w.querySelector('.chemin')) { const g = w.querySelector('.hubg'); if (g) g.insertAdjacentHTML('beforebegin', cheminHtml()); }
+  take('.chemin').forEach(x => V.chemin.appendChild(x));
+  V.chemin.insertAdjacentHTML('beforeend', `<div class="tablinks"><button class="btn sec small" data-cours="1">📚 ${tu ? 'Toutes les leçons' : 'Toutes les leçons'}</button><button class="btn sec small" data-sec="theorie">📖 ${tu ? 'Les fiches' : 'Les fiches de théorie'}</button></div>`);
+  take('.quip').slice(0, 1).forEach(x => V.chemin.appendChild(x));
+  // 🃏 jouer
+  TAB_SEL.jouer.forEach(([t, sel]) => { const b = menuOf(take(sel), t); if (b) V.jouer.appendChild(b); });
+  // 🔁 réviser
+  V.reviser.innerHTML = revHtml();
+  take('.ccta').slice(1).forEach(x => x.remove());
+  const rv = menuOf(take('[data-m2home],[data-sec="examens"],.ccta'), tu ? '🧠 Par cœur et en examen' : '🧠 Par cœur et en examen'); if (rv) V.reviser.appendChild(rv);
+  const old = take('[data-sec="compter"],[data-sec="encheres"],[data-sec="entames"],[data-sec="ecole"],[data-sec="declarant"],[data-sec="defense"],[data-sec="chelems"],.phero,.t2path');
+  if (old.length) { const d = document.createElement('details'); d.className = 'tabold'; d.innerHTML = `<summary>🗂 ${tu ? 'Toutes les rubriques, par thème' : 'Toutes les rubriques, par thème'}<small>${tu ? 'les anciens parcours, pour piocher librement' : 'les anciens parcours, pour piocher librement'}</small></summary>`; const b = menuOf(old); if (b) d.appendChild(b); V.reviser.appendChild(d); }
+  // 👤 moi
+  V.moi.innerHTML = moiHtml();
+  const mo = menuOf(take('[data-sec="progres"],.castlink'), ''); if (mo) V.moi.appendChild(mo);
+  take('.hubage').forEach(x => { x.querySelectorAll('button').forEach(b => { b.textContent = b.textContent.replace('Moins de 10 ans', '7 à 10 ans').replace('10 à 12 ans', '11 à 12 ans'); }); V.moi.appendChild(x); });
+  take('.foot,.legal').forEach(x => V.moi.appendChild(x));
+  // le reste (ce qui n'a pas encore d'adresse) va dans Jouer, et la vieille grille disparaît
+  const g = w.querySelector('.hubg'); if (g) { g.style.display = 'none'; V.chemin.appendChild(g); }
+  take('.hubph,.hubtit,.t2more,.courslink,.grp').forEach(x => x.remove());
+  const rest = take('.tile,button.card'); if (rest.length) { const b = menuOf(rest, tu ? '✨ Et encore' : '✨ Et encore'); if (b) V.jouer.appendChild(b); }
+  w.querySelectorAll('.hubp').forEach(x => x.remove());
+  [...w.children].forEach(x => { if (!x.classList.contains('tabv') && !/fb|champhero|nivhero|ctinv/.test(x.className)) V.chemin.appendChild(x); });
+  ['chemin', 'reviser', 'jouer', 'moi'].forEach(k => w.appendChild(V[k]));
+  if (ST.prof === 'champion' || (ST.prof === 'ado' && ST.opt.niv === 'champion')) V.chemin.insertAdjacentHTML('afterbegin', `<div class="card champhero"><h2>🥇 ${ST.prof === 'ado' ? 'Ton' : 'Votre'} parcours Champions</h2><p>Les conventions de compétition, des plus jouées aux options. ${ST.prof === 'ado' ? 'Commence, si tu veux, par le test d\'entrée.' : 'Commencez, si vous le voulez, par le test d\'entrée.'}</p><div class="acts"><button class="btn" data-t2="champtest">🎓 Le test d'entrée</button><button class="btn sec" data-cch="chx">🗺 La carte des conventions</button></div></div>`);
+  w.classList.add('tabbed'); app.insertAdjacentHTML('beforeend', tabBar()); document.body.classList.add('hastabs');
+  tabShow();
+}
+function tabShow() {
+  app.querySelectorAll('.tabv').forEach(v => { v.hidden = v.dataset.tabv !== TAB; });
+  app.querySelectorAll('.tabbar button').forEach(b => { const on = b.dataset.tab === TAB; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const h = app.querySelector('.hero'); if (h) h.classList.toggle('heroslim', TAB !== 'chemin');
+}
+// la page « Réviser »
+function revHtml() {
+  const tu = PTU(), P = PS(), pool = pRevPool(), g = PATH_GOAL(), done = P.day === pToday();
+  const due = typeof errDue === 'function' ? errDue().length : 0;
+  const ser = pool.length ? `<div class="card revday${done ? ' done' : ''}"><div class="revic">${done ? '✅' : '🔁'}</div><div><h2>${tu ? 'Ma série du jour' : 'La série du jour'}</h2><p class="small">${g} ${tu ? 'exercices d\'affilée, tirés dans les' : 'exercices d\'affilée, tirés dans les'} <b>${pool.length} ${pool.length > 1 ? 'leçons' : 'leçon'}</b> ${tu ? 'que tu as validées' : 'déjà validées'}. ${tu ? 'Un peu chaque jour : c\'est ce qui fait tenir la mémoire.' : 'Un peu chaque jour : c\'est ce qui ancre la mémoire.'}${P.days > 1 ? ` <b>🔥 ${P.days} ${tu ? 'jours de suite' : 'jours de suite'}</b>` : ''}</p><button class="btn" data-psgo="rev:x">${done ? (tu ? 'Encore une, pour le plaisir' : 'Une autre série') : (tu ? 'C\'est parti' : 'Commencer')} ›</button></div></div>`
+    : `<div class="card revday"><div class="revic">🔁</div><div><h2>${tu ? 'Ma série du jour' : 'La série du jour'}</h2><p class="small">${tu ? 'Elle s\'ouvre dès ta première leçon validée : chaque jour, 8 exercices mélangés sur tout ce que tu as appris.' : 'Elle s\'ouvre dès la première leçon validée : chaque jour, des exercices mélangés sur tout ce qui est acquis.'}</p><button class="btn sec" data-tab="chemin">🧭 ${tu ? 'Mon chemin' : 'Le chemin'}</button></div></div>`;
+  const err = typeof t2ErrCard === 'function' ? `<div class="card revcar">${t2ErrCard()}</div>` : '';
+  const les = pool.length ? `<div class="tabsec"><div class="tabh">🎯 ${tu ? 'Refaire une leçon' : 'Refaire une leçon'}</div><div class="revles">${pool.slice(-12).reverse().map(c => `<button class="chip" data-psgo="les:${c.id}">${c.ic} ${c.t}</button>`).join('')}</div></div>` : '';
+  return ser + (due || (typeof errList === 'function' && errList().length) ? err : '') + les;
+}
+// la page « Moi »
+function moiHtml() {
+  const tu = PTU(), Ls = pLevels(), all = Ls.flatMap(L => L.ch), ok = all.filter(c => pLesOk(c.id)).length, P = PS();
+  let av = '🙂', nm = ''; try { const h = HERO[pTh()](); av = h[1]; nm = String(h[2] || ''); nm = nm.charAt(0).toUpperCase() + nm.slice(1); } catch (e) { }
+  const niv = tone() === 'adulte' ? ({ adulte: 'Je suis débutant', confirme: 'Je sais jouer', expert: 'Je suis un joueur confirmé', champion: 'Je veux devenir un champion' }[ST.prof] || '') : ({ debutant: 'Je débute', joue: 'Je sais jouer', confirme: 'Je suis confirmé', champion: 'Je veux devenir un champion' }[ST.opt.niv] || '');
+  return `<div class="card moicard"><span class="moiav">${av}</span><div><h2>${nm || (tu ? 'Moi' : 'Mon profil')}</h2><p class="small">${niv}</p></div></div>
+  <div class="moistats"><div><b>${ok}</b><small>${ok > 1 ? 'leçons validées' : 'leçon validée'}<br>sur ${all.length}</small></div><div><b>${Ls.filter(L => PS().ex[L.n]).length}</b><small>${tu ? 'examens réussis' : 'examens réussis'}</small></div><div><b>${P.days || 0}</b><small>🔥 ${tu ? 'jours de suite' : 'jours de suite'}</small></div></div>
+  ${Ls.map(L => { const n = L.ch.filter(c => pLesOk(c.id)).length; return `<div class="moilv"><span>${cLvlName(L)}</span><div class="chbar"><i style="width:${Math.round(100 * n / L.ch.length)}%"></i></div><small>${n}/${L.ch.length}${PS().ex[L.n] ? ' · 🎓' : ''}</small></div>`; }).join('')}
+  <div class="acts moiacts"><button class="btn sec" data-badges="1">${typeof badgeIc === 'function' ? badgeIc() : '🏅'} ${tu ? 'Mes badges' : 'Mes badges'}</button><button class="btn sec" data-agegate="1">🔄 ${tu ? 'Changer de niveau ou de personnage' : 'Changer de niveau ou de personnage'}</button></div>`;
+}
+// le menu se range en onglets
+{ const _m = menu; menu = function () { const r = _m.apply(this, arguments); try { tabRestructure(); } catch (e) { console.log('tabs', e); } return r; }; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (t) { e.stopPropagation(); e.preventDefault(); const k = t.dataset.tab; if (!app.querySelector('.tabv')) { TAB = k; return menu(); } if (k === TAB) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } TAB = k; tabShow(); window.scrollTo(0, 0); return; }
+  const h = e.target.closest('[data-hub]'); if (h && app.querySelector('.tabv')) { const n = +h.dataset.hub; TAB = n === 2 ? 'chemin' : n === 3 ? 'reviser' : n ? 'jouer' : 'chemin'; setTimeout(tabShow, 0); }
+}, true);
+// en quittant l'accueil, la barre disparaît avec lui (elle fait partie de la page) ; la classe du corps suit
+new MutationObserver(() => { document.body.classList.toggle('hastabs', !!app.querySelector('.tabbar')); }).observe(app, { childList: true });
+{ const _p = pSeries; pSeries = function (mode) { TAB = mode === 'rev' ? 'reviser' : 'chemin'; return _p.apply(this, arguments); }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
