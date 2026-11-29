@@ -2130,6 +2130,17 @@ body[data-th=adulte] .chemin{background:repeating-linear-gradient(170deg,transpa
 body[data-th=adulte] .pmap::after{content:"🌴🔺";position:absolute;right:4px;top:-8px;font-size:22px;opacity:.5}
 body[data-th=adulte] .pmap::before{border-left:3px solid color-mix(in srgb,#2b5fb4 25%,var(--line))}
 body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}
+
+/* v200 : questions lisibles */
+.trk{display:grid;gap:5px;margin:4px 0 12px;padding:10px 12px;border-radius:14px;background:var(--soft);border-left:4px solid var(--pa,var(--felt))}
+.trk-c{font-size:14px;color:var(--muted);margin-bottom:3px}
+.trk-l{display:grid;grid-template-columns:62px 64px max-content;align-items:center;gap:6px;font-size:17px;font-weight:400}.trk-l b{font-weight:800}.trk-l span:not(.qc){color:var(--muted);font-size:15px}
+.qc{justify-self:start;display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:2px 7px;border-radius:7px;background:#fff;color:#1a1a1a;border:1px solid #c9c4b8;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:800;font-size:.98em;line-height:1.25;letter-spacing:.02em;white-space:nowrap;vertical-align:baseline}
+.qc,.qc .k{color:#1a1a1a!important}.qc.red,.qc.red .r{color:#c3132f!important}
+.qhand{display:grid;gap:1px;margin:6px 0 8px;padding:6px 12px;border-radius:12px;background:var(--soft);width:max-content;max-width:100%;font-weight:700;letter-spacing:.04em}
+.qhand .hl{white-space:nowrap}
+.qctx{display:block;font-weight:400;line-height:1.55}.qask{display:block;margin-top:10px;font-weight:800}
+.trk-h .hl{font-weight:800;letter-spacing:.05em;font-size:17px}
 </style>
 </head>
 <body>
@@ -6912,7 +6923,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v199';
+const APP_V = 'v200';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17152,6 +17163,77 @@ document.addEventListener('click', e => {
 // en quittant l'accueil, la barre disparaît avec lui (elle fait partie de la page) ; la classe du corps suit
 new MutationObserver(() => { document.body.classList.toggle('hastabs', !!app.querySelector('.tabbar')); }).observe(app, { childList: true });
 { const _p = pSeries; pSeries = function (mode) { TAB = mode === 'rev' ? 'reviser' : 'chemin'; return _p.apply(this, arguments); }; }
+
+// ====================================================================
+//  v200 — DES QUESTIONS QUI SE LISENT D'UN COUP D'ŒIL
+//  · un pli raconté en une phrase (« Nord joue ♣5, Est ♣V… ») devient un petit tableau :
+//    le contrat sur sa ligne, puis un joueur par ligne, avec une vraie carte en couleur ;
+//  · les cartes écrites « ♣R » ou « défausse le 7♥ » deviennent des cartes en couleur ;
+//  · une main écrite « ♠ A R 9 7 5 ♥ … » s'affiche couleur par couleur, une ligne chacune.
+// ====================================================================
+const QP_SEAT = '(Nord|Est|Sud|Ouest)', QP_RK = '(10|[2-9]|A|R|D|V)', QP_SU = '([♠♥♦♣])';
+const qpCard = (r, s) => `<span class="qc${s === '♥' || s === '♦' ? ' red' : ''}">${r}${s}</span>`;
+const QP_CARD_S = `${QP_SU}${QP_RK}(?![0-9A-Za-zÀ-ÿ])`;           // ♣R, ♠10
+const QP_CARD_R = `${QP_RK}${QP_SU}`;                              // R♣ (seulement après un verbe de jeu)
+const QP_ANY = `(?:${QP_SU}${QP_RK}(?![0-9A-Za-zÀ-ÿ])|(?:le |la |l')?${QP_RK}${QP_SU}|(?:le |la |l')?${QP_RK} de (?:pique|cœur|carreau|trèfle))`;
+const QP_VERB = "(jouez|joue|entame(?: avec)?|met|fournit|défausse|jette|coupe(?: avec| du| de l')?|surcoupe(?: avec| du)?|prend(?: avec| du| de l')?|rejoue|encaisse)";
+const QP_NOM = { pique: '♠', 'cœur': '♥', carreau: '♦', 'trèfle': '♣' };
+function qpCardOf(t) {
+  let m = new RegExp(`^${QP_SU}${QP_RK}$`).exec(t); if (m) return qpCard(m[2], m[1]);
+  m = new RegExp(`^(?:le |la |l')?${QP_RK}${QP_SU}$`).exec(t); if (m) return qpCard(m[1], m[2]);
+  m = new RegExp(`^(?:le |la |l')?${QP_RK} de (pique|cœur|carreau|trèfle)$`).exec(t); if (m) return qpCard(m[1], QP_NOM[m[2]]);
+  return t;
+}
+const QP_PLAY = new RegExp(`${QP_SEAT}(?: (?:${QP_VERB}) ?)?\\s*(${QP_ANY})`, 'g');
+const QP_TRICK = new RegExp(`(?:(Sans[- ][Aa]tout|À Sans-Atout|Atout ${QP_SU}|Contrat : [^.]{1,30})\\.\\s*)?${QP_SEAT} ${QP_VERB} ${QP_ANY}(?:\\s*,\\s*(?:puis )?${QP_SEAT}(?: ${QP_VERB})? ${QP_ANY}){1,3}\\.?`, 'g');
+function qpTrick(m) {
+  const ctx = /^(Sans[- ][Aa]tout|À Sans-Atout)\./.exec(m) ? 'On joue à <b>Sans-Atout</b>' : (/^Atout ([♠♥♦♣])\./.exec(m) || [])[1] ? `L'atout est ${({ '♠': 'pique', '♥': 'cœur', '♦': 'carreau', '♣': 'trèfle' })[/^Atout ([♠♥♦♣])/.exec(m)[1]]} ${qpSym(/^Atout ([♠♥♦♣])/.exec(m)[1])}` : (/^Contrat : ([^.]+)\./.exec(m) || [])[1] ? `Contrat : <b>${/^Contrat : ([^.]+)\./.exec(m)[1]}</b>` : '';
+  const lines = []; let first = true; QP_PLAY.lastIndex = 0; let x;
+  while ((x = QP_PLAY.exec(m))) { const verb = x[2] ? x[2] : first ? 'joue' : 'met'; lines.push(`<div class="trk-l"><b>${x[1]}</b><span>${verb}</span>${qpCardOf(x[3])}</div>`); first = false; }
+  if (lines.length < 2) return m;
+  return `<div class="trk">${ctx ? `<div class="trk-c">${ctx}</div>` : ''}${lines.join('')}</div>`;
+}
+const qpSym = s => `<span class="${s === '♥' || s === '♦' ? 'red' : 'blk'}">${s}</span>`;
+// une main « ♠ A R 9 7 5 ♥ R V 8 6 4 ♦ 6 ♣ 4 3 » (les quatre couleurs dans l'ordre)
+const QP_HOLD = '((?:(?:10|[2-9AKQJRDVx])\\s?)+|—|-)';
+const QP_HAND = new RegExp(`(?:[♠♥♦♣]\\s?${QP_HOLD}\\s*(?:·\\s*)?){3}[♠♥♦♣]\\s?${QP_HOLD}(?:\\s*\\.(?![0-9]))?`, 'g');
+function qpHand(m) { const H = {}; m.replace(new RegExp(`([♠♥♦♣])\\s?${QP_HOLD}`, 'g'), (x, su, h) => { H[su] = h; return x; }); if (Object.keys(H).length !== 4) return m; const L = su => `<span class="hl">${qpSym(su)} ${String(H[su]).trim().replace(/^[-—]$/, '—')}</span>`; return `<span class="qhand">${L('♠')}${L('♥')}${L('♦')}${L('♣')}</span>`; }
+// « entame l'As ♣ », « prend du Roi de pique »
+const QP_RKW = { As: 'A', Roi: 'R', Dame: 'D', Valet: 'V' };
+const QP_SOLO_W = new RegExp(`(${QP_VERB}\\s+(?:le |la |l'|l’|du |de la |de l')?)(As|Roi|Dame|Valet)(?: de)? ?([♠♥♦♣]|pique|cœur|carreau|trèfle)(?![A-Za-zÀ-ÿ])`, 'g');
+const QP_BOLD = new RegExp(`(${QP_VERB}\\s+(?:le |la |l'|l’|du |de la |de l')?)<b>([^<]{1,22})</b>`, 'g');
+function qpWord(t) {
+  let m = /^(10|[2-9]|A|R|D|V) ([♠♥♦♣])$/.exec(t); if (m) return qpCard(m[1], m[2]);
+  m = /^(10|[2-9]|A|R|D|V|As|Roi|Dame|Valet)(?: de)? ?(♠|♥|♦|♣|pique|cœur|carreau|trèfle)$/.exec(t); if (m && (m[2].length > 1 || QP_RKW[m[1]])) return qpCard(QP_RKW[m[1]] || m[1], QP_NOM[m[2]] || m[2]);
+  return null;
+}
+// une combinaison : « Nord : ♥ R V 4 — Sud : ♥ 6 3 2. »
+const QP_COMBO = new RegExp(`${QP_SEAT} : ${QP_SU}\\s?${QP_HOLD}\\s*[—–-]\\s*${QP_SEAT} : ${QP_SU}\\s?${QP_HOLD}\\.?`, 'g');
+function qpCombo(m, s1, u1, h1, s2, u2, h2) { const L = (st, u, h) => `<div class="trk-l trk-h"><b>${st}</b><span>${st === 'Nord' ? 'le mort' : st === 'Sud' ? (PTU() ? 'ta main' : 'votre main') : ''}</span><span class="hl">${qpSym(u)} ${String(h).trim()}</span></div>`; return `<div class="trk">${L(s1, u1, h1)}${L(s2, u2, h2)}</div>`; }
+// les cartes isolées : « ♣R », et « défausse le 7♥ » (jamais « 1♠ » ou « le 2♠ », qui sont des enchères)
+const QP_SOLO_S = new RegExp(`(^|[\\s(«>])${QP_CARD_S}`, 'g');
+const QP_SOLO_N = new RegExp(`(${QP_VERB}\\s+(?:le |la |l')?)${QP_RK} de (pique|cœur|carreau|trèfle)(?![A-Za-zÀ-ÿ])`, 'g');
+const QP_SOLO_R = new RegExp(`(${QP_VERB}\\s+(?:le |la |l')?)${QP_RK} ?${QP_SU}(?![0-9A-Za-zÀ-ÿ])`, 'g');
+function qPretty(html) {
+  const QX = /[♠♥♦♣]| de (pique|cœur|carreau|trèfle)/; if (!html || !QX.test(html)) return html;
+  // « entame le <b>5 de pique</b> », « le <b>4 ♥</b> », « le <b>Roi de carreau</b> » : une carte en gras après un verbe de jeu
+  html = html.replace(QP_BOLD, (m, pre, v, card) => { const c = qpWord(card.trim()); return c ? pre + c : m; });
+  // on ne touche qu'au texte, jamais à l'intérieur des balises
+  return html.split(/(<[^>]+>)/).map(seg => {
+    if (seg.startsWith('<') || !QX.test(seg)) return seg;
+    return seg.replace(QP_COMBO, qpCombo).replace(QP_TRICK, qpTrick).replace(QP_HAND, qpHand).replace(QP_SOLO_R, (m, pre, v, r, s) => pre + qpCard(r, s)).replace(QP_SOLO_W, (m, pre, v, w, su) => pre + qpCard(QP_RKW[w], QP_NOM[su] || su)).replace(QP_SOLO_N, (m, pre, v, r, n) => pre + qpCard(r, QP_NOM[n])).replace(QP_SOLO_S, (m, pre, s, r) => pre + qpCard(r, s));
+  }).join('');
+}
+{ const _s = show; show = function (html) { try { html = qPretty(html).replace(/\b([Tt])u mettez\b/g, '$1u mets'); } catch (e) { } return _s.call(this, html); }; }
+
+// la question elle-même : une phrase par ligne, la question en dernier et bien visible
+function qLines(t) {
+  if (!t || t.length < 90 || /<(div|table|ul|ol|p)\b/.test(t)) return t;
+  const parts = t.split(/(?<=[.:;!])\s+(?=[A-ZÀ-Ý«])/); if (parts.length < 2) return t;
+  const last = parts[parts.length - 1]; const q = /\?\s*$/.test(last) ? parts.pop() : null;
+  return `<span class="qctx">${parts.join('<br>')}</span>${q ? `<span class="qask">${q}</span>` : ''}`;
+}
+{ const _r = pSerRender; pSerRender = function () { try { if (SER && SER.q && !SER.q._ql) { SER.q.prompt = qLines(SER.q.prompt); SER.q._ql = 1; } } catch (e) { } return _r.apply(this, arguments); }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
