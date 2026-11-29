@@ -6923,7 +6923,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v201';
+const APP_V = 'v202';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17080,6 +17080,37 @@ const pProfLine = () => pick(PROF_LINES[pTh()]);
 function pProfCard() { let av = '🎓', nm = ''; try { av = PROF_AV(); nm = CAST_TXT[pTh()].P[0]; } catch (e) { } return `<div class="pprof"><span class="pprofav">${av}</span><div><b>${nm}</b><q>${pProfLine()}</q></div></div>`; }
 // les badges suivent le chemin
 if (typeof cMastered === 'function') { const _cm = cMastered; cMastered = function (id) { try { if (pLesOk(id)) return true; } catch (e) { } return _cm.apply(this, arguments); }; }
+// ---------------------------------------------------------------- v202 : jamais un exercice hors de la théorie déjà vue
+// Une enchère attendue qui n'apparaît nulle part dans la théorie des leçons déjà parcourues (jusqu'à celle-ci incluse)
+// est écartée : pas de 5SA dans « Stayman et Texas » si le 5SA n'a pas encore été expliqué.
+const pTxt = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, '');
+let P_TAUGHT = {};
+function pTaught(cid) {
+  const k = tone() + ':' + cid; if (P_TAUGHT[k]) return P_TAUGHT[k];
+  let acc = ''; for (const L of pLevels()) for (const c of L.ch) { let th = ''; try { th = c.th; } catch (e) { } acc += pTxt(th) + pTxt((c.qs || []).map(q => q[0] + q[1].join(' ') + (q[3] || '')).join(' ')); if (c.id === cid) return (P_TAUGHT[k] = acc); }
+  return (P_TAUGHT[k] = acc);
+}
+function pBidTaught(bid, cid) {
+  if (!bid || bid === 'P') return true; if (bid === 'X') return /contre/i.test(pTaught(cid)); if (bid === 'XX') return /surcontre/i.test(pTaught(cid));
+  return pTaught(cid).includes(pTxt(B(bid)));
+}
+{ const _d = pDraw; pDraw = function (c, used) {
+  for (let t = 0; t < 8; t++) { const q = _d.apply(this, arguments); if (!q) return q; if (q.kind !== 'bid') return q;
+    if (pBidTaught(q.bid, q.cid || c.id)) return q; }
+  return null; }; }
+// des règles plus strictes que le texte : le chelem n'arrive qu'avec sa leçon (e3), les ouvertures fortes avec d1, les barrages avec d4
+const pIdx = id => pLevels().flatMap(L => L.ch).findIndex(c => c.id === id);
+function pBidInScope(q, cid) {
+  const i = pIdx(cid), b = q.bid || ''; if (i < 0) return true;
+  const gate = (id) => { const j = pIdx(id); return j < 0 || i >= j; };
+  if (/^(4N|5N|6.|7.)$/.test(b) && !gate('e3')) return false;
+  const opening = q.e && (q.e.calls || []).every(c => c === 'P');
+  if (opening && /^(2C|2D|2N)$/.test(b) && !gate('d1')) return false;
+  if (opening && /^(2H|2S|3[CDHS]|4[CDHS])$/.test(b) && !gate('d4')) return false;
+  return true;
+}
+{ const _bt = pBidTaught; pBidTaught = function (bid, cid) { return _bt(bid, cid); }; }
+{ const _d2 = pDraw; pDraw = function (c, used) { for (let t = 0; t < 8; t++) { const q = _d2.apply(this, arguments); if (!q || q.kind !== 'bid' || pBidInScope(q, q.cid || c.id)) return q; } return null; }; }
 
 // ====================================================================
 //  v198 — QUATRE ONGLETS, TOUJOURS EN BAS DE L'ÉCRAN
