@@ -2057,6 +2057,9 @@ html.iosapp .dx{padding-top:var(--iosx)!important}
 html.iosapp .tpalert{top:var(--iosx)!important}
 html.iosapp .wrap.exw > .card:first-child,html.iosapp .wrap.wide2>.rp{top:calc(var(--iosx) + 8px)!important}
 html.iosapp .celeb,html.iosapp .rkover{padding-top:var(--iosx)!important}
+
+/* v195 : le bouton théorie des batteries */
+.m2th{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
@@ -6831,7 +6834,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v194';
+const APP_V = 'v195';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -14431,6 +14434,7 @@ document.addEventListener('click', e => {
 //  puis la bonne réponse et sa raison.
 // ====================================================================
 const M2_GOAL = 10;
+const m2Goal = id => { for (const L of M2_LV) { const b = L.bats.find(x => x.id === id); if (b) return b.goal || M2_GOAL; } return M2_GOAL; };
 const SN_ = { C: '♣', D: '♦', H: '♥', S: '♠', N: 'SA' };
 const nm_ = s => ({ C: 'trèfles', D: 'carreaux', H: 'cœurs', S: 'piques' })[s];
 // ---------- l'ouvreur après 1SA : le générateur ----------
@@ -14501,20 +14505,20 @@ let M2 = null;
 function m2Home() {
   const s = m2St();
   show(`${topBar('🧠 Mémoriser les enchères', 'Batterie par batterie, niveau par niveau', 'cours')}<div class="wrap">
-  <div class="card"><p>Chaque batterie est <b>acquise après ${M2_GOAL} bonnes réponses d'affilée</b>. Une erreur remet le compteur à zéro. Quand toutes les batteries d'un niveau sont acquises, le niveau suivant s'ouvre.</p><p class="small">À chaque réponse, le professeur explique : pourquoi c'est juste, ou ce que votre enchère voulait dire et ce qu'il fallait dire.</p></div>
-  ${M2_LV.map(L => { const op = m2LvOpen(L); return `<div class="card"><h2>${op ? '' : '🔒 '}${L.t}</h2><p class="small">${L.d}</p>${L.bats.map(b => { const ok = s.ok[b.id], k = s.s[b.id] || 0; return `<button class="cstep" ${op ? `data-m2="${b.id}"` : 'disabled'}><span>${ok ? '✅' : b.ic}</span><b>${b.t}</b><small>${ok ? 'Acquise' : op ? `${b.d} · série : ${k} / ${M2_GOAL}` : 'S\'ouvre quand le niveau précédent est acquis'}</small></button>`; }).join('')}</div>`; }).join('')}</div>`);
+  <div class="card"><p>Chaque batterie est <b>acquise après une série de bonnes réponses d'affilée (8 ou 10 selon la batterie)</b>. Une erreur remet le compteur à zéro. Quand toutes les batteries d'un niveau sont acquises, le niveau suivant s'ouvre.</p><p class="small">À chaque réponse, le professeur explique : pourquoi c'est juste, ou ce que votre enchère voulait dire et ce qu'il fallait dire.</p></div>
+  ${M2_LV.map(L => { const op = m2LvOpen(L); return `<div class="card"><h2>${op ? '' : '🔒 '}${L.t}</h2><p class="small">${L.d}</p>${L.bats.map(b => { const ok = s.ok[b.id], k = s.s[b.id] || 0; return `<button class="cstep" ${op ? `data-m2="${b.id}"` : 'disabled'}><span>${ok ? '✅' : b.ic}</span><b>${b.t}</b><small>${ok ? 'Acquise' : op ? `${b.d} · série : ${k} / ${b.goal || M2_GOAL}` : 'S\'ouvre quand le niveau précédent est acquis'}</small></button>`; }).join('')}</div>`; }).join('')}</div>`);
 }
 function m2Next(id) {
   const [L, b] = m2Bat(id); if (!b) return m2Home(); const e = b.mk(); if (!e) return m2Next(id);
   M2 = { id, e, done: false }; m2Render();
 }
-function m2Dots(k) { return `<div class="m2dots">${Array.from({ length: M2_GOAL }, (_, i) => `<span class="${i < k ? 'on' : ''}"></span>`).join('')}</div>`; }
+function m2Dots(k, g) { return `<div class="m2dots">${Array.from({ length: g || M2_GOAL }, (_, i) => `<span class="${i < k ? 'on' : ''}"></span>`).join('')}</div>`; }
 function m2Render(fb) {
   const { e, id } = M2, [L, b] = m2Bat(id), s = m2St(), k = s.s[id] || 0;
   const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(e.dealer || 'S'), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
   const legal = legalCalls(ev, 'S').filter(c => c !== 'XX');
   show(`${topBar('🧠 ' + b.t, L.t, 'cours')}<div class="wrap m2">
-  <div class="card"><div class="label">Série : ${k} / ${M2_GOAL}${s.ok[id] ? ' · ✅ acquise' : ''}</div>${m2Dots(k)}</div>
+  <div class="card"><div class="label">Série : ${k} / ${m2Goal(id)}${s.ok[id] ? ' · ✅ acquise' : ''}</div>${m2Dots(k, m2Goal(id))}</div>
   <div class="card"><div class="label">Votre main · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(e.dealer, e.calls, 'S', !fb)}` : `<p class="small">Vous êtes le donneur : vous parlez le premier.</p>`}</div>
   ${fb || `<div class="card"><div class="q">Votre enchère ?</div>${bidGrid(legal, 'data-m2b')}</div>`}</div>`);
 }
@@ -14522,12 +14526,12 @@ function m2Answer(b) {
   if (!M2 || M2.done) return; M2.done = true;
   const { e, id } = M2, s = m2St(), st = e.steps[0], ok = (st.accept || [st.bid]).includes(b);
   const [L] = m2Bat(id); const before = s.ok[id];
-  s.s[id] = ok ? (s.s[id] || 0) + 1 : 0; if (s.s[id] >= M2_GOAL) s.ok[id] = true; save();
+  s.s[id] = ok ? (s.s[id] || 0) + 1 : 0; if (s.s[id] >= m2Goal(id)) s.ok[id] = true; save();
   const lvDone = !before && s.ok[id] && L.bats.every(x => s.ok[x.id]);
   const nextL = lvDone ? M2_LV.find(x => x.n === L.n + 1) : null;
   const fb = ok ? `<div class="card win"><h2>✅ Juste : ${BC(b)}</h2><p><b>Pourquoi :</b> ${st.why}</p></div>`
     : `<div class="card lose"><h2>❌ Vous avez dit ${BC(b)}</h2><p><b>Ce que veut dire votre enchère :</b> ${m2Mean(e.calls, b)}.</p><p><b>Il fallait dire ${BC(st.bid)}</b>${(st.accept || []).length > 1 ? ` (ou ${st.accept.filter(x => x !== st.bid).map(BC).join(', ')})` : ''}.</p><p><b>Pourquoi :</b> ${st.why}</p><p class="small"><b>Votre main :</b> ${e.hcp} H, ${SU.map(x => e.hand[x].length).join('-')} (♠-♥-♦-♣).</p></div>`;
-  const tail = s.ok[id] && !before ? `<div class="card"><h2>🏅 Batterie acquise : ${M2_GOAL} bonnes réponses d'affilée !</h2>${lvDone ? (nextL ? `<p>Tout le ${L.t.split(' · ')[0].toLowerCase()} est acquis : <b>${nextL.t}</b> est ouvert.</p>` : '<p>Tous les niveaux sont acquis. Bravo !</p>') : ''}<div class="acts"><button class="btn" data-m2home="1">Choisir la batterie suivante</button><button class="btn sec" data-m2n="1">Continuer celle-ci</button></div></div>`
+  const tail = s.ok[id] && !before ? `<div class="card"><h2>🏅 Batterie acquise : ${m2Goal(id)} bonnes réponses d'affilée !</h2>${lvDone ? (nextL ? `<p>Tout le ${L.t.split(' · ')[0].toLowerCase()} est acquis : <b>${nextL.t}</b> est ouvert.</p>` : '<p>Tous les niveaux sont acquis. Bravo !</p>') : ''}<div class="acts"><button class="btn" data-m2home="1">Choisir la batterie suivante</button><button class="btn sec" data-m2n="1">Continuer celle-ci</button></div></div>`
     : `<div class="acts"><button class="btn" data-m2n="1">Donne suivante ›</button><button class="btn sec" data-m2home="1">Les batteries</button></div>`;
   m2Render(colorize(fb) + tail);
 }
@@ -16621,6 +16625,38 @@ function frTypo(root) {
   const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (ios && standalone) document.documentElement.classList.add('iosapp');
 } catch (e) { } })();
+
+// ====================================================================
+//  v195 — MÉMORISER LES ENCHÈRES : trois batteries d'ouvertures (séries de 8)
+//  · Les ouvertures au palier 1  · Les ouvertures fortes (dont les mains fortes qui ouvrent au palier 1)
+//  · Les barrages, à tous les paliers. Chaque batterie a son bouton « La théorie ».
+// ====================================================================
+const ouvCase = (keys, extra) => Object.assign({}, C_OUVRIR, { scen: C_OUVRIR.scen.filter(s => keys.includes(s.key)).map(s => s.key === 'P' ? Object.assign({}, s, { w: .35 }) : s).concat(extra || []) });
+const OUV_SIMPLE = ouvCase(['1S', '1H', '1Mreg', '1N', '1D', '1C', 'P']);
+const OUV_FORTE = ouvCase(['2D', '2C', '2Cu', '2Cm', '2N'], [
+  { key: '1S', w: .5, hand: { shape: { S: [5, 5], H: [0, 4] }, hcp: [18, 21] }, pred: h => !regular(h) },
+  { key: '1H', w: .5, hand: { shape: { H: [5, 5], S: [0, 4] }, hcp: [18, 21] }, pred: h => !regular(h) },
+  { key: '1D', w: .5, hand: { shape: { D: [5, 6], S: [0, 4], H: [0, 4] }, hcp: [18, 21] }, pred: h => !regular(h) },
+  { key: '1C', w: .5, hand: { shape: { C: [5, 6], D: [0, 4], S: [0, 4], H: [0, 4] }, hcp: [18, 21] }, pred: h => !regular(h) },
+  { key: '1C', w: .3, hand: { reg: true, shape: { S: [2, 4], H: [2, 4], D: [2, 3] }, hcp: [18, 19] } },
+  { key: '1D', w: .3, hand: { reg: true, shape: { S: [2, 4], H: [2, 4], D: [4, 5] }, hcp: [18, 19] } }]);
+const OUV_BARR = ouvCase(['B2', 'B3', 'B4', 'P6m'].concat([]), []);
+OUV_BARR.scen = OUV_BARR.scen.map(s => Object.assign({}, s, { w: { B2: 1, B3: 1, B4: .9, P6m: .35 }[s.key] }));
+function ouvMk(C) {
+  const e = makeExercise(C); if (!e) return null; const st = e.steps[0], v = hcp(e.hand), lv = +String(st.bid)[0];
+  let add = '';
+  if (C === OUV_FORTE && lv === 1) add = ` <b>Fort, mais au palier 1 :</b> ${v} H, ce n'est ni un 2♣ (22 H et plus, ou un unicolore à 8-9 levées), ni un 2SA (20-21 régulier). On ouvre au palier 1 et on montrera la force à la redemande : un saut, un bicolore cher ou 2SA.`;
+  if (/^B[234]$/.test(e.key || '') || (C === OUV_BARR && lv >= 2)) add = ` <b>Le palier :</b> longueur − 4 (6 cartes → palier 2, 7 → palier 3, 8 → palier 4). Avec une longue couleur et 2 honneurs, vous faites beaucoup de levées seul, et vous prenez la place des adversaires.`;
+  if (add) { st.why += add; if (st.explain) st.explain = st.explain.replace('</p>', add + '</p>'); }
+  return e;
+}
+{ const L1 = M2_LV.find(L => L.n === 1), i = L1.bats.findIndex(b => b.id === 'ouv');
+  L1.bats.splice(i, 1,
+    { id: 'ouv', ic: '🗣️', t: 'Les ouvertures au palier 1', d: 'La majeure, 1SA, la mineure… ou passe.', goal: 8, th: [['data-chap="ouvrir"', '📖 La fiche : ouvrir'], ['data-cch="c5"', '📚 Le chapitre du cours']], mk: () => ouvMk(OUV_SIMPLE) },
+    { id: 'ouvf', ic: '💪', t: 'Les ouvertures fortes', d: '2♣, 2♦, 2SA… et les mains fortes qui ouvrent quand même au palier 1.', goal: 8, th: [['data-chap="fortes"', '📖 La fiche : ouvertures fortes'], ['data-chap="deuxtr"', '📖 Le 2♣ : les 4 cas'], ['data-cch="d1"', '📚 Le chapitre du cours']], mk: () => ouvMk(OUV_FORTE) },
+    { id: 'ouvb', ic: '🚧', t: 'Les ouvertures de barrage', d: 'Au palier 2, 3 ou 4… ou passe.', goal: 8, th: [['data-chap="fortes"', '📖 La fiche : barrages'], ['data-cch="d4"', '📚 Le chapitre du cours']], mk: () => ouvMk(OUV_BARR) }); }
+// le bouton « La théorie » sur chaque donne
+{ const _r = m2Render; m2Render = function (fb) { const r = _r.apply(this, arguments); try { const [, b] = m2Bat(M2.id); if (b && b.th) { const c = app.querySelector('.wrap.m2 > .card'); if (c && !app.querySelector('.m2th')) c.insertAdjacentHTML('beforeend', `<div class="m2th">${b.th.map(([a, t]) => `<button class="btn small sec" ${a}>${t}</button>`).join('')}</div>`); } } catch (e) { } return r; }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
