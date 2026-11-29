@@ -6923,7 +6923,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v200';
+const APP_V = 'v201';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11269,7 +11269,7 @@ const C1 = [
 ${KEEP('Je fournis si je peux. La plus forte carte de la couleur demandée gagne. Une donne = 13 plis.')}`,
     qs: [['Combien de cartes reçoit chaque joueur ?', ['10', '12', '13', '52'], 2, '52 cartes partagées entre 4 joueurs : 13 chacun.'],
       ['Vous êtes Sud. Qui est votre partenaire ?', ['Nord', 'Est', 'Sud', 'Ouest'], 0, 'Le partenaire est assis en face : Nord.'],
-      ['Vous avez la couleur demandée. Que devez-vous faire ?', ['En jouer une : fournir', 'Jouer ma plus forte carte, toutes couleurs confondues', 'Jouer ce que je veux'], 0, 'Fournir est obligatoire.'],
+      ['Ouest commence le pli avec un cœur. Vous avez des cœurs dans votre main. Que devez-vous faire ?', ['Jouer un cœur, celui que je veux : c\'est obligatoire (on dit « fournir »)', 'Jouer ma carte la plus forte, même si ce n\'est pas un cœur', 'Jouer n\'importe quelle carte, de n\'importe quelle couleur'], 0, 'Quand on a la couleur demandée, on est <b>obligé d\'en jouer une</b> : on dit « fournir ». Vous choisissez librement laquelle, la petite ou la grosse. Jouer une autre couleur alors qu\'on a encore des cœurs est une faute : une <b>renonce</b>.'],
       ['Qui joue la première carte du pli suivant ?', ['Celui qui a gagné le pli', 'Le joueur suivant', 'Toujours le même joueur'], 0, 'Le gagnant du pli commence le suivant.'],
       ['Quelle carte est la plus forte ?', ['La Dame', 'Le Valet', 'Le Roi', 'Le 10'], 2, 'As, Roi, Dame, Valet, 10…']],
     ex: [['Ouest joue ♥4, Nord ♥R, Est ♥A, Sud ♥2. Qui gagne le pli ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 1, 'L\'As est le plus fort cœur.'],
@@ -11290,7 +11290,7 @@ ${KEEP('Je fournis si je peux. La plus forte carte de la couleur demandée gagne
 <p>Si un adversaire a déjà coupé, vous pouvez couper <b>plus haut</b> : c'est <b>surcouper</b>.</p>
 <div class="ex">Atout cœur. Sud joue le 7 de carreau. Nord n'a plus de carreau et coupe avec le 3 de cœur. Est non plus, et coupe avec le 9 : <b>Est gagne</b>, avec le plus gros atout.</div>
 ${KEEP('Je fournis d\'abord. Si je ne peux pas, je peux couper. Le plus gros atout gagne.')}`,
-    qs: [['Atout pique. Pouvez-vous couper si vous avez encore la couleur demandée ?', ['Oui, toujours', 'Non, il faut fournir', 'Seulement avec un honneur'], 1, 'On ne coupe que quand on n\'a plus la couleur demandée.'],
+    qs: [['Atout pique. Pouvez-vous couper si vous avez encore la couleur demandée ?', ['Oui, toujours', 'Non : tant que j\'ai la couleur demandée, je dois en jouer une', 'Seulement avec un honneur'], 1, 'On ne coupe que quand on n\'a <b>plus</b> la couleur demandée. Tant qu\'on en a, on doit en jouer une (fournir).'],
       ['Un petit 2 d\'atout bat-il l\'As d\'une autre couleur ?', ['Oui', 'Non'], 0, 'N\'importe quel atout bat les cartes des autres couleurs.'],
       ['Que veut dire « surcouper » ?', ['Couper avec un atout plus fort que l\'atout déjà joué', 'Couper deux fois de suite', 'Jouer un As'], 0, 'Le plus gros atout gagne.'],
       ['À Sans-Atout, combien de couleurs sont atout ?', ['Aucune', 'Une', 'Toutes'], 0, 'Sans-Atout : aucune couleur ne coupe.']],
