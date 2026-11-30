@@ -6924,7 +6924,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v203';
+const APP_V = 'v205';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -10535,11 +10535,11 @@ const TLESSONS = [
   ] },
   { id: 'points', ic: '🔢', t: 'Compter ses points', d: 'Points d\'honneur, les 40 points, la distribution', steps: [
     { big: TBIG('Compter ses points', 'Leçon 2'), say: 'Comment savoir si une main est forte ? On compte ses <b>points</b>.' },
-    { deal: { S: 'AK52.QJ3.K84.72' }, up: 'S', say: 'Voici la main de Sud.' },
+    { deal: { S: 'AK52.QJ63.K84.72' }, up: 'S', say: 'Voici la main de Sud.' },
     { hide: 1, row: ['S14', 'S13', 'S12', 'S11'], rowpts: 1, say: '<b>As = 4</b>, <b>Roi = 3</b>, <b>Dame = 2</b>, <b>Valet = 1</b>. Les autres cartes ne valent rien : ce sont les <b>points d\'honneur</b>.' },
     { pts: 'S', tally: { S: 13 }, say: 'Comptons : As 4, Roi 3, Dame 2, Valet 1, Roi 3… <b>13 points d\'honneur</b>.' },
     { hide: 1, big: TBIG('40', 'points dans le jeu'), q: 'Combien de points d\'honneur dans tout le jeu ?', a: '<b>40</b> : 4 couleurs × (4 + 3 + 2 + 1). Soit <b>10</b> en moyenne par joueur.' },
-    { deal: { S: 'KQ9.A8.Q76.JT54' }, up: 'S', q: 'À vous : combien de points dans cette main ?', a: '<b>12</b> : Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1.', ra: { pts: 'S', tally: { S: 12 } } },
+    { deal: { S: 'KQ9.A82.Q76.JT54' }, up: 'S', q: 'À vous : combien de points dans cette main ?', a: '<b>12</b> : Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1.', ra: { pts: 'S', tally: { S: 12 } } },
     { deal: { S: 'K954.Q873.6.A852' }, up: 'S', pts: 'S', tally: { S: 9 }, say: 'Une autre main : 9 points d\'honneur.' },
     { deal: { N: 'A7.KJ52.KJ93.Q74', S: 'K954.Q873.6.A852' }, up: 'NS', hl: ['H13', 'H11', 'H5', 'H2', 'H12', 'H8', 'H7', 'H3'], say: 'D\'abord, le <b>fit</b> : c\'est une couleur où les deux partenaires ont, <b>ensemble, au moins 8 cartes</b>. Ici, Nord a 4 cœurs et Sud 4 cœurs : 4 + 4 = <b>8 cœurs</b>. Nord-Sud ont un fit à cœur : cœur sera l\'atout.' },
     { hide: 1, big: `<div class="tsum tfitd"><h3>Le fit : au moins 8 cartes à deux</h3><div class="tfr"><span>5 + 3</span><span>4 + 4</span><span>6 + 2</span></div><p>Avec 8 atouts sur 13, on en a plus que les adversaires : on contrôle la couleur.</p><p class="nf">7 cartes à deux (4 + 3, 5 + 2) : <b>pas de fit</b>.</p></div>`, say: 'Le fit se trouve pendant les enchères : chacun décrit ses couleurs longues, jusqu\'à ce qu\'on découvre <b>8 cartes à deux</b>.' },
@@ -11275,7 +11275,7 @@ ${KEEP('Je fournis si je peux. La plus forte carte de la couleur demandée gagne
       ['Quelle carte est la plus forte ?', ['La Dame', 'Le Valet', 'Le Roi', 'Le 10'], 2, 'As, Roi, Dame, Valet, 10…']],
     ex: [['Ouest joue ♥4, Nord ♥R, Est ♥A, Sud ♥2. Qui gagne le pli ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 1, 'L\'As est le plus fort cœur.'],
       ['Sans atout. Ouest joue ♦5, Nord ♦9, Est ♠A, Sud ♦V. Qui gagne le pli ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 2, 'L\'As de pique n\'est pas dans la couleur demandée. Le plus fort carreau est le Valet de Sud.'],
-      ['Ouest joue ♣3. Voici la main de Sud. Que peut-il jouer ?', 'AK52.QJ3.K84.72', ['Le ♣7 ou le ♣2', 'N\'importe quelle carte', 'Seulement le ♠A'], 0, 'Sud a des trèfles : il doit fournir, avec le 7 ou le 2.'],
+      ['Ouest joue ♣3. Voici la main de Sud. Que peut-il jouer ?', 'AK52.QJ63.K84.72', ['Le ♣7 ou le ♣2', 'N\'importe quelle carte', 'Seulement le ♠A'], 0, 'Sud a des trèfles : il doit fournir, avec le 7 ou le 2.'],
       ['Est joue ♠D, Sud ♠2, Ouest ♠R, Nord ♠A. Qui joue la première carte du pli suivant ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 0, 'Nord a gagné avec l\'As : il commence le pli suivant.']] },
   { id: 'c2', ic: '👑', t: 'L\'atout', d: 'La couleur qui bat toutes les autres', slides: 'c_atout', mini: 'pliat', th: `
 <p>Pendant les enchères, on choisit souvent une couleur plus forte que les trois autres : l'<b>atout</b>. Un contrat sans atout s'appelle <b>Sans-Atout</b> (SA).</p>
@@ -11339,7 +11339,7 @@ ${KEEP('Plis à faire = 6 + palier. Le déclarant a nommé la couleur le premier
 <h3>1. Les points d'honneur (H)</h3>
 ${TBL(['As', 'Roi', 'Dame', 'Valet'], [['4', '3', '2', '1']])}
 <p>Les autres cartes ne valent rien. Il y a <b>40 points</b> dans le jeu, donc <b>10</b> en moyenne par joueur.</p>
-<div class="ex">${cH('AK52.QJ3.K84.72', 'Votre main')}As 4 + Roi 3 + Dame 2 + Valet 1 + Roi 3 = <b>13 points d'honneur</b>.</div>
+<div class="ex">${cH('AK52.QJ63.K84.72', 'Votre main')}As 4 + Roi 3 + Dame 2 + Valet 1 + Roi 3 = <b>13 points d'honneur</b>.</div>
 <h3>2. La distribution, seulement avec un fit</h3>
 <p><b>Le fit</b> : c'est une couleur où les deux partenaires ont, <b>ensemble, au moins 8 cartes</b> (5 + 3, 4 + 4, 6 + 2…). Cette couleur deviendra l'atout. Avec 7 cartes à deux, il n'y a pas de fit. On découvre le fit pendant les enchères.</p>
 <div class="ex">${cH('A7.KJ52.KJ93.Q74', 'Nord')}${cH('K954.Q873.6.A852', 'Sud')}4 cœurs + 4 cœurs = <b>8 cœurs</b> : Nord-Sud ont un fit à cœur.</div>
@@ -11355,7 +11355,7 @@ ${KEEP('As 4, Roi 3, Dame 2, Valet 1. 40 dans le jeu. Distribution seulement ave
       ['Quand ajoute-t-on les points de distribution ?', ['Seulement avec un fit', 'Toujours', 'Jamais'], 0, 'Sans fit, une couleur courte ne sert à rien.'],
       ['Avec un fit, un singleton vaut :', ['1', '2', '3'], 1, 'Chicane 3, singleton 2, doubleton 1.'],
       ['Combien faut-il à deux pour la manche ?', ['20', '25', '33'], 1, '25 points : 3SA, 4♥, 4♠.']],
-    ex: [['Combien de points d\'honneur ?', 'KQ9.A8.Q76.JT54', ['10', '11', '12', '13'], 2, 'Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1 = 12.'],
+    ex: [['Combien de points d\'honneur ?', 'KQ9.A82.Q76.JT54', ['10', '11', '12', '13'], 2, 'Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1 = 12.'],
       ['Combien de points d\'honneur ?', 'AQJ7.K42.A93.Q85', ['14', '15', '16', '17'], 2, 'As 4 + Dame 2 + Valet 1 + Roi 3 + As 4 + Dame 2 = 16.'],
       ['Combien de points d\'honneur ?', 'J8642.Q7.K953.83', ['5', '6', '7'], 1, 'Valet 1 + Dame 2 + Roi 3 = 6.'],
       ['Le partenaire a ouvert 1♠ ; vous avez 4 piques. Combien vaut votre main ?', 'Q852.7.KJ64.A953', ['10', '11', '12'], 2, '10 points d\'honneur, et le singleton cœur vaut 2 avec le fit : 12.']] },
@@ -13833,7 +13833,7 @@ c4: `
 <table class="mini"><tr><th>As</th><th>Roi</th><th>Dame</th><th>Valet</th></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td></tr></table>
 <p>Astuce de Grognon (pour une fois qu'il a raison) : <b>4, 3, 2, 1</b>, comme un compte à rebours. Les autres cartes, même le 10, valent <b>zéro</b>.</p>
 <p>Il y a <b>40 points</b> dans tout le jeu. Avec 10 points, tu as une main moyenne. Avec plus, ta main est forte !</p>
-<div class="ex">${cH('AK52.QJ3.K84.72', 'Ta main')}As 4 + Roi 3 + Dame 2 + Valet 1 + Roi 3 = <b>13 points</b>. Une belle main !</div>
+<div class="ex">${cH('AK52.QJ63.K84.72', 'Ta main')}As 4 + Roi 3 + Dame 2 + Valet 1 + Roi 3 = <b>13 points</b>. Une belle main !</div>
 <h3>Le mini-bridge : qui joue ?</h3>
 <p>Au début, à l'école Bridgelart, on joue au <b>mini-bridge</b>. C'est simple :</p>
 <p><b>1.</b> Chacun compte ses points et les dit à voix haute.</p>
@@ -14516,6 +14516,8 @@ document.addEventListener('click', e => {
 }, true);
 { const _h = coursHome; coursHome = function () { const r = _h.apply(this, arguments); try { const h = document.querySelector('.chero'); if (h && !document.querySelector('[data-cas]')) h.insertAdjacentHTML('afterend', `<button class="card courslink" data-cas="list"><span>🔁</span><b>Les donnes en cascade</b><small>Enchères et carte, jusqu'au bout ; le professeur commente, et l'on recommence tant que ce n'est pas compris ›</small></button>`); } catch (e) { } return r; }; }
 
+// le donneur, déduit des enchères : c'est toujours à Sud (le joueur) de parler
+function heroDealer(e) { return ['N', 'E', 'S', 'O'][((2 - (e.calls || []).length) % 4 + 4) % 4]; }
 // ====================================================================
 //  v164 — MÉMORISER LES ENCHÈRES
 //  Des batteries d'exercices, niveau par niveau. Une batterie est acquise après 10 bonnes réponses
@@ -14537,7 +14539,7 @@ function m2SA3() {
   else if (kind === 'tx') { const t = pick(['2D', '2H']); calls = ['1N', 'P', t, 'P']; bid = t === '2D' ? '2H' : '2S'; why = `${BC(t)} est un Texas : le partenaire a 5 ${nm_(bid[1])}. Je <b>complète</b> en disant ${BC(bid)}, quelle que soit ma main : c'est moi, la main forte, qui jouerai le contrat.`; }
   else if (kind === 'tm') { const t = pick(['2S', '3C']); calls = ['1N', 'P', t, 'P']; bid = t === '2S' ? '3C' : '3D'; why = `${BC(t)} est un Texas mineur : le partenaire a 6 ${nm_(bid[1])}. Je <b>complète</b> : ${BC(bid)}.`; }
   else { calls = ['1N', 'P', '2N', 'P']; bid = v === 15 ? 'P' : '3N'; acc = v === 16 ? ['P', '3N'] : [bid]; why = `2SA est une proposition de manche (8-9 H). J'ai ${v} H : ${v === 15 ? 'minimum, je <b>passe</b>' : v === 17 ? 'maximum, <b>3SA</b>' : 'dans le milieu : je peux passer ou dire 3SA, selon la qualité de ma main'}.`; }
-  return { calls, dealer: 'N', hand: h, hcp: v, steps: [{ bid, accept: acc || [bid], why }], ctx: { kind } };
+  return { calls, dealer: 'S', hand: h, hcp: v, steps: [{ bid, accept: acc || [bid], why }], ctx: { kind } };
 }
 // ---------- ce que veut dire une enchère, selon le moment ----------
 function m2Mean(calls, b) {
@@ -14605,11 +14607,11 @@ function m2Next(id) {
 function m2Dots(k, g) { return `<div class="m2dots">${Array.from({ length: g || M2_GOAL }, (_, i) => `<span class="${i < k ? 'on' : ''}"></span>`).join('')}</div>`; }
 function m2Render(fb) {
   const { e, id } = M2, [L, b] = m2Bat(id), s = m2St(), k = s.s[id] || 0;
-  const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(e.dealer || 'S'), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
+  const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(heroDealer(e)), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
   const legal = legalCalls(ev, 'S').filter(c => c !== 'XX');
   show(`${topBar('🧠 ' + b.t, L.t, 'cours')}<div class="wrap m2">
   <div class="card"><div class="label">Série : ${k} / ${m2Goal(id)}${s.ok[id] ? ' · ✅ acquise' : ''}</div>${m2Dots(k, m2Goal(id))}</div>
-  <div class="card"><div class="label">Votre main · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(e.dealer, e.calls, 'S', !fb)}` : `<p class="small">Vous êtes le donneur : vous parlez le premier.</p>`}</div>
+  <div class="card"><div class="label">Votre main · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(heroDealer(e), e.calls, 'S', !fb)}` : `<p class="small">Vous êtes le donneur : vous parlez le premier.</p>`}</div>
   ${fb || `<div class="card"><div class="q">Votre enchère ?</div>${bidGrid(legal, 'data-m2b')}</div>`}</div>`);
 }
 function m2Answer(b) {
@@ -16297,12 +16299,12 @@ const CH_4C = { id: 'ch4c', ic: '4️⃣', t: 'La 4e couleur forcing', d: 'Quand
 <h3>Ce qu'elle dit</h3>
 <p>« J'ai <b>12 H ou plus</b> : la manche est certaine. Mais je n'ai <b>aucune enchère naturelle</b> : pas d'arrêt dans la 4e couleur pour dire SA, pas de fit, pas de 6 cartes à répéter. Décris-moi encore ta main. » Elle est <b>artificielle</b> (elle ne promet rien dans la couleur) et <b>forcing de manche</b>.</p>
 <h3>✋ Quand l'employer</h3>
-<div class="ex">1♦ – 1♥ – 1♠ – ? Vous avez ♠ R 4 ♥ A D 8 6 ♦ D 9 3 ♣ 8 6 5 2 (13 H). Pas d'arrêt à trèfle, pas 4 piques : <b>2♣</b>, la 4e couleur.</div>
+<div class="ex">1♦ – 1♥ – 1♠ – ? Vous avez ♠ R 4 ♥ A D 8 6 ♦ R V 3 ♣ 8 6 5 2 (13 H). Pas d'arrêt à trèfle, pas 4 piques : <b>2♣</b>, la 4e couleur.</div>
 <h3>🚫 Quand ne PAS l'employer</h3>
 ${TBL(['Votre main', 'Dites plutôt'], [['L\'arrêt dans la 4e couleur, 13-15 H, régulière', '<b>3SA</b> (11-12 : 2SA)'], ['Le fit (4 cartes dans sa 2e majeure, 3 dans son cœur 5e)', '<b>la manche</b> dans la majeure'], ['Moins de 12 H', '<b>pas de 4e couleur</b> : 1SA, une préférence, ou ma couleur'], ['Après une intervention', 'on en reparle : la couleur peut être celle de l\'adversaire']])}
 <h3>🤝 Comprendre le partenaire : l'ouvreur répond</h3>
 ${TBL(['Dans cet ordre', 'L\'ouvreur dit'], [['1. 3 cartes dans la majeure du répondant', 'je la soutiens (le fit 5-3)'], ['2. Un arrêt dans la 4e couleur', 'SA'], ['3. Sinon', 'je décris : je répète ma couleur longue']])}
-<div class="ex">1♦ – 1♥ – 1♠ – 2♣. Vous (l'ouvreur) avez ♠ A V 7 4 ♥ 9 2 ♦ R D 8 6 3 ♣ R 10 4 : pas 3 cœurs, mais l'arrêt trèfle → <b>2SA</b>. Et surtout : on ne passe jamais 2♣, ce n'est pas une couleur.</div>
+<div class="ex">1♦ – 1♥ – 1♠ – 2♣. Vous (l'ouvreur) avez ♠ A V 7 4 ♥ 9 2 ♦ R D 8 6 ♣ R 10 4 : pas 3 cœurs, mais l'arrêt trèfle → <b>2SA</b>. Et surtout : on ne passe jamais 2♣, ce n'est pas une couleur.</div>
 ${KEEP('La 4e couleur = 12 H et plus, aucune enchère naturelle. Artificielle, forcing de manche. L\'ouvreur : 3 cartes dans sa majeure → soutien ; arrêt → SA ; sinon il décrit.')}`,
   qs: [['1♦ – 1♥ – 1♠ – 2♣ : votre partenaire a :', ['12 H ou plus, et pas d\'enchère naturelle', 'Des trèfles', 'Une main faible'], 0, 'Artificielle et forcing de manche.'],
     ['Avec l\'arrêt dans la 4e couleur et 13 H, régulier :', ['3SA', 'La 4e couleur', '2SA'], 0, 'L\'enchère naturelle d\'abord.'],
@@ -16357,7 +16359,7 @@ ${TBL(['La main', 'Dites plutôt'], [['Un singleton (11-15 H)', 'le <b>splinter<
 <p class="small">Et 2SA naturel (11-12, régulier, sans fit) ? On passe par une nouvelle couleur, puis 2SA.</p>
 <h3>🤝 Comprendre le partenaire : l'ouvreur décrit</h3>
 ${TBL(['J\'ai (l\'ouvreur)', 'Je dis'], [['Un singleton ou une chicane', '<b>3 de la courte</b>'], ['Pas de courte, 15 H et plus', '<b>3 de la majeure</b> : chelem possible'], ['Pas de courte, un minimum', '<b>4 de la majeure</b> : stop']])}
-<div class="ex">1♠ – 2SA. Vous avez ♠ A R 9 6 4 ♥ 7 ♦ R D 8 3 ♣ 10 5 2 → <b>3♥</b> (singleton cœur). Avec ♠ R D 8 6 4 ♥ D 7 ♦ R 8 3 ♣ V 5 2 (12 H) → <b>4♠</b>.</div>
+<div class="ex">1♠ – 2SA. Vous avez ♠ A R 9 6 4 ♥ 7 ♦ R D 8 3 ♣ 10 5 2 → <b>3♥</b> (singleton cœur). Avec ♠ R D 8 6 4 ♥ D 7 ♦ R 8 3 ♣ D 5 2 (12 H) → <b>4♠</b>.</div>
 ${KEEP('2SA fitté : 4 atouts, 13 H et plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus → 3M ; minimum → 4M.')}`,
   qs: [['1♠ – 2SA (fitté) promet :', ['4 piques et 13 H ou plus', '11-12 H régulier', '3 piques'], 0, 'Forcing de manche.'],
     ['Après 1♥ – 2SA, l\'ouvreur a un singleton trèfle :', ['3♣', '4♥', '3♥'], 0, 'Il montre la courte.'],
@@ -16884,16 +16886,16 @@ function pFromEx(e, lab) {
     return { kind: 'mc', html: `<div class="label">Contrat : ${B(e.contract)} · joué par Sud</div>${e.calls && e.calls.length ? aucSimple(e.dealer || 'S', e.calls, 'O') : ''}<div class="label" style="margin-top:8px">${PTU() ? 'Ta main' : 'Votre main'} · Ouest</div>${handBlock(H)}`, prompt: st.q || 'Quelle carte entamez-vous ?', opts: pShuf(pickO).map(x => ({ t: nm(x), ok: x === good, why: '' })), why: st.why, lab };
   }
   if (e.kind === 'count') return { kind: 'num', max: 40, html: handBlock(e.hand), prompt: st.q, value: st.value, why: st.explain || st.why || '', lab };
-  const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(e.dealer || 'S'), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
+  const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(heroDealer(e)), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
   let legal; try { legal = legalCalls(ev, 'S').filter(c => c !== 'XX'); } catch (x) { return null; }
-  return { kind: 'bid', e, html: `<div class="label">${PTU() ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(e.dealer, e.calls, 'S', true)}` : `<p class="small">${PTU() ? 'Tu es le donneur : tu parles le premier.' : 'Vous êtes le donneur : vous parlez le premier.'}</p>`}`, prompt: PTU() ? 'Ton enchère ?' : 'Votre enchère ?', legal, accept: st.accept || [st.bid], bid: st.bid, why: st.why, lab };
+  return { kind: 'bid', e, html: `<div class="label">${PTU() ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(heroDealer(e), e.calls, 'S', true)}` : `<p class="small">${PTU() ? 'Tu es le donneur : tu parles le premier.' : 'Vous êtes le donneur : vous parlez le premier.'}</p>`}`, prompt: PTU() ? 'Ton enchère ?' : 'Votre enchère ?', legal, accept: st.accept || [st.bid], bid: st.bid, why: st.why, lab };
 }
 function pGens(c) {
   const out = [], kid = tone() === 'enfant', id = c.kidOf || c.id, seen = new Set();
   const add = (k, v) => { const key = k + ':' + v; if (seen.has(key)) return; seen.add(key);
     if (k === 't2') { const B = T2_BATS[v]; if (kid || !B || v === 'champtest' || v === 'rev') return; if (!B.gen && !(B.bank && B.bank.length)) return;
       out.push(() => { const q = B.gen ? B.gen() : pick(B.bank); if (!q) return null; return { kind: 'mc', prompt: q.p, opts: q.o.map(x => ({ t: x[0], ok: !!x[1], why: x[2] || '' })), why: '', lab: `${B.ic} ${B.t}`, t2: v }; }); }
-    else if (k === 'mini') { const M = MINI[v]; if (!M) return; out.push(() => { const q = M.gen(); if (!q) return null; return q.kind === 'num' ? { kind: 'num', max: q.max || 13, html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, value: q.value, why: q.expl || '', lab: '🎲 ' + M.t } : { kind: 'mc', html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, opts: q.opts.map((t, i) => ({ t, ok: i === q.a, why: '' })), why: q.expl || '', lab: '🎲 ' + M.t }; }); }
+    else if (k === 'mini') { const M = MINI[v]; if (!M) return; out.push(() => { const q = M.gen(); if (!q) return null; if (q.kind === 'tap') return pTap(q, '🎲 ' + M.t); return q.kind === 'num' ? { kind: 'num', max: q.max || 13, html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, value: q.value, why: q.expl || '', lab: '🎲 ' + M.t } : { kind: 'mc', html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, opts: q.opts.map((t, i) => ({ t, ok: i === q.a, why: '' })), why: q.expl || '', lab: '🎲 ' + M.t }; }); }
     else if (k === 'case') { const C = CASES.find(x => x.id === v); if (!C) return; out.push(() => pFromEx(makeExercise(C), '🃏 ' + (C.short || C.title))); }
     else if (k === 'm2b') { const r = m2Bat(v), b = r && r[1]; if (!b) return; out.push(() => pFromEx(b.mk(), `${b.ic} ${b.t}`)); }
   };
@@ -17113,6 +17115,19 @@ function pBidInScope(q, cid) {
 { const _bt = pBidTaught; pBidTaught = function (bid, cid) { return _bt(bid, cid); }; }
 { const _d2 = pDraw; pDraw = function (c, used) { for (let t = 0; t < 8; t++) { const q = _d2.apply(this, arguments); if (!q || q.kind !== 'bid' || pBidInScope(q, q.cid || c.id)) return q; } return null; }; }
 
+// les petits jeux « touche la bonne carte » deviennent des questions à choix dans les séries
+function pTap(q, lab) {
+  const nm = { N: 'Nord', E: 'Est', S: 'Sud', O: 'Ouest', W: 'Ouest' }, card = (su, r) => `<span class="qc${su === 'H' || su === 'D' ? ' red' : ''}">${rk(r)}${SYM[su]}</span>`;
+  if (q.trick) { const t = q.trick;
+    const ctx = t.tr ? `L'atout est ${({ S: 'pique', H: 'cœur', D: 'carreau', C: 'trèfle' })[t.tr]} ${SYM[t.tr]}` : 'On joue à <b>Sans-Atout</b>';
+    const lines = t.cards.map(([p, c], i) => `<div class="trk-l"><b>${nm[p]}</b><span>${i ? 'met' : 'joue'}</span>${card(c[0], c[1])}</div>`).join('');
+    const seats = ['N', 'E', 'S', 'O'].filter(p => t.cards.some(y => y[0] === p));
+    return { kind: 'mc', html: `<div class="trk"><div class="trk-c">${ctx}</div>${lines}</div>`, prompt: PTU() ? 'Qui gagne le pli ?' : 'Qui remporte le pli ?', opts: seats.map(p => ({ t: nm[p], ok: p === t.win, why: '' })), why: q.expl || '', lab };
+  }
+  if (q.row) return { kind: 'mc', prompt: q.prompt, opts: q.row.map(([su, r], i) => ({ t: card(su, r), ok: String(i) === String(q.a), why: '' })), why: q.expl || '', lab };
+  return null;
+}
+
 // ====================================================================
 //  v198 — QUATRE ONGLETS, TOUJOURS EN BAS DE L'ÉCRAN
 //  🧭 Le chemin · 🔁 Réviser · 🃏 Jouer · 👤 Moi — à la place des « quatre portes ».
@@ -17281,6 +17296,17 @@ handHtml = function (h) { return cardsHand(h) + (ST.opt.showH ? `<div class="hcp
     return `<span class="qhandc">${drawHand(hand, 'big')}</span>`; }; }
 // les exercices de la leçon écrits « AK52.QJ63.K8642. » : en cartes aussi
 { const _f = pFixed; pFixed = function (c) { return _f.apply(this, arguments).map(g => () => { const q = g(); if (q && q.html && /class="chand"/.test(q.html)) { const x = (c.ex || []).concat(c.hw || []).find(e => q.prompt === e[0]); if (x && x[1]) q.html = `<div class="label">${PTU() ? 'Ta main' : 'Votre main'}</div>${cardsHand(H7(x[1]))}`; } return q; }); }; }
+
+// ====================================================================
+//  v205 — AUDIT : des garde-fous généraux
+// ====================================================================
+// Le tableau des enchères : quand on attend une enchère, le « ? » tombe toujours chez le joueur qui doit parler.
+{ const _a = aucSimple; aucSimple = function (dealer, calls, hero, waiting, extra) {
+  const S = SEATS, norm = x => x === 'O' ? (S.includes('O') ? 'O' : 'W') : x === 'W' ? (S.includes('W') ? 'W' : 'O') : x;
+  let d = norm(dealer); const h = norm(hero || 'S');
+  if (waiting && S.includes(h)) { const want = S[((S.indexOf(h) - (calls || []).length) % 4 + 4) % 4]; if (d !== want) d = want; }
+  if (!S.includes(d)) d = S[0];
+  return _a.call(this, d, calls, h, waiting, extra); }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
