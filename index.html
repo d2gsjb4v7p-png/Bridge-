@@ -6924,7 +6924,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v205';
+const APP_V = 'v206';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11784,7 +11784,7 @@ ${TBL(['Ma main', 'J\'ouvre', 'Le partenaire'], [['20 à 21 H, régulière', '2S
 ${TBL(['Cas', 'La main', 'Après le relais 2♦'], [['1', '22 à 23 H, régulière', '2SA'], ['2', 'Irrégulière, unicolore fort en majeure : <b>8 levées de jeu</b>', '2♥ ou 2♠'], ['3', 'Irrégulière, unicolore fort en mineure : <b>9 levées de jeu</b>', '3♣ ou 3♦'], ['4', 'Irrégulière, 20 à 23 H et une très belle majeure : 5 cartes A R D x x, ou 6 cartes', '2♥ ou 2♠']])}
 <p>Pour les cas 2 et 3, ce sont les <b>levées</b> qui comptent, pas les points : on ouvre 2♣ dès 17 H.</p>
 <div class="ex">${cH('KQJ986.AT.964.AK', 'Votre main')}♠ R D V 9 8 6 : 5 levées · ♥ A 10 : 1 · ♦ 9 6 4 : 0 · ♣ A R : 2. <b>17 H et 8 levées en majeure : 2♣</b>, puis 2♠.</div>
-<div class="ex">${cH('A5.A4.J8.AKQT965', 'Votre main')}♠ A 5 : 1 levée · ♥ A 4 : 1 · ♦ V 8 : 0 · ♣ A R D 10 9 6 5 : 7. <b>17 H et 9 levées en mineure : 2♣</b>, puis 3♣.</div>
+<div class="ex">${cH('A5.A4.J8.AKQT965', 'Votre main')}♠ A 5 : 1 levée · ♥ A 4 : 1 · ♦ V 8 : 0 · ♣ A R D 10 9 6 5 : 7. <b>18 H et 9 levées en mineure : 2♣</b>, puis 3♣.</div>
 <h3>Après 2♣ – 2♦ – 2♥ ou 2♠</h3>
 ${TBL(['Le partenaire dit', 'Ça veut dire'], [['3 de la majeure (3♥ ou 3♠)', 'je suis fort : on peut tenter le chelem'], ['4 de la majeure (4♥ ou 4♠)', 'l\'arrêt : on joue la manche, pas de chelem, je n\'ai pas assez de points']])}
 <h3>Le relais ne dit rien</h3>
@@ -11806,7 +11806,7 @@ ${KEEP('20-21 régulier : 2SA. 2♣ : 22-23 régulier, 8 levées en majeure, 9 e
       ['Que dites-vous en ouverture ?', 'AK5.KQ4.AQJ6.AJ3', ['2♦', '2♣', '2SA', '1♦'], 0, '24 points : 2♦.'],
       ['Que dites-vous en ouverture ?', 'AK4.AQ5.KQJ7.QJ2', ['2♣', '2♦', '2SA', '1SA'], 0, '22 points, régulière : 2♣, puis 2SA après le relais.'],
       ['Que dites-vous en ouverture ?', 'KQJ986.AT.964.AK', ['2♣', '1♠', '2♠', '2♦'], 0, '17 H et 8 levées en majeure : 2♣, puis 2♠ après le relais.'],
-      ['Que dites-vous en ouverture ?', 'A5.A4.J8.AKQT965', ['2♣', '1♣', '3♣', '2SA'], 0, '17 H et 9 levées en mineure : 2♣, puis 3♣.'],
+      ['Que dites-vous en ouverture ?', 'A5.A4.J8.AKQT965', ['2♣', '1♣', '3♣', '2SA'], 0, '18 H et 9 levées en mineure : 2♣, puis 3♣.'],
       ['Votre partenaire ouvre 2SA. Que répondez-vous ?', '9742.Q83.J65.874', ['Passe', '3SA', '3♣'], 0, '3 points : moins de 5, passe.'],
       ['Votre partenaire ouvre 2SA. Que répondez-vous ?', 'Q74.K83.J652.874', ['3SA', 'Passe', '3♣'], 0, '6 points, pas de majeure 4e : 3SA.']] },
   { id: 'd2', ic: '🎯', t: 'Répondre à 1SA : Stayman et Texas', d: 'Quatre questions, dans l\'ordre', slides: 'sa', th: `
@@ -14267,7 +14267,7 @@ const K_EX3 = {
   c8: [['Tu fais 4♠ tout juste, non vulnérable. Combien marques-tu ?', null, ['420', '120', '300'], 0, '4 × 30 = 120, + 300 = 420.'], ['Tu fais 2♥ tout juste. Combien marques-tu ?', null, ['110', '60', '360'], 0, '2 × 30 = 60, + 50 = 110.'], ['Ton contrat de 3SA rate de 1 pli, non vulnérable. Qui marque, et combien ?', null, ['Les adversaires, 50', 'Toi, 50', 'Les adversaires, 400'], 0, '50 par pli manquant.']],
   d2: [['Ton partenaire ouvre 1SA. Que dis-tu ?', 'Q2.KJ874.Q63.954', ['2♦', '2♥', '2♣', 'Passe'], 0, 'Cinq cœurs : le Texas, 2♦.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'KQ74.A52.J83.964', ['2♣', '3SA', '2♠'], 0, '4 piques et 10 points : le Stayman, 2♣.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'K72.Q83.J964.T85', ['Passe', '2SA', '2♣'], 0, '6 points, rien à montrer : passe.']],
   d5: [['Les adversaires ouvrent 1♦. Que dis-tu ?', 'KQJ84.73.A52.964', ['1♠', 'Passe', '1SA'], 0, '10 points, cinq beaux piques : 1♠.'], ['Les adversaires ouvrent 1♥. Que dis-tu ?', 'KJ4.AQ7.KJ52.Q73', ['1SA', 'Passe', '2♦'], 0, '16 points, bien ronde, arrêt cœur : 1SA.'], ['Les adversaires ouvrent 1♠. Que dis-tu ?', '94.Q8752.K63.J84', ['Passe', '2♥'], 0, '6 points : trop faible, passe.']],
-  d1: [['Tu es le donneur. Que dis-tu ?', 'AK5.KQ4.AQJ6.AJ3', ['2♦', '2SA', '1SA'], 0, '24 points : 2♦.'], ['Tu es le donneur. Que dis-tu ?', 'AQ5.KJ4.AQ73.KJ2', ['2SA', '1SA', '2♣'], 0, '21 points, bien ronde : 2SA.'], ['Ton partenaire ouvre 2♣. Tu as 2 points. Que dis-tu ?', 'J842.Q73.9654.82', ['2♦', 'Passe'], 0, 'Le relais est obligatoire.']],
+  d1: [['Tu es le donneur. Que dis-tu ?', 'AK5.KQ4.AQJ6.AJ3', ['2♦', '2SA', '1SA'], 0, '24 points : 2♦.'], ['Tu es le donneur. Que dis-tu ?', 'AQ5.KJ4.AQ73.KJ2', ['2SA', '1SA', '2♣'], 0, '20 points, bien ronde : 2SA.'], ['Ton partenaire ouvre 2♣. Tu as 2 points. Que dis-tu ?', 'J842.Q73.9654.82', ['2♦', 'Passe'], 0, 'Le relais est obligatoire.']],
   d4: [['Tu es le donneur. Que dis-tu ?', '7.KQT864.J52.973', ['2♥', '1♥', 'Passe'], 0, 'Six beaux cœurs, 6 points : 2♥.'], ['Tu es le donneur. Que dis-tu ?', 'QJ98753.4.K82.73', ['3♠', '2♠', '1♠'], 0, 'Sept piques, 6 points : 3♠.'], ['Ton partenaire ouvre 2♠ (faible). Que dis-tu ?', 'K84.Q73.9652.J86', ['3♠', 'Passe', '4♠'], 0, 'Trois atouts : 3♠, le barrage monte.']],
   d6: [['Les adversaires ouvrent 1♦. Que dis-tu ?', 'KJ74.AQ63.5.KJ84', ['Contre', '1♥', 'Passe'], 0, '14 points et les majeures : contre.'], ['1♦ – Contre – Passe – ? Que dis-tu ?', '9742.Q83.J65.874', ['1♠', 'Passe', '1SA'], 0, 'Obligatoire : ta majeure, 1♠.'], ['1♣ – Contre – Passe – ? Que dis-tu ?', 'KQ853.A74.962.84', ['2♠', '1♠', '4♠'], 0, '9 points et 5 piques : un saut, 2♠.']],
   d10: [['Ton partenaire entame l\'As de cœur. Tu as ♥ 8 3. Tu mets :', null, ['Le 8', 'Le 3'], 0, 'Deux cartes, pair : la grosse d\'abord.'], ['Ton partenaire entame l\'As de cœur. Tu as ♥ 8 6 3. Tu mets :', null, ['Le 3', 'Le 8'], 0, 'Trois cartes, impair : la plus petite.'], ['Tu ne peux pas fournir. Tu aimes les piques. Tu jettes :', null, ['Un gros pique, le 9', 'Un petit pique, le 2'], 0, 'Grosse carte jetée : j\'aime.']],
@@ -16873,7 +16873,7 @@ const pShuf = a => shuffle(a.slice());
 function pFixed(c) {
   const out = []; const tu = PTU();
   (c.qs || []).forEach(q => out.push(() => ({ kind: 'mc', prompt: q[0], opts: q[1].map((t, i) => ({ t, ok: i === q[2], why: '' })), why: q[3] || '', lab: tu ? '❓ Question sur la leçon' : '❓ Question sur la théorie' })));
-  (c.ex || []).concat(c.hw || []).forEach(x => out.push(() => ({ kind: 'mc', html: x[1] ? cH(x[1], tu ? 'Ta main' : 'Votre main') : '', prompt: x[0], opts: x[2].map((t, i) => ({ t, ok: i === x[3], why: '' })), why: x[4] || '', lab: '🃏 Exercice de la leçon' })));
+  (c.ex || []).concat(c.hw || []).forEach(x => out.push(() => ({ kind: 'mc', html: x[1] ? `<div class="label">${tu ? 'Ta main' : 'Votre main'}</div>${typeof cardsHand === 'function' ? cardsHand(H7(x[1])) : cH(x[1])}` : '', prompt: x[0], opts: x[2].map((t, i) => ({ t, ok: i === x[3], why: '' })), why: x[4] || '', lab: '🃏 Exercice de la leçon' })));
   return out;
 }
 function pFromEx(e, lab) {
@@ -17294,8 +17294,6 @@ handHtml = function (h) { return cardsHand(h) + (ST.opt.showH ? `<div class="hcp
     const SY = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }, hand = { S: [], H: [], D: [], C: [] };
     for (const su in H) hand[SY[su]] = String(H[su]).trim().replace(/^[-—]$/, '').split(/\s+/).filter(Boolean).map(t => FR[t] || +t).filter(x => x >= 2 && x <= 14);
     return `<span class="qhandc">${drawHand(hand, 'big')}</span>`; }; }
-// les exercices de la leçon écrits « AK52.QJ63.K8642. » : en cartes aussi
-{ const _f = pFixed; pFixed = function (c) { return _f.apply(this, arguments).map(g => () => { const q = g(); if (q && q.html && /class="chand"/.test(q.html)) { const x = (c.ex || []).concat(c.hw || []).find(e => q.prompt === e[0]); if (x && x[1]) q.html = `<div class="label">${PTU() ? 'Ta main' : 'Votre main'}</div>${cardsHand(H7(x[1]))}`; } return q; }); }; }
 
 // ====================================================================
 //  v205 — AUDIT : des garde-fous généraux
