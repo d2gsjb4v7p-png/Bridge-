@@ -6924,7 +6924,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v206';
+const APP_V = 'v207';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17271,7 +17271,7 @@ function qPretty(html) {
     return seg.replace(QP_COMBO, qpCombo).replace(QP_TRICK, qpTrick).replace(QP_HAND, qpHand).replace(QP_SOLO_R, (m, pre, v, r, s) => pre + qpCard(r, s)).replace(QP_SOLO_W, (m, pre, v, w, su) => pre + qpCard(QP_RKW[w], QP_NOM[su] || su)).replace(QP_SOLO_N, (m, pre, v, r, n) => pre + qpCard(r, QP_NOM[n])).replace(QP_SOLO_S, (m, pre, s, r) => pre + qpCard(r, s));
   }).join('');
 }
-{ const _s = show; show = function (html) { try { html = qPretty(html).replace(/\b([Tt])u mettez\b/g, '$1u mets'); } catch (e) { } return _s.call(this, html); }; }
+{ const _s = show; show = function (html) { try { html = qPretty(html).replace(/\b([Tt])u mettez\b/g, '$1u mets').replace(/\b([Tt])u défaussez\b/g, '$1u défausses').replace(/\b([Tt])u voulez\b/g, '$1u veux').replace(/\b([Tt])u dites\b/g, '$1u dis').replace(/\bTa entame\b/g, 'Ton entame'); } catch (e) { } return _s.call(this, html); }; }
 
 // la question elle-même : une phrase par ligne, la question en dernier et bien visible
 function qLines(t) {
@@ -17305,6 +17305,39 @@ handHtml = function (h) { return cardsHand(h) + (ST.opt.showH ? `<div class="hcp
   if (waiting && S.includes(h)) { const want = S[((S.indexOf(h) - (calls || []).length) % 4 + 4) % 4]; if (d !== want) d = want; }
   if (!S.includes(d)) d = S[0];
   return _a.call(this, d, calls, h, waiting, extra); }; }
+// ====================================================================
+//  v207 — DANS TOUTES LES QUESTIONS D'ENCHÈRES, LE TABLEAU : qui est Nord, Est, Sud, Ouest, et qui dit quoi
+//  « 1SA – 2♣ – 2♥ – ? », « 1♦ – contre – passe – ? », « Ton partenaire ouvre 1♥. » → un vrai tableau d'enchères,
+//  le joueur est toujours Sud.
+// ====================================================================
+const QA_CALL = /^(?:([1-7])\s?(SA|♠|♥|♦|♣)|(passe|contre|surcontre|X|XX))$/i;
+function qaCode(t) { const m = QA_CALL.exec(t.trim()); if (!m) return null; if (m[3]) { const w = m[3].toLowerCase(); return w === 'passe' ? 'P' : w === 'contre' || w === 'x' ? 'X' : 'XX'; } return m[1] + ({ SA: 'N', '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' })[m[2]]; }
+function qaParse(text) {
+  const t = String(text || '');
+  // 1) une séquence « A – B – C – ? »
+  let m = /^\s*((?:[^?–—]{1,30}\s*[–—-]\s*){1,8})\?\s*(.*)$/s.exec(t);
+  if (m) {
+    const raw = m[1].split(/\s*[–—]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
+    let full = false; const calls = [];
+    for (let x of raw) { if (/\((eux|adversaire)\)/i.test(x) || /^\(.*\)$/.test(x)) full = true; x = x.replace(/\((?:partenaire|eux|adversaire)\)/ig, '').replace(/^\((.*)\)$/, '$1').replace(/\([^)]*\)/g, '').trim(); const c = qaCode(x); if (!c) return null; if (c === 'P' || c === 'X' || c === 'XX') full = true; calls.push(c); }
+    if (!calls.length) return null;
+    let seq = calls;
+    if (!full) { seq = []; calls.forEach((c, i) => { seq.push(c); if (i < calls.length - 1) seq.push('P'); }); seq.push('P'); }
+    return { calls: seq, rest: m[2] };
+  }
+  // 2) « Ton partenaire ouvre 1♥. » / « Nord ouvre 1♠. » / « Le partenaire ouvre 2♣. »
+  m = /^\s*(?:Votre partenaire|Ton partenaire|Le partenaire|Nord) ouvre ((?:[1-7])\s?(?:SA|♠|♥|♦|♣))(?:\s*\([^)]*\))?\s*[.:]\s*(.*)$/s.exec(t);
+  if (m) { const c = qaCode(m[1]); if (c) return { calls: [c, 'P'], rest: m[2] }; }
+  // 3) « Tu as ouvert 1♣, ton partenaire dit 1♥. »
+  m = /^\s*(?:Tu as|Vous avez) ouvert ((?:[1-7])\s?(?:SA|♠|♥|♦|♣)),\s*(?:ton|votre) partenaire (?:dit|répond) ((?:[1-7])\s?(?:SA|♠|♥|♦|♣))\s*[.:]\s*(.*)$/s.exec(t);
+  if (m) { const a = qaCode(m[1]), b = qaCode(m[2]); if (a && b) return { calls: [a, 'P', b, 'P'], rest: m[3] }; }
+  return null;
+}
+{ const _r = pSerRender; pSerRender = function () {
+  try { const q = SER && SER.q; if (q && q.kind === 'mc' && !q._qa) { q._qa = 1; const A = qaParse(q.prompt.replace(/<[^>]+>/g, ''));
+    if (A) { q.html = (q.html || '').replace(/<div class="label">(Ta main|Votre main)<\/div>/, (x, w) => `<div class="label">${w} · Sud</div>`) + `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple('N', A.calls, 'S', true)}`;
+      q.prompt = A.rest && !/^(Vous avez|Tu as)\s*:?\s*$/.test(A.rest.trim()) ? A.rest : (PTU() ? 'Ton enchère ?' : 'Votre enchère ?'); } } } catch (e) { }
+  return _r.apply(this, arguments); }; }
 
 // ====================================================================
 //  v176 — APPRENDRE POUR RETENIR
