@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v214';
+const APP_V = 'v215';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16783,15 +16783,37 @@ function r20Info(h) {
   const ok = v >= 10 && v <= 11 && sum >= 20 && qt >= 2 && !flat && inLong >= Math.ceil(v * .6);
   return { v, two, sum, inLong, qt, flat, ok };
 }
+function r20Steps(h) {
+  const I = r20Info(h), [a, b] = I.two, la = n(h, a), lb = n(h, b), fr = x => String(x).replace('.', ',');
+  const nm = { 14: 'A', 13: 'R', 12: 'D', 11: 'V' };
+  const qtS = SU.map(s => { const c = h[s], A = c.includes(14), K = c.includes(13), Q = c.includes(12); const v = A && K ? 2 : A && Q ? 1.5 : A ? 1 : K && Q ? 1 : K && c.length >= 2 ? .5 : 0; return v ? `${SYM[s]} ${A && K ? 'A R' : A && Q ? 'A D' : A ? 'A' : K && Q ? 'R D' : 'R x'} = ${fr(v)}` : null; }).filter(Boolean);
+  const need = Math.ceil(I.v * .6);
+  const L = [];
+  L.push(`<b>Avec 10 ou 11 H, on vérifie la règle des 20, étape par étape :</b>`);
+  L.push(`<b>①</b> Vos points d'honneur : <b>${I.v} H</b>.`);
+  L.push(`<b>②</b> Vos deux couleurs les plus longues : ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${la + lb} cartes</b>.`);
+  L.push(`<b>③</b> Le total : ${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir… si les trois conditions de l\'étape ④ sont remplies.' : 'Moins de 20 : <b>on passe</b>, inutile d\'aller plus loin.'}`);
+  if (I.sum >= 20) {
+    const c1 = I.qt >= 2, c2 = I.inLong >= need, c3 = !I.flat;
+    L.push(`<b>④</b> Les trois conditions :`);
+    L.push(`${c1 ? '✅' : '❌'} au moins <b>2 levées de défense</b> : ${qtS.length ? qtS.join(' + ') : 'aucun As ni Roi'} → <b>${fr(I.qt)}</b>${c1 ? '' : ' : pas assez'}.`);
+    L.push(`${c2 ? '✅' : '❌'} les honneurs <b>dans les deux longues couleurs</b> : ${I.inLong} H sur ${I.v} (il en faut au moins ${need})${c2 ? '' : ' : les honneurs sont ailleurs'}.`);
+    L.push(`${c3 ? '✅' : '❌'} <b>pas une main plate</b> (4-3-3-3)${c3 ? '' : ' : c\'est une main plate'}.`);
+  }
+  return { I, L };
+}
 function r20Why(h, bid) {
-  const I = r20Info(h), [a, b] = I.two, la = n(h, a), lb = n(h, b);
-  const calc = `${I.v} H + ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${I.sum}</b>`;
+  const I = r20Info(h);
   if (I.v >= 12) return `${I.v} H : 12 et plus, on ouvre.`;
-  if (I.sum < 20) return `Règle des 20 : ${calc}, moins de 20 → <b>passe</b>.`;
-  if (I.flat) return `Règle des 20 : ${calc}… mais la main est plate (4-3-3-3) : jamais d'ouverture légère avec une main plate → <b>passe</b>.`;
-  if (I.qt < 2) return `Règle des 20 : ${calc}, mais seulement ${String(I.qt).replace('.', ',')} levée${I.qt > 1 ? 's' : ''} de défense (il en faut 2 : un As et un Roi, par exemple). Votre partenaire compterait sur vous pour contrer : <b>passe</b>.`;
-  if (!I.ok) return `Règle des 20 : ${calc}, mais vos points sont surtout hors de vos longues couleurs (${I.inLong} H sur ${I.v}) : ils ne feront pas de levées de longueur → <b>passe</b>.`;
-  return `Règle des 20 : ${calc} ≥ 20, avec ${String(I.qt).replace('.', ',')} levées de défense et vos honneurs dans vos longues couleurs → on ouvre <b>${B(bid)}</b>, comme avec 12 H : votre plus longue couleur.`;
+  const { L } = r20Steps(h);
+  L.push(bid && bid !== 'P' ? `<b>Conclusion</b> : tout est vert → on ouvre <b>${B(bid)}</b>, comme avec 12 H : la couleur la plus longue.` : `<b>Conclusion</b> : ${I.sum < 20 ? 'total sous 20' : 'une condition manque'} → <b>passe</b>.`);
+  return `<div style="text-align:left">${L.join('<br>')}</div>`;
+}
+function r20Short(h, good, b) {
+  const I = r20Info(h);
+  if (good === 'P') return I.sum < 20 ? `Non : ${I.v} H + les cartes de vos deux longues font ${I.sum}, moins de 20 → passe.` : `Non : le total fait bien ${I.sum}, mais une des trois conditions manque (voir le détail) → passe.`;
+  if (b === 'P') return `Non : le total fait ${I.sum} (20 ou plus) et les trois conditions sont remplies → on ouvre ${B(good)}.`;
+  return `Non : on ouvre ${B(good)}, la couleur la plus longue.`;
 }
 // le moteur : l'ouverture légère (sauf pour les enfants, qui restent à 12 H)
 { const _o = openingOf; openingOf = function (h) {
@@ -16835,9 +16857,9 @@ function genOuv20() {
   if (!h) return genOuv20();
   const o = openingOf(h), good = o.bid, I = r20Info(h);
   const longest = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0];
-  const why = r20Why(h, good) + ` <span class="small">(Les points de longueur HL donnent souvent la même réponse : ${I.v} H + ${SU.reduce((a, s) => a + Math.max(0, n(h, s) - 4), 0)} L = ${I.v + SU.reduce((a, s) => a + Math.max(0, n(h, s) - 4), 0)} HL.)</span>`;
+  const why = r20Why(h, good);
   const opts = [...new Set([good, 'P', '1' + longest, o.key && /^B/.test(o.key) ? o.bid : null].filter(Boolean))].slice(0, 3);
-  return { p: `<span class="chtag chtag-faire">Donneur</span><br>Vous êtes le donneur, personne n'a encore parlé.${chHand(h)}J'ouvre ou je passe ?`, o: opts.map(b => [B(b), b === good ? 1 : 0, (b === good ? '' : 'Non. ') + why]) };
+  return { p: `<span class="chtag chtag-faire">Donneur</span><br>Vous êtes le donneur, personne n'a encore parlé.${chHand(h)}J'ouvre ou je passe ?`, o: opts.map(b => [B(b), b === good ? 1 : 0, b === good ? why : r20Short(h, good, b) + '<br>' + why]) };
 }
 T2_BATS.ouv20 = { ic: '⚖️', t: 'J\'ouvre ou je passe ? (10-11 H)', d: 'La règle des 20, ses garde-fous, et la règle de 15 en 4e position', gen: genOuv20 };
 (LES_T2.d4 = LES_T2.d4 || []).unshift(['t2', 'ouv20']);
@@ -16848,12 +16870,20 @@ const thPatch = (c, k, fn) => { const d = Object.getOwnPropertyDescriptor(c, k);
 { const ch = COURS.flatMap(L => L.ch).find(c => c.id === 'd4');
   if (ch && !/règle des 20/.test(ch.th)) {
     const sec = `<h3>Ouvrir avec 10 ou 11 H : la règle des 20</h3>
-<p>Avec 12 H, on ouvre toujours. Avec <b>10 ou 11 H</b>, on ouvre si la distribution compense : additionnez vos <b>points d'honneur</b> et le <b>nombre de cartes de vos deux couleurs les plus longues</b>. À <b>20 ou plus</b>, vous ouvrez au palier 1, comme avec 12 H.</p>
+<p>Avec 12 H, on ouvre toujours. Avec 9 H ou moins, on n'ouvre pas au palier 1. <b>Entre les deux, avec 10 ou 11 H</b>, une main avec de longues couleurs fait autant de levées qu'une main de 12 H : la règle des 20 sert à le vérifier.</p>
+<p><b>Quand l'appliquer ?</b> Quand vous êtes le premier à pouvoir ouvrir (donneur, ou après un ou deux passes) avec <b>10 ou 11 H</b>. Jamais avec 12 H (on ouvre), jamais en dessous de 10 H. En 4e position, c'est une autre règle, la règle de 15 (plus bas).</p>
+<p><b>Comment ? Quatre étapes :</b></p>
+<ol><li>Comptez vos <b>points d'honneur</b> (As 4, Roi 3, Dame 2, Valet 1).</li>
+<li>Comptez les <b>cartes de vos deux couleurs les plus longues</b>.</li>
+<li><b>Additionnez</b>. Moins de 20 : vous passez. 20 ou plus : passez à l'étape 4.</li>
+<li>Vérifiez les <b>trois conditions</b> du tableau ci-dessous. Toutes vertes : vous ouvrez au palier 1, comme avec 12 H. Une seule rouge : vous passez.</li></ol>
+<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅ ; main non plate ✅. → <b>1♦</b>.</div>
+<p><b>Compter les levées de défense</b> : As-Roi dans la même couleur = 2 ; As-Dame = 1,5 ; un As seul = 1 ; Roi-Dame = 1 ; un Roi accompagné = ½.</p>
 <div class="ex">♠ A R 10 8 4 ♥ D V 9 6 3 ♦ 7 ♣ 5 2 : 10 + 5 + 5 = <b>20</b> → 1♠. &nbsp; ♠ R D 10 8 6 4 ♥ A 9 3 ♦ V 7 ♣ 8 5 : 10 + 6 + 3 = 19 → pas d'ouverture au palier 1 (mais 2♠ faible).</div>
 <p><b>Les trois garde-fous</b> des bons joueurs :</p>
 ${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b>', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent'], ['<b>Jamais une main plate</b> (4-3-3-3)', 'sans longue couleur, 11 H ne font pas 7 levées']])}
 <h3>Les points de longueur (L)</h3>
-<p>Beaucoup de cours comptent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), et ouvrent à 12 ou 13 points « HL ». Avec 11 H et 6 cartes, cela fait 13 HL : on ouvre. C'est la même idée que la règle des 20 : <b>une longue couleur fait des levées</b>, même sans gros honneurs. Retenez-la pour comprendre un partenaire formé ainsi ; nous, nous utilisons la règle des 20.</p>
+<p class="small"><b>Pour information seulement</b> : beaucoup de cours comptent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), et ouvrent à 12 ou 13 points « HL ». Avec 11 H et 6 cartes, cela fait 13 HL : on ouvre. C'est la même idée que la règle des 20 : <b>une longue couleur fait des levées</b>, même sans gros honneurs. Retenez-la pour comprendre un partenaire formé ainsi ; nous, nous utilisons la règle des 20, et les corrections ne parlent que d'elle.</p>
 <h3>En 3e et en 4e position</h3>
 <p><b>En 3e position</b> (le partenaire a passé), on peut ouvrir un peu plus léger, pour gêner et indiquer une entame. <b>En 4e position</b> (trois passes), on applique la <b>règle de 15</b> : H + nombre de piques ≥ 15 → on ouvre ; sinon, on passe et la donne est annulée. Celui qui a les piques gagne la bataille du partiel.</p>
 ${KEEP('12 H : j\'ouvre. 10-11 H : règle des 20 (H + mes deux plus longues ≥ 20), avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. En 4e position : H + piques ≥ 15.')}`;
@@ -16959,9 +16989,12 @@ function pSeries(mode, id) {
   SER = { mode, id: String(id), L, c, goal, k: mode === 'les' ? Math.min(PS().s[id] || 0, goal - 1) : 0, fails: 0, used: new Set(), q: null, fb: null };
   pSerNext();
 }
+const pSig = q => { try { return (q.kind || '') + '|' + String((q.html || '') + (q.prompt || '') + (q.p || '')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); } catch (e) { return Math.random() + ''; } };
 function pSerNext() {
   const pool = SER.mode === 'exam' ? SER.L.ch.filter(pHasEx) : SER.mode === 'rev' ? pRevPool() : [SER.c];
-  let q = null; for (let t = 0; t < 20 && !q; t++) q = pDraw(pick(pool), SER.used);
+  SER.sigs = SER.sigs || new Set();
+  let q = null, spare = null; for (let t = 0; t < 40 && !q; t++) { const x = pDraw(pick(pool), SER.used); if (!x) continue; if (SER.sigs.has(pSig(x))) { spare = spare || x; continue; } q = x; }
+  q = q || spare; if (q) SER.sigs.add(pSig(q));
   if (!q) { if (SER.mode !== 'exam') { PS().ok[SER.id] = 1; save(); } return coursChap(SER.c ? SER.c.id : SER.L.ch[0].id); }
   if (q.opts) q.opts = q.opts.length > 2 && !/^(Oui|Non)/.test(q.opts[0].t) ? pShuf(q.opts) : q.opts;
   SER.q = q; SER.fb = null; SER.done = false; pSerRender();
