@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v213';
+const APP_V = 'v214';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18351,6 +18351,40 @@ LES_T2.e8 = (LES_T2.e8 || []).concat([['t2', 'nosur'], ['pb', 'nosur']]);
 try { SR_TOP.push({ k: 'surcouper surcoupe refuser de surcouper ne pas surcouper', t: 'Ne pas surcouper', a: 'Ne surcoupez pas avec un atout qui fera sa levée de toute façon ; un petit atout sans avenir, lui, surcoupe.', th: [['cch', 'e8']], ex: [['pb', 'nosur'], ['t2', 'nosur']] });
   SR_TOP.push({ k: 'securite maniement de securite jeu de securite As d abord vers le 10', t: 'Le maniement de sécurité, joué', a: 'A R 10 x x face à x x x : l\'As, puis petit vers le 10.', th: [['cch', 'e7']], ex: [['pb', 'secu'], ['t2', 'secu']] });
   SR_TOP.push({ k: 'elimination mise en main coupe et defausse endplay', t: 'Élimination et mise en main, jouées', a: 'Purger en gardant un atout de chaque côté, éliminer, rendre la main.', th: [['cch', 'e6']], ex: [['pb', 'elim'], ['t2', 'elim']] }); } catch (e) { }
+// ====================================================================
+//  v213 — LES TEXAS MINEURS ONT LEURS PROPRES EXERCICES
+//  La leçon « Les Texas mineurs » tirait des exercices du Texas majeur. Elle a désormais son propre cas.
+//  Et le Texas majeur ne propose plus 5-4 en majeures avec 8 H et plus : c'est le Stayman (voir le mémo).
+// ====================================================================
+{ const _s = C_TEXAS.solve; C_TEXAS.solve = function (h, c) { if (n(h, c.M) === 5 && n(h, other(c.M)) === 4 && hcp(h) >= 8) return null; return _s.apply(this, arguments); };
+  C_TEXAS.scen.forEach(s => { if (s.key === '5N2' || s.key === '5N3') { const _h = s.hand; s.hand = c => { const o = _h(c); o.shape[other(c.M)] = [0, 3]; return o; }; } }); }
+const TEXMIN_ROWS = [['6 trèfles, 0 à 9 H', '2♠', '3♣', 'passe'], ['6 carreaux, 0 à 9 H', '3♣', '3♦', 'passe']];
+const C_TEXMIN = {
+  id: 'texmin', track: 'bid', title: 'Répondre à 1SA : les Texas mineurs', short: 'Texas mineurs',
+  memo: `<p>Mineure 6e et main faible : on joue au palier 3, dans la mineure, et c'est l'ouvreur qui joue.</p>${memoTable(['J\'ai', 'Je dis', 'L\'ouvreur dit', 'Ensuite'], TEXMIN_ROWS)}`,
+  scen: [
+    { key: 'tc', w: 1, ctx: () => ({ m: 'C' }), hand: c => ({ shape: { C: [6, 7], D: [0, 3], H: [0, 3], S: [0, 3] }, hcp: [0, 7] }) },
+    { key: 'td', w: 1, ctx: () => ({ m: 'D' }), hand: c => ({ shape: { D: [6, 7], C: [0, 3], H: [0, 3], S: [0, 3] }, hcp: [0, 7] }) },
+  ],
+  solve(h, c) {
+    const m = c.m, k = n(h, m), v = hcp(h); if (k < 6 || v > 7 || n(h, 'H') >= 4 || n(h, 'S') >= 4) return null;
+    const tx = m === 'C' ? '2S' : '3C', key = m === 'C' ? 'tc' : 'td', row = m === 'C' ? 0 : 1, nm = NOMS[m];
+    const ex = memoTable(['J\'ai', 'Je dis', 'L\'ouvreur dit', 'Ensuite'], TEXMIN_ROWS, row);
+    return {
+      key, dealer: 'N', calls: ['1N', 'P'], notes: [note('N', '1N', '15 à 17 H, main régulière.'), note('E', 'P', 'Rien à dire.')],
+      steps: [
+        step({ q: 'Que répondez-vous ?', bid: tx, why: `${k} ${nm} et ${v} H : main faible avec une mineure 6e → Texas mineur, ${B(tx)} pour les ${nm}. ${m === 'C' ? '2♠ est libre (le Texas majeur 2♥ montre déjà les piques) : il sert pour les trèfles.' : '3♣ annonce les carreaux.'} 1SA risquerait de chuter ; au palier 3 dans votre mineure, c'est plus sûr.`, traps: ['Je passe : 1SA suffit.', `Je dis 3${SYM[m]} : c'est ma couleur.`, '2♠ montre des piques.'], explain: ex,
+          diag: u => { if (u === 'P') return 'Avec une main faible et une mineure 6e, 1SA risque de chuter : le Texas mineur fait jouer la mineure.'; if (u === '3' + m && m === 'C') return '3♣ est le Texas pour les carreaux ! Pour les trèfles, c\'est 2♠.'; if (u === '2N') return '2SA est la proposition de manche avec 8-9 points : vous en avez ' + v + '.'; if (u === '2C') return 'Le Stayman cherche une majeure 4e : vous n\'en avez pas.'; return null; },
+          after: { calls: ['P', '3' + m, 'P'], notes: [note('O', 'P', 'Rien à dire.'), note('N', '3' + m, `Il complète le Texas mineur : 3${SYM[m]}. Il ne dit rien de sa main.`), note('E', 'P', 'Rien à dire.')] } }),
+        step({ q: 'Nord a complété. Que dites-vous maintenant ?', bid: 'P', why: `Le Texas mineur montre 6 ${nm} et 0 à 9 H : vous cherchiez seulement à jouer 3${SYM[m]}. C'est fait : vous passez. 3SA ou 4${SYM[m]} demanderaient des points que vous n'avez pas.`, traps: ['Je dis 3SA : Nord a 15 à 17.', `Je dis 4${SYM[m]} : j'ai 6 cartes.`, 'Je dois parler : le Texas est forcing.'], explain: ex,
+          diag: u => u !== 'P' ? `Après le Texas mineur, on passe : le contrat de 3${SYM[m]} était le but.` : null }),
+      ],
+    };
+  },
+};
+CASES.push(C_TEXMIN);
+try { if (typeof SHORTS !== 'undefined') SHORTS.texmin = (e, i) => i === 0 ? 'Mineure 6e et 0 à 9 H : Texas mineur (2♠ = trèfles, 3♣ = carreaux).' : 'Nord a complété : je passe, le contrat est atteint.'; } catch (e) { }
+LES_T2.d3 = [['case', 'texmin']];
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
