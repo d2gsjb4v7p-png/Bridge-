@@ -2803,17 +2803,20 @@ const C_CONTRE = {
 // ====================================================================
 //  CAS 12 — RÉPONDRE AU CONTRE D'APPEL
 // ====================================================================
-const RC_ROWS = [['0 à 7 H', 'une majeure de 4 cartes, sinon ma couleur la plus longue, au plus bas (deux majeures : la plus longue ; 4-4 : les piques !)'], ['8 à 11 H', 'un saut dans cette couleur'], ['12 H et +', 'la manche en majeure, ou le cue-bid'], ['Passe', 'seulement avec 5 beaux atouts dans leur couleur']];
+const RC_ROWS = [['0 à 7 H', 'une majeure de 4 cartes au palier 1 (4-4 : les piques !) ; sans majeure de 4 : ma meilleure couleur au plus bas'], ['8 à 10 H (11 aussi)', 'avec 4 cartes en majeure : un saut, 2 dans la majeure ; sans majeure de 4 mais avec un arrêt dans leur couleur : 1SA'], ['5 cartes en majeure', '3 dans la majeure, quels que soient les points'], ['6 cartes en majeure', '4 dans la majeure, quels que soient les points'], ['12 H et +', 'la manche en majeure, ou le cue-bid'], ['Passe', 'seulement avec 5 beaux atouts dans leur couleur']];
 const C_REPCONTRE = {
   id: 'repcontre', track: 'bid', title: 'Répondre au contre d\'appel', short: 'Répondre au contre',
   memo: `<p>Mon partenaire a contré : il me pose une question. Je réponds, <b>même avec 0 point</b>.</p>${memoTable(['Mes points', 'Je dis'], RC_ROWS)}<p>Pensez « majeures » : c'est ce qu'il vous a promis.</p>`,
   scen: [
-    { key: 'f', w: 1.5, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [4, 5], [c.x]: [1, 3] }, hcp: [0, 7] }) },
+    { key: 'f', w: 1.5, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [4, 4], [c.x]: [1, 3] }, hcp: [0, 7] }) },
     { key: 'f', w: .8, ctx: () => { const x = pick(['C', 'D']); return { x }; }, hand: c => ({ shape: { S: [4, 4], H: [4, 4], [c.x]: [1, 3] }, hcp: [0, 7] }) },
     { key: 'f', w: 1, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); const ms = ['C', 'D'].filter(s => s !== x); return { x, M, m: pick(ms) }; }, hand: c => ({ shape: { [c.M]: [4, 4], [c.m]: [4, 5], [c.x]: [1, 3] }, hcp: [2, 7] }), pred: (h, c) => hs(h[c.m]) > hs(h[c.M]) },
     { key: 'f', w: .8, ctx: () => { const x = pick(SU); const ms = ['C', 'D'].filter(s => s !== x); return { x, m: pick(ms) }; }, hand: c => ({ shape: { S: [0, 3], H: [0, 3], [c.m]: [5, 6], [c.x]: [1, 3] }, hcp: [0, 7] }) },
-    { key: 's', w: 1.1, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [4, 5], [c.x]: [1, 3] }, hcp: [8, 11] }) },
+    { key: 's', w: 1.1, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [4, 4], [c.x]: [1, 3] }, hcp: [8, 11] }) },
     { key: 'g', w: .9, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [4, 5], [c.x]: [0, 3] }, hcp: [12, 14] }) },
+    { key: 'm5', w: 1, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [5, 5], [c.x]: [0, 3] }, hcp: [0, 11] }) },
+    { key: 'm6', w: .7, ctx: () => { const x = pick(SU); const M = isMaj(x) ? other(x) : pick(['H', 'S']); return { x, M }; }, hand: c => ({ shape: { [c.M]: [6, 6], [c.x]: [0, 2] }, hcp: [0, 11] }) },
+    { key: 'sa', w: .9, ctx: () => ({ x: pick(SU) }), hand: c => ({ shape: { S: [0, 3], H: [0, 3], [c.x]: [2, 4] }, hcp: [8, 10] }), pred: (h, c) => arret(h[c.x]) },
     { key: 'pun', w: .3, ctx: () => ({ x: pick(SU) }), hand: c => ({ shape: { [c.x]: [5, 6], S: [0, 3], H: [0, 3] }, hcp: [6, 10] }), pred: (h, c) => belle(h[c.x]) },
   ],
   solve(h, c) {
@@ -2824,17 +2827,27 @@ const C_REPCONTRE = {
     if (n(h, x) >= 5 && belle(h[x])) { bid = 'P'; key = 'pun'; why = `${n(h, x)} beaux ${NOMS[x]} (${cardsTxt(h[x])}) : je transforme le contre d'appel en contre punitif → passe. C'est le seul cas où l'on passe.`; traps = ['Moins de 6 H : je passe.', 'Je n\'ai pas de majeure : je passe.', 'Je passe pour laisser mon partenaire décider.']; }
     else {
       const majs = ['H', 'S'].filter(s => s !== x && n(h, s) >= 4);
+      const m5 = ['H', 'S'].filter(s => s !== x && n(h, s) >= 5).sort((p, q) => n(h, q) - n(h, p) || (q === 'S' ? 1 : -1));
       let s, opts;
+      if (v <= 11 && m5.length) { const M = m5[0], L = n(h, M); bid = (L >= 6 ? '4' : '3') + M; accept = [bid]; key = L >= 6 ? 'm6' : 'm5';
+        why = `${L} ${NOMS[M]} (${cardsTxt(h[M])}) : je saute à ${B(bid)}, <b>quels que soient mes points</b>. Mon partenaire a promis des ${NOMS[M]} : avec ma longueur, nous avons au moins ${L + 3} atouts. On monte vite pour gêner les adversaires (la loi des levées totales).`;
+        traps = ['Je n\'ai que ' + v + ' H : je dis ma couleur au plus bas.', 'Je saute seulement d\'un palier.', 'Je dis la manche parce que mon partenaire est fort.'];
+        const row = key === 'm6' ? 3 : 2;
+        return { key, dealer: 'O', calls, notes, steps: [step({ q: 'Votre partenaire a contré. Que dites-vous ?', bid, accept, why, traps, explain: `<p>${why}</p>${memoTable(['Mes points', 'Je dis'], RC_ROWS, row)}`, diag: u => (u === 'P' ? 'On ne passe pas sur un contre d\'appel.' : null) })] }; }
+      if (v >= 8 && v <= 10 && !majs.length && arret(h[x])) { bid = '1N'; accept = [bid]; key = 'sa';
+        why = `${v} H (8 à 10), pas de majeure de 4, et un arrêt à ${NOMS[x]} (${cardsTxt(h[x])}) : <b>1SA</b>.`;
+        traps = ['Je saute dans ma mineure pour montrer mes points.', 'Je dis ma meilleure couleur au plus bas.', 'Je passe : je tiens leur couleur.'];
+        return { key, dealer: 'O', calls, notes, steps: [step({ q: 'Votre partenaire a contré. Que dites-vous ?', bid, accept, why, traps, explain: `<p>${why}</p>${memoTable(['Mes points', 'Je dis'], RC_ROWS, 1)}`, diag: u => (u === 'P' ? 'On ne passe pas sur un contre d\'appel : ce serait le transformer en contre punitif.' : null) })] }; }
       if (majs.length === 2) { opts = [n(h, 'H') > n(h, 'S') ? 'H' : 'S']; }
       else if (majs.length === 1) opts = majs;
       else { const rest = SU.filter(t => t !== x).sort((a, b) => n(h, b) - n(h, a)); if (n(h, rest[0]) === n(h, rest[1]) || n(h, rest[0]) < 4) return null; if (isMaj(rest[0])) return null; opts = [rest[0]]; }
       s = opts[0];
       const lvl0 = lvlOver(s, x);
       if (v <= 7) { bid = lvl0 + s; accept = opts.map(t => lvlOver(t, x) + t); key = 'f'; why = `${v} H (0 à 7) : ${majs.length === 2 && n(h, 'H') === n(h, 'S') ? '4 cœurs et 4 piques : <b>les piques</b> (contrairement à la réponse à une ouverture, où l\'on dit 1♥) : ' : ''}ma meilleure couleur au plus bas${isMaj(s) ? `, la majeure d'abord (${cnt(h, s)} : mon partenaire en a promis ${isMaj(x) ? '4' : 'au moins 3'})` : ` : ${cnt(h, s)} (pas de majeure 4e)`} → ${B(bid)}.`; traps = isMaj(s) ? ['C\'est ma couleur la plus belle.', 'Je saute pour montrer mes points.', 'Avec moins de 6 H, je pourrais passer.'] : ['C\'est ma couleur la plus belle, même devant une majeure 4e.', 'Avec moins de 6 H, je pourrais passer.', 'Je montre 9 à 11 H.']; }
-      else if (v <= 11) { bid = (lvl0 + 1) + s; accept = opts.map(t => (lvlOver(t, x) + 1) + t); key = 's'; why = `${v} H (8 à 11) : je saute d'un palier dans ma meilleure couleur${isMaj(s) ? ', la majeure' : ''} → ${B(bid)}.`; traps = ['Je saute car ma couleur est belle.', 'Je saute pour obliger à dire la manche.', '0 à 8 H : je dis ma couleur en sautant.']; }
+      else if (v <= 11) { bid = (lvl0 + 1) + s; accept = opts.map(t => (lvlOver(t, x) + 1) + t); key = 's'; why = `${v} H (8 à 10, ou 11) : je saute d'un palier dans ma meilleure couleur${isMaj(s) ? ', la majeure' : ''} → ${B(bid)}.`; traps = ['Je saute car ma couleur est belle.', 'Je saute pour obliger à dire la manche.', '0 à 8 H : je dis ma couleur en sautant.']; }
       else { if (isMaj(s)) { bid = '4' + s; accept = opts.map(t => '4' + t).concat(['2' + x]); } else { bid = '2' + x; accept = [bid]; } key = 'g'; why = `${v} H (12 et plus) : ${isMaj(s) ? `la manche dans ma majeure → ${B(bid)} (le cue-bid ${B('2' + x)} est aussi possible)` : `pas de majeure 4e : cue-bid ${B(bid)} pour forcer et chercher le bon contrat`}.`; traps = ['Je saute d\'un palier : 9 à 11 H.', 'Je dis la manche car mon partenaire est fort.', 'Je dis ma couleur au plus bas, mon partenaire décidera.']; }
     }
-    const row = { f: 0, s: 1, g: 2, pun: 3 }[key];
+    const row = { f: 0, s: 1, g: 4, pun: 5 }[key];
     return { key, dealer: 'O', calls, notes, steps: [step({ q: 'Votre partenaire a contré. Que dites-vous ?', bid, accept, why, traps, explain: `<p>${why}</p>${memoTable(['Mes points', 'Je dis'], RC_ROWS, row)}`, diag: u => (u === 'P' && key !== 'pun' ? 'On ne passe pas sur un contre d\'appel : ce serait le transformer en contre punitif.' : !isMaj(u[1]) && u !== 'P' && ['H', 'S'].some(t => t !== x && n(h, t) >= 4) ? 'Pensez majeure : votre partenaire vous a promis les majeures.' : null) })] };
   },
 };
@@ -6924,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v208';
+const APP_V = 'v209';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11901,6 +11914,7 @@ ${TBL(['Ils ont ouvert', 'Le contre d\'appel promet'], [['1♣ ou 1♦ (une mine
 ${TBL(['Mes points', 'Je dis'], RC_ROWS)}
 <div class="ex">${cH('KJ74.AQ63.5.KJ84', 'Votre main')}Ils ouvrent 1♦. 14 H, un singleton carreau, les trois autres couleurs : <b>contre</b>.</div>
 <div class="ex">${cH('9742.Q83.J65.874', 'Votre main')}1♦ – contre – passe – ? Seulement 3 points, mais vous devez parler : <b>1♠</b>, votre majeure.</div>
+<div class="ex">1♣ – contre – passe – ? Avec <b>5 cartes</b> en majeure, sautez à <b>3♥</b> ou <b>3♠</b> ; avec <b>6 cartes</b>, à <b>4♥</b> ou <b>4♠</b>, <b>quels que soient vos points</b> : vous avez beaucoup d'atouts ensemble, on monte vite pour gêner les adversaires. Sans majeure de 4, avec 8 à 10 H et un arrêt à trèfle : <b>1SA</b>. Sans majeure de 4 et moins de 8 H : <b>1♦</b>, votre meilleure couleur au plus bas.</div>
 <div class="ex">${cH('Q842.J953.74.862', 'Votre main')}1♦ – contre – passe – ? 4 cœurs et 4 piques, 3 points : <b>1♠</b>. Avec deux majeures 4-4, on répond <b>les piques</b> au contre d'appel (contrairement à la réponse à une ouverture, où l'on dit 1♥). Avec 4-5, la plus longue.</div>
 <div class="ex">${cH('AJ5.854.AQ73.KQ4', 'Votre main')}Ils ouvrent 1♥. 16 H, trois piques seulement, et pas d'arrêt cœur pour dire 1SA : avec 16 à 18 H, <b>3 piques suffisent</b> → contre.</div>
 ${KEEP('Contre d\'appel, si l\'on ne peut pas intervenir : 12 H et les majeures (3 + 4 sur une mineure, l\'autre majeure par 4 sur une majeure, ou 3 avec 16-18 H sans arrêt), ou 18 H. Le partenaire répond toujours (0 à 7 : au plus bas, 4-4 en majeures : les piques), majeure d\'abord.')}`,
