@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v218';
+const APP_V = 'v219';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18567,6 +18567,41 @@ function qaNarr(text) {
   try { const q = SER && SER.q; if (q && q.kind === 'mc' && !q._qa2 && !/Les enchères/.test(q.html || '')) { q._qa2 = 1; const A = qaNarr(q.prompt.replace(/<[^>]+>/g, ''));
     if (A) { q.html = (q.html || '') + `<div class="label" style="margin-top:4px">Les enchères</div>${aucSimple(A.dealer, A.calls, 'S', true)}`;
       q.prompt = ((A.rest || '').trim() || (PTU() ? 'Ton enchère ?' : 'Votre enchère ?')).replace(/^Vous avez\s*/, 'Votre main (Sud) : ').replace(/^Tu as\s*/, 'Ta main (Sud) : ').replace(/\s:\s(\d+\s?H[^.?]*)\.\s*/, ' <br>$1. '); if (!/\?\s*$/.test(q.prompt)) q.prompt += ` ${PTU() ? 'Que dis-tu ?' : 'Que dites-vous ?'}`; } } } catch (e) { console.log('qa2', e); }
+  return _r.apply(this, arguments); }; }
+// ====================================================================
+//  v219 — « COMMENT JE COMPTE MES POINTS, À CE MOMENT DES ENCHÈRES ? »
+//  Dans les corrections des questions d'enchères : H seuls tant qu'aucun fit n'est connu ;
+//  H + D (courtes, 9e atout) dès que le fit avec le partenaire est connu. Pas de L dans notre système.
+// ====================================================================
+function ptsHandFromText(t) {
+  const m = /♠\s*([^·♥]*?)\s*·\s*♥\s*([^·♦]*?)\s*·\s*♦\s*([^·♣]*?)\s*·\s*♣\s*([^:.,?]*?)(?=\s*(?:\(|:|\.|,|\?|$))/.exec(t); if (!m) return null;
+  const R = { A: 14, R: 13, D: 12, V: 11, '10': 10 }; const h = {};
+  ['S', 'H', 'D', 'C'].forEach((s, i) => { const x = m[i + 1].replace(/\(.*?\)/g, '').trim(); h[s] = /^[—–-]?$/.test(x) ? [] : x.split(/\s+/).filter(Boolean).map(c => R[c] || +c).filter(v => v >= 2 && v <= 14); });
+  return SU.reduce((a, s) => a + h[s].length, 0) === 13 ? h : null;
+}
+function ptsExplain(h, dealer, calls) {
+  if (!h || !calls || !calls.length) return '';
+  const seats = ['N', 'E', 'S', 'O']; let i = seats.indexOf(dealer); const who = calls.map(() => { const s = seats[i]; i = (i + 1) % 4; return s; });
+  if (who.some((s, k) => s === 'S' && calls[k] !== 'P')) return ''; // Sud a déjà parlé : pas de recompte ici
+  const nIdx = who.findIndex((s, k) => s === 'N' && /^[1-4][SHDC]$/.test(calls[k]));
+  const v = hcp(h), nm = { 14: 'As', 13: 'Roi', 12: 'Dame', 11: 'Valet' }, hv = { 14: 4, 13: 3, 12: 2, 11: 1 };
+  const hTxt = SU.flatMap(s => h[s].filter(r => r >= 11).map(r => `${nm[r]} ${SYM[s]} ${hv[r]}`)).join(' + ') || 'aucun honneur';
+  let out = `<div class="ptsx" style="text-align:left;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line,#3a4a40)"><b>🧮 Le compte de vos points, à ce moment :</b><br>① Les points d'honneur <b>H</b> : ${hTxt} = <b>${v} H</b>.<br>`;
+  if (nIdx < 0) return out + `② Pas encore de fit connu avec votre partenaire : on compte <b>seulement les H</b>. (Les points de distribution <b>D</b> ne s'ajoutent qu'une fois le fit trouvé ; et dans notre système, pas de points de longueur <b>L</b>.)<br>Total : <b>${v} points</b>.</div>`;
+  const c = calls[nIdx], s = c[1], lvl = +c[0], opening = !calls.slice(0, nIdx).some(x => x !== 'P');
+  const prom = opening ? (s === 'H' || s === 'S' ? 5 : s === 'D' ? 4 : 3) : 5;
+  const mine = h[s].length, tot = mine + prom;
+  if (tot < 8) return out + `② Votre partenaire a nommé les ${NOMS[s]} (${prom} cartes ou plus) ; vous en avez ${mine} : ${mine + prom} cartes à deux, <b>pas de fit</b> (il en faut 8). On compte donc <b>seulement les H</b> : <b>${v} points</b>. Les courtes ne valent rien sans fit.</div>`;
+  const parts = []; SU.filter(x => x !== s).forEach(x => { const l = h[x].length; if (l <= 2) parts.push([`${l === 0 ? 'chicane' : l === 1 ? 'singleton' : 'doubleton'} ${SYM[x]}`, l === 0 ? 3 : l === 1 ? 2 : 1]); });
+  if (tot >= 9) parts.push([`${tot === 9 ? '9e atout' : `${tot - 8} atouts au-delà du 8e`} du camp`, tot === 9 ? 2 : 2 + (tot - 9)]);
+  const d = parts.reduce((a, x) => a + x[1], 0);
+  return out + `② <b>Le fit est trouvé</b> : votre partenaire a ${prom} ${NOMS[s]} ou plus, vous ${mine}, soit ${tot} cartes à deux. On ajoute donc les points de distribution <b>D</b> (jamais avant le fit) : chicane 3, singleton 2, doubleton 1, hors atout ; et le 9e atout du camp vaut 2, puis +1 par atout de plus.<br>Ici : ${parts.length ? parts.map(x => `${x[0]} = ${x[1]}`).join(' ; ') : 'aucune courte, pas de 9e atout'} → <b>D = ${d}</b>.<br>③ Total <b>H + D = ${v} + ${d} = ${v + d} points</b>. (Pas de L : dans notre système, la longueur ne se compte pas en points.)</div>`;
+}
+{ const _r = pSerRender; pSerRender = function () {
+  try { const q = SER && SER.q; if (q && !q._pts && (q.kind === 'mc' || q.kind === 'bid')) { q._pts = 1; let h = null, dealer = null, calls = null;
+    if (q.kind === 'bid' && q.e) { h = q.e.hand || q.e.h || (q.e.H && q.e.H.S) || null; dealer = q.e.dealer; calls = q.e.calls; }
+    else { const raw = String(q.prompt || '').replace(/<[^>]+>/g, ''); h = ptsHandFromText(raw); const A = (typeof qaNarr === 'function' && qaNarr(raw)) || qaParse(raw); if (A) { dealer = A.dealer || 'N'; calls = A.calls; } }
+    if (h && calls && SU.every(s => Array.isArray(h[s]))) { const x = ptsExplain(h, dealer, calls); if (x) { const g = q.kind === 'mc' && (q.opts || []).find(o => o.ok && o.why); if (g) g.why += x; else q.why = (q.why || '') + x; } } } } catch (e) { console.log('pts', e); }
   return _r.apply(this, arguments); }; }
 
 </script>
