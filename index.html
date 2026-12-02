@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v216';
+const APP_V = 'v217';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -15094,7 +15094,7 @@ const SQ_REDINT = [
   { p: 'Vous ouvrez <b>1♥</b>, Ouest intervient <b>2♣</b>, votre partenaire passe, Est passe. Vous avez ♠ R 5 · ♥ A D V 8 6 4 · ♦ D 7 3 · ♣ 8 : 12 H. Que dites-vous ?', o: [['2♥', 1, 'Avec <b>6 cœurs</b> et une ouverture minimale, vous répétez votre couleur au palier le plus bas. Le passe du partenaire montre peu de points : pas de manche en vue.'], ['Passe', 0, 'Vous laisseriez Ouest jouer 2♣ alors que vous avez une belle couleur de 6 cartes : on la répète.'], ['3♥', 0, 'Le saut promet une main plus forte (15-17 environ). Avec 12 H, 2♥ suffit.']] },
   { p: 'Vous ouvrez <b>1♥</b>, Ouest intervient <b>2♣</b>, passe, passe. Vous avez ♠ A D 7 3 · ♥ R V 8 5 4 · ♦ R 10 6 2 · ♣ — (chicane) : 13 H. Que dites-vous ?', o: [['Contre', 1, 'C\'est le <b>contre de réveil</b> : court dans leur couleur, des cartes dans les autres. Votre partenaire a peut-être passé avec des trèfles (il ne pouvait pas contrer pour punir) : il pourra transformer, ou choisir une couleur.'], ['Passe', 0, 'Avec une chicane à trèfle, laisser jouer 2♣ peut être une bonne affaire… ou pas. Le contre de réveil laisse le choix à votre partenaire, qui connaît ses trèfles.'], ['2♠', 0, '2♠ montrerait une main forte (une « revers »). Le contre est plus souple : il propose aussi les carreaux et les piques.']] },
   { p: 'Vous ouvrez <b>1♠</b>, Ouest intervient <b>2♦</b>, votre partenaire dit <b>2♠</b>, Est passe. Vous avez ♠ R D 9 6 4 · ♥ A 7 · ♦ 8 5 · ♣ R V 6 3 : 13 H. Que dites-vous ?', o: [['Passe', 1, 'Le soutien simple promet 6 à 10 points : avec 13 H, la manche est loin (au mieux 23). L\'intervention ne change pas les calculs : on <b>passe</b>.'], ['3♠', 0, '3♠ proposerait la manche : il faudrait 15-16 points. L\'intervention ne vous oblige pas à reparler.'], ['4♠', 0, 'Vous n\'avez pas les points de la manche avec un soutien simple.']] },
-  { p: 'Vous ouvrez <b>1♦</b>, Ouest intervient <b>1♠</b>, votre partenaire dit <b>2♣</b>, Est passe. Vous avez ♠ D 6 · ♥ R 8 3 · ♦ A V 9 7 5 · ♣ R 10 4 : 13 H, régulier. Que dites-vous ?', o: [['2SA ? Non : 2♦', 1, 'Votre seul arrêt à pique est D 6 : trop faible pour Sans-Atout. Avec une ouverture minimale et 5 carreaux, <b>2♦</b> décrit votre main.'], ['2SA', 0, 'Sans-Atout demande un <b>arrêt</b> dans la couleur adverse : D 6 n\'en est pas un (As et Roi passent au-dessus).'], ['3♣', 0, 'Possible avec 4 trèfles ; ici, vous en avez 3. 2♦ dit mieux votre main.']] },
+  { p: 'Vous ouvrez <b>1♦</b>, Ouest intervient <b>1♠</b>, votre partenaire dit <b>2♣</b>, Est passe. Vous avez ♠ D 6 · ♥ R 8 3 · ♦ A V 9 7 5 · ♣ R 10 4 : 13 H, régulier. Que dites-vous ?', o: [['2♦', 1, 'Votre seul arrêt à pique est D 6 : trop faible pour Sans-Atout. Avec une ouverture minimale et 5 carreaux, <b>2♦</b> décrit votre main.'], ['2SA', 0, 'Sans-Atout demande un <b>arrêt</b> dans la couleur adverse : D 6 n\'en est pas un (As et Roi passent au-dessus).'], ['3♣', 0, 'Possible avec 4 trèfles ; ici, vous en avez 3. 2♦ dit mieux votre main.']] },
   { p: 'Votre partenaire ouvre <b>1♥</b>, Est intervient <b>1♠</b>. Vous avez ♠ 8 5 · ♥ R 9 7 4 · ♦ A 8 6 3 · ♣ 9 4 2 : 7 H. Que dites-vous ?', o: [['2♥', 1, 'Le <b>soutien simple</b> (6 à 10) : vous avez le fit, dites-le tout de suite. Cela gêne aussi les adversaires.'], ['Passe', 0, 'Avec le fit et 7 H, il faut soutenir : sinon les adversaires trouvent leur fit tranquillement.'], ['1SA', 0, '1SA cache votre fit à cœur. Avec 4 cartes de soutien, on soutient.']] },
   { p: 'Votre partenaire ouvre <b>1♠</b>, Est intervient <b>2♥</b>. Vous avez ♠ R 9 7 3 · ♥ 8 6 · ♦ A D 5 · ♣ R 10 8 4 : 12 H. Que dites-vous ?', o: [['3♥ (le cue-bid)', 1, 'Le <b>cue-bid</b> (la couleur adverse) : le fit à pique et au moins 11 points. Votre partenaire saura que la manche est probable.'], ['4♠', 0, 'La manche est probable, mais en sautant directement, vous perdez de la place pour chercher le chelem et vous ne décrivez pas votre force.'], ['2♠', 0, '2♠ montre 6 à 10 points. Avec 12 H et le fit, il faut le cue-bid.']] },
   { p: 'Vous ouvrez <b>1♣</b>, Ouest intervient <b>1♥</b>, votre partenaire <b>contre</b>, Est passe. Vous avez ♠ A 8 4 2 · ♥ 6 3 · ♦ R 7 5 · ♣ A V 9 4 : 13 H. Que dites-vous ?', o: [['1♠', 1, 'Après une intervention, le contre du partenaire promet en général <b>4 cartes dans l\'autre majeure</b> (ici, pique). Vous en avez 4 : vous le dites.'], ['1SA', 0, 'Vous avez le fit à pique que votre partenaire vient de vous montrer : on le dit d\'abord.'], ['Passe', 0, 'Le contre n\'est pas punitif ici : il décrit des piques. Passer laisserait jouer 1♥ contré, sans atouts.']] },
@@ -18533,6 +18533,41 @@ document.addEventListener('click', e => {
     if (at) at.insertAdjacentHTML('afterend', html); } } catch (e) { console.log('r20', e); }
   return r; }; }
 try { SR_TOP.push({ k: 'regle des 20 regle de 15 atelier ouvrir 10 11 points levees de defense main plate', t: 'L\'atelier de la règle des 20', a: 'Chaque étape du calcul, une question à la fois, sur 8 mains.', th: [['cch', 'd4']], ex: [] }); } catch (e) { }
+// ====================================================================
+//  v217 — LES ENCHÈRES RACONTÉES DEVIENNENT UN TABLEAU
+//  « Vous ouvrez 1♠, Ouest intervient 2♦, votre partenaire dit 2♠, Est passe. » → le tableau Nord / Est / Sud / Ouest.
+// ====================================================================
+const QA_SEATS = ['N', 'E', 'S', 'O'];
+function qaNarr(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  const cut = t.search(/\b(Vous avez|Tu as|Votre main|Ta main|Que dites|Que dis|Quelle|Que faites|Vous dites|Tu dis)\b/);
+  const head = (cut >= 0 ? t.slice(0, cut) : t).replace(/\([^)]*\)/g, '').trim(), rest = cut >= 0 ? t.slice(cut) : '';
+  if (!head || !/ouvr|interv|partenaire|redemand/i.test(head)) return null;
+  const parts = head.split(/\s*[,.;]\s*|\s+puis\s+|\s+et\s+(?=(?:Ouest|Est|Nord|votre|ton|vous|tu)\b)/i).map(x => x.trim()).filter(Boolean);
+  const CALL = '([1-7]\\s?(?:SA|♠|♥|♦|♣)|contre|surcontre|passe)';
+  const seq = []; let last = null;
+  for (const p of parts) {
+    let m, who = null, call = null;
+    if ((m = new RegExp('^(?:Vous|Tu)\\s+(?:ouvrez|ouvres|redemandez|redemandes|dites|dis|répondez|réponds|intervenez|interviens|contrez|contres)\\s*(?:de\\s+|à\\s+)?' + CALL + '?$', 'i').exec(p))) { who = 'S'; call = m[1] || (/contr/i.test(p) ? 'contre' : null); }
+    else if ((m = new RegExp('^(?:votre|ton|le)\\s+partenaire\\s+(?:ouvre|dit|répond|redemande|intervient|saute à|soutient à|contre|passe)\\s*(?:de\\s+|à\\s+)?' + CALL + '?$', 'i').exec(p))) { who = 'N'; call = m[1] || (/contre/i.test(p) ? 'contre' : /passe/i.test(p) ? 'passe' : null); }
+    else if ((m = new RegExp('^(Ouest|Est|Nord|Sud)\\s+(?:ouvre|dit|répond|intervient|contre|passe|surcontre|saute à|soutient à|redemande)\\s*(?:de\\s+|à\\s+)?' + CALL + '?$', 'i').exec(p))) { who = { ouest: 'O', est: 'E', nord: 'N', sud: 'S' }[m[1].toLowerCase()]; call = m[2] || (/surcontre/i.test(p) ? 'surcontre' : /contre/i.test(p) ? 'contre' : /passe/i.test(p) ? 'passe' : null); }
+    else if (/^passe$/i.test(p) && last) { who = QA_SEATS[(QA_SEATS.indexOf(last) + 1) % 4]; call = 'passe'; }
+    else return null;
+    const c = call && qaCode(call); if (!c) return null;
+    if (last) { let s = QA_SEATS[(QA_SEATS.indexOf(last) + 1) % 4], k = 0; while (s !== who && k < 3) { seq.push('P'); s = QA_SEATS[(QA_SEATS.indexOf(s) + 1) % 4]; k++; } if (s !== who) return null; }
+    else seq.dealer = who;
+    seq.push(c); last = who;
+  }
+  if (seq.length < 2) return null;
+  // jusqu'au tour de Sud
+  let s = QA_SEATS[(QA_SEATS.indexOf(last) + 1) % 4], k = 0; while (s !== 'S' && k < 3) { seq.push('P'); s = QA_SEATS[(QA_SEATS.indexOf(s) + 1) % 4]; k++; }
+  return { calls: seq.slice(), dealer: seq.dealer, rest };
+}
+{ const _r = pSerRender; pSerRender = function () {
+  try { const q = SER && SER.q; if (q && q.kind === 'mc' && !q._qa2 && !/Les enchères/.test(q.html || '')) { q._qa2 = 1; const A = qaNarr(q.prompt.replace(/<[^>]+>/g, ''));
+    if (A) { q.html = (q.html || '') + `<div class="label" style="margin-top:4px">Les enchères</div>${aucSimple(A.dealer, A.calls, 'S', true)}`;
+      q.prompt = ((A.rest || '').trim() || (PTU() ? 'Ton enchère ?' : 'Votre enchère ?')).replace(/^Vous avez\s*/, 'Votre main (Sud) : ').replace(/^Tu as\s*/, 'Ta main (Sud) : ').replace(/\s:\s(\d+\s?H[^.?]*)\.\s*/, ' <br>$1. '); if (!/\?\s*$/.test(q.prompt)) q.prompt += ` ${PTU() ? 'Que dis-tu ?' : 'Que dites-vous ?'}`; } } } catch (e) { console.log('qa2', e); }
+  return _r.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
