@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v215';
+const APP_V = 'v216';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18418,6 +18418,121 @@ const C_TEXMIN = {
 CASES.push(C_TEXMIN);
 try { if (typeof SHORTS !== 'undefined') SHORTS.texmin = (e, i) => i === 0 ? 'Mineure 6e et 0 à 9 H : Texas mineur (2♠ = trèfles, 3♣ = carreaux).' : 'Nord a complété : je passe, le contrat est atteint.'; } catch (e) { }
 LES_T2.d3 = [['case', 'texmin']];
+
+// ====================================================================
+//  v216 — L'ATELIER « RÈGLE DES 20 / RÈGLE DE 15 »
+//  Une main, et toutes les étapes du calcul, une question à la fois :
+//  les points, les deux longues, le total (condition 1), les levées de défense (2), les honneurs dans les longues (3),
+//  la main plate (4), puis la décision. En 4e position : la règle de 15.
+//  Une erreur à une étape → l'explication détaillée de cette étape. Une main est réussie si tout est juste du premier coup.
+//  8 mains réussies d'affilée : l'atelier est validé. Jamais deux fois la même main dans une série.
+// ====================================================================
+let R20W = null;
+const R20_FR = x => String(x).replace('.', ',');
+const R20_HN = { 14: 'As', 13: 'Roi', 12: 'Dame', 11: 'Valet' }, R20_HV = { 14: 4, 13: 3, 12: 2, 11: 1 };
+function r20QtSuit(c) { const A = c.includes(14), K = c.includes(13), Q = c.includes(12);
+  return A && K ? [2, 'As-Roi'] : A && Q ? [1.5, 'As-Dame'] : A ? [1, 'As'] : K && Q ? [1, 'Roi-Dame'] : K && c.length >= 2 ? [.5, 'Roi accompagné'] : K ? [0, 'Roi sec : il tombe sous l\'As'] : [0, '']; }
+function r20HcpTxt(h) { const parts = []; SU.forEach(s => h[s].filter(r => r >= 11).forEach(r => parts.push(`${R20_HN[r]} ${SYM[s]} = ${R20_HV[r]}`))); return parts.length ? parts.join(' · ') : 'aucun honneur'; }
+function r20Gen() {
+  const mode = Math.random() < .25 ? 'r15' : 'r20';
+  const T = pick(['ok', 'ok', 'ok', 'sum', 'sum', 'flat', 'qt', 'out']);
+  for (let t = 0; t < 6000; t++) {
+    if (mode === 'r15') { const h = genHand({ hcp: [10, 13] }); if (!h || SU.some(s => n(h, s) >= 6)) continue; return { mode, h }; }
+    const h = genHand({ hcp: [10, 11] }); if (!h) continue; const I = r20Info(h);
+    if (SU.some(s => n(h, s) >= 6) && T !== 'sum') continue; // les mains à 6 cartes vont plutôt au barrage
+    if (T === 'ok' && I.ok) return { mode, h };
+    if (T === 'sum' && I.sum < 20 && I.sum >= 17) return { mode, h };
+    if (T === 'flat' && I.flat) return { mode, h };
+    if (T === 'qt' && I.sum >= 20 && !I.flat && I.qt < 2) return { mode, h };
+    if (T === 'out' && I.sum >= 20 && !I.flat && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6)) return { mode, h };
+  }
+  return { mode: 'r20', h: genHand({ hcp: [10, 11] }) };
+}
+function r20Open(h) { const op = openingOf(h); if (op && op.bid && op.bid !== 'P' && /^1/.test(op.bid)) return op.bid;
+  return n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C'; }
+function r20Steps(X) {
+  const h = X.h, v = hcp(h), lens = SU.map(s => `${n(h, s)} ${NOMS[s]}`).join(', ');
+  const S = [];
+  S.push({ t: 'Étape ① · Les points', q: 'Combien de <b>points d\'honneur</b> (H) avez-vous ?', kind: 'num', max: 20, a: v,
+    ex: `On compte As = 4, Roi = 3, Dame = 2, Valet = 1. Ici : ${r20HcpTxt(h)}. Total : <b>${v} H</b>.` });
+  if (X.mode === 'r15') {
+    const sp = n(h, 'S'), tot = v + sp, ob = r20Open(h), good = tot >= 15 ? ob : 'P';
+    S.push({ t: 'Étape ② · Les piques', q: 'Combien de <b>piques</b> avez-vous ?', kind: 'num', max: 13, a: sp, ex: `Comptez les cartes de la rangée ♠ : <b>${sp}</b>. En 4e position, on ne compte <b>que les piques</b> : la couleur la plus haute, celle qui gagne la bataille du partiel.` });
+    S.push({ t: 'Étape ③ · La règle de 15', q: 'Points d\'honneur + nombre de piques = ?', kind: 'num', max: 30, a: tot, ex: `${v} H + ${sp} piques = <b>${tot}</b>. ${tot >= 15 ? '15 ou plus : on ouvre.' : 'Moins de 15 : on passe, et la donne est annulée (personne n\'a ouvert).'}` });
+    S.push({ t: 'La décision', q: 'Les trois autres ont passé. <b>Que dites-vous ?</b>', kind: 'mc', a: good, opts: [...new Set([good, 'P', ob])],
+      ex: `<b>La règle de 15</b> ne sert qu'en <b>4e position</b>, quand les trois autres ont passé : si vous passez aussi, la donne est annulée, personne ne perd. Vous n'ouvrez donc que si votre camp a de bonnes chances de gagner le partiel : H + piques = ${tot} ${tot >= 15 ? `≥ 15 → on ouvre <b>${B(ob)}</b>.` : '< 15 → <b>passe</b>.'} Pourquoi les piques ? Avec les piques, les adversaires doivent monter d'un palier pour vous dépasser.` });
+    return S;
+  }
+  const I = r20Info(h), [a, b] = I.two, la = n(h, a), lb = n(h, b), need = Math.ceil(v * .6);
+  const tie = SU.filter(s => n(h, s) === lb).length > (la === lb ? 2 : 1);
+  S.push({ t: 'Étape ② · Les deux longues', q: 'Additionnez les cartes de vos <b>deux couleurs les plus longues</b>. Combien ?', kind: 'num', max: 13, a: la + lb,
+    ex: `Comptez chaque rangée : ${lens}. Les deux plus longues : ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${la + lb}</b>.${tie ? ' (Deux couleurs ont la même longueur : peu importe laquelle vous prenez pour ce total.)' : ''}` });
+  S.push({ t: 'Condition 1 · Le total', q: `Points d'honneur + cartes des deux longues = ?`, kind: 'num', max: 30, a: I.sum,
+    ex: `${v} H + ${la + lb} cartes = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : <b>condition 1 remplie</b>.' : 'Moins de 20 : <b>condition 1 manquée</b>, la main ne s\'ouvre pas. (On vérifie quand même les autres conditions, pour s\'entraîner.)'}` });
+  const qtL = SU.map(s => { const [x, w] = r20QtSuit(h[s]); return w ? `${SYM[s]} ${w} → ${R20_FR(x)}` : null; }).filter(Boolean);
+  const qv = I.qt, qopts = [...new Set([qv, qv + .5, Math.max(0, qv - .5), qv + 1, Math.max(0, qv - 1)])].slice(0, 4).sort((x, y) => x - y);
+  S.push({ t: 'Condition 2 · Les levées de défense', q: 'Combien de <b>levées de défense</b> avez-vous ? (il en faut au moins 2)', kind: 'mc', a: R20_FR(qv), opts: qopts.map(R20_FR),
+    ex: `Une levée de défense, c'est une levée que vous ferez <b>même si les adversaires jouent le contrat</b>. On regarde chaque couleur :<br>• As et Roi ensemble = 2 · As-Dame = 1,5 · un As = 1 · Roi-Dame = 1 · un Roi avec au moins une petite carte = ½ · une Dame ou un Valet seuls = 0.<br>Ici : ${qtL.length ? qtL.join(' ; ') : 'ni As ni Roi'}. Total : <b>${R20_FR(qv)}</b>. ${qv >= 2 ? '2 ou plus : <b>condition 2 remplie</b>.' : 'Moins de 2 : <b>condition 2 manquée</b>. Votre partenaire, croyant à une vraie ouverture, contrerait les adversaires… et vous ne l\'aideriez pas à les faire chuter.'}` });
+  const inA = h[a].filter(r => r >= 11).reduce((x, r) => x + R20_HV[r], 0), inB = h[b].filter(r => r >= 11).reduce((x, r) => x + R20_HV[r], 0);
+  S.push({ t: 'Condition 3 · Les honneurs bien placés', q: `Combien de vos ${v} H sont dans vos <b>deux couleurs les plus longues</b> (${NOMS[a]} et ${NOMS[b]}) ?`, kind: 'num', max: 20, a: I.inLong,
+    ex: `On compte seulement les honneurs des deux longues : ${NOMS[a]} ${inA} H + ${NOMS[b]} ${inB} H = <b>${I.inLong}</b>. Il en faut au moins <b>${need}</b> (avec 10 H : 6 ; avec 11 H : 7, soit environ les deux tiers). ${I.inLong >= need ? '<b>Condition 3 remplie</b>.' : '<b>Condition 3 manquée</b> : vos honneurs sont dans les couleurs courtes. Une longue couleur sans honneurs ne s\'affranchit pas, et une Dame ou un Valet isolés ne font pas de levée.'}${SU.filter(s => n(h, s) === lb).length > (la === lb ? 2 : 1) ? ` (Deux couleurs à égalité de longueur : on prend celle qui a le plus d'honneurs.)` : ''}` });
+  const dist = SU.map(s => n(h, s)).sort((x, y) => y - x).join('-');
+  S.push({ t: 'Condition 4 · La forme', q: 'La main est-elle <b>plate</b> (4-3-3-3) ?', kind: 'mc', a: I.flat ? 'Oui, 4-3-3-3' : 'Non', opts: ['Oui, 4-3-3-3', 'Non'],
+    ex: `Rangez les longueurs de la plus grande à la plus petite : <b>${dist}</b>. ${I.flat ? 'C\'est 4-3-3-3, la seule main vraiment plate : <b>condition 4 manquée</b>. Sans couleur longue, 10 ou 11 H ne font pas plus de levées que leurs points.' : 'Ce n\'est pas 4-3-3-3 : <b>condition 4 remplie</b>. (4-4-3-2 ou 5-3-3-2 ne sont pas « plates » pour cette règle.)'}` });
+  const good = I.ok ? r20Open(h) : 'P', lg = SU.slice().sort((x, y) => n(h, y) - n(h, x) || SU.indexOf(x) - SU.indexOf(y))[0];
+  const c = [I.sum >= 20, I.qt >= 2, I.inLong >= need, !I.flat];
+  S.push({ t: 'La décision', q: 'Vous êtes le premier à pouvoir ouvrir. <b>Que dites-vous ?</b>', kind: 'mc', a: good, opts: [...new Set([good, 'P', '1' + lg, '1' + b])].slice(0, 3),
+    ex: `Le bilan des quatre conditions :<br>${['le total fait 20 ou plus', '2 levées de défense ou plus', 'les honneurs dans les deux longues', 'pas une main plate'].map((x, i) => `${c[i] ? '✅' : '❌'} ${x}`).join('<br>')}<br>${I.ok ? `Toutes remplies : on ouvre comme avec 12 H, <b>dans la couleur la plus longue</b> → <b>${B(good)}</b>.` : `Une seule condition manquée suffit : <b>passe</b>.`}` });
+  return S;
+}
+function r20wStart() { R20W = { k: 0, best: 0, sigs: new Set(), X: null }; r20wNew(); }
+function r20wNew() {
+  let X = null; for (let t = 0; t < 30; t++) { X = r20Gen(); const sg = X.mode + SU.map(s => X.h[s].join('.')).join('|'); if (!R20W.sigs.has(sg)) { R20W.sigs.add(sg); break; } }
+  X.steps = r20Steps(X); X.i = 0; X.err = 0; X.fb = null; X.log = []; R20W.X = X; r20wRender();
+}
+function r20wRender() {
+  const X = R20W.X, st = X.steps[X.i], tu = typeof PTU === 'function' && PTU(), goal = 8;
+  const dots = `<div class="psdots">${Array.from({ length: goal }, (_, i) => `<span class="${i < R20W.k ? 'on' : ''}${i === R20W.k ? ' cur' : ''}"></span>`).join('')}</div>`;
+  const ctx = X.mode === 'r15' ? '<span class="chtag chtag-lire">4e position</span> Les trois autres joueurs ont passé.' : '<span class="chtag chtag-faire">1re, 2e ou 3e position</span> Personne n\'a encore ouvert.';
+  const done = X.log.map(l => `<div class="small">${l.ok ? '✅' : '❌'} ${l.t} : <b>${l.a}</b></div>`).join('');
+  let ctl = '';
+  if (!X.fb) ctl = st.kind === 'num' ? keypad('data-r20n', st.max) : `<div class="psopts">${st.opts.map(o => `<button class="btn sec" data-r20m="${o}">${/^[1-7][SHDCN]$|^P$/.test(o) ? B(o) : o}</button>`).join('')}</div>`;
+  const last = X.i === X.steps.length - 1;
+  show(`${topBar(X.mode === 'r15' ? '⚖️ La règle de 15' : '⚖️ La règle des 20', `Atelier · ${R20W.k} / ${goal} mains réussies d'affilée`)}<div class="wrap">
+  <div class="card">${dots}</div>
+  <div class="card"><p>${ctx}</p><div class="label">Votre main</div>${handBlock(X.h)}${done ? `<div style="margin-top:8px">${done}</div>` : ''}</div>
+  <div class="card"><div class="label">${st.t} · question ${X.i + 1} / ${X.steps.length}</div><p style="font-size:17px">${st.q}</p>${ctl}</div>
+  ${X.fb || ''}
+  ${X.fb ? `<div class="acts"><button class="btn" data-r20next="1">${last ? (X.err ? 'Une autre main ›' : 'Main suivante ›') : 'Étape suivante ›'}</button></div>` : ''}
+  <div class="acts"><button class="btn sec" data-cch="d4">📖 Revoir la règle</button></div></div>`);
+}
+function r20wAnswer(val) {
+  const X = R20W.X, st = X.steps[X.i], ok = String(val) === String(st.a);
+  if (!ok) X.err++;
+  const shown = x => /^[1-7][SHDCN]$|^P$/.test(x) ? B(x) : x;
+  X.log.push({ ok, t: st.t.replace(/^.*· /, ''), a: shown(String(st.a)) });
+  X.fb = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? 'Juste' : `Pas tout à fait : la bonne réponse est ${shown(String(st.a))}`}</h3><div style="text-align:left">${ok ? st.ex : `<b>Comment faire :</b><br>${st.ex}`}</div></div>`;
+  if (X.i === X.steps.length - 1) {
+    if (X.err) { R20W.k = 0; X.fb += `<div class="card"><p>${X.err} étape${X.err > 1 ? 's' : ''} à revoir sur cette main : la série repart à 0. Relisez les explications ci-dessus, puis une autre main.</p></div>`; }
+    else { R20W.k++; ST.r20w = ST.r20w || {}; ST.r20w.best = Math.max(ST.r20w.best || 0, R20W.k); if (R20W.k >= 8) { ST.r20w.done = 1; X.fb += `<div class="card win"><h2>🎉 8 mains d'affilée, sans faute !</h2><p>La règle des 20 et la règle de 15 sont acquises.</p></div>`; R20W.k = 0; } save(); }
+  }
+  r20wRender();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-r20n],[data-r20m],[data-r20next],[data-r20go]'); if (!t) return;
+  e.stopPropagation(); e.preventDefault();
+  if (t.dataset.r20go) return r20wStart();
+  if (t.dataset.r20next) { const X = R20W.X; if (X.i < X.steps.length - 1) { X.i++; X.fb = null; return r20wRender(); } return r20wNew(); }
+  if (R20W.X.fb) return;
+  r20wAnswer(t.dataset.r20n != null ? +t.dataset.r20n : t.dataset.r20m);
+}, true);
+// dans la leçon « Les deux faibles et les barrages » (et dans « Les ouvertures » pour la saison 1, en avant-goût) : bien en vue
+{ const _cc = coursChap; coursChap = function (id) { const r = _cc.apply(this, arguments);
+  try { const [, c] = cFind(id); const cid = (c && c.kidOf) || id; if (cid === 'd4' && tone() !== 'enfant' && !app.querySelector('.r20card')) { const at = app.querySelector('.pcta') || app.querySelector('.wrap > .card'); const best = (ST.r20w && ST.r20w.best) || 0;
+    const html = `<div class="card r20card"><h3>⚖️ ${PTU() ? 'L\'atelier' : 'L\'atelier'} : la règle des 20 et la règle de 15</h3><p class="small">Une main à la fois, et chaque étape du calcul : les points, les deux longues, le total, les levées de défense, les honneurs bien placés, la forme, puis la décision. En 4e position : la règle de 15. Une erreur → l'explication détaillée de l'étape. 8 mains sans faute d'affilée : c'est acquis.${best ? ` Votre meilleure série : ${best} / 8.` : ''}${ST.r20w && ST.r20w.done ? ' ✅ Acquis.' : ''}</p><div class="acts"><button class="btn" data-r20go="1">▶ Commencer l'atelier</button></div></div>`;
+    if (at) at.insertAdjacentHTML('afterend', html); } } catch (e) { console.log('r20', e); }
+  return r; }; }
+try { SR_TOP.push({ k: 'regle des 20 regle de 15 atelier ouvrir 10 11 points levees de defense main plate', t: 'L\'atelier de la règle des 20', a: 'Chaque étape du calcul, une question à la fois, sur 8 mains.', th: [['cch', 'd4']], ex: [] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
