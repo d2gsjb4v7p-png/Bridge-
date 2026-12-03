@@ -6937,7 +6937,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v220';
+const APP_V = 'v221';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18603,6 +18603,26 @@ function ptsExplain(h, dealer, calls) {
     else { const raw = String(q.prompt || '').replace(/<[^>]+>/g, ''); h = ptsHandFromText(raw); const A = (typeof qaNarr === 'function' && qaNarr(raw)) || qaParse(raw); if (A) { dealer = A.dealer || 'N'; calls = A.calls; } }
     if (h && calls && SU.every(s => Array.isArray(h[s]))) { const x = ptsExplain(h, dealer, calls); if (x) { const g = q.kind === 'mc' && (q.opts || []).find(o => o.ok && o.why); if (g) g.why += x; else q.why = (q.why || '') + x; } } } } catch (e) { console.log('pts', e); }
   return _r.apply(this, arguments); }; }
+// ====================================================================
+//  v221 — UNE OPTION PAR LIGNE
+//  Dans les tableaux et les corrections, chaque possibilité (séparée par « ; » ou « , ou ») passe à la ligne.
+// ====================================================================
+function lnSplit(root) {
+  if (!root) return;
+  const scopes = root.querySelectorAll('td, .fb, .ptsx, .ex li, .r20card');
+  scopes.forEach(sc => {
+    const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT, null); const todo = [];
+    while (w.nextNode()) { const t = w.currentNode; if (/\s;\s|\s;$|,\s+ou\s/.test(t.nodeValue) && !t.parentNode.closest('button, .chips, .auc, .handrow')) todo.push(t); }
+    todo.forEach(t => {
+      const parts = t.nodeValue.split(/(\s;\s*|,\s+(?=ou\s))/); if (parts.length < 2) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(p => { if (/^\s;\s*$/.test(p) || /^,\s+$/.test(p)) frag.appendChild(document.createElement('br')); else if (p) frag.appendChild(document.createTextNode(p.replace(/^\s+/, ''))); });
+      t.parentNode.replaceChild(frag, t);
+    });
+  });
+}
+{ let lnT = null; const ob = new MutationObserver(() => { clearTimeout(lnT); lnT = setTimeout(() => { try { lnSplit(app); } catch (e) { } }, 30); });
+  try { ob.observe(app, { childList: true, subtree: true }); } catch (e) { } }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
