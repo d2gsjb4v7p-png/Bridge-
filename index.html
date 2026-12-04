@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v225';
+const APP_V = 'v226';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -8666,8 +8666,8 @@ const IMPASSES = [
   { n: [[12, 11, 10]], s: [[14, 4, 3]], q: 'Il manque le Roi. Comment jouer ?', o: ['Partir de la Dame du mort et la laisser courir si Est ne couvre pas', 'Tirer l\'As puis jouer petit vers la Dame', 'Jouer petit vers la Dame'], a: 0, e: 'Avec une <b>séquence</b> (Dame, Valet, 10), on fait l\'impasse en avançant l\'honneur : si Est a le Roi et ne le met pas, la Dame passe ; s\'il le met, votre As le prend et vos Valet et 10 deviennent maîtres.<br><b>Les chances :</b> 3 levées quand le Roi est chez Est, 50 %. Sinon 2 levées, comme avec toute autre ligne.' },
   { n: [[6, 3]], s: [[14, 12, 11]], q: 'Il manque le Roi. Comment faire 3 levées ?', o: ['Partir du mort vers l\'A-D-V, et refaire l\'impasse au tour suivant', 'Tirer l\'As puis la Dame', 'Jouer la Dame de Sud'], a: 0, e: 'On part du mort, deux fois si nécessaire, et on met le Valet puis la Dame : si Est a le Roi, il est pris au piège à chaque tour. Il faut donc garder des <b>remontées</b> au mort.<br><b>Les chances :</b> 3 levées quand le Roi est chez Est, 50 %. Tirer l\'As puis la Dame ne fait 3 levées que si le Roi tombe sec, très rare.' },
   { n: [[13, 12, 11, 10]], s: [[4, 3]], q: 'Il manque l\'As. Combien de levées, et comment ?', o: ['3 levées : jouer la couleur tout de suite pour chasser l\'As', 'Aucune levée possible', '4 levées : attendre que l\'As tombe'], a: 0, e: 'Ici pas d\'impasse : on <b>affranchit par force</b>. On donne un tour à l\'As adverse, et les trois honneurs restants deviennent maîtres. À Sans-Atout, on commence souvent par là.' },
-  { def: 1, n: [[12, 5, 3]], s: [[]], q: 'En défense, vous êtes Est avec R 4 et le mort (Nord) a D 5 3. Le déclarant joue la Dame du mort. Que faites-vous ?', o: ['Je couvre avec le Roi', 'Je joue petit', 'Je défausse'], a: 0, e: '<b>Honneur sur honneur</b> : en couvrant, vous obligez le déclarant à dépenser son As sur votre Roi, et le Valet ou le 10 de votre partenaire peut devenir maître. Si vous ne couvrez pas, la Dame passe gratuitement.' },
-  { def: 1, n: [[13, 11, 4]], s: [[]], q: 'Vous êtes Ouest avec A 8 6. Le déclarant (Sud) joue petit vers le Roi-Valet du mort. Que jouez-vous ?', o: ['Petit : « second joueur, petite carte »', 'L\'As tout de suite', 'Le 8'], a: 0, e: '<b>Second joueur, petite carte</b>. Si vous mettez l\'As, le Roi et le Valet du mort deviennent maîtres. En jouant petit, vous laissez le déclarant deviner, et votre As prendra un honneur plus tard.' },
+  { def: 1, me: 'E', mh: [13, 4], n: [[12, 5, 3]], s: [[]], q: 'En défense, vous êtes Est avec R 4 et le mort (Nord) a D 5 3. Le déclarant joue la Dame du mort. Que faites-vous ?', o: ['Je couvre avec le Roi', 'Je joue petit', 'Je défausse'], a: 0, e: '<b>Honneur sur honneur</b> : en couvrant, vous obligez le déclarant à dépenser son As sur votre Roi, et le Valet ou le 10 de votre partenaire peut devenir maître. Si vous ne couvrez pas, la Dame passe gratuitement.' },
+  { def: 1, me: 'O', mh: [14, 8, 6], n: [[13, 11, 4]], s: [[]], q: 'Vous êtes Ouest avec A 8 6. Le déclarant (Sud) joue petit vers le Roi-Valet du mort. Que jouez-vous ?', o: ['Petit : « second joueur, petite carte »', 'L\'As tout de suite', 'Le 8'], a: 0, e: '<b>Second joueur, petite carte</b>. Si vous mettez l\'As, le Roi et le Valet du mort deviennent maîtres. En jouant petit, vous laissez le déclarant deviner, et votre As prendra un honneur plus tard.' },
 ];
 function holding(arr) { return arr.length ? arr.map(rk).join(' ') : '—'; }
 const MINI = {
@@ -10854,7 +10854,7 @@ try { if (app.querySelector('.agepage')) ageGate(); } catch (e) { }
 //  v65 — L'impasse et la double impasse · Bonnes et mauvaises entames
 //  fiches, quiz, et deux leçons animées pour le mode enseignement
 // ====================================================================
-const DIA = (n, s, o, e) => `<div class="mdia"><div class="mn">Nord (mort) : <b>${n}</b></div><div class="mrow"><span>${o ? 'Ouest : ' + o : 'Ouest'}</span><span>${e ? 'Est : ' + e : 'Est'}</span></div><div class="ms">Sud (vous) : <b>${s}</b></div></div>`;
+let DIA = (n, s, o, e) => `<div class="mdia"><div class="mn">Nord (mort) : <b>${n}</b></div><div class="mrow"><span>${o ? 'Ouest : ' + o : 'Ouest'}</span><span>${e ? 'Est : ' + e : 'Est'}</span></div><div class="ms">Sud (vous) : <b>${s}</b></div></div>`;
 THEORY.push({ id: 'impasses', t: 'L\'impasse et la double impasse', d: 'Coincer un honneur, ou deux', cases: [], html: `
 <h3>Le principe : jouer VERS l'honneur</h3>
 <p>Une impasse, c'est gagner un pli avec une carte qui n'est pas la plus forte, parce que l'honneur adverse qui la bat est mal placé pour lui. On part toujours de la main <b>d'en face</b> et l'on joue <b>vers</b> la fourchette : l'adversaire assis <b>devant</b> la fourchette doit jouer avant elle. S'il a l'honneur, il est pris au piège.</p>
@@ -18625,6 +18625,51 @@ function lnSplit(root) {
 }
 { let lnT = null; const ob = new MutationObserver(() => { clearTimeout(lnT); lnT = setTimeout(() => { try { lnSplit(app); } catch (e) { } }, 30); });
   try { ob.observe(app, { childList: true, subtree: true }); } catch (e) { } }
+// ====================================================================
+//  v226 — LE TAPIS DE L'UNIVERS POUR LES COMBINAISONS DE CARTES
+//  Nord en haut, Sud en bas, Ouest à gauche, Est à droite, avec les personnages de l'univers.
+//  Les cartes de l'énoncé posées à leur place, puis la question.
+// ====================================================================
+function tapisTok(h) {
+  if (h == null || h === '') return null;
+  const t = Array.isArray(h) ? h.map(r => typeof r === 'number' ? rk(r) : String(r)) : String(h).replace(/<[^>]+>/g, '').replace(/[\uFE0E\uFE0F]/g, '').replace(/([♠♥♦♣])(?=\S)/g, '$1 ').trim().split(/\s+/);
+  let suit = null; const cards = [];
+  t.forEach(x => { if (/^[♠♥♦♣]$/.test(x)) suit = x; else if (x && x !== '—') cards.push(x); });
+  return { suit, cards };
+}
+function TAPIS(o) {
+  const me = o.me || 'S', role = p => p === me ? (PTU() ? 'toi' : 'vous') : p === 'N' && me === 'S' ? 'le mort' : p === 'N' ? 'le mort' : me === 'S' ? '' : (p === 'S' ? 'le déclarant' : p === ({ E: 'O', O: 'E' })[me] ? (PTU() ? 'ton partenaire' : 'votre partenaire') : '');
+  const seat = p => { const T = tapisTok(o[p]); const red = T && /[♥♦]/.test(T.suit || o.suit || '');
+    const cards = T ? (T.cards.length ? T.cards.map(c => `<span class="mtc${c === '?' ? ' unk' : ''}${red ? ' red' : ''}">${c === '?' ? '?' : c}${c !== '?' && (T.suit || o.suit) ? `<i>${T.suit || o.suit}</i>` : ''}</span>`).join('') : '<span class="mtc void">—</span>') : `<span class="mtx">${PTU() ? 'cartes cachées' : 'cartes cachées'}</span>`;
+    let av = '', nm = SEATNAME[p]; try { av = seatAv(p); nm = seatNm(p); } catch (e) { }
+    return `<div class="mts mts-${p}${p === me ? ' me' : ''}"><div class="mtl">${av} ${nm}${role(p) ? ` · <b>${role(p)}</b>` : ''}</div><div class="mtcs">${cards}</div></div>`; };
+  return `<div class="card felt mtap"><div class="mtg"><div></div>${seat('N')}<div></div>${seat('O')}<div class="mtm"><span>N</span><span>O</span><span>E</span><span>S</span><b>↻</b></div>${seat('E')}<div></div>${seat('S')}<div></div></div><p class="mto">${PTU() ? 'On joue dans le sens des aiguilles d\'une montre' : 'Le jeu tourne dans le sens des aiguilles d\'une montre'} : Sud → Ouest → Nord → Est.</p></div>`;
+}
+{ const st = document.createElement('style'); st.textContent = `
+.mtap{padding:18px 16px}.mtg{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;justify-items:center}
+.mts{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.mts-O{justify-self:start}.mts-E{justify-self:end}
+.mtl{font-size:12.5px;color:rgba(255,255,255,.85);text-align:center;line-height:1.2}.mts.me .mtl{color:#ffe28a}
+.mtcs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:150px}
+.mtc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:26px;height:36px;padding:0 3px;border-radius:5px;background:#fffdf8;color:#15211c;border:1px solid #c9d2cc;font-family:var(--f-disp);font-size:16px;line-height:1}
+.mtc i{font-style:normal;font-size:12px}.mtc.red{color:#c3132f}.mtc.unk{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.35)}.mtc.void{background:transparent;color:#fff;border:0}
+.mtx{font-size:12px;color:rgba(255,255,255,.6);font-style:italic}
+.mts.me .mtc:not(.unk){box-shadow:0 0 0 2px #ffd25a}
+.mtm{width:64px;height:64px;border-radius:10px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;font-size:11px;color:rgba(255,255,255,.75);font-weight:700}
+.mtm span:nth-child(1){grid-area:1/2}.mtm span:nth-child(2){grid-area:2/1}.mtm span:nth-child(3){grid-area:2/3}.mtm span:nth-child(4){grid-area:3/2}.mtm b{grid-area:2/2;font-size:18px;color:#ffe28a}.mtm span,.mtm b{display:flex;align-items:center;justify-content:center}
+.mto{font-size:11.5px;color:rgba(255,255,255,.7);text-align:center;margin:8px 0 0}`; document.head.appendChild(st); }
+// les schémas de la théorie et des questions (DIA) deviennent le tapis
+DIA = (n, s, o, e) => TAPIS({ N: n, S: s, O: o || null, E: e || null });
+// les combinaisons « Impasses et maniements »
+{ const M = MINI.impasse; M.gen = function () { const c = pick(IMPASSES); const order = shuffle(c.o.map((_, k) => k));
+  const html = c.def ? TAPIS({ N: c.n[0], me: c.me, [c.me]: c.mh, S: null }) : TAPIS({ N: c.n[0], S: c.s[0] });
+  return { kind: 'mcq', html, prompt: c.q, opts: order.map(k => c.o[k]), a: order.indexOf(c.a), expl: c.e }; }; }
+
+// les anciens schémas déjà construits (théorie, questions) : convertis à l'affichage
+function mdiaConvert(root) { (root || app).querySelectorAll('.mdia').forEach(d => { try {
+  const n = d.querySelector('.mn b'), s = d.querySelector('.ms b'), sp = d.querySelectorAll('.mrow span');
+  const side = x => { const t = x ? x.textContent.replace(/^(Ouest|Est)\s*:?\s*/, '').trim() : ''; return t || null; };
+  d.outerHTML = TAPIS({ N: n ? n.textContent : null, S: s ? s.textContent : null, O: side(sp[0]), E: side(sp[1]) }); } catch (e) { } }); }
+{ let mdT = null; const ob2 = new MutationObserver(() => { clearTimeout(mdT); mdT = setTimeout(() => { if (app.querySelector('.mdia')) mdiaConvert(app); }, 20); }); try { ob2.observe(app, { childList: true, subtree: true }); } catch (e) { } }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
