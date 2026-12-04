@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v226';
+const APP_V = 'v227';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17886,7 +17886,7 @@ const v210Hands = (H, lead, ctr) => `<div class="label">Contrat : ${ctr} · jou�
 // ---------- la série de questions (le chemin : 8 d'affilée) ----------
 function genCoupe() {
   if (Math.random() < .62) {
-    const B = pick(AFF_BOARDS), I = affInfo(B), { T, L, E, F, S, N, H } = I, ctr = `4${SYM[T]}`, lead = `le Roi de ${V210_NM[L]}`, top = v210Hands(H, lead, ctr);
+    const B = pick(AFF_BOARDS), I = affInfo(B), { T, L, E, F, S, N, H } = I, ctr = `4${SYM[T]}`, lead = `le Roi de ${V210_NM[L]}`, top = TAPISH({ hands: { N: H.N, S: H.S }, me: 'S', dummy: 'N', decl: 'S', lead: ['O', [L, 13]], ctr: `Contrat : ${ctr} · joué par Sud` });
     const eA = v210C(E, 14), nHi = v210Rk(I.nHi);
     const Q = [
       () => ({ p: `${top}Vous prenez l'entame avec l'As de ${V210_NM[L]}. <b>Que jouez-vous maintenant ?</b>`, o: [
@@ -17924,7 +17924,7 @@ function genCoupe() {
     ];
     return pick(Q)();
   }
-  const B = pick(CX_BOARDS), I = cxInfo(B), { T, X, Y, Z, S, N, H } = I, top = v210Hands(H, `le Roi de ${V210_NM[Z]}`, `4${SYM[T]}`);
+  const B = pick(CX_BOARDS), I = cxInfo(B), { T, X, Y, Z, S, N, H } = I, top = TAPISH({ hands: { N: H.N, S: H.S }, me: 'S', dummy: 'N', decl: 'S', lead: ['O', [Z, 13]], ctr: `Contrat : 4${SYM[T]} · joué par Sud` });
   const Q = [
     () => ({ p: `${top}Vous prenez l'entame. Vous êtes court à ${SYM[X]}, le mort est court à ${SYM[Y]}. <b>Que faites-vous d'abord ?</b>`, o: [
       [`J'encaisse les As de ${V210_NM[X]} et de ${V210_NM[Y]}, puis je coupe alternativement dans les deux mains`, 1, 'C\'est la <b>coupe croisée</b>. On encaisse d\'abord les As des couleurs annexes : pendant les coupes, les adversaires se défausseraient de ces couleurs, et couperaient vos As ensuite.'],
@@ -18092,7 +18092,7 @@ function genCoupeDef() {
   if (k < .34) {
     const B = pick(SING_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, sg = H.S[X][0], aT = H.S[T][0] === 14;
     const alt = SU.filter(s => s !== X && s !== T && H.S[s].length).sort((a, b) => H.S[b].length - H.S[a].length)[0];
-    const top = `<div class="label">Est joue 4${SYM[T]} · c'est vous (Sud) qui entamez</div>${v211Hand('Votre main', H.S)}`;
+    const top = TAPISH({ hands: { S: H.S }, me: 'S', dummy: 'O', decl: 'E', ctr: `Contrat : 4${SYM[T]} · joué par Est · c'est vous (Sud) qui entamez` });
     return pick([
       () => ({ p: `${top}<b>Quelle carte entamez-vous ?</b>`, o: [
         [`Le ${sg} de ${V210_NM[X]}, mon singleton`, 1, `Un <b>singleton</b> contre un contrat à la couleur : au 2e tour de ${V210_NM[X]}, vous coupez. ${aT ? `Et avec l'<b>As d'atout</b>, vous avez une rentrée : quand le déclarant jouera atout, vous prendrez et vous rejouerez vers votre partenaire pour une 2e coupe.` : 'Vos petits atouts, qui ne valaient rien, font une levée.'}`],
@@ -18114,7 +18114,7 @@ function genCoupeDef() {
   if (k < .67) {
     const B = pick(REND_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, ld = +B.lead.slice(1), nmX = V210_NM[X];
     const seen = 13 - H.S[X].length - H.E[X].length - 1;
-    const top = `<div class="label">Ouest joue 4${SYM[T]} · Nord (votre partenaire) entame le ${ld} de ${nmX}</div><div class="two"><div>${v211Hand('Le mort (Est)', H.E)}</div><div>${v211Hand('Votre main (Sud)', H.S)}</div></div>`;
+    const top = TAPISH({ hands: { E: H.E, S: H.S }, me: 'S', dummy: 'E', decl: 'O', lead: ['N', [X, ld]], ctr: `Contrat : 4${SYM[T]} · joué par Ouest · Nord (votre partenaire) entame` });
     return pick([
       () => ({ p: `${top}<b>Que jouez-vous ?</b>`, o: [
         [`L'As de ${nmX}, puis je rejoue ${nmX} tout de suite`, 1, `Comptez : le mort a ${H.E[X].length} ${V210_NMS[X]}, vous ${H.S[X].length} ; le partenaire entame une <b>petite</b> carte dans une couleur où vous avez l'As : c'est très probablement un <b>singleton</b>. Prenez et rendez la couleur : il coupe, <b>avant</b> que le déclarant fasse tomber les atouts.`],
@@ -18130,7 +18130,7 @@ function genCoupeDef() {
         ['J\'attends de voir ce que fait le déclarant', 0, 'Le déclarant fera tomber les atouts dès qu\'il aura la main : la coupe de votre partenaire disparaîtra.']] })])();
   }
   const B = pick(PROMO_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, sT = H.S[T], hi = sT[0];
-  const top = `<div class="label">Ouest joue 4${SYM[T]} · Nord (votre partenaire) a encaissé l'As et le Roi de ${V210_NM[X]}</div><p>Il rejoue ${V210_NM[X]} au 3e tour. Le mort fournit. <b>Vous n'avez plus de ${V210_NM[X]}</b>, et le déclarant non plus.</p>${v211Hand('Votre main (Sud)', Object.assign({}, H.S, { [X]: [] }))}`;
+  const top = `<div class="label">Ouest joue 4${SYM[T]} · Nord (votre partenaire) a encaissé l'As et le Roi de ${V210_NM[X]}</div><p>Il rejoue ${V210_NM[X]} au 3e tour. Le mort fournit. <b>Vous n'avez plus de ${V210_NM[X]}</b>, et le déclarant non plus.</p>${TAPISH({ hands: { S: Object.assign({}, H.S, { [X]: [] }) }, me: 'S', dummy: 'E', decl: 'O', ctr: `Contrat : 4${SYM[T]} · joué par Ouest` })}`;
   return pick([
     () => ({ p: `${top}<b>Que faites-vous ?</b>`, o: [
       [`Je coupe avec ${v210Art(hi)} d'atout`, 1, `C'est la <b>promotion d'atout</b>. Le déclarant doit surcouper avec un honneur : il en a un de moins, et les atouts de votre partenaire montent d'un cran. Si le déclarant ne surcoupe pas, votre ${v210Rk(hi)} fait la levée.`],
@@ -18147,7 +18147,7 @@ function genCoupeDef() {
 }
 function genInverse() {
   const B = pick(INV_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, S = H.S, N = H.N, nS = S[T].length, nN = N[T].length;
-  const top = `<div class="label">Contrat : 4${SYM[T]} · joué par Sud</div><div class="two"><div>${v211Hand('Le mort (Nord)', N)}</div><div>${v211Hand('Vous (Sud)', S)}</div></div>`;
+  const top = TAPISH({ hands: { N, S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud` });
   const gain = 3 - (nS - nN);
   return pick([
     () => ({ p: `${top}<b>Le mort a ${nN} beaux atouts, vous ${nS}. Où sont les levées en plus ?</b>`, o: [
@@ -18303,7 +18303,7 @@ const SQ_NOSUR = [
 ];
 function genSecu() {
   const B = pick(SECU_BOARDS), H = v210H(B.h), T = B.tr, sT = H.S[T], nT = H.N[T];
-  const top = `<div class="label">Contrat : 4${SYM[T]} · joué par Sud · vous pouvez perdre une levée d'atout, pas deux</div><div class="two"><div>${v211Hand('Le mort (Nord)', H.N)}</div><div>${v211Hand('Vous (Sud)', H.S)}</div></div>`;
+  const top = TAPISH({ hands: { N: H.N, S: H.S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud · vous pouvez perdre une levée d'atout, pas deux` });
   return pick([
     () => ({ p: `${top}<b>Comment jouez-vous les atouts ?</b>`, o: [
       ['L\'As d\'abord ; puis petit du mort vers mon 10 : si Est fournit petit, je mets le 10', 1, `C'est le <b>maniement de sécurité</b> : vous perdez au plus une levée, même si Est a D V 9 x. L'As d'abord, au cas où un honneur tomberait sec chez Ouest.`],
@@ -18320,7 +18320,7 @@ function genSecu() {
 }
 function genElim() {
   const B = pick(ELIM_BOARDS), H = v210H(B.h), T = B.tr, Hh = B.Hh, D = B.D, C = B.C;
-  const top = `<div class="label">Contrat : 6${SYM[T]} · joué par Sud</div><div class="two"><div>${v211Hand('Le mort (Nord)', H.N)}</div><div>${v211Hand('Vous (Sud)', H.S)}</div></div>`;
+  const top = TAPISH({ hands: { N: H.N, S: H.S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 6${SYM[T]} · joué par Sud` });
   return pick([
     () => ({ p: `${top}Il vous manque une levée : elle peut venir de la Dame de ${V210_NM[C]}. <b>Quel est le bon plan ?</b>`, o: [
       [`Purger en gardant des atouts des deux côtés, éliminer les ${V210_NMS[D]} (As, Roi, coupe), As-Roi de ${V210_NM[Hh]}, puis rendre la main à ${V210_NM[Hh]}`, 1, `L'adversaire qui prend le 3e ${V210_NM[Hh]} n'a plus de bonne sortie : ${V210_NM[C]} dans votre fourchette As-Dame, ou une couleur éliminée qui vous donne <b>coupe et défausse</b>. L'impasse devient inutile.`],
@@ -18670,6 +18670,32 @@ function mdiaConvert(root) { (root || app).querySelectorAll('.mdia').forEach(d =
   const side = x => { const t = x ? x.textContent.replace(/^(Ouest|Est)\s*:?\s*/, '').trim() : ''; return t || null; };
   d.outerHTML = TAPIS({ N: n ? n.textContent : null, S: s ? s.textContent : null, O: side(sp[0]), E: side(sp[1]) }); } catch (e) { } }); }
 { let mdT = null; const ob2 = new MutationObserver(() => { clearTimeout(mdT); mdT = setTimeout(() => { if (app.querySelector('.mdia')) mdiaConvert(app); }, 20); }); try { ob2.observe(app, { childList: true, subtree: true }); } catch (e) { } }
+// ====================================================================
+//  v227 — LE TAPIS AUSSI POUR LES DONNES ENTIÈRES (coupe, coupe croisée, défense, sécurité, élimination, mort inversé)
+// ====================================================================
+const TP_SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
+function tpTile(s, r, cls) { return `<span class="mtc sm${s === 'H' || s === 'D' ? ' red' : ''}${cls ? ' ' + cls : ''}">${rk(r)}<i>${TP_SYM[s]}</i></span>`; }
+function tpHand(h) { return SU.map(s => `<div class="mtr"><span class="mtsy${s === 'H' || s === 'D' ? ' red' : ''}">${TP_SYM[s]}</span>${h[s].length ? h[s].map(r => tpTile(s, r)).join('') : '<span class="mtv">—</span>'}</div>`).join(''); }
+function TAPISH(o) {
+  const me = o.me || 'S', H = o.hands || {}, part = { N: 'S', S: 'N', E: 'O', O: 'E' };
+  const role = p => p === me ? (PTU() ? 'toi' : 'vous') : p === o.dummy ? 'le mort' : p === o.decl ? 'le déclarant' : p === part[me] ? (PTU() ? 'ton partenaire' : 'votre partenaire') : '';
+  const seat = p => { let av = '', nm = SEATNAME[p]; try { av = seatAv(p); nm = seatNm(p); } catch (e) { }
+    const ld = o.lead && o.lead[0] === p ? `<div class="mtlead">${p === me ? (PTU() ? 'ton entame' : 'votre entame') : 'entame'} ${tpTile(o.lead[1][0], o.lead[1][1], 'hot')}</div>` : '';
+    return `<div class="mts mts-${p}${p === me ? ' me' : ''}"><div class="mtl">${av} ${nm}${role(p) ? ` · <b>${role(p)}</b>` : ''}</div>${H[p] ? `<div class="mth">${tpHand(H[p])}</div>` : '<span class="mtx">cartes cachées</span>'}${ld}</div>`; };
+  return `<div class="card felt mtap mtapH">${o.ctr ? `<div class="mtctr">${o.ctr}</div>` : ''}<div class="mtgH"><div class="mtN">${seat('N')}</div><div class="mtO">${seat('O')}</div><div class="mtm"><span>N</span><span>O</span><span>E</span><span>S</span><b>↻</b></div><div class="mtE">${seat('E')}</div><div class="mtS">${seat('S')}</div></div><p class="mto">Le jeu tourne dans le sens des aiguilles d'une montre : Sud → Ouest → Nord → Est.</p></div>`;
+}
+{ const st = document.createElement('style'); st.textContent = `
+.mtgH{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"n n n" "o m e" "s s s";gap:8px;align-items:center}
+.mtN{grid-area:n;justify-self:center}.mtS{grid-area:s;justify-self:center}.mtO{grid-area:o;justify-self:start}.mtE{grid-area:e;justify-self:end}.mtgH .mtm{grid-area:m}
+.mth{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.mtr{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.mtsy{width:14px;font-size:14px;color:#fff;text-align:center}.mtsy.red{color:#ff8a98}
+.mtc.sm{min-width:21px;height:29px;font-size:13.5px;padding:0 2px;border-radius:4px}.mtc.sm i{font-size:10px}
+.mtc.hot{box-shadow:0 0 0 2px #ffd25a}
+.mtv{color:rgba(255,255,255,.6);font-size:13px;padding-left:4px}
+.mtlead{font-size:12px;color:#ffe28a;display:flex;align-items:center;gap:4px;margin-top:3px}
+.mtctr{text-align:center;font-weight:700;color:#ffe28a;font-size:14px;margin-bottom:6px}
+.mtapH .mtO .mth,.mtapH .mtE .mth{max-width:150px}`; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
