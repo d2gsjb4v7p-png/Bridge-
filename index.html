@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v229';
+const APP_V = 'v231';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17894,12 +17894,14 @@ function genCoupe() {
         ['Atout, pour faire tomber les atouts adverses', 0, `Chaque tour d'atout enlève aussi un atout au mort : c'est une coupe, donc une levée, de perdue. Ici, il vous faut ${I.ruffs} coupe${I.ruffs > 1 ? 's' : ''} : on coupe d'abord, on purge ensuite.`],
         [`${eA}, puis un petit ${V210_NM[E]}`, 0, `Vous êtes déjà en main : rien ne presse. ${eA[0].toUpperCase() + eA.slice(1)} est une <b>rentrée</b> précieuse : elle servira à revenir dans votre main entre deux coupes.`],
         [`Un ${V210_NM[F]} vers le mort`, 0, `Vous rendez la main sans rien gagner, et les adversaires peuvent rejouer atout pour supprimer vos coupes. Le plan, c'est la coupe des ${V210_NMS[L]}.`]] }),
-      () => { const v = I.sure; return { p: `${top}Avant de jouer : <b>combien de levées sûres avez-vous, sans aucune coupe ?</b>`, o: [
-        [String(v), 1, `${S[T].length} atouts dans la main longue (ceux du mort tombent dessus), l'As de ${V210_NM[L]}, et ${I.eTop === 2 ? `As et Roi de ${V210_NM[E]}` : `l'As de ${V210_NM[E]}`} : <b>${v}</b>. Il en faut ${I.need} : il manque ${I.need - v} levée${I.need - v > 1 ? 's' : ''}, à trouver par des coupes au mort.`],
-        [String(v + S[T].length - 2 > v + 1 ? v + 3 : v + 2), 0, 'Les atouts du mort ne s\'ajoutent pas à ceux de la main longue : ils tombent sur les vôtres quand on joue atout. Ils ne comptent que s\'ils <b>coupent</b>.'],
-        [String(v - 1), 0, `Recomptez : ${S[T].length} atouts dans la main longue, plus les As et Rois maîtres.`],
-        [String(v + 1), 0, `Une carte non maîtresse n'est pas une levée sûre. On compte ${S[T].length} atouts, plus les As et Rois maîtres.`]] }; },
-      () => ({ p: `${top}Vous comptez ${I.sure} levées sûres. <b>Combien de ${V210_NMS[L]} devez-vous couper au mort ?</b>`, o: [
+      () => { const v = I.sureX, X = I.tr, side = `l'As de ${V210_NM[I.L]}, et ${I.eTop === 2 ? `As et Roi de ${V210_NM[I.E]}` : `l'As de ${V210_NM[I.E]}`}`, ex = v230Explain(I).join('<br>');
+        const opts = [[String(v), 1, `${ex}<br><b>Total</b> : ${X.sure} à l'atout, plus ${side} : <b>${v}</b>. Il en faut ${I.need}.`]];
+        if (X.sure < X.ml) opts.push([String(v + X.ml - X.sure), 0, `Vous avez compté ${X.ml} levées d'atout : c'est le compte <b>si tout va bien</b>, pas le compte <b>sûr</b>. Il vous manque ${v230Nom(X.opp[0])} : voyez le détail ci-dessous.`]);
+        opts.push([String(v + I.N[I.T].length), 0, `Les atouts du mort ne s'ajoutent pas à ceux de la main longue : ils tombent sur les vôtres quand on joue atout. Ils ne comptent que s'ils <b>coupent</b>.`]);
+        opts.push([String(v - 1), 0, `Vous en oubliez une : recomptez avec le détail ci-dessous.`]);
+        if (X.sure === X.ml) opts.push([String(v + 1), 0, `Une carte non maîtresse n'est pas une levée sûre : voyez le détail ci-dessous.`]);
+        return { p: `${top}Avant de jouer : <b>combien de levées sûres avez-vous, sans aucune coupe ?</b>`, o: opts.filter((o, i, A) => A.findIndex(x => x[0] === o[0]) === i).slice(0, 4) }; },
+      () => ({ p: `${top}${I.tr.sure < I.tr.ml ? `Si les atouts adverses ne vous prennent rien, vous avez ${I.sure} levées sans coupe.` : `Vous avez ${I.sure} levées sûres.`} <b>Combien de ${V210_NMS[L]} devez-vous couper au mort ?</b>`, o: [
         [String(I.ruffs), 1, `${I.need} − ${I.sure} = <b>${I.ruffs}</b>. Chaque coupe dans la main courte ajoute une levée.`],
         [String(I.ruffs + 1), 0, `Une de trop : ${I.need} − ${I.sure} = ${I.ruffs}. (Une coupe de plus ferait une levée de mieux, si les rentrées le permettent, mais ce n'est pas le minimum.)`],
         [String(Math.max(0, I.ruffs - 1)), 0, `Pas assez : ${I.need} − ${I.sure} = ${I.ruffs}.`],
@@ -17928,14 +17930,14 @@ function genCoupe() {
   const Q = [
     () => ({ p: `${top}Vous prenez l'entame. Vous êtes court à ${SYM[X]}, le mort est court à ${SYM[Y]}. <b>Que faites-vous d'abord ?</b>`, o: [
       [`J'encaisse les As de ${V210_NM[X]} et de ${V210_NM[Y]}, puis je coupe alternativement dans les deux mains`, 1, 'C\'est la <b>coupe croisée</b>. On encaisse d\'abord les As des couleurs annexes : pendant les coupes, les adversaires se défausseraient de ces couleurs, et couperaient vos As ensuite.'],
-      ['Je fais tomber les atouts', 0, `En purgeant, vos atouts tombent deux par deux (un de chaque main) : ${I.trumps} atouts ne font plus que ${Math.max(S[T].length, N[T].length)} levées. En coupe croisée, chaque atout fait sa levée <b>séparément</b>.`],
+      ['Je fais tomber les atouts', 0, `En purgeant, vos atouts tombent deux par deux (un de chaque main) : ${I.trumps} atouts ne font plus que ${Math.max(S[T].length, N[T].length)} levées au mieux. En coupe croisée, chaque atout fait sa levée <b>séparément</b>.`],
       ['Je commence les coupes tout de suite', 0, 'Presque : mais encaissez d\'abord vos As annexes. Sinon, pendant les coupes, un adversaire se défausse de la couleur, puis coupe votre As.']] }),
     () => ({ p: `${top}<b>Faut-il faire tomber les atouts adverses ?</b>`, o: [
       ['Non : chaque atout doit couper, dans un camp puis dans l\'autre', 1, 'En coupe croisée, on <b>ne purge pas</b>. Les deux mains sont courtes dans une couleur où l\'autre est longue : chaque atout fait une levée séparément.'],
       ['Oui, trois tours, comme d\'habitude', 0, 'Vous perdriez les coupes : il ne resterait pas assez d\'atouts pour couper dans les deux mains.'],
       ['Un seul tour, pour voir', 0, 'Un tour d\'atout coûte deux atouts (un de chaque main) : deux coupes, donc deux levées de moins.']] }),
     () => ({ p: `${top}<b>Combien de levées vos ${I.trumps} atouts peuvent-ils faire en coupe croisée ?</b>`, o: [
-      [String(I.trumps), 1, `Tous, <b>séparément</b> : ${S[T].length} en Sud et ${N[T].length} au mort, chacun en coupant. En purgeant, ils ne feraient que ${Math.max(S[T].length, N[T].length)} levées.`],
+      [String(I.trumps), 1, `Tous, <b>séparément</b> : ${S[T].length} en Sud et ${N[T].length} au mort, chacun en coupant. En purgeant, ils ne feraient que ${Math.max(S[T].length, N[T].length)} levées au mieux.`],
       [String(Math.max(S[T].length, N[T].length)), 0, 'C\'est ce qu\'ils font si l\'on purge : ils tombent deux par deux. En coupe croisée, chacun coupe séparément.'],
       [String(I.trumps - 3), 0, 'Recomptez : en coupe croisée, chaque atout fait une levée.']] }),
     () => ({ p: `${TAPISH({ hands: { N: Object.assign({}, H.N, { [Y]: [] }), S: H.S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud`, seq: [['S', Y, Math.min(...S[Y]), `Sud joue un ${V210_NM[Y]} pour le couper au mort.`], ['O', Y, 'x', 'Ouest fournit.'], ['N', T, '?', `Au mort de couper. <b>Est</b>, qui joue après le mort, n'a plus de ${V210_NM[Y]}.`]] })}Pendant la coupe croisée, Est, qui joue <b>après</b> le mort, n'a plus de ${V210_NM[Y]}. Vous coupez un ${V210_NM[Y]} au mort : <b>avec quel atout ?</b>`, o: [
@@ -17953,7 +17955,7 @@ const D8C = { id: 'd8c', ic: '✂️', t: 'Couper pour gagner des levées : la l
 <h3>1 · Affranchir une longueur par la coupe</h3>
 <p>Vous avez une longue couleur (A x x x x) en face d'un singleton au mort. Vos petites cartes ne sont pas maîtresses : vous les <b>coupez au mort</b>, une à une. Chaque coupe rapporte une levée. Et quand les adversaires n'en ont plus, votre dernière carte devient <b>maîtresse</b> : la couleur est affranchie.</p>
 <h3>La marche à suivre</h3>
-<ol><li><b>Compter</b> les levées sûres : les atouts de la main longue, plus les As et Rois maîtres. Ce qui manque = le nombre de coupes à faire au mort.</li>
+<ol><li><b>Compter</b> les levées sûres : les atouts de la main longue, plus les As et Rois maîtres. Attention : les atouts ne sont <b>tous</b> sûrs que s'ils sont maîtres. S'il vous manque un honneur (la Dame, par exemple), il ne tombe pas forcément : comptez une levée de moins, sauf si une impasse ou une bonne répartition vous la rend. Ce qui manque = le nombre de coupes à faire au mort.</li>
 <li>Prendre l'entame, jouer l'<b>As</b> de la longue, puis une petite, <b>coupée au mort</b>.</li>
 <li>Revenir en main par une <b>rentrée</b> (un As, un Roi d'une autre couleur), <b>jamais par un atout du mort</b> : il doit servir à couper.</li>
 <li>Couper encore. Le danger de surcoupe vient de l'adversaire qui joue <b>après</b> le mort (Est, quand le mort est en Nord). Au tour où <b>Est</b> peut ne plus avoir la couleur, <b>couper haut</b> (avec l'honneur d'atout du mort). Si c'est <b>Ouest</b>, qui joue <b>avant</b> le mort, qui n'en a plus, il doit se dévoiler le premier : s'il défausse et qu'Est fournit forcément, le mort coupe <b>petit</b>.</li>
@@ -17978,7 +17980,7 @@ ${KEEP('Main courte = coupe = levée en plus. Je coupe avant de purger, je revie
     ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Ouest, qui joue avant le mort, défausse : il n\'en a plus. Vous avez compté : Est en a encore. Vous coupez au mort avec :', ['Le plus petit atout', 'Le plus gros atout', 'Vous ne coupez pas'], 0, 'Ouest s\'est dévoilé le premier, et Est doit fournir : personne ne peut surcouper. Gardez les gros atouts du mort pour plus tard.'],
     ['En coupe croisée, avant de commencer les coupes, on :', ['Encaisse ses As et Rois des couleurs annexes', 'Fait tomber les atouts', 'Rend la main aux adversaires'], 0, 'Sinon, ils s\'en défaussent et les coupent ensuite.'],
     ['En coupe croisée, 4 atouts en Sud et 4 au mort, tous utilisés pour couper, font :', ['8 levées', '4 levées', '5 levées'], 0, 'Chacun séparément.']],
-  ex: [['Sud : ♠ A R V 6 5. Nord : ♠ D 7 2. Combien de levées d\'atout, sans aucune coupe ?', null, ['5', '8', '3'], 0, 'Les 5 atouts de la main longue ; ceux du mort tombent dessus.'],
+  ex: [['Sud : ♠ A R V 6 5. Nord : ♠ D 7 2. Combien de levées d\'atout, sans aucune coupe ?', null, ['5', '8', '3'], 0, 'Les 5 atouts de la main longue ; ceux du mort tombent dessus.<br>Pourquoi pas de souci avec les atouts adverses ? Ils ont 10 9 8 4 3. Vous tirez l\'As, le Roi, la Dame et le Valet : à 3-2 ou 4-1 (96 %), tous leurs atouts sont tombés, et votre 5e atout est maître.<br>Seul cas perdant : 5-0 (4 %). L\'adversaire garde le 10 et prend le 5e tour. Au sens strict, c\'est donc 4 levées <b>sûres</b> et 5 levées <b>presque toujours</b>.'],
     ['Même main. Vous coupez deux cœurs avec les atouts du mort. Combien de levées d\'atout au total ?', null, ['7', '5', '8'], 0, '5 dans la main longue + 2 coupes dans la main courte.'],
     ['Sud : ♥ A 7 6 5 2. Nord : ♥ 4. Les adversaires ont 7 cœurs, partagés 4-3. Combien de coupes au mort pour affranchir votre 5e cœur ?', null, ['3', '2', '4'], 0, 'L\'As, puis trois coupes : quatre tours, et le joueur qui en avait quatre n\'en a plus.'],
     ['Contrat 4♠. Vous comptez 8 levées sûres. Le mort a 3 atouts et un singleton cœur ; vous avez 5 cœurs. Combien de coupes faut-il ?', null, ['2', '1', '3'], 0, '10 − 8 = 2.'],
@@ -18149,12 +18151,12 @@ function genCoupeDef() {
 function genInverse() {
   const B = pick(INV_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, S = H.S, N = H.N, nS = S[T].length, nN = N[T].length;
   const top = TAPISH({ hands: { N, S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud` });
-  const gain = 3 - (nS - nN);
+  const gain = 3 - (nS - nN), Pg = v230Trump(S[T], N[T]), Rv = v230Trump(S[T].slice(0, nS - 3), N[T]), nPg = Pg.typ, nRv = 3 + Rv.typ, kOpp = Pg.opp[0] >= 13 ? ` ${v230Nom(Pg.opp[0])[0].toUpperCase() + v230Nom(Pg.opp[0]).slice(1)} adverse fait sa levée dans les deux cas.` : '';
   return pick([
     () => ({ p: `${top}<b>Le mort a ${nN} beaux atouts, vous ${nS}. Où sont les levées en plus ?</b>`, o: [
-      [`Couper les ${V210_NMS[X]} du mort dans ma main, la main longue, puis faire tomber les atouts avec ceux du mort`, 1, `C'est le <b>mort inversé</b> : votre main devient la main qui coupe, le mort devient la main maîtresse à l'atout. Après trois coupes, vos atouts restants et les ${nN} du mort font ${3 + nN} levées, au lieu de ${nS} en purgeant tout de suite.`],
+      [`Couper les ${V210_NMS[X]} du mort dans ma main, la main longue, puis faire tomber les atouts avec ceux du mort`, 1, `C'est le <b>mort inversé</b> : votre main devient la main qui coupe, le mort devient la main maîtresse à l'atout. Après trois coupes, vos atouts restants et les ${nN} du mort font ${nRv} levées d'atout, au lieu de ${nPg} en purgeant tout de suite (le plus souvent, avec des atouts adverses 3-2 ou 4-1).${kOpp}`],
       [`Couper au mort`, 0, `Le mort n'est court nulle part où vous avez des perdantes à couper. Ici, c'est vous qui êtes court à ${SYM[X]}.`],
-      ['Faire tomber les atouts tout de suite', 0, `Vos ${nS} atouts font ${nS} levées, pas une de plus : il vous manque une levée.`]] }),
+      ['Faire tomber les atouts tout de suite', 0, `En purgeant, vos ${nS} atouts font le plus souvent ${nPg} levées${nPg < nS ? ` (${v230Nom(Pg.opp[0])} adverse en prend une)` : ''}, pas une de plus : il vous manque une levée.`]] }),
     () => ({ p: `${top}<b>Couper dans la main longue ne rapporte rien, d'habitude. Pourquoi est-ce différent ici ?</b>`, o: [
       [`Parce que je coupe assez de fois pour que ma main devienne la plus courte : les atouts du mort font alors leurs levées`, 1, `Avec ${nS} atouts contre ${nN}, une ou deux coupes ne rapportent rien. À la ${nS - nN + 1}e coupe, votre main a moins d'atouts que le mort : chaque coupe de plus est une levée gagnée.`],
       ['Parce que les atouts du mort sont gros', 0, 'Les honneurs comptent pour faire tomber les atouts adverses, mais le gain vient du <b>nombre</b> de coupes dans votre main.'],
@@ -18202,7 +18204,7 @@ const E6M = { id: 'e6m', ic: '🔄', t: 'Le mort inversé', d: 'Couper dans la m
 <li>Le mort a des <b>rentrées</b> : un As, et ses gros atouts.</li>
 <li>Le compte classique donne une levée de moins que le contrat.</li></ul>
 <h3>Le compte</h3>
-<p>Sud ♠ A 7 6 5 4, Nord ♠ R D V. En faisant tomber les atouts : <b>5 levées</b> d'atout. Si Sud coupe trois fois (le 4, le 5, le 6) des cartes du mort, puis que le mort fait tomber les atouts avec R D V : 3 coupes + 3 tours d'atout = <b>6 levées</b>. Une de plus.</p>
+<p>Sud ♠ A 7 6 5 4, Nord ♠ R D V. En faisant tomber les atouts : <b>5 levées</b> d'atout (sauf si un adversaire a les 5 atouts restants, 4 % : il garde le 10 et prend le 5e tour). Si Sud coupe trois fois (le 4, le 5, le 6) des cartes du mort, puis que le mort fait tomber les atouts avec R D V : 3 coupes + 3 tours d'atout = <b>6 levées</b>. Une de plus. Il faut pour cela que les atouts adverses soient 3-2 (68 %) : R, D, V les font alors tous tomber.</p>
 <p>La règle : avec 5 atouts contre 3, les <b>deux premières coupes</b> dans la main longue ne font qu'égaliser. C'est la <b>3e</b> qui rapporte.</p>
 <h3>La marche à suivre</h3>
 <ol><li>Compter : il manque une levée, et aucune impasse ni défausse ne la donne.</li>
@@ -18214,7 +18216,7 @@ ${KEEP('Couper dans la main longue ne rapporte que si on coupe assez souvent pou
     ['Sud ♠ A 7 6 5 4, Nord ♠ R D V. Combien de coupes en Sud pour gagner une levée ?', ['3', '1', '2'], 0, 'Les deux premières ne font qu\'égaliser.'],
     ['Pour un mort inversé, le mort doit avoir :', ['De beaux atouts et des rentrées', 'Un singleton', 'Beaucoup de points'], 0, 'Il fera tomber les atouts adverses, et il faut aller couper ses cartes.'],
     ['Après les coupes, qui fait tomber les atouts adverses ?', ['Le mort', 'Ma main', 'Personne'], 0, 'Le mort est devenu la main maîtresse à l\'atout.']],
-  ex: [['Sud ♠ A 8 6 4 3, Nord ♠ R D V. Vous faites tomber les atouts tout de suite. Combien de levées d\'atout ?', null, ['5', '6', '8'], 0, 'Les atouts de la main longue : 5.'],
+  ex: [['Sud ♠ A 8 6 4 3, Nord ♠ R D V. Vous faites tomber les atouts tout de suite. Combien de levées d\'atout ?', null, ['5', '6', '8'], 0, 'Les atouts de la main longue : 5. Les adversaires ont 10 9 7 5 2 : As, Roi, Dame, Valet les font tous tomber s\'ils sont 3-2 ou 4-1 (96 %). Seul cas perdant : 5-0 (4 %), où le 10 prend le 5e tour.'],
     ['Même main. Sud coupe trois fois, puis Nord fait tomber les atouts. Combien de levées d\'atout ?', null, ['6', '5', '8'], 0, '3 coupes + 3 tours d\'atout menés par le mort.'],
     ['Sud ♥ A 9 7 5 3 2 (6), Nord ♥ R D V (3). Combien de coupes en Sud pour gagner une levée ?', null, ['4', '3', '1'], 0, '6 − 3 = 3 coupes pour égaliser, la 4e rapporte.']] };
 { const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
@@ -18833,6 +18835,60 @@ function tpAutoHtml(html) {
 // chaque nouvelle question repart d'une animation neuve
 { const _n = pSerNext; pSerNext = function () { TP_SEEN.clear(); return _n.apply(this, arguments); }; }
 { const _n = t2Next; t2Next = function () { TP_SEEN.clear(); return _n.apply(this, arguments); }; }
+
+// ====================================================================
+//  v230 — LES LEVÉES SÛRES À L'ATOUT, COMPTÉES POUR DE VRAI
+//  Une levée sûre se fait quelle que soit la répartition, sans impasse. Il manque un honneur (la Dame…) ?
+//  On l'explique : pire répartition, probabilités, et pourquoi la levée n'est pas (ou est) garantie.
+// ====================================================================
+function v230Comb(n, k) { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
+// tirer par le haut : chaque tour, notre plus grosse carte (des deux mains) et la plus petite de l'autre main
+function v230Top(A0, B0, W0, E0) {
+  const ml = Math.max(A0.length, B0.length);
+  const go = (A, B, W, E, r) => { if (r >= ml || (!A.length && !B.length)) return 0; let best = -1;
+    const tries = []; // (main qui gagne avec sa plus forte) x (l'autre main fournit sa plus petite ou sa plus forte)
+    [[A, B], [B, A]].forEach(([X, Y]) => { if (!X.length) return; const ys = Y.length ? [Y.length - 1, 0] : [-1]; ys.forEach(j => tries.push([X, Y, j])); });
+    for (const [X, Y, j] of tries) { const X2 = X.slice(1), Y2 = Y.slice(); let c = X[0]; if (j >= 0) { const y = Y2.splice(j, 1)[0]; if (y > c) c = y; }
+      const W2 = W.slice(), E2 = E.slice(); const ob = Math.max(W2[0] || 0, E2[0] || 0); let win = 1;
+      if (ob > c) { win = 0; const P = (W2[0] || 0) === ob ? W2 : E2, Q = P === W2 ? E2 : W2; let i = 0; for (let k = 0; k < P.length; k++) if (P[k] > c) i = k; P.splice(i, 1); if (Q.length) Q.pop(); }
+      else { if (W2.length) W2.pop(); if (E2.length) E2.pop(); }
+      const A2 = X === A ? X2 : Y2, B2 = X === A ? Y2 : X2; const v = win + go(A2, B2, W2, E2, r + 1); if (v > best) best = v; }
+    return best; };
+  const d = a => a.slice().sort((x, y) => y - x);
+  return go(d(A0), d(B0), d(W0), d(E0), 0);
+}
+function v230Trump(S, N) {
+  const ours = S.concat(N), opp = []; for (let r = 14; r >= 2; r--) if (!ours.includes(r)) opp.push(r);
+  const k = opp.length, ml = Math.max(S.length, N.length), tot = v230Comb(26, 13);
+  let min = 99, worst = null, pFull = 0, bySplit = {}; const pt = {};
+  for (let m = 0; m < (1 << k); m++) { const W = opp.filter((_, i) => m >> i & 1), E = opp.filter((_, i) => !(m >> i & 1));
+    const t = v230Top(S, N, W, E), p = v230Comb(26 - k, 13 - W.length) / tot;
+    if (t < min) { min = t; worst = W.length >= E.length ? W : E; }
+    if (t === ml) pFull += p; pt[t] = (pt[t] || 0) + p; }
+  const typ = +Object.keys(pt).sort((a, b) => pt[b] - pt[a])[0];
+  const top = []; for (let r = 14; r >= 2 && ours.includes(r); r--) top.push(r);
+  const holes = opp.filter(r => r > Math.min(...ours.slice().sort((a, b) => b - a).slice(0, ml)));
+  return { sure: min, ml, opp, worst, pFull, top, holes, typ, pt };
+}
+const v230Nom = r => ({ 14: 'l’As', 13: 'le Roi', 12: 'la Dame', 11: 'le Valet', 10: 'le 10' })[r] || 'le ' + r;
+const v230Pc = p => `${Math.round(p * 100)} %`;
+function v230Explain(I) {
+  const X = I.tr, nm = V210_NMS[I.T], ok = X.sure === X.ml, oppTxt = X.opp.map(v210Rk).join(' ');
+  const L = [];
+  L.push(`<b>À l'atout</b> : ${X.ml} ${nm} dans la main longue (${I.S[I.T].map(v210Rk).join(' ')}). Ceux du mort (${I.N[I.T].map(v210Rk).join(' ')}) tombent dessus : ils ne s'ajoutent pas.`);
+  L.push(`Les adversaires ont ${X.opp.length} atouts : <b>${oppTxt}</b>.`);
+  if (ok) {
+    L.push(`Pourquoi aucun atout adverse ne peut prendre une levée : vos ${X.ml} plus gros atouts, à vous deux, sont tous plus forts que leurs atouts${X.top.length >= X.ml ? '' : `, ou bien leurs atouts tombent avant`}. Même si un seul adversaire les a tous (${X.opp.length}-0), il ne prend rien : <b>${X.ml} levées sûres</b>.`);
+  } else {
+    const hon = X.opp.filter(r => r >= 11), key = X.opp[0], lost = X.ml - X.sure;
+    L.push(`Mais il vous manque ${hon.length ? hon.map(v230Nom).join(' et ') : v230Nom(key)}. ${hon.length === 1 && hon[0] === 12 && X.top.length === 2 ? 'Sous votre As et votre Roi, elle ne tombe que si elle est <b>sèche ou seconde</b>.' : 'Cette carte ne tombe pas forcément sous vos honneurs.'}`);
+    L.push(`Pire cas : un adversaire a <b>${X.worst.map(v210Rk).join(' ')}</b>. Il garde ${v230Nom(key)}${lost > 1 ? ' et une autre carte' : ''} : il prend ${lost > 1 ? lost + ' levées' : 'une levée'}. Vos autres atouts feront leurs levées ensuite, même après lui avoir cédé la main : il vous reste <b>${X.sure} levées sûres</b> à l'atout.`);
+    L.push(`En tirant par le haut, vous faites quand même vos ${X.ml} levées dans environ <b>${v230Pc(X.pFull)}</b> des cas. ${hon.length === 1 && hon[0] === 12 && X.top.length === 2 ? 'Une impasse à la Dame bien jouée réussit environ une fois sur deux. ' : ''}« Sûr » veut dire : dans <b>tous</b> les cas. On compte donc ${X.sure}.`);
+  }
+  return L;
+}
+{ const _a = affInfo; affInfo = function (B) { const I = _a(B); I.tr = v230Trump(I.S[I.T], I.N[I.T]); I.sureX = I.tr.sure + 1 + I.eTop; return I; }; }
+
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
 </body>
