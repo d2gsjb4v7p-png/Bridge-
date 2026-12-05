@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v231';
+const APP_V = 'v232';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16991,7 +16991,9 @@ function pSeries(mode, id) {
   SER = { mode, id: String(id), L, c, goal, k: mode === 'les' ? Math.min(PS().s[id] || 0, goal - 1) : 0, fails: 0, used: new Set(), q: null, fb: null };
   pSerNext();
 }
-const pSig = q => { try { return (q.kind || '') + '|' + String((q.html || '') + (q.prompt || '') + (q.p || '')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); } catch (e) { return Math.random() + ''; } };
+const pSig = q => { try { let t = String((q.html || '') + (q.prompt || '') + (q.p || '')); if (/mtap/.test(t)) { const d = document.createElement('div'); d.innerHTML = t; d.querySelectorAll('.mtap,.t2h,.hand,.felt').forEach(x => x.remove()); t = d.textContent; } else t = t.replace(/<[^>]+>/g, ' ');
+    t = t.replace(/[♠♥♦♣]\uFE0E?/g, '§').replace(/\b(piques?|cœurs?|carreaux?|carreau|trèfles?)\b/gi, '§').replace(/\b(As|Roi|Dame|Valet|[ARDV]|10|[2-9])\b/g, '#').replace(/\s+/g, ' ').trim();
+    return (q.kind || '') + '|' + t; } catch (e) { return Math.random() + ''; } };
 function pSerNext() {
   const pool = SER.mode === 'exam' ? SER.L.ch.filter(pHasEx) : SER.mode === 'rev' ? pRevPool() : [SER.c];
   SER.sigs = SER.sigs || new Set();
@@ -17943,7 +17945,7 @@ function genCoupe() {
     () => ({ p: `${TAPISH({ hands: { N: Object.assign({}, H.N, { [Y]: [] }), S: H.S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud`, seq: [['S', Y, Math.min(...S[Y]), `Sud joue un ${V210_NM[Y]} pour le couper au mort.`], ['O', Y, 'x', 'Ouest fournit.'], ['N', T, '?', `Au mort de couper. <b>Est</b>, qui joue après le mort, n'a plus de ${V210_NM[Y]}.`]] })}Pendant la coupe croisée, Est, qui joue <b>après</b> le mort, n'a plus de ${V210_NM[Y]}. Vous coupez un ${V210_NM[Y]} au mort : <b>avec quel atout ?</b>`, o: [
       ['Un gros atout', 1, 'Est joue après le mort : c\'est lui qui peut surcouper. On <b>coupe haut</b>. (Quand vous coupez dans votre main, le danger vient d\'Ouest, qui joue après vous.) En coupe croisée, on ne fait pas tomber les atouts : les adversaires en ont encore, il faut les dominer.'],
       ['Le plus petit', 0, 'Est, qui joue après le mort, surcoupe : vous perdez la levée et un atout.'],
-      ['Je défausse au lieu de couper', 0, 'Une coupe perdue, c\'est une levée perdue.']] }),
+      ['N\'importe lequel : cela ne change rien', 0, 'Si, cela change tout : Est, qui joue après le mort, n\'a plus de cette couleur. Si le mort coupe petit, Est surcoupe, et vous perdez la levée et un atout.']] }),
   ];
   return pick(Q)();
 }
@@ -17976,8 +17978,8 @@ ${KEEP('Main courte = coupe = levée en plus. Je coupe avant de purger, je revie
   qs: [['Une coupe rapporte une levée de plus quand on coupe :', ['Dans la main courte en atout', 'Dans la main longue en atout', 'Dans n\'importe quelle main'], 0, 'Les atouts de la main longue font leurs levées de toute façon.'],
     ['Vous devez couper deux cœurs au mort. Quand faites-vous tomber les atouts ?', ['Après les coupes', 'Tout de suite', 'Entre les deux coupes'], 0, 'Chaque tour d\'atout enlève un atout au mort.'],
     ['Entre deux coupes, pour revenir dans votre main, vous utilisez :', ['Une rentrée dans une autre couleur (un As, un Roi)', 'Un atout du mort', 'N\'importe quelle carte'], 0, 'Un atout du mort, c\'est une coupe de moins.'],
-    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Est, qui joue après le mort, peut ne plus en avoir. Vous coupez au mort avec :', ['Le plus gros atout du mort que vous pouvez vous permettre', 'Le plus petit', 'Vous ne coupez pas'], 0, 'Est joue après le mort : si le mort coupe petit, Est surcoupe. Il faut couper assez haut pour qu\'il ne puisse pas surcouper.'],
-    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Ouest, qui joue avant le mort, défausse : il n\'en a plus. Vous avez compté : Est en a encore. Vous coupez au mort avec :', ['Le plus petit atout', 'Le plus gros atout', 'Vous ne coupez pas'], 0, 'Ouest s\'est dévoilé le premier, et Est doit fournir : personne ne peut surcouper. Gardez les gros atouts du mort pour plus tard.'],
+    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Est, qui joue après le mort, peut ne plus en avoir. Vous coupez au mort avec :', ['Le plus gros atout du mort que vous pouvez vous permettre', 'Le plus petit', 'N\'importe lequel : cela ne change rien'], 0, 'Est joue après le mort : si le mort coupe petit, Est surcoupe. Il faut couper assez haut pour qu\'il ne puisse pas surcouper.'],
+    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Ouest, qui joue avant le mort, défausse : il n\'en a plus. Vous avez compté : Est en a encore. Vous coupez au mort avec :', ['Le plus petit atout', 'Le plus gros atout', 'N\'importe lequel : cela ne change rien'], 0, 'Ouest s\'est dévoilé le premier, et Est doit fournir : personne ne peut surcouper. Gardez les gros atouts du mort pour plus tard.'],
     ['En coupe croisée, avant de commencer les coupes, on :', ['Encaisse ses As et Rois des couleurs annexes', 'Fait tomber les atouts', 'Rend la main aux adversaires'], 0, 'Sinon, ils s\'en défaussent et les coupent ensuite.'],
     ['En coupe croisée, 4 atouts en Sud et 4 au mort, tous utilisés pour couper, font :', ['8 levées', '4 levées', '5 levées'], 0, 'Chacun séparément.']],
   ex: [['Sud : ♠ A R V 6 5. Nord : ♠ D 7 2. Combien de levées d\'atout, sans aucune coupe ?', null, ['5', '8', '3'], 0, 'Les 5 atouts de la main longue ; ceux du mort tombent dessus.<br>Pourquoi pas de souci avec les atouts adverses ? Ils ont 10 9 8 4 3. Vous tirez l\'As, le Roi, la Dame et le Valet : à 3-2 ou 4-1 (96 %), tous leurs atouts sont tombés, et votre 5e atout est maître.<br>Seul cas perdant : 5-0 (4 %). L\'adversaire garde le 10 et prend le 5e tour. Au sens strict, c\'est donc 4 levées <b>sûres</b> et 5 levées <b>presque toujours</b>.'],
@@ -18190,7 +18192,7 @@ ${KEEP('Mes petits atouts ne font des levées qu\'en coupant. Singleton en entam
   qs: [['Contre 4♠, quelle entame est souvent la meilleure avec un singleton et trois petits atouts ?', ['Le singleton', 'Ma couleur la plus longue', 'Un atout'], 0, 'Au 2e tour, vous coupez.'],
     ['Avec l\'As d\'atout et un singleton, quand le déclarant joue atout, vous :', ['Prenez tout de suite et rejouez vers le partenaire', 'Laissez passer', 'Prenez et rejouez atout'], 0, 'C\'est votre rentrée pour une 2e coupe.'],
     ['Votre partenaire entame petit dans une couleur où vous avez l\'As, et le mort en a 4 : vous pensez :', ['Singleton : je prends et je rends', '4e meilleure : je joue petit', 'Il veut que je change de couleur'], 0, 'Prenez et rendez avant que les atouts tombent.'],
-    ['Votre partenaire joue une couleur que ni vous ni le déclarant n\'avez plus. Vous coupez avec :', ['Mon plus gros atout', 'Mon plus petit atout', 'Je défausse'], 0, 'C\'est la promotion d\'atout.'],
+    ['Votre partenaire joue une couleur que ni vous ni le déclarant n\'avez plus. Vous coupez avec :', ['Mon plus gros atout', 'Mon plus petit atout', 'N\'importe lequel : cela ne change rien'], 0, 'C\'est la promotion d\'atout.'],
     ['On évite d\'entamer un singleton quand :', ['Nos atouts font déjà des levées seuls (D V 10)', 'On a l\'As d\'atout', 'Le déclarant a un fit 8e'], 0, 'Couper avec un atout qui fait déjà sa levée ne rapporte rien.']],
   ex: [['Contre 4♥, votre main : ♠ 8 · ♥ A 7 3 · ♦ D V 10 9 · ♣ 9 8 6 5 2. Quelle entame ?', null, ['Le 8 de pique', 'La Dame de carreau', 'L\'As de cœur'], 0, 'Singleton et As d\'atout : une coupe, peut-être deux.'],
     ['Contre 4♠, votre main : ♠ D V 10 · ♥ 3 · ♦ 9 8 7 4 · ♣ R 8 6 5 2. Entamez-vous le 3 de cœur ?', null, ['Non : mes atouts font déjà des levées seuls', 'Oui, toujours', 'Oui, avec un honneur'], 0, 'D V 10 fera une levée de toute façon : couper ne rapporte rien.'],
