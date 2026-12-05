@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v227';
+const APP_V = 'v229';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17909,10 +17909,10 @@ function genCoupe() {
         [`Par un atout du mort vers ma main`, 0, `Le mort n'a que ${N[T].length} atouts : chacun doit servir à <b>couper</b>. En jouant atout, vous perdez une coupe, donc une levée.`],
         [`Par un ${V210_NM[F]}`, 0, `Vous n'avez pas de rentrée à ${V210_NM[F]} : les adversaires prennent, et peuvent rejouer atout pour supprimer vos coupes.`],
         [`Je reste au mort et je joue un ${V210_NM[L]}`, 0, `Le mort n'a plus de ${V210_NM[L]} : ce sont <b>vos</b> ${V210_NMS[L]} qu'il faut couper au mort, donc les jouer depuis votre main.`]] }),
-      () => ({ p: `${top}Les adversaires avaient ${I.oppL} ${V210_NMS[L]}. Au 4e tour, Est n'en a plus et pourrait <b>surcouper</b>. <b>Avec quel atout coupez-vous au mort ?</b>`, o: [
-        [`${v210Art(I.nHi)[0].toUpperCase() + v210Art(I.nHi).slice(1)} d'atout`, 1, `On <b>coupe haut</b> au tour dangereux : Est ne peut pas surcouper. ${nHi === 'Dame' || nHi === 'Valet' || nHi === '10' ? `Vous ne perdez rien : vos gros atouts (${S[T].filter(r => r > 9).map(v210Rk).join(', ')}) feront leurs levées de toute façon.` : ''}`],
-        ['Le plus petit atout du mort', 0, 'Est surcoupe : vous perdez la levée, et un atout du mort pour rien. Quand un adversaire n\'a plus de la couleur, on coupe avec le plus gros atout que l\'on peut se permettre.'],
-        ['Je ne coupe pas, je défausse au mort', 0, 'Vous perdez une levée sûre : la coupe était le plan.']] }),
+      () => ({ p: `${top}Le mort a ${N[T].map(v210Rk).join(' ')} d'atout et doit couper ${I.ruffs} ${V210_NMS[L]}. Les adversaires ont ${I.oppL} ${V210_NMS[L]}. <b>Quand coupez-vous avec ${v210Art(I.nHi)} d'atout ?</b>`, o: [
+        [`Au tour où Est, qui joue après le mort, peut ne plus avoir de ${V210_NM[L]}`, 1, `Tant que les deux adversaires fournissent, personne ne peut surcouper : on coupe <b>petit</b>. On garde ${v210Art(I.nHi)} pour le tour dangereux, celui où <b>Est</b>, qui joue <b>après</b> le mort, peut ne plus avoir de ${V210_NM[L]} : là, on <b>coupe haut</b>. Si c'est Ouest, qui joue avant le mort, qui n'en a plus, vous le voyez avant de choisir : s'il défausse et qu'Est doit fournir, on coupe petit.`],
+        ['À la première coupe', 0, `Vous dépensez votre gros atout alors que personne ne peut surcouper. Au tour dangereux, il ne restera au mort qu'un petit atout : Est, qui joue après le mort, surcoupera.`],
+        ['Jamais : on coupe toujours avec le plus petit', 0, `Au tour où Est, qui joue après le mort, n'a plus de ${V210_NM[L]}, il surcoupe le petit atout : vous perdez la levée et l'atout.`]] }),
       () => ({ p: `${top}Vous avez coupé ${I.ruffs} ${V210_NMS[L]} au mort. <b>Et maintenant ?</b>`, o: [
         ['Je fais tomber les atouts adverses', 1, 'Les coupes sont faites : le mort n\'a plus besoin de ses atouts. On <b>purge</b> maintenant, pour que les adversaires ne coupent pas vos gagnantes.'],
         [`Je coupe encore des ${V210_NMS[L]} dans ma main`, 0, 'Couper dans la <b>main longue</b> ne rapporte rien : cet atout aurait fait sa levée de toute façon.'],
@@ -17938,9 +17938,9 @@ function genCoupe() {
       [String(I.trumps), 1, `Tous, <b>séparément</b> : ${S[T].length} en Sud et ${N[T].length} au mort, chacun en coupant. En purgeant, ils ne feraient que ${Math.max(S[T].length, N[T].length)} levées.`],
       [String(Math.max(S[T].length, N[T].length)), 0, 'C\'est ce qu\'ils font si l\'on purge : ils tombent deux par deux. En coupe croisée, chacun coupe séparément.'],
       [String(I.trumps - 3), 0, 'Recomptez : en coupe croisée, chaque atout fait une levée.']] }),
-    () => ({ p: `${top}Pendant la coupe croisée, un adversaire n'a plus de ${V210_NM[Y]}. Vous coupez un ${V210_NM[Y]} au mort : <b>avec quel atout ?</b>`, o: [
-      ['Un gros atout', 1, 'On <b>coupe haut</b> quand un adversaire peut surcouper. En coupe croisée, on ne fait pas tomber les atouts : les adversaires en ont encore, il faut les dominer.'],
-      ['Le plus petit', 0, 'L\'adversaire surcoupe : vous perdez la levée et un atout.'],
+    () => ({ p: `${TAPISH({ hands: { N: Object.assign({}, H.N, { [Y]: [] }), S: H.S }, me: 'S', dummy: 'N', decl: 'S', ctr: `Contrat : 4${SYM[T]} · joué par Sud`, seq: [['S', Y, Math.min(...S[Y]), `Sud joue un ${V210_NM[Y]} pour le couper au mort.`], ['O', Y, 'x', 'Ouest fournit.'], ['N', T, '?', `Au mort de couper. <b>Est</b>, qui joue après le mort, n'a plus de ${V210_NM[Y]}.`]] })}Pendant la coupe croisée, Est, qui joue <b>après</b> le mort, n'a plus de ${V210_NM[Y]}. Vous coupez un ${V210_NM[Y]} au mort : <b>avec quel atout ?</b>`, o: [
+      ['Un gros atout', 1, 'Est joue après le mort : c\'est lui qui peut surcouper. On <b>coupe haut</b>. (Quand vous coupez dans votre main, le danger vient d\'Ouest, qui joue après vous.) En coupe croisée, on ne fait pas tomber les atouts : les adversaires en ont encore, il faut les dominer.'],
+      ['Le plus petit', 0, 'Est, qui joue après le mort, surcoupe : vous perdez la levée et un atout.'],
       ['Je défausse au lieu de couper', 0, 'Une coupe perdue, c\'est une levée perdue.']] }),
   ];
   return pick(Q)();
@@ -17956,7 +17956,7 @@ const D8C = { id: 'd8c', ic: '✂️', t: 'Couper pour gagner des levées : la l
 <ol><li><b>Compter</b> les levées sûres : les atouts de la main longue, plus les As et Rois maîtres. Ce qui manque = le nombre de coupes à faire au mort.</li>
 <li>Prendre l'entame, jouer l'<b>As</b> de la longue, puis une petite, <b>coupée au mort</b>.</li>
 <li>Revenir en main par une <b>rentrée</b> (un As, un Roi d'une autre couleur), <b>jamais par un atout du mort</b> : il doit servir à couper.</li>
-<li>Couper encore. Au tour où un adversaire n'a plus de la couleur, <b>couper haut</b> (avec l'honneur d'atout du mort) pour éviter la surcoupe.</li>
+<li>Couper encore. Le danger de surcoupe vient de l'adversaire qui joue <b>après</b> le mort (Est, quand le mort est en Nord). Au tour où <b>Est</b> peut ne plus avoir la couleur, <b>couper haut</b> (avec l'honneur d'atout du mort). Si c'est <b>Ouest</b>, qui joue <b>avant</b> le mort, qui n'en a plus, il doit se dévoiler le premier : s'il défausse et qu'Est fournit forcément, le mort coupe <b>petit</b>.</li>
 <li><b>Seulement alors</b>, faire tomber les atouts, puis encaisser la carte affranchie.</li></ol>
 <div class="ex"><b>Exemple (le cours du 1er décembre)</b> · Contrat 4♠, Ouest entame le Roi de cœur.<br>Sud (vous) : ♠ A R V 6 5 · ♥ A 7 6 5 2 · ♦ A R · ♣ 10<br>Nord (le mort) : ♠ D 7 2 · ♥ 4 · ♦ 10 6 3 2 · ♣ R 8 5 4 3<br>
 <b>On compte</b> : 5 atouts en Sud, l'As de cœur, As et Roi de carreau = <b>8 levées</b>. Il en faut 10 : <b>deux coupes</b> au mort.<br>
@@ -17970,11 +17970,12 @@ const D8C = { id: 'd8c', ic: '✂️', t: 'Couper pour gagner des levées : la l
 <div class="ex"><b>Exemple</b> · Contrat 4♠, Ouest entame le Roi de trèfle.<br>Sud : ♠ A D V 10 · ♥ 8 · ♦ A 9 8 4 3 · ♣ A 8 3<br>Nord : ♠ R 9 8 7 · ♥ A 9 5 4 2 · ♦ 2 · ♣ 7 5 2<br>
 As de trèfle, As de carreau, As de cœur (les As d'abord), puis carreau coupé au mort, cœur coupé en main, carreau coupé, cœur coupé… En purgeant, vous feriez 4 levées d'atout ; en coupe croisée, jusqu'à 8.</div>
 ${TBL(['Situation', 'Le bon plan'], [['Une main longue en atout, l\'autre courte dans une couleur', 'couper dans la main courte, avant de purger'], ['Une longue couleur en face d\'un singleton', 'l\'As, puis couper au mort jusqu\'à l\'affranchir'], ['Chaque main courte dans la longue de l\'autre', 'encaisser les As annexes, puis la coupe croisée, sans purger'], ['Aucune perdante à supprimer', 'purger tout de suite (rien à couper)']])}
-${KEEP('Main courte = coupe = levée en plus. Je coupe avant de purger, je reviens en main par une rentrée, je coupe haut au tour dangereux. En coupe croisée : d\'abord mes As, puis les coupes, et jamais de purge.')}`,
+${KEEP('Main courte = coupe = levée en plus. Je coupe avant de purger, je reviens en main par une rentrée, je coupe haut quand l\'adversaire qui joue après le mort peut surcouper. En coupe croisée : d\'abord mes As, puis les coupes, et jamais de purge.')}`,
   qs: [['Une coupe rapporte une levée de plus quand on coupe :', ['Dans la main courte en atout', 'Dans la main longue en atout', 'Dans n\'importe quelle main'], 0, 'Les atouts de la main longue font leurs levées de toute façon.'],
     ['Vous devez couper deux cœurs au mort. Quand faites-vous tomber les atouts ?', ['Après les coupes', 'Tout de suite', 'Entre les deux coupes'], 0, 'Chaque tour d\'atout enlève un atout au mort.'],
     ['Entre deux coupes, pour revenir dans votre main, vous utilisez :', ['Une rentrée dans une autre couleur (un As, un Roi)', 'Un atout du mort', 'N\'importe quelle carte'], 0, 'Un atout du mort, c\'est une coupe de moins.'],
-    ['Au 4e tour de la couleur, un adversaire n\'en a plus. Vous coupez au mort avec :', ['Le plus gros atout du mort que vous pouvez vous permettre', 'Le plus petit', 'Vous ne coupez pas'], 0, 'Sinon, il surcoupe.'],
+    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Est, qui joue après le mort, peut ne plus en avoir. Vous coupez au mort avec :', ['Le plus gros atout du mort que vous pouvez vous permettre', 'Le plus petit', 'Vous ne coupez pas'], 0, 'Est joue après le mort : si le mort coupe petit, Est surcoupe. Il faut couper assez haut pour qu\'il ne puisse pas surcouper.'],
+    ['Vous coupez au mort (Nord). Au 4e tour de la couleur, Ouest, qui joue avant le mort, défausse : il n\'en a plus. Vous avez compté : Est en a encore. Vous coupez au mort avec :', ['Le plus petit atout', 'Le plus gros atout', 'Vous ne coupez pas'], 0, 'Ouest s\'est dévoilé le premier, et Est doit fournir : personne ne peut surcouper. Gardez les gros atouts du mort pour plus tard.'],
     ['En coupe croisée, avant de commencer les coupes, on :', ['Encaisse ses As et Rois des couleurs annexes', 'Fait tomber les atouts', 'Rend la main aux adversaires'], 0, 'Sinon, ils s\'en défaussent et les coupent ensuite.'],
     ['En coupe croisée, 4 atouts en Sud et 4 au mort, tous utilisés pour couper, font :', ['8 levées', '4 levées', '5 levées'], 0, 'Chacun séparément.']],
   ex: [['Sud : ♠ A R V 6 5. Nord : ♠ D 7 2. Combien de levées d\'atout, sans aucune coupe ?', null, ['5', '8', '3'], 0, 'Les 5 atouts de la main longue ; ceux du mort tombent dessus.'],
@@ -18002,12 +18003,12 @@ function affTech(G, B) {
   const made = T0.filter(t => ours(t.win)).length >= I.need;
   if (before >= I.ruffs || (made && before >= 2)) good.push(`Vous avez coupé <b>${before} ${V210_NM[L]}${before > 1 ? 's' : ''} au mort</b> avant de faire tomber les atouts : chaque coupe dans la main courte est une levée de plus.`);
   else bad.push(`${before ? `Vous n'avez coupé que ${before} ${V210_NM[L]}${before > 1 ? 's' : ''} au mort` : `Vous n'avez coupé aucun ${V210_NM[L]} au mort`} avant de jouer atout ; il en fallait ${I.ruffs}. <b>Pourquoi c'est coûteux</b> : chaque tour d'atout enlève un atout au mort, donc une coupe, donc une levée. <b>Il fallait</b> couper d'abord, purger ensuite.`);
-  if (over.length) bad.push(`Le mort a coupé et ${over.length > 1 ? 'les adversaires ont surcoupé' : 'un adversaire a surcoupé'}. <b>Il fallait</b> couper avec ${v210Art(I.nHi)} d'atout au tour où un adversaire n'avait plus de ${V210_NM[L]}.`);
+  if (over.length) bad.push(`Le mort a coupé et ${over.length > 1 ? 'les adversaires ont surcoupé' : 'un adversaire a surcoupé'}. <b>Il fallait</b> couper avec ${v210Art(I.nHi)} d'atout au tour où Est, qui joue après le mort, pouvait ne plus avoir de ${V210_NM[L]}.`);
   else if (before >= 2) good.push('Aucune surcoupe : vos coupes ont tenu.');
   if (trEntry.length) bad.push(`Vous êtes revenu en main par un atout du mort : c'est un atout qui ne coupe plus. <b>Il fallait</b> revenir par ${I.eTop === 2 ? `l'As ou le Roi de ${V210_NM[E]}` : `l'As de ${V210_NM[E]}`}, vos rentrées.`);
   const plan = `As de ${V210_NM[L]} ; ${V210_NM[L]} coupé au mort ; ${V210_NM[E]} vers votre ${I.eTop === 2 ? 'As' : 'As'} ; ${V210_NM[L]} coupé${I.ruffs > 1 ? ` (${I.ruffs >= 2 ? `avec ${v210Art(I.nHi)} si un adversaire peut surcouper` : ''})` : ''} ;${I.eTop === 2 ? ` ${V210_NM[E]} vers le Roi ;` : ''} puis seulement les atouts.`;
   v210Max(T0, B, good, bad);
-  return { good, bad, ok: !bad.length, plan, keep: 'Main courte = coupe = levée en plus. On coupe d\'abord, on revient par une rentrée, on coupe haut au tour dangereux, on purge ensuite.' };
+  return { good, bad, ok: !bad.length, plan, keep: 'Main courte = coupe = levée en plus. On coupe d\'abord, on revient par une rentrée, on coupe haut quand l\'adversaire qui joue après le mort peut surcouper, on purge ensuite.' };
 }
 function cxTech(G, B) {
   const I = cxInfo(B), { T, X, Y } = I, T0 = realTricks(G), card = (t, p) => (t.cards.find(c => c[0] === p) || [null, [null, 0]])[1];
@@ -18030,7 +18031,7 @@ function cxTech(G, B) {
 }
 PB_T.push(
   { id: 'aff', ic: '✂️', t: 'Affranchir une longueur par la coupe', d: 'Une longue couleur en face d\'un singleton : on la coupe au mort, avant de faire tomber les atouts.', mode: 'decl', level: 4, les: 'd8c', pool: AFF_BOARDS, info: affInfo, tech: affTech,
-    hint: 'Une main longue en atout, l\'autre courte. <b>Comptez</b> vos levées sûres : ce qui manque se gagne en <b>coupant au mort</b>. Coupez <b>avant</b> de faire tomber les atouts, revenez en main par une <b>rentrée</b>, coupez <b>haut</b> au tour où un adversaire n\'a plus de la couleur.', pre: () => false },
+    hint: 'Une main longue en atout, l\'autre courte. <b>Comptez</b> vos levées sûres : ce qui manque se gagne en <b>coupant au mort</b>. Coupez <b>avant</b> de faire tomber les atouts, revenez en main par une <b>rentrée</b>, coupez <b>haut</b> quand l\'adversaire qui joue <b>après</b> le mort (Est) peut ne plus avoir la couleur.', pre: () => false },
   { id: 'croisee', ic: '🔀', t: 'La coupe croisée', d: 'Chaque main est courte dans la longue de l\'autre : on coupe des deux côtés, sans purger.', mode: 'decl', level: 4, les: 'd8c', pool: CX_BOARDS, info: cxInfo, tech: cxTech,
     hint: 'Chaque main est <b>courte</b> dans une couleur où l\'autre est <b>longue</b>. <b>Encaissez d\'abord vos As annexes</b>, puis coupez tantôt au mort, tantôt en main. <b>Ne faites pas tomber les atouts</b> : chacun doit couper séparément.', pre: () => false });
 // le tirage : une donne vérifiée du lot, pas encore jouée
@@ -18070,7 +18071,7 @@ function techOfCard(G, p, c) {
   return null;
 }
 // ---------- la recherche ----------
-try { SR_TOP.push({ k: 'affranchir longueur par la coupe couper main courte coupe croisee double coupe crossruff rentree surcoupe', t: 'Couper pour gagner des levées', a: 'Couper dans la main courte avant de purger ; revenir par une rentrée ; couper haut au tour dangereux. Coupe croisée : les As d\'abord, jamais de purge.', th: [['cch', 'd8c']], ex: [['pb', 'aff'], ['pb', 'croisee'], ['t2', 'coupe']] }); } catch (e) { }
+try { SR_TOP.push({ k: 'affranchir longueur par la coupe couper main courte coupe croisee double coupe crossruff rentree surcoupe', t: 'Couper pour gagner des levées', a: 'Couper dans la main courte avant de purger ; revenir par une rentrée ; couper haut quand l\'adversaire qui joue après le mort peut surcouper. Coupe croisée : les As d\'abord, jamais de purge.', th: [['cch', 'd8c']], ex: [['pb', 'aff'], ['pb', 'croisee'], ['t2', 'coupe']] }); } catch (e) { }
 
 // ====================================================================
 //  v211 — TROIS CLASSIQUES DE PLUS
@@ -18452,7 +18453,7 @@ function r20Gen() {
 }
 function r20Open(h) { const op = openingOf(h); if (op && op.bid && op.bid !== 'P' && /^1/.test(op.bid)) return op.bid;
   return n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C'; }
-function r20Steps(X) {
+function r20wSteps(X) {
   const h = X.h, v = hcp(h), lens = SU.map(s => `${n(h, s)} ${NOMS[s]}`).join(', ');
   const S = [];
   S.push({ t: 'Étape ① · Les points', q: 'Combien de <b>points d\'honneur</b> (H) avez-vous ?', kind: 'num', max: 20, a: v,
@@ -18490,7 +18491,7 @@ function r20Steps(X) {
 function r20wStart() { R20W = { k: 0, best: 0, sigs: new Set(), X: null }; r20wNew(); }
 function r20wNew() {
   let X = null; for (let t = 0; t < 30; t++) { X = r20Gen(); const sg = X.mode + SU.map(s => X.h[s].join('.')).join('|'); if (!R20W.sigs.has(sg)) { R20W.sigs.add(sg); break; } }
-  X.steps = r20Steps(X); X.i = 0; X.err = 0; X.fb = null; X.log = []; R20W.X = X; r20wRender();
+  X.steps = r20wSteps(X); X.i = 0; X.err = 0; X.fb = null; X.log = []; R20W.X = X; r20wRender();
 }
 function r20wRender() {
   const X = R20W.X, st = X.steps[X.i], tu = typeof PTU === 'function' && PTU(), goal = 8;
@@ -18697,6 +18698,141 @@ function TAPISH(o) {
 .mtctr{text-align:center;font-weight:700;color:#ffe28a;font-size:14px;margin-bottom:6px}
 .mtapH .mtO .mth,.mtapH .mtE .mth{max-width:150px}`; document.head.appendChild(st); }
 
+// ====================================================================
+//  v229 — LE TAPIS PARTOUT OÙ IL AIDE, ET DES ANIMATIONS LENTES AVEC « REVOIR »
+//  · TAPIS / TAPISH acceptent une séquence de cartes jouées (seq) : le pli se pose lentement au centre du tapis.
+//  · Un bouton « ⟲ Revoir » rejoue l'animation avant de répondre.
+//  · Toute question dont l'énoncé donne des cartes (« Nord : ♠ A R 3 — Sud : ♠ 7 4 2 ») reçoit son tapis.
+// ====================================================================
+const TP_REG = {}; let TP_N = 0; const TP_SEEN = new Set();
+const TP_L2S = { S: '♠', H: '♥', D: '♦', C: '♣', '♠': '♠', '♥': '♥', '♦': '♦', '♣': '♣' };
+const TP_S2L = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C', S: 'S', H: 'H', D: 'D', C: 'C' };
+const tpLab = r => typeof r === 'number' ? rk(r) : String(r);
+// une séquence : [[siège, couleur, rang|'x'|'?', légende], ...] ; '?' = la carte que l'on vous demande
+function tpSeqReg(seq) { const id = 'tp' + (++TP_N); TP_REG[id] = seq; return id; }
+function tpCenter(id) {
+  return `<div class="mtt" data-tp="${id}" data-seq="${encodeURIComponent(JSON.stringify(TP_REG[id] || []))}"><div class="mtts mtts-N"></div><div class="mtts mtts-O"></div><div class="mtts mtts-E"></div><div class="mtts mtts-S"></div></div>`;
+}
+function tpCtl(id) { return `<div class="mtcap" data-tpc="${id}">&nbsp;</div><div class="mtrep"><button class="btn sec small" type="button" data-tpr="${id}">⟲ ${PTU() ? 'Revoir' : 'Revoir l’animation'}</button></div>`; }
+function tpTileSeq(it) {
+  const [p, s, r] = it; if (r === '?') return `<span class="mtc mtq">?</span>`;
+  const L = TP_S2L[s], red = L === 'H' || L === 'D';
+  return `<span class="mtc${red ? ' red' : ''}">${r === 'x' ? 'x' : tpLab(r)}<i>${TP_L2S[s]}</i></span>`;
+}
+function tpRun(root, instant) {
+  const c = root.querySelector('.mtt'); if (!c) return; const id = c.dataset.tp; let seq = TP_REG[id]; if (!seq) { try { seq = TP_REG[id] = JSON.parse(decodeURIComponent(c.dataset.seq || '')); } catch (e) { } } if (!seq || !seq.length) return;
+  (root._tm || []).forEach(clearTimeout); root._tm = [];
+  const cap = root.querySelector('[data-tpc]');
+  c.querySelectorAll('.mtts').forEach(x => { x.innerHTML = ''; });
+  root.querySelectorAll('.mtc.gone').forEach(x => x.classList.remove('gone'));
+  const step = (k) => { const it = seq[k], [p, s, r, t] = it, slot = c.querySelector('.mtts-' + p); if (!slot) return;
+    slot.innerHTML = tpTileSeq(it); const tile = slot.firstChild;
+    if (!instant) { tile.classList.add('from-' + p); requestAnimationFrame(() => requestAnimationFrame(() => tile.classList.remove('from-' + p))); }
+    if (r !== '?' && r !== 'x') { const L = TP_S2L[s]; const h = root.querySelector(`[data-k="${p}${L}${tpLab(r)}"]`); if (h) h.classList.add('gone'); }
+    if (cap && t) cap.innerHTML = colorize(t); };
+  if (instant) { seq.forEach((_, k) => step(k)); if (cap) cap.innerHTML = colorize(seq.map(x => x[3]).filter(Boolean).slice(-1)[0] || ''); return; }
+  if (cap) cap.innerHTML = PTU() ? 'Regarde bien…' : 'Regardez bien…';
+  seq.forEach((_, k) => root._tm.push(setTimeout(() => step(k), 1300 + k * 2200)));
+}
+function tpWire(scope) {
+  (scope || app).querySelectorAll('.mtanim:not([data-on])').forEach(el => { el.dataset.on = 1; const id = el.querySelector('.mtt').dataset.tp;
+    const sig = el.querySelector('.mtt').dataset.seq || id; const seen = TP_SEEN.has(sig) || !!(SER && SER.done && app.querySelector('.pser')) || !!(typeof T2 !== 'undefined' && T2 && T2.done && app.querySelector('.t2')) || !!app.querySelector('.fb');
+    TP_SEEN.add(sig); tpRun(el, seen); });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpr]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const el = b.closest('.mtanim'); if (el) tpRun(el, false); }, true);
+// TAPIS (une couleur) avec séquence
+{ const _T = TAPIS; TAPIS = function (o) {
+  let h = _T(o);
+  // marquer les cartes de chaque main pour pouvoir les « retirer » quand elles sont jouées
+  ['N', 'S', 'O', 'E'].forEach(p => { const T = tapisTok(o[p]); if (!T) return; const L = TP_S2L[T.suit || o.suit || ''] || '';
+    h = h.replace(new RegExp(`(<div class="mts mts-${p}[^"]*">[\\s\\S]*?<div class="mtcs">)([\\s\\S]*?)(</div></div>)`), (m, a, b, z) => a + b.replace(/<span class="mtc([^"]*)">([^<]+)/g, (mm, cl, lab) => `<span class="mtc${cl}" data-k="${p}${L}${lab}">${lab}`) + z); });
+  if (!o.seq || !o.seq.length) return h;
+  const id = tpSeqReg(o.seq);
+  return h.replace('class="card felt mtap"', 'class="card felt mtap mtanim"').replace(/<div class="mtm">[\s\S]*?<\/div>/, tpCenter(id)).replace(/<p class="mto">[\s\S]*?<\/p><\/div>$/, m => tpCtl(id) + m);
+}; DIA = (n, s, o, e) => TAPIS({ N: n, S: s, O: o || null, E: e || null }); }
+// TAPISH (donne entière ou partielle) : couleurs choisies, séquence, note
+function tpHandK(p, h, suits) { return (suits || SU).map(s => `<div class="mtr"><span class="mtsy${s === 'H' || s === 'D' ? ' red' : ''}">${TP_SYM[s]}</span>${(h[s] || []).length ? h[s].map(r => tpTile(s, r).replace('<span class="mtc', `<span data-k="${p}${s}${rk(r)}" class="mtc`)).join('') : '<span class="mtv">—</span>'}</div>`).join(''); }
+{ const _H = TAPISH; TAPISH = function (o) {
+  const suits = o.suits || SU, Hs = o.hands || {}, q = ['N', 'O', 'E', 'S'].filter(p => Hs[p]); let h;
+  const old = tpHand; tpHand = hh => { const p = q.shift() || ''; return SU.filter(s => suits.includes(s)).map(s => `<div class="mtr"><span class="mtsy${s === 'H' || s === 'D' ? ' red' : ''}">${TP_SYM[s]}</span>${(hh[s] || []).length ? hh[s].map(r => tpTile(s, r).replace('<span class="mtc', `<span data-k="${p}${s}${rk(r)}" class="mtc`)).join('') : '<span class="mtv">—</span>'}</div>`).join(''); };
+  try { h = _H(o); } finally { tpHand = old; }
+  if (o.note) h = h.replace(/(<div class="mtgH">)/, `<div class="mtnote">${o.note}</div>$1`);
+  if (!o.seq || !o.seq.length) return h;
+  const id = tpSeqReg(o.seq);
+  return h.replace('class="card felt mtap mtapH"', 'class="card felt mtap mtapH mtanim"').replace(/<div class="mtm">[\s\S]*?<\/div>/, tpCenter(id)).replace(/<p class="mto">[\s\S]*?<\/p><\/div>$/, m => tpCtl(id) + m);
+}; }
+{ const st = document.createElement('style'); st.textContent = `
+.mtt{position:relative;width:132px;height:118px;border-radius:12px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mtgH .mtt{grid-area:m}
+.mtts{position:absolute;display:flex;align-items:center;justify-content:center}
+.mtts-N{top:4px;left:50%;transform:translateX(-50%)}.mtts-S{bottom:4px;left:50%;transform:translateX(-50%)}
+.mtts-O{left:6px;top:50%;transform:translateY(-50%)}.mtts-E{right:6px;top:50%;transform:translateY(-50%)}
+.mtt .mtc{min-width:28px;height:38px;font-size:16px;transition:transform 1.1s ease,opacity 1.1s ease;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mtt .mtc.from-N{transform:translateY(-70px);opacity:0}.mtt .mtc.from-S{transform:translateY(70px);opacity:0}
+.mtt .mtc.from-O{transform:translateX(-80px);opacity:0}.mtt .mtc.from-E{transform:translateX(80px);opacity:0}
+.mtt .mtc.mtq{background:#ffd25a;color:#3a2a00;border-color:#e0b030;animation:mtqp 1.6s ease-in-out infinite}
+@keyframes mtqp{0%,100%{box-shadow:0 0 0 0 rgba(255,210,90,.7)}50%{box-shadow:0 0 0 7px rgba(255,210,90,0)}}
+.mtc.gone{opacity:.22;transition:opacity 1s ease}
+.mtcap{min-height:2.6em;margin:10px 4px 0;text-align:center;font-size:14px;color:#fff;line-height:1.35}
+.mtrep{text-align:center;margin-top:6px}.mtrep .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.mtnote{font-size:13px;color:rgba(255,255,255,.88);text-align:center;margin:0 0 8px;line-height:1.35}
+@media (prefers-reduced-motion: reduce){.mtt .mtc{transition:none}}`; document.head.appendChild(st); }
+{ let tpT = null; const ob3 = new MutationObserver(() => { clearTimeout(tpT); tpT = setTimeout(() => { try { tpWire(app); } catch (e) { console.log('tp', e); } }, 25); }); try { ob3.observe(app, { childList: true, subtree: true }); } catch (e) { } }
+
+// ---------------------------------------------------------------- le tapis automatique pour les énoncés qui donnent des cartes
+const TP_RX = /(Ouest \(déclarant\)|Est \(déclarant\)|Nord|Sud|Est|Ouest|[Ll]e mort|[Aa]u mort|[Ee]n main|[Vv]ous|[Tt]oi)\s*:\s*([♠♥♦♣][︎️]?(?:\s*(?:A|R|D|V|10|[2-9]|x))+)/g;
+function tpParse(txt) {
+  const t = String(txt || '').replace(/[︎️]/g, ''); const me = /[Vv]ous êtes Est|[Tt]u es Est/.test(t) ? 'E' : /[Vv]ous êtes Ouest|[Tt]u es Ouest/.test(t) ? 'O' : 'S';
+  const H = {}; let m, n = 0; TP_RX.lastIndex = 0;
+  while ((m = TP_RX.exec(t))) { const w = m[1].toLowerCase(); const p = /^ouest/.test(w) ? 'O' : /^est/.test(w) ? 'E' : w === 'nord' || /mort/.test(w) ? 'N' : w === 'sud' || w === 'en main' ? 'S' : me;
+    if (H[p]) continue; H[p] = m[2].trim(); n++; }
+  if (n < 2) return null;
+  const o = Object.assign({ N: null, S: null, O: null, E: null, me }, H);
+  // la séquence, quand l'énoncé décrit un début de pli
+  const low = h => { const T = tapisTok(h); return T && T.cards.length ? T.cards[T.cards.length - 1] : 'x'; };
+  const suitOf = h => { const T = tapisTok(h); return T && T.suit; };
+  if (o.S && o.N && /Ouest (met|fournit|joue) petit/.test(t) && /(jouez petit|Premier tour|premier tour|petit de Sud)/.test(t)) {
+    const s = suitOf(o.S) || suitOf(o.N), tu = PTU();
+    o.seq = [['S', s, low(o.S), `Sud joue ${low(o.S) === 'x' ? 'petit' : 'le ' + low(o.S) + s}.`], ['O', s, 'x', 'Ouest met <b>petit</b>.'], ['N', s, '?', tu ? 'À toi de choisir la carte du mort.' : 'À vous de choisir la carte du mort.']];
+  } else if (o.S && o.N && (m = t.match(/Ouest entame (l[ea] |l')(Roi|Dame|Valet|As|10)\b/))) {
+    const s = suitOf(o.S) || suitOf(o.N), R = { Roi: 'R', Dame: 'D', Valet: 'V', As: 'A', '10': '10' }[m[2]];
+    o.seq = [['O', s, R, `Ouest entame ${m[1]}${m[2]}.`], ['N', s, low(o.N), `Le mort fournit le ${low(o.N)}.`], ['E', s, 'x', 'Est fournit petit.'], ['S', s, '?', PTU() ? 'À toi : prends-tu ?' : 'À vous : prenez-vous ?']];
+  }
+  return o;
+}
+const TP_COMBO_RM = /((?:Nord|Sud|[Ll]e mort|[Vv]ous|[Tt]oi|[Aa]u mort|[Ee]n main)\s*:\s*[♠♥♦♣][\uFE0E\uFE0F]?(?:\s*(?:A|R|D|V|10|[2-9]|x))+)\s*[—–·.]\s*((?:Nord|Sud|[Ll]e mort|[Vv]ous|[Tt]oi|[Aa]u mort|[Ee]n main)\s*:\s*[♠♥♦♣][\uFE0E\uFE0F]?(?:\s*(?:A|R|D|V|10|[2-9]|x))+)\s*\.?\s*/;
+function tpAutoHtml(html) {
+  if (!html || /mtap|class="mdia/.test(html) || !/<div class="q">/.test(html)) return html;
+  return html.replace(/<div class="q">([\s\S]*?)<\/div>/, (all, inner) => {
+    const o = tpParse(inner.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')); if (!o) return all;
+    const rest = inner.replace(TP_COMBO_RM, '').replace(/^(<span class="qctx">)\s*(<br>)?/, '$1').replace(/<span class="qctx">\s*<\/span>/, '');
+    return TAPIS(o) + `<div class="q">${rest}</div>`; });
+}
+{ const _s = show; show = function (html) { try { html = tpAutoHtml(html); } catch (e) { console.log('tp', e); } return _s.call(this, html); }; }
+// ---------------------------------------------------------------- les combinaisons « Impasses et maniements » en défense : le pli s'anime
+{ const M = MINI.impasse, g0 = M.gen; M.gen = function () { const r = g0(); try {
+  const c = IMPASSES.find(x => x.q === r.prompt); if (c && c.def) {
+    const seq = c.me === 'E' ? [['N', '♠', rk(c.n[0][0]), `Le déclarant joue ${({ 12: 'la Dame', 11: 'le Valet', 13: 'le Roi', 10: 'le 10' })[c.n[0][0]] || 'le ' + rk(c.n[0][0])} du mort.`], ['E', '♠', '?', PTU() ? 'À toi.' : 'À vous.']]
+      : [['S', '♠', 'x', 'Le déclarant (Sud) joue petit vers le mort.'], ['O', '♠', '?', PTU() ? 'À toi : tu joues en 2e.' : 'À vous : vous jouez en 2e.']];
+    r.html = TAPIS({ N: c.n[0], me: c.me, [c.me]: c.mh, S: null, suit: '♠', seq }); }
+  else if (c) r.html = TAPIS({ N: c.n[0], S: c.s[0], suit: '♠' });
+  } catch (e) { } return r; }; }
+// ---------------------------------------------------------------- les questions de leçon peuvent porter leur tapis (5e élément)
+{ const _F = pFixed; pFixed = function (c) { const out = _F(c); (c.qs || []).forEach((q, i) => { if (!q[4]) return; const f = out[i]; out[i] = () => { const r = f(); r.html = typeof q[4] === 'function' ? q[4]() : q[4]; return r; }; }); return out; }; }
+// « couper au mort » : qui peut surcouper ? (D8C)
+{ const H0 = { N: { S: [13, 9, 3], H: [] }, S: { S: [14, 12, 11, 10, 8], H: [7, 4] } };
+  const note = 'Trois tours de cœur sont déjà joués : Ouest et Est ont fourni à chaque fois. Les adversaires avaient 7 cœurs : il en reste <b>un seul</b> dehors.';
+  const mat = seq => () => TAPISH({ hands: H0, suits: ['S', 'H'], me: 'S', dummy: 'N', decl: 'S', ctr: 'Contrat : 4♠ · joué par Sud', note, seq });
+  const q1 = D8C.qs.find(q => /Est, qui joue après le mort, peut ne plus en avoir/.test(q[0]));
+  if (q1) { q1[0] = 'Au 4e tour de cœur, Ouest fournit le dernier cœur adverse : Est, qui joue après le mort, n\'en a plus. Vous coupez au mort avec :';
+    q1[4] = mat([['S', 'H', 4, 'Sud joue le 4♥ : c\'est le 4e tour de cœur.'], ['O', 'H', 12, 'Ouest fournit la Dame ♥ : c\'était le dernier cœur adverse. <b>Est n\'en a plus</b>.'], ['N', 'S', '?', 'Au mort de jouer. Est joue <b>après</b> le mort : il peut surcouper.']]); }
+  const q2 = D8C.qs.find(q => /Ouest, qui joue avant le mort, défausse/.test(q[0]));
+  if (q2) { q2[0] = 'Au 4e tour de cœur, Ouest, qui joue avant le mort, défausse : il n\'en a plus. Est a donc le dernier cœur. Vous coupez au mort avec :';
+    q2[4] = mat([['S', 'H', 4, 'Sud joue le 4♥ : c\'est le 4e tour de cœur.'], ['O', 'C', 2, 'Ouest défausse le 2♣ : <b>il n\'a plus de cœur</b>. Est a donc le dernier.'], ['N', 'S', '?', 'Au mort de jouer. Est, qui joue après le mort, devra fournir cœur.']]); } }
+
+// chaque nouvelle question repart d'une animation neuve
+{ const _n = pSerNext; pSerNext = function () { TP_SEEN.clear(); return _n.apply(this, arguments); }; }
+{ const _n = t2Next; t2Next = function () { TP_SEEN.clear(); return _n.apply(this, arguments); }; }
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
 </body>
