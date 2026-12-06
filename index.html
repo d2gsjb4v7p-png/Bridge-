@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v234';
+const APP_V = 'v235';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18131,13 +18131,17 @@ function genCoupeDef() {
   }
   const B = pick(PROMO_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, sT = H.S[T], hi = sT[0];
   const top = `<div class="label">Ouest joue 4${SYM[T]} · Nord (votre partenaire) a encaissé l'As et le Roi de ${V210_NM[X]}</div><p>Il rejoue ${V210_NM[X]} au 3e tour. Le mort fournit. <b>Vous n'avez plus de ${V210_NM[X]}</b>, et le déclarant non plus.</p>${TAPISH({ hands: { S: Object.assign({}, H.S, { [X]: [] }) }, me: 'S', dummy: 'E', decl: 'O', ctr: `Contrat : 4${SYM[T]} · joué par Ouest` })}`;
+  const one = sT.length === 1, hold = `${SYM[T]} ${sT.map(r => rk(r)).join(' ')}`;
   return pick([
-    () => ({ p: `${top}<b>Que faites-vous ?</b>`, o: [
+    () => ({ p: `${top}<b>Que faites-vous ?</b>`, o: one ? [
+      [`Je coupe avec mon ${v210Rk(hi)} d'atout`, 1, `C'est la <b>promotion d'atout</b>. Votre ${v210Rk(hi)} est votre seul atout : tout seul, il ne fera jamais de levée, le déclarant le fera tomber en jouant atout. En coupant maintenant, vous obligez le déclarant à surcouper avec un honneur : il en a un de moins, et les atouts de votre partenaire montent d'un cran. S'il ne surcoupe pas, votre ${v210Rk(hi)} fait la levée.`],
+      ['Je défausse : la carte de mon partenaire est maîtresse', 0, 'Le déclarant n\'en a plus non plus : il va couper. En coupant avant lui, vous l\'obligez à utiliser un honneur d\'atout.'],
+      [`Je défausse, pour garder mon seul atout`, 0, `Gardé, votre ${v210Rk(hi)} ne fera rien : le déclarant le fera tomber en jouant atout. Utilisé maintenant, il force le déclarant à dépenser un honneur.`]] : [
       [`Je coupe avec ${v210Art(hi)} d'atout`, 1, `C'est la <b>promotion d'atout</b>. Le déclarant doit surcouper avec un honneur : il en a un de moins, et les atouts de votre partenaire montent d'un cran. Si le déclarant ne surcoupe pas, votre ${v210Rk(hi)} fait la levée.`],
       [`Je coupe avec le ${v211Low(sT)}`, 0, 'Le déclarant surcoupe avec un petit atout : il garde ses honneurs, et les atouts de votre partenaire tombent dessus plus tard.'],
       ['Je défausse : la carte de mon partenaire est maîtresse', 0, 'Le déclarant n\'en a plus non plus : il va couper. En coupant haut avant lui, vous l\'obligez à utiliser un honneur d\'atout.']] }),
-    () => ({ p: `${top}<b>Pourquoi couper avec votre plus gros atout, si le déclarant peut surcouper ?</b>`, o: [
-      ['Pour l\'obliger à surcouper avec un honneur : un atout de mon partenaire devient maître', 1, 'Votre atout était perdu de toute façon. En coupant haut, vous l\'échangez contre un honneur du déclarant : c\'est la promotion d\'atout.'],
+    () => ({ p: `${top}<b>${one ? `Votre seul atout est le ${v210Rk(hi)}. Pourquoi couper avec lui, si le déclarant peut surcouper ?` : `Vous avez ${hold} en atout. Pourquoi couper avec le plus gros, ${v210Art(hi)}, plutôt qu'avec ${sT.length === 2 ? 'le ' + rk(sT[1]) : 'un petit'}, si le déclarant peut surcouper ?`}</b>`, o: [
+      ['Pour l\'obliger à surcouper avec un honneur : un atout de mon partenaire devient maître', 1, `${one ? `Votre ${v210Rk(hi)} ne ferait jamais de levée tout seul` : `Votre ${v210Rk(hi)} ne ferait sans doute pas de levée : le déclarant le ferait tomber avec ses honneurs`}. En coupant ${one ? '' : 'haut '}maintenant, vous l'échangez contre un honneur du déclarant : c'est la promotion d'atout.${one ? '' : ` Avec le ${v211Low(sT)}, le déclarant surcouperait d'un petit atout et garderait ses honneurs.`}`],
       ['Pour gagner ce pli à coup sûr', 0, 'Le déclarant peut surcouper : vous ne gagnez pas forcément ce pli. Le gain vient plus tard, de l\'atout de votre partenaire.'],
       ['Pour montrer à mon partenaire combien j\'ai d\'atouts', 0, 'Ce n\'est pas un signal : c\'est une technique pour fabriquer une levée d\'atout.']] }),
     () => ({ p: TAPIS({ N: '♥ 10 9 6', O: '♥ A R D 8 7', S: '♥ V 5', E: null, me: 'S', decl: 'O', seq: [['S', '♥', 'V', 'Vous coupez du Valet.'], ['O', '♥', 'D', 'Ouest surcoupe de la Dame : elle quitte sa main. Il ne lui reste que <b>A R 8 7</b>♥.']] }) + '<div class="label">L\'exemple du cours</div><p>Atout cœur. Ouest (le déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Nord joue une couleur que ni Ouest ni vous n\'avez plus.</p><b>Si vous coupez du Valet et qu\'Ouest surcoupe de la Dame, que devient le 10 de Nord ?</b>', o: [
