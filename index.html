@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v233';
+const APP_V = 'v234';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18140,7 +18140,7 @@ function genCoupeDef() {
       ['Pour l\'obliger à surcouper avec un honneur : un atout de mon partenaire devient maître', 1, 'Votre atout était perdu de toute façon. En coupant haut, vous l\'échangez contre un honneur du déclarant : c\'est la promotion d\'atout.'],
       ['Pour gagner ce pli à coup sûr', 0, 'Le déclarant peut surcouper : vous ne gagnez pas forcément ce pli. Le gain vient plus tard, de l\'atout de votre partenaire.'],
       ['Pour montrer à mon partenaire combien j\'ai d\'atouts', 0, 'Ce n\'est pas un signal : c\'est une technique pour fabriquer une levée d\'atout.']] }),
-    () => ({ p: '<div class="label">L\'exemple du cours</div><p>Atout cœur. Ouest (le déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Nord joue une couleur que ni Ouest ni vous n\'avez plus.</p><b>Si vous coupez du Valet et qu\'Ouest surcoupe de la Dame, que devient le 10 de Nord ?</b>', o: [
+    () => ({ p: TAPIS({ N: '♥ 10 9 6', O: '♥ A R D 8 7', S: '♥ V 5', E: null, me: 'S', decl: 'O', seq: [['S', '♥', 'V', 'Vous coupez du Valet.'], ['O', '♥', 'D', 'Ouest surcoupe de la Dame : elle quitte sa main. Il ne lui reste que <b>A R 8 7</b>♥.']] }) + '<div class="label">L\'exemple du cours</div><p>Atout cœur. Ouest (le déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Nord joue une couleur que ni Ouest ni vous n\'avez plus.</p><b>Si vous coupez du Valet et qu\'Ouest surcoupe de la Dame, que devient le 10 de Nord ?</b>', o: [
       ['Il devient maître après l\'As et le Roi : une levée pour la défense', 1, 'Ouest n\'a plus que A R 8 7 contre 10 9 6 : après l\'As et le Roi, le 10 est le plus gros atout. Sans votre coupe du Valet, A R D faisaient tomber 10 9 6 : aucune levée.'],
       ['Il tombe sous l\'As ou le Roi', 0, 'Comptez : Ouest a A R 8 7 ; Nord met le 6 et le 9 sur l\'As et le Roi, et garde le 10, maître.'],
       ['Rien ne change', 0, 'La Dame d\'Ouest a été dépensée sur votre Valet : c\'est elle qui manque pour faire tomber le 10.']] })])();
@@ -18192,7 +18192,7 @@ ${KEEP('Mes petits atouts ne font des levées qu\'en coupant. Singleton en entam
   ex: [['Contre 4♥, votre main : ♠ 8 · ♥ A 7 3 · ♦ D V 10 9 · ♣ 9 8 6 5 2. Quelle entame ?', null, ['Le 8 de pique', 'La Dame de carreau', 'L\'As de cœur'], 0, 'Singleton et As d\'atout : une coupe, peut-être deux.'],
     ['Contre 4♠, votre main : ♠ D V 10 · ♥ 3 · ♦ 9 8 7 4 · ♣ R 8 6 5 2. Entamez-vous le 3 de cœur ?', null, ['Non : mes atouts font déjà des levées seuls', 'Oui, toujours', 'Oui, avec un honneur'], 0, 'D V 10 fera une levée de toute façon : couper ne rapporte rien.'],
     ['Ouest joue 4♥. Nord entame le 2 de pique. Le mort a ♠ R D 9 5, vous ♠ A 8 7 4 3. Que jouez-vous ?', null, ['L\'As, puis pique', 'Le 3', 'L\'As, puis une autre couleur'], 0, 'Nord a un singleton : prenez et rendez.'],
-    ['Ouest (déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Vous coupez du Valet, Ouest surcoupe de la Dame. Combien de levées d\'atout pour la défense ?', null, ['1 : le 10 de Nord', '0', '2'], 0, 'A R 8 7 contre 10 9 6 : le 10 est maître au 3e tour.']] };
+    ['Ouest (déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Vous coupez du Valet, Ouest surcoupe de la Dame. Combien de levées d\'atout pour la défense ?', null, ['1 : le 10 de Nord', '0', '2'], 0, 'Avant votre coupe, Ouest avait A R D 8 7. Il a dû dépenser sa <b>Dame</b> pour surcouper votre Valet : il ne lui reste que <b>A R 8 7</b>.<br>Nord a 10 9 6. Ouest tire l\'As (Nord met le 6), puis le Roi (Nord met le 9) : le <b>10 de Nord</b> est alors le plus gros atout. Une levée pour la défense.<br>Sans votre coupe, A R D faisaient tomber 10 9 6 : aucune levée. C\'est la <b>promotion d\'atout</b>.']] };
 const E6M = { id: 'e6m', ic: '🔄', t: 'Le mort inversé', d: 'Couper dans la main longue, pour faire du mort la main maîtresse à l\'atout', slides: null, th: `
 <p class="lead">D'habitude, couper dans la <b>main longue</b> ne rapporte rien. Le <b>mort inversé</b> est l'exception : on coupe <b>tant de fois</b> dans sa main longue qu'elle devient la plus courte. Ce sont alors les atouts du mort qui font tomber ceux des adversaires.</p>
 <h3>Quand y penser</h3>
@@ -18931,6 +18931,25 @@ function itExplLire(X, r, P, T, sa) {
   return L.join('<br>').replace(/(<b class="ith">[^<]*<\/b>)<br>/g, '$1').replace(/<br>(<b class="ith">)/g, '$1') + IT_SYS;
 }
 { const st = document.createElement('style'); st.textContent = `.ith{display:block;margin-top:10px}.itsys{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.45}`; document.head.appendChild(st); }
+
+
+// ====================================================================
+//  v234 — LE TAPIS RESPECTE LES RÔLES (déclarant, mort, partenaire) ET MONTRE LA SURCOUPE
+// ====================================================================
+const TP_PART = { N: 'S', S: 'N', E: 'O', O: 'E' };
+{ const _T = TAPIS; TAPIS = function (o) {
+  let h = _T(o); if (!o.decl) return h;
+  const me = o.me || 'S', D = o.decl, M = TP_PART[D], tu = PTU();
+  const role = p => p === me ? (tu ? 'toi' : 'vous') : p === D ? 'le déclarant' : p === M ? 'le mort' : p === TP_PART[me] ? (tu ? 'ton partenaire' : 'votre partenaire') : '';
+  ['N', 'O', 'E', 'S'].forEach(p => { h = h.replace(new RegExp(`(<div class="mts mts-${p}[^"]*"><div class="mtl">)([\\s\\S]*?)(</div>)`), (m, a, b, z) => a + b.replace(/ · <b>[^<]*<\/b>$/, '') + (role(p) ? ` · <b>${role(p)}</b>` : '') + z); });
+  return h; }; }
+{ const _p = tpParse; tpParse = function (txt) { const o = _p(txt); if (!o) return o; const t = String(txt || '');
+  if (/Ouest \((le )?déclarant\)/.test(t)) o.decl = 'O'; else if (/Est \((le )?déclarant\)/.test(t)) o.decl = 'E'; else if (/[Dd]éclarant \(Sud\)/.test(t)) o.decl = 'S';
+  const m = t.match(/[Vv]ous coupez du (Valet|10|9|8|7|6|5|4|3|2|Roi|Dame), (Ouest|Est) surcoupe de la (Dame|Roi|As)/) || t.match(/[Vv]ous coupez du (Valet|10|9|8|7|6|5|4|3|2|Roi|Dame), (Ouest|Est) surcoupe du (Roi|As)/);
+  if (m && !o.seq) { const R = { Valet: 'V', Dame: 'D', Roi: 'R', As: 'A' }, me = o.me || 'S', op = m[2] === 'Ouest' ? 'O' : 'E', T = tapisTok(o[me]), s = T && T.suit || '♥';
+    const rest = (tapisTok(o[op]) || { cards: [] }).cards.filter(c => c !== (R[m[3]] || m[3]));
+    o.seq = [[me, s, R[m[1]] || m[1], `Vous coupez du ${m[1]}.`], [op, s, R[m[3]] || m[3], `${m[2]} surcoupe ${m[3] === 'Dame' ? 'de la Dame' : 'du ' + m[3]} : elle quitte sa main. Il ne lui reste que <b>${rest.join(' ')}</b>${s}.`]]; }
+  return o; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
