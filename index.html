@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v232';
+const APP_V = 'v233';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -13219,9 +13219,7 @@ function itLire() {
   const R = itRest(X, P, T), m = itMeaning(X, r, P, T);
   const opts = [`« J'aime les ${NOMS[X]} : joue ${NOM[X]} »`, `« Pas de ${NOM[X]} ; je préfère ${SYM[R[0]]} »`, `« Pas de ${NOM[X]} ; je préfère ${SYM[R[1]]} »`];
   const a = m.call ? 0 : m.pref === R[0] ? 1 : 2;
-  const expl = m.call
-    ? `① Le ${rk(r)} est <b>impair</b>. ② Impaire = appel : votre partenaire <b>aime les ${NOMS[X]}</b>. Rejouez ${NOM[X]} dès que vous prenez la main.`
-    : `① Le ${rk(r)} est <b>pair</b> : il refuse les ${NOMS[X]}. ② Les deux couleurs restantes : ${itWhy(X, P, T, sa)} → ${SYM[R[0]]} et ${SYM[R[1]]}. ③ ${r <= 4 ? 'Petite' : 'Grosse'} paire → la ${r <= 4 ? 'moins' : 'plus'} chère : <b>${NOMS[m.pref]}</b>.`;
+  const expl = itExplLire(X, r, P, T, sa);
   return { kind: 'mcq', prompt: `${itCtx(sa, P, T)} ; votre partenaire n'en a plus.<br>Sa <b>première défausse</b> : le <b>${itC(X, r)}</b>. Que vous dit-il ?`, opts, a, expl };
 }
 function itFaire() {
@@ -13231,13 +13229,13 @@ function itFaire() {
     const sizeFor = (from, want) => { const R = itRest(from, P, T); return want === R[0] ? [2, 4] : [8, 10]; };
     const caseA = RNG() < 0.45; let good, wrong = [];
     take(W, [14, 13, 12, 11], 1 + rnd(2));
-    if (caseA) { const o = take(W, [3, 5, 7, 9], 1)[0]; good = [W, o]; const e = take(W, [2, 4, 8, 10], RNG() < 0.6 ? 1 : 0)[0]; if (e) wrong.push([W, e, `refuse les ${NOMS[W]}`]); }
-    else { take(W, [14, 13, 12, 11], 1); const e = take(W, [2, 4, 8, 10], 1)[0]; wrong.push([W, e, `refuse les ${NOMS[W]} : le contraire de ce que vous voulez`]); }
+    if (caseA) { const o = take(W, [3, 5, 7, 9], 1)[0]; good = [W, o]; const e = take(W, [2, 4, 8, 10], RNG() < 0.6 ? 1 : 0)[0]; if (e) wrong.push([W, e, `paire à ${SYM[W]} : elle dit « je n'aime pas les ${NOMS[W]} », le contraire de ce que vous voulez`]); }
+    else { take(W, [14, 13, 12, 11], 1); const e = take(W, [2, 4, 8, 10], 1)[0]; wrong.push([W, e, `paire à ${SYM[W]} : elle dit « je n'aime pas les ${NOMS[W]} », le contraire de ce que vous voulez`]); }
     // Y : une impaire (appel à Y) et, selon le cas, la paire qui montre W (cas B) ou Z
-    const yo = take(Y, [3, 5, 7, 9], 1)[0]; wrong.push([Y, yo, `impaire : appelle les ${NOMS[Y]}`]);
-    if (!caseA) { const ye = take(Y, sizeFor(Y, W), 1)[0]; good = [Y, ye]; const yz = take(Y, sizeFor(Y, Z), 1)[0]; wrong.push([Y, yz, `paire de la mauvaise taille : montre les ${NOMS[Z]}`]); }
-    else { const yz = take(Y, sizeFor(Y, Z), 1)[0]; wrong.push([Y, yz, `refuse les ${NOMS[Y]} mais montre les ${NOMS[Z]}`]); }
-    const zo = take(Z, [3, 5, 7, 9], 1)[0]; wrong.push([Z, zo, `impaire : appelle les ${NOMS[Z]}`]); take(Z, sizeFor(Z, Y), RNG() < 0.5 ? 1 : 0); if (RNG() < 0.5) take(Z, [14, 13, 12, 11], 1);
+    const yo = take(Y, [3, 5, 7, 9], 1)[0]; wrong.push([Y, yo, `impaire : elle dit « j'aime les ${NOMS[Y]} », votre partenaire jouerait ${NOM[Y]}`]);
+    if (!caseA) { const ye = take(Y, sizeFor(Y, W), 1)[0]; good = [Y, ye]; const yz = take(Y, sizeFor(Y, Z), 1)[0]; wrong.push([Y, yz, `bonne idée (une paire à ${SYM[Y]}), mais mauvaise taille : elle désigne les ${NOMS[Z]}`]); }
+    else { const yz = take(Y, sizeFor(Y, Z), 1)[0]; wrong.push([Y, yz, `paire à ${SYM[Y]} : elle refuse les ${NOMS[Y]}, mais sa taille désigne les ${NOMS[Z]}`]); }
+    const zo = take(Z, [3, 5, 7, 9], 1)[0]; wrong.push([Z, zo, `impaire : elle dit « j'aime les ${NOMS[Z]} », votre partenaire jouerait ${NOM[Z]}`]); take(Z, sizeFor(Z, Y), RNG() < 0.5 ? 1 : 0); if (RNG() < 0.5) take(Z, [14, 13, 12, 11], 1);
     SU.forEach(s => h[s].sort((a, z) => z - a));
     // une seule bonne carte dans toute la main
     const valid = []; SU.forEach(s => h[s].forEach(r => { if (r > 10 || r === 6 || s === P) return; const m = itMeaning(s, r, P, T); if (m.call === W || m.pref === W) valid.push(s + r); }));
@@ -13245,10 +13243,7 @@ function itFaire() {
     const ws = shuffle(wrong).slice(0, 3), all = shuffle([[...good, null], ...ws]);
     const opts = all.map(([s, r]) => itC(s, r)), a = all.findIndex(x => x[0] === good[0] && x[1] === good[1]);
     const R = itRest(good[0], P, T);
-    const expl = (caseA
-      ? `① Vous voulez du ${NOM[W]}. ② Vous avez une <b>impaire</b> à ${SYM[W]} : le <b>${itC(...good)}</b> dit directement « j'aime ${NOM[W]} ».`
-      : `① Vous voulez du ${NOM[W]}, mais pas d'impaire à ${SYM[W]} (les honneurs, on les garde). ② On refuse une autre couleur avec une <b>paire de la bonne taille</b> : à ${SYM[Y]}, les couleurs restantes sont ${SYM[R[0]]} et ${SYM[R[1]]} (${itWhy(Y, P, T, sa)}). ③ ${NOM[W][0].toUpperCase() + NOM[W].slice(1)} est la ${W === R[0] ? 'moins' : 'plus'} chère → ${W === R[0] ? 'petite' : 'grosse'} paire : le <b>${itC(...good)}</b>.`)
-      + `<br><span class="small">${ws.map(([s, r, why]) => `${itC(s, r)} : ${why}`).join(' · ')}.</span>`;
+    const expl = itExplFaire(caseA, W, Y, good, ws, P, T, sa, h);
     return { kind: 'mcq', hand: h, prompt: `${itCtx(sa, P, T)} ; vous n'en avez plus. C'est votre <b>première défausse</b>.<br>Vous voulez que votre partenaire joue <b>${NOM[W]}</b>. Quelle carte défaussez-vous ?`, opts, a, expl };
   }
   return itLire();
@@ -18890,6 +18885,52 @@ function v230Explain(I) {
   return L;
 }
 { const _a = affInfo; affInfo = function (B) { const I = _a(B); I.tr = v230Trump(I.S[I.T], I.N[I.T]); I.sureX = I.tr.sure + 1 + I.eTop; return I; }; }
+
+
+// ====================================================================
+//  v233 — LA DÉFAUSSE ITALIENNE EXPLIQUÉE PAS À PAS
+//  1 · Quel type de défausse (appel direct ou refus) et pourquoi.  2 · Comment on applique le système.
+// ====================================================================
+const IT_SYS = `<div class="itsys"><b>Le système (défausse italienne)</b><br>• Carte <b>impaire</b> (3, 5, 7, 9) = « j'aime cette couleur ».<br>• Carte <b>paire</b> (2, 4, 8, 10) = « je n'aime pas cette couleur ». Sa taille désigne celle que je veux parmi les <b>deux couleurs restantes</b> :<br>&nbsp;&nbsp;– petite paire (2, 4) → la <b>moins chère</b>.<br>&nbsp;&nbsp;– grosse paire (8, 10) → la <b>plus chère</b>.<br>• Ordre des couleurs, comme aux enchères : ♣ &lt; ♦ &lt; ♥ &lt; ♠.</div>`;
+function itRestTxt(X, P, T, sa) {
+  const R = itRest(X, P, T);
+  return { R, txt: `On retire ${sa ? `les ${NOMS[P]} (la couleur que joue le déclarant)` : `les ${NOMS[P]} (l'atout, que joue le déclarant)`} et les ${NOMS[X]} (la couleur que l'on jette). Il reste <b>${NOMS[R[0]]}</b> et <b>${NOMS[R[1]]}</b> : ${NOMS[R[0]]} est la moins chère, ${NOMS[R[1]]} la plus chère.` };
+}
+function itExplFaire(caseA, W, Y, good, ws, P, T, sa, h) {
+  const L = [], hw = (h[W] || []).map(rk).join(' ');
+  L.push(`<b class="ith">1 · Quel type de défausse ?</b>`);
+  L.push(`Il y a deux façons de demander ${NOM[W]} :`);
+  L.push(`• l'<b>appel direct</b> : jeter une <b>impaire à ${SYM[W]}</b>. C'est le message le plus clair, à choisir dès qu'on peut.`);
+  L.push(`• sinon, le <b>refus</b> : jeter une <b>paire</b> dans une couleur dont on ne veut pas, de la taille qui désigne ${NOM[W]}.`);
+  if (caseA) {
+    L.push(`Vous avez ${SYM[W]} ${hw} : le <b>${itC(...good)}</b> est une impaire, et c'est une petite carte qui ne vous servira pas. → <b>Appel direct.</b>`);
+    L.push(`<b class="ith">2 · Comment appliquer le système ?</b>`);
+    L.push(`Impaire = « j'aime cette couleur ». Le ${itC(...good)} dit à votre partenaire : « joue ${NOM[W]} ». Il n'y a rien d'autre à calculer.`);
+  } else {
+    L.push(`Vous avez ${SYM[W]} ${hw} : aucune impaire. Les honneurs, on les garde : ils feront des levées quand votre partenaire jouera ${NOM[W]}. Et une paire à ${SYM[W]} dirait « je n'aime pas les ${NOMS[W]} ». → <b>Refus</b> dans une autre couleur.`);
+    const { R, txt } = itRestTxt(Y, P, T, sa), big = W === R[1];
+    L.push(`<b class="ith">2 · Comment appliquer le système ?</b>`);
+    L.push(`① On jette une <b>paire</b> à ${SYM[Y]}, une couleur dont on ne veut pas.`);
+    L.push(`② Quelles sont les deux couleurs restantes ? ${txt}`);
+    L.push(`③ Vous voulez ${NOM[W]}, la <b>${big ? 'plus' : 'moins'} chère</b> → <b>${big ? 'grosse paire (8, 10)' : 'petite paire (2, 4)'}</b> : le <b>${itC(...good)}</b>.`);
+  }
+  L.push(`<b class="ith">Les autres cartes</b>`);
+  ws.forEach(([s, r, why]) => L.push(`• ${itC(s, r)} : ${why}.`));
+  return L.join('<br>').replace(/(<b class="ith">[^<]*<\/b>)<br>/g, '$1').replace(/<br>(<b class="ith">)/g, '$1') + IT_SYS;
+}
+function itExplLire(X, r, P, T, sa) {
+  const L = [], odd = r % 2;
+  L.push(`<b class="ith">1 · Quel type de défausse ?</b>`);
+  L.push(`Le ${rk(r)} est <b>${odd ? 'impair' : 'pair'}</b>. → ${odd ? `C'est un <b>appel direct</b> : votre partenaire aime les ${NOMS[X]}.` : `C'est un <b>refus</b> : votre partenaire ne veut pas de ${NOM[X]}, et la taille de la carte vous dit ce qu'il veut.`}`);
+  L.push(`<b class="ith">2 · Comment appliquer le système ?</b>`);
+  if (odd) L.push(`Impaire = « j'aime cette couleur ». Rejouez ${NOM[X]} dès que vous prenez la main.`);
+  else { const { R, txt } = itRestTxt(X, P, T, sa), small = r <= 4;
+    L.push(`① Pair : il refuse les ${NOMS[X]}.`);
+    L.push(`② Quelles sont les deux couleurs restantes ? ${txt}`);
+    L.push(`③ Le ${rk(r)} est une <b>${small ? 'petite' : 'grosse'} paire</b> → la <b>${small ? 'moins' : 'plus'} chère</b> : il veut du <b>${NOM[small ? R[0] : R[1]]}</b>.`); }
+  return L.join('<br>').replace(/(<b class="ith">[^<]*<\/b>)<br>/g, '$1').replace(/<br>(<b class="ith">)/g, '$1') + IT_SYS;
+}
+{ const st = document.createElement('style'); st.textContent = `.ith{display:block;margin-top:10px}.itsys{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.45}`; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
