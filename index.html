@@ -6942,7 +6942,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v239';
+const APP_V = 'v240';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18168,9 +18168,9 @@ function genCoupeDef() {
       ['Pour gagner ce pli à coup sûr', 0, 'Le déclarant peut surcouper : vous ne gagnez pas forcément ce pli. Le gain vient plus tard, de l\'atout de votre partenaire.'],
       ['Pour montrer à mon partenaire combien j\'ai d\'atouts', 0, 'Ce n\'est pas un signal : c\'est une technique pour fabriquer une levée d\'atout.']] }),
     () => ({ p: TAPIS({ N: '♥ 10 9 6', O: '♥ A R D 8 7', S: '♥ V 5', E: null, me: 'S', decl: 'O', seq: [['S', '♥', 'V', 'Vous coupez du Valet.'], ['O', '♥', 'D', 'Ouest surcoupe de la Dame : elle quitte sa main. Il ne lui reste que <b>A R 8 7</b>♥.']] }) + '<div class="label">L\'exemple du cours</div><p>Atout cœur. Ouest (le déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Nord joue une couleur que ni Ouest ni vous n\'avez plus.</p><b>Si vous coupez du Valet et qu\'Ouest surcoupe de la Dame, que devient le 10 de Nord ?</b>', o: [
-      ['Il devient maître après l\'As et le Roi : une levée pour la défense', 1, 'Ouest n\'a plus que A R 8 7 contre 10 9 6 : après l\'As et le Roi, le 10 est le plus gros atout. Sans votre coupe du Valet, A R D faisaient tomber 10 9 6 : aucune levée.'],
-      ['Il tombe sous l\'As ou le Roi', 0, 'Comptez : Ouest a A R 8 7 ; Nord met le 6 et le 9 sur l\'As et le Roi, et garde le 10, maître.'],
-      ['Rien ne change', 0, 'La Dame d\'Ouest a été dépensée sur votre Valet : c\'est elle qui manque pour faire tomber le 10.']] })])();
+      ['Il devient maître après l\'As et le Roi : une levée pour la défense', 1, `<p><b>Comptons tour par tour.</b> Les 13 cœurs : Ouest A R D 8 7, Nord 10 9 6, vous V 5 : les trois qui manquent (4 3 2) sont au mort, chez Est.</p><p>Après la surcoupe, la Dame est partie : Ouest n\'a plus que <b>A R 8 7</b> : <b>deux</b> honneurs seulement.</p><p>• 1er tour : As d\'Ouest, Nord fournit le 6.<br>• 2e tour : Roi d\'Ouest, Nord fournit le 9.<br>• Il reste 8 7 à Ouest, 4 au mort et le <b>10 à Nord</b> : c\'est le plus gros atout, une levée pour la défense.</p><p><b>Sans votre coupe du Valet</b>, Ouest aurait gardé A R D : trois tours, et le 10 de Nord tombait au 3e tour sous la Dame. C\'est votre Valet, sacrifié, qui a « fait » le 10 de votre partenaire : c\'est la promotion d\'atout.</p>${TAPIS({ N: '♥ 10 9 6', O: '♥ A R 8 7', E: '♥ 4 3 2', S: '♥ 5', me: 'S', decl: 'O', dummy: 'E', seq: [['O', '♥', 'A', '1er tour d\'atout : Ouest joue l\'As…'], ['N', '♥', '6', '… Nord fournit le 6…'], ['E', '♥', '2', '… le mort le 2…'], ['S', '♥', '5', '… et vous le 5.'], ['-', null, null, '2e tour d\'atout.'], ['O', '♥', 'R', 'Ouest joue le Roi…'], ['N', '♥', '9', '… Nord fournit le 9…'], ['E', '♥', '3', '… le mort le 3…'], ['S', '♣', 'x', '… vous n\'avez plus d\'atout : vous défaussez un trèfle.'], ['-', null, null, 'Il reste <b>8 7</b>♥ à Ouest, le 4♥ au mort et le <b>10</b>♥ à Nord : <b>le 10 est maître !</b>']] })}`],
+      ['Il tombe sous l\'As ou le Roi', 0, `Le 10 ne tombe pas : Nord a <b>trois</b> atouts (10 9 6) et Ouest n\'a plus que <b>deux</b> honneurs (A R) depuis qu\'il a dépensé sa Dame sur votre Valet. Nord donne le 6 sous l\'As, le 9 sous le Roi, et garde le 10.`],
+      ['Rien ne change', 0, `Tout change : la Dame d\'Ouest a été dépensée sur votre Valet ; c\'est elle qui manque pour faire tomber le 10.`]] })])();
 }
 function genInverse() {
   const B = pick(INV_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, S = H.S, N = H.N, nS = S[T].length, nN = N[T].length;
@@ -18762,7 +18762,7 @@ function tpRun(root, instant) {
 }
 function tpWire(scope) {
   (scope || app).querySelectorAll('.mtanim:not([data-on])').forEach(el => { el.dataset.on = 1; const id = el.querySelector('.mtt').dataset.tp;
-    const sig = el.querySelector('.mtt').dataset.seq || id; const seen = TP_SEEN.has(sig) || !!(SER && SER.done && app.querySelector('.pser')) || !!(typeof T2 !== 'undefined' && T2 && T2.done && app.querySelector('.t2')) || !!app.querySelector('.fb');
+    const sig = el.querySelector('.mtt').dataset.seq || id; const inFb = !!el.closest('.card.win, .card.lose, .fb, .pfb'); const seen = TP_SEEN.has(sig) || (!inFb && (!!(SER && SER.done && app.querySelector('.pser')) || !!(typeof T2 !== 'undefined' && T2 && T2.done && app.querySelector('.t2')) || !!app.querySelector('.fb')));
     TP_SEEN.add(sig); tpRun(el, seen); });
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpr]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const el = b.closest('.mtanim'); if (el) tpRun(el, false); }, true);
