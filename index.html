@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v237';
+const APP_V = 'v238';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18090,20 +18090,24 @@ const v211Low = a => a[a.length - 1];
 function genCoupeDef() {
   const k = Math.random();
   if (k < .34) {
-    const B = pick(SING_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, sg = H.S[X][0], aT = H.S[T][0] === 14;
+    const B = pick(SING_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, sg = H.S[X][0], aT2 = H.S[T][0] === 14 && H.S[T].length >= 3 && B.simDef >= 5, aT = aT2, lowT = H.S[T][H.S[T].length - 1];
+    const sq1 = [['S', X, sg, `Vous entamez votre singleton, le ${rk(sg)}${SYM[X]}.`], ['O', X, 'x', 'Le mort fournit.'], ['N', X, 14, `Votre partenaire prend de l'As ${SYM[X]}.`], ['E', X, 'x', 'Le déclarant fournit.'],
+      ['-', null, null, `Pli suivant : votre partenaire rejoue ${V210_NM[X]}.`], ['N', X, 'x', `Votre partenaire rejoue ${V210_NM[X]}.`], ['E', X, 'x', 'Le déclarant fournit.']];
+    const sq2 = sq1.concat([['S', T, lowT, `Vous coupez avec le ${rk(lowT)}${SYM[T]} : une levée pour la défense.`], ['O', X, 'x', 'Le mort fournit.'], ['-', null, null, 'Plus tard, le déclarant joue atout.'], ['E', T, 'x', 'Le déclarant joue atout.'], ['S', T, '?', `À vous : vous avez l'As ${SYM[T]}.`]]);
+    const anim = seq => TAPISH({ hands: { S: H.S }, me: 'S', dummy: 'O', decl: 'E', ctr: `Contrat : 4${SYM[T]} · joué par Est`, seq });
     const alt = SU.filter(s => s !== X && s !== T && H.S[s].length).sort((a, b) => H.S[b].length - H.S[a].length)[0];
     const top = TAPISH({ hands: { S: H.S }, me: 'S', dummy: 'O', decl: 'E', ctr: `Contrat : 4${SYM[T]} · joué par Est · c'est vous (Sud) qui entamez` });
     return pick([
       () => ({ p: `${top}<b>Quelle carte entamez-vous ?</b>`, o: [
-        [`Le ${sg} de ${V210_NM[X]}, mon singleton`, 1, `Un <b>singleton</b> contre un contrat à la couleur : au 2e tour de ${V210_NM[X]}, vous coupez. ${aT ? `Et avec l'<b>As d'atout</b>, vous avez une rentrée : quand le déclarant jouera atout, vous prendrez et vous rejouerez vers votre partenaire pour une 2e coupe.` : 'Vos petits atouts, qui ne valaient rien, font une levée.'}`],
+        [`Le ${rk(sg)} de ${V210_NM[X]}, mon singleton`, 1, `Un <b>singleton</b> contre un contrat à la couleur : au 2e tour de ${V210_NM[X]}, vous coupez. ${aT ? `Et avec l'<b>As d'atout</b>, vous avez une rentrée : quand le déclarant jouera atout, vous prendrez et vous rejouerez vers votre partenaire pour une 2e coupe.` : 'Vos petits atouts, qui ne valaient rien, font une levée.'}`],
         [`Le ${v211Low(H.S[alt])} de ${V210_NM[alt]}, ma longue`, 0, `Contre Sans-Atout, on entame sa longue ; contre une couleur, la longue ne sert presque à rien : le déclarant coupe au 2e ou 3e tour. Le singleton vous donne une coupe.`],
         [`Atout`, 0, `L'entame atout sert à empêcher le <b>déclarant</b> de couper. Ici, c'est <b>vous</b> qui voulez couper : l'entame atout retire vos propres atouts.`],
         [`${aT ? 'L\'As d\'atout, pour voir le mort' : 'Ma plus grosse carte'}`, 0, `${aT ? 'L\'As d\'atout est votre <b>rentrée</b> : il doit servir plus tard, pour redonner la main à votre partenaire et recevoir une 2e coupe.' : 'Une grosse carte isolée ne fait pas de levée de plus si on l\'entame.'}`]] }),
-      () => ({ p: `${top}Vous entamez votre singleton à ${SYM[X]}. Votre partenaire prend de l'As et rejoue ${V210_NM[X]}. <b>Que faites-vous ?</b>`, o: [
+      () => ({ p: `${anim(sq1.concat([['S', X, '?', `À vous : vous n'avez plus de ${V210_NM[X]}.`]]))}Vous entamez votre singleton à ${SYM[X]}. Votre partenaire prend de l'As et rejoue ${V210_NM[X]}. <b>Que faites-vous ?</b>`, o: [
         ['Je coupe, avec un petit atout', 1, 'C\'est tout le but de l\'entame : un petit atout, qui ne valait rien, fait une levée.'],
         ['Je défausse', 0, 'Vous perdez la coupe que vous aviez préparée : c\'était tout l\'intérêt du singleton.'],
         [`Je coupe avec ${aT ? 'l\'As d\'atout' : 'mon plus gros atout'}`, 0, `${aT ? 'L\'As fait sa levée de toute façon, et c\'est votre rentrée. On coupe avec un <b>petit</b> atout.' : 'Personne ne peut surcouper ici : un petit atout suffit, gardez le gros.'}`]] }),
-      () => ({ p: `${top}${aT ? `Plus tard, le déclarant joue atout. Vous avez l'As. <b>Que faites-vous ?</b>` : `<b>Pourquoi le singleton est-il une bonne entame ici ?</b>`}`, o: aT ? [
+      () => ({ p: `${aT ? anim(sq2) : top}${aT ? `Vous avez entamé votre singleton et coupé un ${V210_NM[X]}. Plus tard, le déclarant joue atout. Vous avez l'As, et encore ${H.S[T].length - 2 > 1 ? H.S[T].length - 2 + ' petits atouts' : 'un petit atout'}. <b>Que faites-vous ?</b>` : `<b>Pourquoi le singleton est-il une bonne entame ici ?</b>`}`, o: aT ? [
         [`Je prends tout de suite et je rejoue vers mon partenaire, pour une 2e coupe à ${SYM[X]}`, 1, 'Votre As d\'atout est la <b>rentrée</b> qui permet la 2e coupe. Si vous attendez, le déclarant fera tomber vos petits atouts : plus de coupe.'],
         ['Je laisse passer : je garde mon As pour plus tard', 0, 'Au tour suivant, le déclarant aura fait tomber vos petits atouts : vous n\'aurez plus de quoi couper.'],
         ['Je prends et je rejoue atout', 0, 'Vous aidez le déclarant à faire tomber vos propres atouts. Rejouez vers votre partenaire : il a peut-être une rentrée pour vous redonner la coupe.']] : [
@@ -18735,7 +18739,7 @@ function tpRun(root, instant) {
   const cap = root.querySelector('[data-tpc]');
   c.querySelectorAll('.mtts').forEach(x => { x.innerHTML = ''; });
   root.querySelectorAll('.mtc.gone').forEach(x => x.classList.remove('gone'));
-  const step = (k) => { const it = seq[k], [p, s, r, t] = it, slot = c.querySelector('.mtts-' + p); if (!slot) return;
+  const step = (k) => { const it = seq[k], [p, s, r, t] = it; if (p === '-') { c.querySelectorAll('.mtts').forEach(x => { x.innerHTML = ''; }); if (cap && t) cap.innerHTML = colorize(t); return; } const slot = c.querySelector('.mtts-' + p); if (!slot) return;
     slot.innerHTML = tpTileSeq(it); const tile = slot.firstChild;
     if (!instant) { tile.classList.add('from-' + p); requestAnimationFrame(() => requestAnimationFrame(() => tile.classList.remove('from-' + p))); }
     if (r !== '?' && r !== 'x') { const L = TP_S2L[s]; const h = root.querySelector(`[data-k="${p}${L}${tpLab(r)}"]`); if (h) h.classList.add('gone'); }
