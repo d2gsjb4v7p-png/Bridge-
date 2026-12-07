@@ -6939,7 +6939,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v236';
+const APP_V = 'v237';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18114,15 +18114,21 @@ function genCoupeDef() {
   if (k < .67) {
     const B = pick(REND_BOARDS), H = v210H(B.h), T = B.tr, X = B.X, ld = +B.lead.slice(1), nmX = V210_NM[X];
     const seen = 13 - H.S[X].length - H.E[X].length - 1;
+    const miss = []; for (let r = 14; r >= 2; r--) if (!H.E[X].includes(r) && !H.S[X].includes(r) && r !== ld) miss.push(r);
+    const hi = miss.filter(r => r > ld), seqH = miss.some(r => r >= 11 && miss.includes(r - 1) && r - 1 >= 10), kM = miss.includes(13), bl = [];
+    if (hi.length) bl.push(`Avec un doubleton, il entamerait le plus gros. Or il n'a pas entamé ${hi.map(v230Nom).join(', ').replace(/, ([^,]*)$/, ' ni $1')}.`);
+    if (seqH) bl.push('Avec deux honneurs qui se suivent, il entamerait le plus haut (tête de séquence).');
+    if (kM) bl.push('Contre une couleur, on n\'entame pas petit sous un Roi.');
+    const lecture = `<br><b>Le raisonnement</b> : il manque ${miss.map(rk).join(' ')}${SYM[X]}, partagés entre Ouest et votre partenaire.<br>` + (bl.length ? bl.map(x => '• ' + x).join('<br>') + `<br>Le ${rk(ld)} s'explique donc le mieux par un <b>singleton</b>.` : `Le ${rk(ld)} est plus gros que toutes ces cartes : c'est un singleton, ou le haut d'un doubleton. Le singleton est le plus probable ; avec un doubleton, il pourrait couper au 3e tour.`);
     const parNote = `<br><b>Attention à la parité</b> : le ${rk(ld)} est ${ld % 2 ? 'impair' : 'pair'}, mais à l'entame ce n'est pas un message « j'aime / je n'aime pas ». Ce code-là ne sert qu'aux <b>défausses</b>, quand on n'a plus la couleur demandée. À l'entame d'un singleton, on joue simplement sa seule carte.`;
     const top = TAPISH({ hands: { E: H.E, S: H.S }, me: 'S', dummy: 'E', decl: 'O', lead: ['N', [X, ld]], ctr: `Contrat : 4${SYM[T]} · joué par Ouest · Nord (votre partenaire) entame` });
     return pick([
       () => ({ p: `${top}<b>Que jouez-vous ?</b>`, o: [
-        [`L'As de ${nmX}, puis je rejoue ${nmX} tout de suite`, 1, `Comptez : le mort a ${H.E[X].length} ${V210_NMS[X]}, vous ${H.S[X].length} ; le partenaire entame une <b>petite</b> carte dans une couleur où vous avez l'As : c'est très probablement un <b>singleton</b>. Prenez et rendez la couleur : il coupe, <b>avant</b> que le déclarant fasse tomber les atouts.${parNote}`],
+        [`L'As de ${nmX}, puis je rejoue ${nmX} tout de suite`, 1, `Comptez : le mort a ${H.E[X].length} ${V210_NMS[X]}, vous ${H.S[X].length} ; le partenaire entame ${ld <= 7 ? 'une <b>petite</b> carte' : 'une carte sans honneur'} dans une couleur où vous avez l'As : c'est très probablement un <b>singleton</b>. Prenez et rendez la couleur : il coupe, <b>avant</b> que le déclarant fasse tomber les atouts.${lecture}${parNote}`],
         [`Un petit ${nmX} : le déclarant a peut-être le Roi`, 0, 'Vous laissez le déclarant gagner ce pli, puis il fera tomber les atouts : la coupe de votre partenaire disparaît. Avec un singleton en face, on prend et on rend tout de suite.'],
         [`L'As de ${nmX}, puis une autre couleur`, 0, `Après l'As, votre partenaire n'a plus de ${nmX} : c'est le moment de lui en rejouer un pour qu'il coupe. Une autre couleur laisse le déclarant faire tomber ses atouts.`]] }),
       () => ({ p: `${top}<b>Combien de ${V210_NMS[X]} votre partenaire a-t-il, très probablement ?</b>`, o: [
-        ['Un seul : c\'est un singleton', 1, `Vous voyez ${H.E[X].length + H.S[X].length} ${V210_NMS[X]} (le mort et vous). Il entame petit dans une couleur où vous avez l'As : pas d'honneur, pas de séquence. Contre une couleur, l'entame d'un petit dans une couleur que le mort et vous tenez si largement, c'est le signe du singleton.${parNote}`],
+        ['Un seul : c\'est un singleton', 1, `Vous voyez ${H.E[X].length + H.S[X].length} ${V210_NMS[X]} (le mort et vous). Il entame ${ld <= 7 ? 'petit' : 'une carte sans honneur'} dans une couleur où vous avez l'As : pas d'honneur, pas de séquence. Contre une couleur, l'entame d'un petit dans une couleur que le mort et vous tenez si largement, c'est le signe du singleton.${lecture}${parNote}`],
         ['Quatre : c\'est sa 4e meilleure', 0, 'La 4e meilleure se joue contre Sans-Atout. Contre une couleur, avec quatre cartes sans honneur, on n\'entame pas sous un As qu\'on n\'a pas… et ici l\'As est chez vous.'],
         ['Trois, avec un honneur', 0, 'Avec un honneur, il entamerait l\'honneur (tête de séquence) ou ne choisirait pas cette couleur. Petite carte dans une couleur où vous avez l\'As : pensez singleton.']] }),
       () => ({ p: `${top}Vous avez pris de l'As. <b>Et maintenant ?</b>`, o: [
