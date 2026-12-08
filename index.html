@@ -1907,6 +1907,8 @@ body.tv .dx-in{max-width:980px;font-size:1.25em}
 .srchb{margin-left:auto;flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
 .srchb:hover{background:rgba(255,255,255,.24)}
 @media (max-width:420px){.hero .srchb span{display:none}
+.fitsel h3{margin:0 0 4px}.fitopts{display:grid;gap:8px;margin-top:8px}.fito{display:block;width:100%;text-align:left;border:2px solid var(--line,#c9b98f);border-radius:14px;padding:10px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.fito.on{border-color:var(--gold,#c9a13b);box-shadow:0 0 0 3px rgba(201,161,59,.25)}.fito b{display:block;font-size:1.02em}.fito small{display:block;opacity:.85;margin-top:4px;line-height:1.35}.fitd{margin:0 0 12px}.fitd>summary{cursor:pointer;list-style:none;padding:10px 14px;border-radius:14px;border:1.5px solid var(--gold,#c9a13b);background:rgba(201,161,59,.10);font-size:.95em}.fitd>summary::-webkit-details-marker{display:none}.fitd>summary span{float:right;margin-left:10px;opacity:.8;text-decoration:underline}.fitd[open]>summary{margin-bottom:8px}.fitnote{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,#c9a13b);background:rgba(201,161,59,.12);line-height:1.4}
+
 body.tz1:not(.tv) #app .wrap,body.tz1:not(.tv) #app .tabv{zoom:1.12}body.tz2:not(.tv) #app .wrap,body.tz2:not(.tv) #app .tabv{zoom:1.25}
 .top .back{white-space:nowrap}.srchb.tzb{margin-left:6px;font-weight:700;padding:7px 10px;min-width:44px}
 }
@@ -3118,7 +3120,7 @@ const ZW = { '2': 'zone minimum : au plus bas', '3': 'zone moyenne : je saute d\
 const SHORTS = {
   ouvrir: e => ({ '2D': '24 H et plus : 2♦, manche obligatoire.', '2C': '22 à 23 H : 2♣, forcing un tour.', '2Cu': 'Unicolore fort : 8 levées en majeure ou 9 en mineure, dès 17 H → 2♣.', '2Cm': '20 à 23 H avec une majeure superbe ou de 6 cartes → 2♣.', '2N': '20 à 21 H avec une main régulière : 2SA.', '1S': '12 H et plus avec 5 piques : 1♠ (avec 5 piques et 5 cœurs aussi).', '1H': '12 H et plus avec 5 cœurs (et moins de piques) : 1♥.', '1Mreg': 'Une belle majeure de 5 cartes passe avant 1SA, même avec 15 à 17 régulier.', '1N': '15 à 17 H, main régulière, pas de majeure 5e : 1SA.', '1D': '12 H et plus, ni majeure 5e ni 1SA, 4 carreaux : 1♦.', '1C': '12 H et plus, aucune marche précédente ne convient : 1♣ par défaut.', B2: '6 à 10 H et 6 cartes avec 2 honneurs (sans 4 cartes dans l\'autre majeure) : barrage au palier 2.', B3: '6 à 10 H et 7 cartes avec 2 honneurs : barrage au palier 3.', B4: '6 à 10 H et 8 cartes avec 2 honneurs : barrage au palier 4.', P6m: 'Pas de 2♣/2♦ faibles, et le barrage au palier 3 demande 7 cartes : passe.', Pfaible: 'Longue couleur, mais moins de 2 honneurs : pas de barrage, passe.', P: 'Pas 12 H, pas de barrage possible : passe.' })[e.key],
   soutien: e => ({ P: 'Fit, mais moins de 6 points même avec la distribution : passe.', '2M': 'Fit et 6 à 10 points, distribution comprise : soutien simple.', '3M': 'Fit et 11 à 12 points, distribution comprise : proposition de manche.', '4M': 'Fit et 13 à 15 points, distribution comprise : la manche.', '2m': 'Fit et 16 points ou plus : une mineure d\'abord, pour garder le chelem possible.' })[e.key],
-  sansfit: e => ({ P: '0 à 5 H : passe.', '1S': 'Pas de fit, 4 piques : 1♠ au palier de 1, dès 5 H.', '2H': 'Pas de fit, 5 cœurs et au moins 11 H : 2♥.', '2m': 'Pas de fit, 6 cartes en mineure et au moins 11 H : 2 de la mineure.', '1N': 'Pas de fit, 6 à 10 H, rien d\'autre à annoncer : 1SA d\'attente.', '1Nt': 'Pas de fit, 6 à 10 H, rien d\'autre à annoncer : 1SA d\'attente.', '2N': 'Pas de fit, main régulière de 11 à 12 H : 2SA.', '3N': 'Pas de fit, main régulière de 13 H et plus : 3SA.' })[e.key],
+  sansfit: e => ({ P: '0 à 5 H : passe.', '1S': 'Pas de fit, 4 piques : 1♠ au palier de 1, dès 5 H.', '2H': 'Pas de fit, 5 cœurs et au moins 11 H : 2♥.', '2m': 'Pas de fit, 6 cartes en mineure et au moins 11 H : 2 de la mineure.', '1N': 'Pas de fit, 6 à 10 H, rien d\'autre à annoncer : 1SA d\'attente.', '1Nt': 'Pas de fit, 6 à 10 H, rien d\'autre à annoncer : 1SA d\'attente.', '2N': FIT2() ? 'Pas de fit, main régulière de 11 à 12 H : avec le 2SA fitté, une nouvelle couleur d\'abord (2♣ ou 2♦), puis 2SA.' : 'Pas de fit, main régulière de 11 à 12 H : 2SA.', '3N': 'Pas de fit, main régulière de 13 H et plus : 3SA.' })[e.key],
   mineure: e => ({ P: 'Moins de 5 H : passe.', '44': 'Deux majeures de 4 cartes : 1♥ d\'abord, pour laisser 1♠ à Nord.', '55': '5 piques et 5 cœurs : 1♠ d\'abord.', '54': 'Deux majeures de longueurs différentes : la plus longue d\'abord.', '1S': 'Une majeure de 4 cartes ou plus : priorité absolue, dès 5 H.', '1H': 'Une majeure de 4 cartes ou plus : priorité absolue, dès 5 H.', P5: '5 H ne suffisent que pour montrer une majeure : sans majeure, passe.', '1N': 'Pas de majeure 4e, main régulière de 6 à 10 H : 1SA.', '2N': 'Pas de majeure 4e, main régulière de 11 à 12 H : 2SA.', '3N': 'Pas de majeure 4e, main régulière de 13 à 18 H : 3SA.', '4N': 'Pas de majeure 4e, main régulière de 19 à 20 H : 4SA.', sout: 'Pas de majeure 4e, main irrégulière, 9 atouts à deux : je soutiens selon mes points.' })[e.key],
   texas: (e, i) => i === 0 ? 'Majeure de 5 cartes ou plus : Texas, dès 0 point.' : ({ '5P': 'Exactement 5 cartes et feu rouge : passe.', '5N2': 'Exactement 5 cartes et 8 à 9 H : 2SA, Nord choisit.', '5N3': 'Exactement 5 cartes et 10 à 15 H : 3SA, Nord choisit la couleur.', '6P': '6 cartes, mais moins de 8 points avec la distribution : passe.', '6M3': '6 cartes (fit garanti) et 8 à 9 points avec la distribution : 3 de la majeure.', '6M4': '6 cartes (fit garanti) et 10 à 15 points avec la distribution : 4 de la majeure.' })[e.key],
   stayman: (e, i) => {
@@ -3186,7 +3188,7 @@ const QUESTIONS = {
     else if (a('Ai-je 5 cœurs et 11 H pour dire 2♥ ?', b === '2H' ? `Oui (${n(h, 'H')} cœurs, ${v} H) → 2♥.` : n(h, 'H') >= 5 ? `${n(h, 'H')} cœurs mais ${v} H : il en faut 11.` : `Non (${n(h, 'H')}).`, b === '2H')) return a.list;
     const m6 = ['C', 'D'].find(x => n(h, x) >= 6);
     if (a('Une mineure de 6 cartes et 11 H ?', b[1] === 'C' || b[1] === 'D' ? `Oui → ${B(b)}.` : m6 ? `6 ${NOMS[m6]} mais ${v} H : il en faut 11.` : 'Non.', b[1] === 'C' || b[1] === 'D')) return a.list;
-    a('Mes points ? (0-5 passe · 6-10 1SA · régulier 11-12 2SA · régulier 13 et plus 3SA)', `${v} H → ${B(b)}.`, true); return a.list;
+    a(FIT2() ? 'Mes points ? (0-5 passe · 6-10 1SA · régulier 11-12 : 2♣ ou 2♦, puis 2SA · régulier 13 et plus 3SA)' : 'Mes points ? (0-5 passe · 6-10 1SA · régulier 11-12 2SA · régulier 13 et plus 3SA)', `${v} H → ${B(b)}.`, true); return a.list;
   },
   mineure(ex) {
     const h = ex.hand, v = hcp(h), a = QL(), b = ex.steps[0].bid, m = ex.ctx.m;
@@ -6836,7 +6838,7 @@ const FREAK_Q = [
 ];
 const CONV_Q = [
   ['Splinter · Votre partenaire ouvre 1♠.', 'KJ84.5.AQ63.KT74', 'Avec le Splinter, que répondez-vous ?', ['4♥', '4♠', '2♥', '3♥'], 0, 'Fit de 4 piques, singleton cœur et des valeurs de manche : le <b>double saut</b> dans la couleur courte (4♥) est un Splinter. Il montre le fit et le singleton : le partenaire juge si ses honneurs sont utiles (pas de Roi de cœur gaspillé).'],
-  ['2SA Jacoby · Votre partenaire ouvre 1♥.', 'A94.KQ86.KT53.Q7', 'Avec le 2SA Jacoby, que répondez-vous ?', ['2SA', '4♥', '3♥', '3SA'], 0, '<b>2SA Jacoby</b> : fit de 4 cartes et main de manche (12 H et plus), sans singleton. L\'ouvreur décrit sa main au palier 3 : une nouvelle couleur = singleton ou chicane ; 3♥ = main forte ; 4♥ = minimum.'],
+  ['2SA Jacoby · Votre partenaire ouvre 1♥.', 'A94.KQ86.KT53.Q7', 'Avec le 2SA Jacoby, que répondez-vous ?', ['2SA', '4♥', '3♥', '3SA'], 0, '<b>2SA Jacoby</b> : fit de 4 cartes et main de manche (13 H et plus), sans singleton. L\'ouvreur décrit sa main au palier 3 : une nouvelle couleur = singleton ou chicane ; 3♥ = main forte ; 4♥ = minimum.'],
   ['Truscott · Votre partenaire ouvre 1♠, Est contre (d\'appel).', 'KT74.A93.Q852.J6', 'Avec le 2SA Truscott, que dites-vous ?', ['2SA', '3♠', 'Surcontre', '4♠'], 0, 'Après un contre adverse, <b>2SA Truscott</b> = fit de 4 cartes et 10 points ou plus. Le surcontre montrerait 10+ <b>sans</b> fit ; 3♠ devient un barrage (fit, main faible).'],
   ['Contre Spoutnik · Votre partenaire ouvre 1♦, Est intervient 1♠.', '754.KJ86.Q3.AT52', 'Avec le Spoutnik, que dites-vous ?', ['Contre', '2♥', '1SA', 'Passe'], 0, 'Le <b>contre Spoutnik</b> (contre négatif) montre ici 4 cœurs exactement, sans la force pour 2♥ (qui annoncerait 5 cartes et 11 H). C\'est le seul moyen de montrer une majeure quatrième après une intervention.'],
   ['Contre de soutien · Vous ouvrez 1♣, votre partenaire répond 1♥, Est intervient 1♠.', '82.K74.AQ5.KJ953', 'Avec le contre de soutien, que dites-vous ?', ['Contre', '2♥', '2♣', '1SA'], 0, 'Le <b>contre de soutien</b> montre exactement <b>3</b> cartes dans la majeure du partenaire ; 2♥ en montrerait 4. Le partenaire sait alors si le fit est de 7 ou 8 cartes.'],
@@ -6942,7 +6944,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v240';
+const APP_V = 'v241';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -10602,7 +10604,7 @@ const TLESSONS = [
     { hide: 1, big: `<div class="tsum"><h3>Avec le fit en majeure</h3>${TTAB([['6 à 10 points', '<b>2♥</b>', 'soutien simple'], ['11 à 12 points', '<b>3♥</b>', 'proposition de manche'], ['13 à 15 points', '<b>4♥</b>', 'la manche'], ['16 points et plus', '<b>2♣ ou 2♦</b>', 'puis le fit au tour suivant']])}<p>Avec le fit, on ajoute la distribution : chicane +3, singleton +2, doubleton +1, et <b>+1 par atout supplémentaire</b> (au-delà du 3e).</p></div>`, say: 'Avec le fit, Sud annonce directement sa force.' },
     { q: 'Que répond Sud, avec 10 points ?', a: '<b>2♥</b> : soutien simple.' },
     { bid: ['2H', 'P'], say: '1♥ – passe – <b>2♥</b>.' },
-    { deal: { N: 'K5.AQJ74.Q82.K93', S: 'A72.K863.A54.Q62' }, up: 'NS', auction: { d: 'N', b: ['1H', 'P'] }, pts: 'S', tally: { S: 13 }, q: 'Même début, mais Sud a 13 points. Que répond-il ?', a: '<b>4♥</b> : 13 à 15 points avec le fit, on demande directement la manche.' },
+    { deal: { N: 'K5.AQJ74.Q82.K93', S: 'A762.K86.A54.Q62' }, up: 'NS', auction: { d: 'N', b: ['1H', 'P'] }, pts: 'S', tally: { S: 13 }, q: 'Même début, mais Sud a 13 points. Que répond-il ?', a: '<b>4♥</b> : 13 à 15 points avec le fit, on demande directement la manche.' },
     { bid: ['4H', 'P', 'P', 'P'], contract: '4♥ par Nord', say: 'Nord-Sud joueront <b>4♥</b> : il faudra gagner <b>10 plis</b> (4 + 6).' },
     { hide: 1, auction: null, big: `<div class="tsum"><h3>Sans fit sur 1♥ ou 1♠</h3>${TTAB([['<b>J\'ai l\'autre majeure</b> : on l\'essaie', ''], ['Sur 1♥, 4 piques, dès 5-6 points', '<b>1♠</b>'], ['Sur 1♠, 5 cœurs, dès 11 points', '<b>2♥</b>'], ['<b>Pas l\'autre majeure</b>, jeu régulier', ''], ['6 à 10 points', '<b>1SA</b>'], ['11 à 12 points', '<b>2SA</b> (proposition de manche)'], ['13 points et plus', '<b>3SA</b>'], ['<b>Une longue mineure</b> (6 cartes), dès 11 points', '<b>2♣ ou 2♦</b>']])}</div>`, say: 'Pas de fit ? On essaie d\'abord l\'<b>autre majeure</b>. Sinon, avec un jeu régulier, on donne ses points en <b>Sans-Atout</b>.' },
     { deal: { N: 'K5.AQJ74.Q82.K93', S: 'KJ84.Q3.J652.Q74' }, up: 'NS', auction: { d: 'N', b: ['1H', 'P'] }, q: 'Nord ouvre 1♥. Sud a 9 points, deux cœurs et quatre piques. Que répond-il ?', a: '<b>1♠</b> : pas de fit à cœur, mais quatre piques. On essaie l\'autre majeure.', ra: { pts: 'S', tally: { S: 9 }, hl: ['S13', 'S11', 'S8', 'S4'] } },
@@ -11431,7 +11433,7 @@ ${KEEP('Moins de 6 : passe, sauf une majeure 4e au palier de 1 (dès 5). Fit d\'
       ['Une nouvelle couleur du répondant est :', ['Forcing : l\'ouvreur doit reparler', 'Un ordre de passer', 'Un contrat final'], 0, 'L\'ouvreur ne peut pas passer.'],
       ['Sur 1♣, vous avez 4 cœurs et 7 points :', ['1♥', '1SA', '2♣'], 0, 'La majeure 4e d\'abord.']],
     ex: [['Nord ouvre 1♥. Que répondez-vous ?', 'Q72.K863.A54.J62', ['2♥', '3♥', '4♥', '1SA'], 0, 'Fit et 10 points : 2♥.'],
-      ['Nord ouvre 1♥. Que répondez-vous ?', 'A72.K863.A54.Q62', ['2♥', '3♥', '4♥', '1SA'], 2, 'Fit et 13 points : 4♥, la manche.'],
+      ['Nord ouvre 1♥. Que répondez-vous ?', 'A762.K86.A54.Q62', ['2♥', '3♥', '4♥', '1SA'], 2, 'Fit et 13 points : 4♥, la manche.'],
       ['Nord ouvre 1♠. Que répondez-vous ?', 'K4.QJ83.Q962.J54', ['2♠', '2♥', '1SA', 'Passe'], 2, 'Pas de fit (2 piques), 4 cœurs seulement et 9 points : 1SA.'],
       ['Nord ouvre 1♦. Que répondez-vous ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', '2♦', 'Passe'], 0, '7 points et 4 piques : la majeure d\'abord, 1♠.'],
       ['Nord ouvre 1♥. Que répondez-vous ?', 'J83.Q72.9654.T83', ['2♥', '1SA', 'Passe'], 2, '3 points : passe.']] },
@@ -12281,7 +12283,7 @@ const C_HOME = {
     ['Que dites-vous ?', 'KJ5.A4.QJ84.K973', ['1♦', '1SA', '1♣', 'Passe'], 0, '14 points, pas de majeure 5e, 4 carreaux : 1♦.'],
     ['Que dites-vous ?', 'J753.Q84.K95.Q62', ['1♣', '1♠', 'Passe'], 2, '8 points : passe.']],
   c6: [['Nord ouvre 1♠. Que répondez-vous ?', 'K84.Q73.J962.874', ['2♠', '3♠', '1SA', 'Passe'], 0, 'Fit (3 piques) et 6 points : 2♠.', 2],
-    ['Nord ouvre 1♠. Que répondez-vous ?', 'KJ84.AQ7.962.K74', ['2♠', '3♠', '4♠', '1SA'], 2, 'Fit et 13 points : la manche, 4♠.', 2],
+    ['Nord ouvre 1♠. Que répondez-vous ?', 'KJ8.AQ74.962.K74', ['2♠', '3♠', '4♠', '1SA'], 2, 'Fit et 13 points : la manche, 4♠.', 2],
     ['Nord ouvre 1♣. Que répondez-vous ?', 'Q973.84.KJ62.Q74', ['1♠', '1♦', '1SA', '2♣'], 0, '8 points et 4 piques : la majeure d\'abord.', 3],
     ['Nord ouvre 1♥. Que répondez-vous ?', 'K94.82.Q752.J964', ['1SA', '2♥', 'Passe'], 0, 'Pas de fit (2 cœurs), 6 points : 1SA.']],
   c7: [['1♣ – 1♠ – ? Que dites-vous ?', 'KQ74.A5.84.AJ962', ['2♠', '3♠', '1SA', '2♣'], 0, 'Fit (4 piques) et 14 points : 2♠.'],
@@ -14280,7 +14282,7 @@ const K_QS3 = {
 };
 const K_EX3 = {
   c5: [['Tu es le donneur. Que dis-tu ?', 'AQ974.K3.A82.J54', ['1♠', '1SA', '1♦', 'Passe'], 0, '14 points, cinq piques : 1♠.'], ['Tu es le donneur. Que dis-tu ?', 'KQ5.AJ4.QT73.K82', ['1SA', '1♦', '1♣', 'Passe'], 0, '15 points, bien rond : 1SA.'], ['Tu es le donneur. Que dis-tu ?', 'A82.KJ4.AQ73.952', ['1♦', '1♣', '1SA', 'Passe'], 0, '14 points, quatre carreaux : 1♦.'], ['Tu es le donneur. Que dis-tu ?', 'Q82.KJ4.Q73.9852', ['Passe', '1♣', '1♦'], 0, '8 points : moins de 12, passe.']],
-  c6: [['Ton partenaire ouvre 1♥. Que dis-tu ?', 'Q72.K863.A54.J62', ['2♥', '4♥', '1SA', 'Passe'], 0, 'Fit et 10 points : 2♥.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'A72.K863.A54.Q62', ['4♥', '2♥', '3♥'], 0, 'Fit et 13 points : la manche, 4♥.'], ['Ton partenaire ouvre 1♦. Que dis-tu ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', 'Passe'], 0, '7 points et 4 piques : 1♠.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'J83.Q72.9654.T83', ['Passe', '2♥', '1SA'], 0, '3 points : passe.']],
+  c6: [['Ton partenaire ouvre 1♥. Que dis-tu ?', 'Q72.K863.A54.J62', ['2♥', '4♥', '1SA', 'Passe'], 0, 'Fit et 10 points : 2♥.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'A762.K86.A54.Q62', ['4♥', '2♥', '3♥'], 0, 'Fit et 13 points : la manche, 4♥.'], ['Ton partenaire ouvre 1♦. Que dis-tu ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', 'Passe'], 0, '7 points et 4 piques : 1♠.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'J83.Q72.9654.T83', ['Passe', '2♥', '1SA'], 0, '3 points : passe.']],
   c7: [['Tu as ouvert 1♦, ton partenaire dit 1♠. Que dis-tu ?', 'KJ73.A5.AQ842.94', ['2♠', '3♠', '1SA', '2♦'], 0, 'Fit et 14 points : 2♠.'], ['Tu as ouvert 1♣, ton partenaire dit 1♥. Que dis-tu ?', 'K82.Q4.AJ5.KJ863', ['1SA', '2♣', '2♥'], 0, 'Pas 4 cœurs, bien ronde, 14 points : 1SA.'], ['Tu as ouvert 1♥, ton partenaire dit 1SA. Que dis-tu ?', 'A4.KQJ985.K72.83', ['2♥', '3♥', 'Passe'], 0, 'Six cœurs, petite main : tu les répètes, 2♥.']],
   c8: [['Tu fais 4♠ tout juste, non vulnérable. Combien marques-tu ?', null, ['420', '120', '300'], 0, '4 × 30 = 120, + 300 = 420.'], ['Tu fais 2♥ tout juste. Combien marques-tu ?', null, ['110', '60', '360'], 0, '2 × 30 = 60, + 50 = 110.'], ['Ton contrat de 3SA rate de 1 pli, non vulnérable. Qui marque, et combien ?', null, ['Les adversaires, 50', 'Toi, 50', 'Les adversaires, 400'], 0, '50 par pli manquant.']],
   d2: [['Ton partenaire ouvre 1SA. Que dis-tu ?', 'Q2.KJ874.Q63.954', ['2♦', '2♥', '2♣', 'Passe'], 0, 'Cinq cœurs : le Texas, 2♦.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'KQ74.A52.J83.964', ['2♣', '3SA', '2♠'], 0, '4 piques et 10 points : le Stayman, 2♣.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'K72.Q83.J964.T85', ['Passe', '2SA', '2♣'], 0, '6 points, rien à montrer : passe.']],
@@ -14570,7 +14572,7 @@ function m2Mean(calls, b) {
     if (b === 'P') return 'Passe : moins de 6 H'; if (b === '1S') return '1♠ : 4 piques ou plus, dès 5 H, pas de fit cœur'; if (b === '1N') return '1SA : 6 à 10 H, sans fit, rien d\'autre à dire';
     if (b === '2' + M) return `${BC(b)} : le fit (3 cartes) et 6 à 10 points`; if (b === '3' + M) return `${BC(b)} : le fit et 11-12 points, une proposition de manche`; if (b === '4' + M) return `${BC(b)} : le fit et 13 à 15 points, la manche`;
     if (b === '2H' && M === 'S') return '2♥ : 5 cœurs et 11 H ou plus, sans fit pique'; if (b === '2C' || b === '2D') return `${BC(b)} : 6 cartes et 11 H (ou le fit et 16 points, pour soutenir ensuite)`;
-    if (b === '2N') return '2SA : 11-12 H, régulier, sans fit : une proposition'; if (b === '3N') return '3SA : 13 H et plus, régulier, sans fit';
+    if (b === '2N') return FIT2() ? '2SA fitté : 4 atouts et 13 H ou plus, forcing de manche' : '2SA : 11-12 H, régulier, sans fit : une proposition'; if (b === '3N') return '3SA : 13 H et plus, régulier, sans fit';
     return `${BC(b)} : cette réponse n'existe pas dans notre système sur ${BC(o)}`; }
   if (c0.length === 1 && /^1[CD]$/.test(o)) { const m = o[1];
     if (b === 'P') return 'Passe : moins de 6 H (moins de 5 sans majeure 4e)'; if (b === '1H') return '1♥ : 4 cœurs ou plus, dès 5 H'; if (b === '1S') return '1♠ : 4 piques ou plus, dès 5 H (et pas 4 cœurs)'; if (b === '1D') return '1♦ : n\'est pas une réponse de notre système sur 1♣ : on cherche d\'abord une majeure, sinon les Sans-Atout';
@@ -16194,7 +16196,7 @@ function genF4() {
 // ---------------------------------------------------------------- 2 · LES SOUTIENS BERGEN
 function genBerg() {
   const M = pick(['H', 'S']), T = pick(['faire', 'faire', 'pas', 'lire']), Ms = SYM[M];
-  const RULE = `Bergen, après 1${Ms} (sans intervention), avec <b>4 atouts</b> : <b>3♣</b> = 7 à 10 points · <b>3♦</b> = 11-12 points · <b>3${Ms}</b> = 0 à 6 (barrage). Avec <b>3 atouts</b> : 2${Ms} (6-10). Avec 13 et plus : 2SA fitté ou splinter.`;
+  const RULE = `Bergen, après 1${Ms} (sans intervention), avec <b>4 atouts</b> : <b>3♣</b> = 7 à 10 points · <b>3♦</b> = 11-12 points · <b>3${Ms}</b> = 0 à 6 (barrage). Avec <b>3 atouts</b> : 2${Ms} (6-10). Avec 13 et plus : ${FIT2() ? '2SA fitté ou splinter' : `le chemin du cours (4${Ms} de 13 à 15 ; une nouvelle couleur, puis le fit, avec 16 et plus) ou un splinter`}.`;
   if (T === 'lire') {
     const b = pick(['3C', '3D']), h = chOpener(M); if (!h) return genBerg();
     const d = dist(h, M), good = b === '3C' ? (d.p >= 15 ? '4' + M : '3' + M) : (d.p >= 13 ? '4' + M : '3' + M);
@@ -16214,10 +16216,11 @@ function genBerg() {
   if (v === 'interv' && M === 'H') return genBerg();
   const h = v === '3at' ? chGen({ shape: { [M]: [3, 3], [OM(M)]: [0, 3] }, hcp: [6, 9] }, h => { const p = dist(h, M, 3).p; return p >= 6 && p <= 10; })
     : v === 'interv' ? chGen({ shape: { S: [4, 4], H: [0, 2] }, hcp: [6, 9] }, h => { const p = dist(h, 'S', 3).p; return p >= 6 && p <= 10; })
-    : chGen({ shape: { [M]: [4, 4], [OM(M)]: [0, 3] }, hcp: [13, 15] }, h => !chShort(h, M).length);
+    : chGen({ shape: { [M]: [4, 4], [OM(M)]: [0, 3] }, hcp: [13, 15] }, h => !chShort(h, M).length && (FIT2() || !!fitFr(h, M)));
   if (!h) return genBerg();
-  const good = v === 'fort' ? '2N' : '2' + M;
-  const why = v === '3at' ? `Seulement <b>3 atouts</b> : Bergen promet 4 atouts. Avec 3 atouts et 6 à 10 points : <b>2${Ms}</b>, comme d'habitude.` : v === 'interv' ? `Après une <b>intervention</b>, Bergen ne s'applique plus : 3♣ serait naturel (des trèfles). On revient au système : fit et 6 à 10 points → <b>2♠</b> (avec 11 et plus : le cue-bid 3♥).` : `${hcp(h)} H et 4 atouts : la manche est sûre, le chelem possible. Bergen s'arrête à 12 points : passez par <b>2SA fitté</b> (forcing de manche).`;
+  const FR = v === 'fort' && !FIT2() ? fitFr(h, M) : null;
+  const good = v === 'fort' ? (FR ? FR.b : '2N') : '2' + M;
+  const why = v === '3at' ? `Seulement <b>3 atouts</b> : Bergen promet 4 atouts. Avec 3 atouts et 6 à 10 points : <b>2${Ms}</b>, comme d'habitude.` : v === 'interv' ? `Après une <b>intervention</b>, Bergen ne s'applique plus : 3♣ serait naturel (des trèfles). On revient au système : fit et 6 à 10 points → <b>2♠</b> (avec 11 et plus : le cue-bid 3♥).` : `${hcp(h)} H et 4 atouts : la manche est sûre, le chelem possible. Bergen s'arrête à 12 points : ${FR ? `on revient au chemin du cours. ${FR.why}` : 'passez par <b>2SA fitté</b> (forcing de manche).'}`;
   const intro = v === 'interv' ? `Votre partenaire ouvre <b>1♠</b>, votre adversaire de droite intervient à <b>2♥</b>. Vous jouez Bergen.` : `Votre partenaire ouvre <b>1${Ms}</b>, l'adversaire passe. Vous jouez Bergen.`;
   const MM = v === 'interv' ? 'S' : M;
   const o = [...new Set([good, '3C', '3D', '3' + MM, '2' + MM])].slice(0, 4).map(x => [B(x), x === good ? 1 : 0, (x === good ? '' : 'Non. ') + why]);
@@ -16238,7 +16241,7 @@ function genSpl() {
   if (T === 'faire') {
     const x = pick(SU.filter(s => s !== M)), h = chGen({ shape: { [M]: [4, 5], [x]: [0, 1] }, hcp: [11, 15] }, h => !(n(h, x) === 1 && h[x][0] >= 13) && SU.filter(s => s !== M && n(h, s) <= 1).length === 1); if (!h) return genSpl();
     const sb = splBid(M, x), why = `${n(h, M)} atouts, ${n(h, x) ? 'un singleton' : 'une chicane'} à ${NOM[x]} et ${hcp(h)} H (11 à 15) : c'est le <b>splinter, ${B(sb)}</b>. Un double saut dans une couleur où vous êtes court. Votre partenaire saura tout de suite si ses honneurs se complètent avec les vôtres.`;
-    const o = [[sb, 1, why], ['2N', 0, `2SA fitté est forcing, mais il cache votre courte : le splinter la dit en une seule enchère. ${why}`], ['4' + M, 0, `4${Ms} direct donne la manche, mais votre partenaire ne saura jamais que le chelem est sur la table. ${why}`], ['3D', 0, `3♦ (Bergen) = 11-12 points : la manche n'est pas sûre. Ici, elle l'est. ${why}`]];
+    const o = [[sb, 1, why], FIT2() ? ['2N', 0, `2SA fitté est forcing, mais il cache votre courte : le splinter la dit en une seule enchère. ${why}`] : ['2' + (x === 'C' ? 'D' : 'C'), 0, `Une nouvelle couleur, puis le fit, c'est le chemin des mains de 16 points et plus. Avec 11 à 15 H et une courte, le splinter dit tout en une seule enchère. ${why}`], ['4' + M, 0, `4${Ms} direct donne la manche, mais votre partenaire ne saura jamais que le chelem est sur la table. ${why}`], ['3D', 0, `3♦ (Bergen) = 11-12 points : la manche n'est pas sûre. Ici, elle l'est. ${why}`]];
     return { p: `${chTag('faire')}Votre partenaire ouvre <b>1${Ms}</b>, l'adversaire passe.${chHand(h)}Que répondez-vous ?`, o: o.filter((y, i, a) => a.findIndex(z => z[0] === y[0]) === i).map(y => [B(y[0]), y[1], y[2]]) };
   }
   const v = pick(['honneur', 'faible', 'fort']), x = pick(SU.filter(s => s !== M));
@@ -16246,8 +16249,9 @@ function genSpl() {
     : v === 'faible' ? chGen({ shape: { [M]: [4, 4], [x]: [1, 1] }, hcp: [5, 8] }, h => { const p = dist(h, M, 3).p; return p >= 7 && p <= 10; })
     : chGen({ shape: { [M]: [4, 4], [x]: [1, 1] }, hcp: [16, 18] }, h => SU.filter(s => s !== M && n(h, s) <= 1).length === 1);
   if (!h) return genSpl();
-  const sb = splBid(M, x), good = v === 'faible' ? '3C' : '2N';
-  const why = v === 'honneur' ? `Votre singleton est ${h[x][0] === 14 ? 'l\'As' : 'le Roi'} : votre partenaire retirerait ses honneurs en face… alors que votre ${rk(h[x][0])} vaut une levée. Pas de splinter avec un singleton As ou Roi : <b>2SA fitté</b>.` : v === 'faible' ? `${dist(h, M, 3).txt} : trop faible pour le splinter (11 à 15 H). 4 atouts et 7 à 10 points : <b>3♣</b> (Bergen).` : `${hcp(h)} H : au-delà de 15 H, le splinter ne dit pas assez votre force. Passez par <b>2SA fitté</b> ; vous montrerez la suite au chelem.`;
+  const FR = v !== 'faible' && !FIT2() ? fitFr(h, M) : null; if (v !== 'faible' && !FIT2() && !FR) return genSpl();
+  const sb = splBid(M, x), good = v === 'faible' ? '3C' : FR ? FR.b : '2N';
+  const why = v === 'honneur' ? `Votre singleton est ${h[x][0] === 14 ? 'l\'As' : 'le Roi'} : votre partenaire retirerait ses honneurs en face… alors que votre ${rk(h[x][0])} vaut une levée. Pas de splinter avec un singleton As ou Roi : ${FR ? `on suit le chemin du cours. ${FR.why}` : '<b>2SA fitté</b>.'}` : v === 'faible' ? `${dist(h, M, 3).txt} : trop faible pour le splinter (11 à 15 H). 4 atouts et 7 à 10 points : <b>3♣</b> (Bergen).` : `${hcp(h)} H : au-delà de 15 H, le splinter ne dit pas assez votre force. ${FR ? FR.why : 'Passez par <b>2SA fitté</b> ; vous montrerez la suite au chelem.'}`;
   const o = [...new Set([good, sb, '4' + M, v === 'faible' ? '2' + M : '3D'])].map(b => [B(b), b === good ? 1 : 0, (b === good ? '' : b === sb ? 'Le splinter n\'est pas fait pour cette main. ' : 'Non. ') + why]);
   return { p: `${chTag('pas')}Votre partenaire ouvre <b>1${Ms}</b>, l'adversaire passe.${chHand(h)}Que répondez-vous ?`, o };
 }
@@ -16281,9 +16285,9 @@ function genJac() {
     return { p: `${chTag('pas')}Votre partenaire ouvre <b>1♠</b>, votre adversaire de droite intervient à <b>2♥</b>.${chHand(h)}Que dites-vous ?`, o: ['3H', '2N', '4S'].map(b => [B(b), b === '3H' ? 1 : 0, (b === '3H' ? '' : b === '4S' ? '4♠ donne la manche mais ferme la porte du chelem. ' : 'Non. ') + why]) };
   }
   const h = chGen({ shape: { [M]: [3, 3], [OM(M)]: [0, 3] }, hcp: [13, 15] }, h => !chShort(h, M).length && SU.some(s => s !== M && s !== OM(M) && n(h, s) >= 4)); if (!h) return genJac();
-  const m = ['C', 'D'].filter(s => n(h, s) >= 4).sort((a, b) => n(h, b) - n(h, a))[0];
-  const why = `Seulement <b>3 atouts</b> : le 2SA fitté en promet 4. Montrez d'abord votre couleur (<b>2${SYM[m]}</b>, forcing), puis vous soutiendrez à la manche au tour suivant.`;
-  return { p: `${chTag('pas')}Votre partenaire ouvre <b>1${Ms}</b>, l'adversaire passe.${chHand(h)}Que répondez-vous ?`, o: ['2' + m, '2N', '4' + M].map(b => [B(b), b === '2' + m ? 1 : 0, (b === '2' + m ? '' : 'Non. ') + why]) };
+  const m = ['C', 'D'].filter(s => n(h, s) >= 4).sort((a, b) => n(h, b) - n(h, a))[0], d3 = dist(h, M, 3), good = d3.p <= 15 ? '4' + M : '2' + m;
+  const why = `Seulement <b>3 atouts</b> : le 2SA fitté en promet 4. On suit le chemin habituel du cours : ${d3.txt}. ${d3.p <= 15 ? `13 à 15 → <b>4${Ms}</b>, la manche.` : `16 et plus → <b>2${SYM[m]}</b> d'abord (forcing), puis le fit au tour suivant.`}`;
+  return { p: `${chTag('pas')}Votre partenaire ouvre <b>1${Ms}</b>, l'adversaire passe.${chHand(h)}Que répondez-vous ?`, o: ['2' + m, '2N', '4' + M].map(b => [B(b), b === good ? 1 : 0, (b === good ? '' : 'Non. ') + why]) };
 }
 
 // ---------------------------------------------------------------- les batteries
@@ -16357,7 +16361,7 @@ ${TBL(['Après', 'Les splinters'], [['1♠', '<b>4♣ 4♦ 4♥</b> : court dans
 <h3>✋ Quand l'employer</h3>
 <div class="ex">1♠ – ? Vous avez ♠ R V 7 4 ♥ A D 9 5 ♦ 6, ♣ R 10 8 3 (13 H, singleton carreau) → <b>4♦</b>.</div>
 <h3>🚫 Quand ne PAS l'employer</h3>
-${TBL(['La main', 'Dites plutôt'], [['Singleton As ou Roi', '2SA fitté (votre honneur compte)'], ['Moins de 11 H', 'Bergen (3♣) ou 2 de la majeure'], ['16 H et plus', '2SA fitté : vous dirigerez vers le chelem'], ['3 atouts seulement', 'une nouvelle couleur, puis la manche']])}
+${TBL(['La main', 'Dites plutôt'], [['Singleton As ou Roi', '2SA fitté (votre honneur compte)'], ['Moins de 11 H', 'Bergen (3♣) ou 2 de la majeure'], ['16 H et plus', '2SA fitté : vous dirigerez vers le chelem'], ['3 atouts seulement', 'le chemin du cours : 4 de la majeure (13 à 15 points), une nouvelle couleur d\'abord avec 16 et plus']])}
 <h3>🤝 Comprendre le partenaire : l'ouvreur juge</h3>
 <p>Je <b>retire</b> mes Roi, Dame, Valet dans sa courte (l'As garde sa valeur). Il me reste <b>15 H utiles et plus</b> → <b>4SA</b> (Blackwood 5 clés). Moins → la manche dans la majeure.</p>
 <div class="ex">1♠ – 4♦. Vous avez ♠ A D 8 6 3 ♥ R 5 ♦ 9 7 4 ♣ A D 5 : aucun honneur perdu à carreau, 16 H utiles → <b>4SA</b>. Avec ♠ A D 8 6 3 ♥ 9 5 ♦ R D 4 ♣ A 7 5 : 5 H perdus à carreau, 11 H utiles → <b>4♠</b>.</div>
@@ -16369,11 +16373,11 @@ ${KEEP('Splinter = double saut : 4 atouts, singleton ou chicane, 11-15 H. L\'ouv
     ['1♥ – ? ♠ 5 ♥ R D 8 4 ♦ A 10 7 3 ♣ R V 9 2 (13 H). Vous dites :', null, ['3♠', '2SA', '4♥'], 0, 'Singleton pique, 4 atouts, 13 H : 3♠, splinter.']] };
 
 const CH_JAC = { id: 'chjac', ic: '🎯', t: 'Le 2SA fitté', d: '4 atouts et 13 H : forcing de manche, à la recherche du chelem', slides: null, th: `
-<p>Après 1♥ ou 1♠, <b>2SA</b> ne montre plus une main régulière : il dit « <b>4 atouts et 13 H ou plus</b>, la manche est sûre, décris-moi ta main ». (Ses autres noms : Jacoby, Truscott.)</p>
+<p>Après 1♥ ou 1♠, <b>2SA</b> ne montre plus une main régulière : il dit « <b>4 atouts et 13 H ou plus</b>, la manche est sûre, décris-moi ta main ». (On l'appelle aussi le 2SA Jacoby.)</p>
 <h3>✋ Quand l'employer</h3>
 <div class="ex">1♥ – ? Vous avez ♠ A 7 3 ♥ R D 6 4 ♦ R V 5 ♣ D 8 2 (15 H, pas de courte) → <b>2SA</b>.</div>
 <h3>🚫 Quand ne PAS l'employer</h3>
-${TBL(['La main', 'Dites plutôt'], [['Un singleton (11-15 H)', 'le <b>splinter</b>, plus précis'], ['3 atouts seulement', 'une nouvelle couleur, puis la manche'], ['11-12 points', 'Bergen 3♦'], ['L\'adversaire est intervenu', 'le <b>cue-bid</b> : 2SA redevient naturel']])}
+${TBL(['La main', 'Dites plutôt'], [['Un singleton (11-15 H)', 'le <b>splinter</b>, plus précis'], ['3 atouts seulement', 'le chemin du cours : 4 de la majeure (13 à 15 points), une nouvelle couleur d\'abord avec 16 et plus'], ['11-12 points', 'Bergen 3♦'], ['L\'adversaire est intervenu', 'le <b>cue-bid</b> : 2SA redevient naturel']])}
 <p class="small">Et 2SA naturel (11-12, régulier, sans fit) ? On passe par une nouvelle couleur, puis 2SA.</p>
 <h3>🤝 Comprendre le partenaire : l'ouvreur décrit</h3>
 ${TBL(['J\'ai (l\'ouvreur)', 'Je dis'], [['Un singleton ou une chicane', '<b>3 de la courte</b>'], ['Pas de courte, 15 H et plus', '<b>3 de la majeure</b> : chelem possible'], ['Pas de courte, un minimum', '<b>4 de la majeure</b> : stop']])}
@@ -16496,6 +16500,7 @@ const ctlOf = (h, s) => n(h, s) <= 1 || h[s].includes(14) || h[s].includes(13);
 const ctlTxt = (h, s) => !n(h, s) ? 'chicane' : n(h, s) === 1 ? 'singleton' : h[s].includes(14) ? 'As' : h[s].includes(13) ? 'Roi' : 'rien';
 function ctlOrder(M) { return M === 'H' ? [['S', '3S'], ['C', '4C'], ['D', '4D']] : [['C', '4C'], ['D', '4D'], ['H', '4H']]; }
 function genCtl() {
+  if (!FIT2()) return genCtlFr();
   const M = pick(['H', 'S']), Ms = SYM[M], T = pick(['faire', 'faire', 'lire', 'pas']), ord = ctlOrder(M);
   const seq = `Votre partenaire ouvre <b>1${Ms}</b>, vous répondez <b>2SA</b> (fitté, 4 atouts, 13 H et plus). Il dit <b>3${Ms}</b> : 15 H et plus, sans courte, le chelem l'intéresse. L'atout est fixé au <b>niveau de 3</b>.`;
   const RULE = `Style italien : on annonce, <b>du moins cher au plus cher</b>, chaque couleur où l'on a un <b>contrôle</b> (As, Roi, singleton ou chicane). <b>Sauter une couleur, c'est dire « aucun contrôle »</b>. Sans contrôle à montrer sous la manche : 4${Ms}.`;
@@ -16953,7 +16958,7 @@ function pGens(c) {
   return out;
 }
 const pMore = c => (LES_T2[c.kidOf || c.id] || []).filter(([k]) => PATH_MORE[k]);
-const pHasEx = c => pFixed(c).length + pGens(c).length > 0;
+const pHasEx = c => (typeof fitChOk !== 'function' || fitChOk(c.id)) && pFixed(c).length + pGens(c).length > 0;
 function pDraw(c, used) {
   const F = pFixed(c), G = pGens(c);
   for (let t = 0; t < 12; t++) {
@@ -19000,6 +19005,175 @@ function v239Les(rs) { const n = rs.map(v230Nom); if (n.length === 1) return 'vo
       if (!had && f && t0 && t0 === t1) requestAnimationFrame(() => { const y = f.getBoundingClientRect().top + scrollY - 150; if (y > 0) window.scrollTo({ top: y, behavior: 'smooth' }); }); } catch (e) { }
     return r; };
   Object.defineProperty(show, '_play', { get() { return _s239._play; }, set(v) { _s239._play = v; } }); }
+
+// ====================================================================
+//  v241 — SOUTENIR UNE MAJEURE : « Enchères françaises » OU « 2SA fitté »
+//  Deux systèmes exclusifs : jamais les deux à la fois.
+// ====================================================================
+function FIT2() { try { return tone() !== 'enfant' && convOn('jacoby'); } catch (e) { return false; } }
+// le chemin du cours avec le fit : 13 à 15 → 4M ; 16 et plus → une mineure d'abord, puis le fit
+function fitFr(h, M) {
+  const d = dist(h, M, 3), Ms = SYM[M];
+  if (d.p <= 15) return { b: '4' + M, why: `${d.txt} : 13 à 15 → <b>4${Ms}</b>, la manche.` };
+  if (M === 'H' && n(h, 'S') >= 4) return null;
+  const lc = n(h, 'C'), ld = n(h, 'D'); if (Math.max(lc, ld) < 4 || lc === ld) return null;
+  const m = ld > lc ? 'D' : 'C';
+  return { b: '2' + m, why: `${d.txt} : 16 et plus → <b>2${SYM[m]}</b> d'abord (forcing), puis le fit au tour suivant. 4${Ms} direct voudrait dire « 15 au maximum » et fermerait la porte du chelem.` };
+}
+// ---------- les cue-bids de contrôle, en enchères françaises : l'atout fixé par le soutien différé ----------
+function genCtlFr() {
+  const M = pick(['H', 'S']), Ms = SYM[M], T = pick(['faire', 'faire', 'lire', 'pas']), ord = ctlOrder(M), OT = SU.filter(s => s !== M);
+  const fix = `un <b>soutien différé</b> au palier de 3 : forcing de manche, le fit et l'envie d'un chelem (16 points et plus). L'atout est fixé au <b>niveau de 3</b>.`;
+  const seqO = `Vous ouvrez <b>1${Ms}</b>. Votre partenaire répond <b>2♣</b>, vous répétez vos ${NOMS[M]} (<b>2${Ms}</b>), il dit <b>3${Ms}</b> : ${fix}`;
+  const seqR = `Votre partenaire ouvre <b>1${Ms}</b>. Vous répondez <b>2♣</b> (16 points et plus avec le fit), il répète ses ${NOMS[M]} (<b>2${Ms}</b>), vous dites <b>3${Ms}</b> : ${fix}`;
+  const RULE = `Style italien : on annonce, <b>du moins cher au plus cher</b>, chaque couleur où l'on a un <b>contrôle</b> (As, Roi, singleton ou chicane). <b>Sauter une couleur, c'est dire « aucun contrôle »</b>. Sans contrôle à montrer sous la manche : 4${Ms}.`;
+  const opener = pred => chGen({ shape: { [M]: [6, 6], [OT[0]]: [0, 3], [OT[1]]: [0, 3], [OT[2]]: [0, 3] }, hcp: [12, 16] }, pred);
+  const responder = (hr, pred) => chGen({ shape: { [M]: [3, 4], C: [4, 6] }, hcp: hr }, h => !SU.some(s => s !== M && s !== 'C' && n(h, s) >= 5) && (!pred || pred(h)));
+  if (T === 'faire') {
+    const h = opener(); if (!h) return genCtlFr();
+    const first = ord.find(([s]) => ctlOf(h, s)), good = first ? first[1] : '4' + M;
+    const why = `${ord.map(([s]) => `${SYM[s]} : ${ctlTxt(h, s)}`).join(' · ')}. ${first ? `Le premier contrôle, du moins cher au plus cher : <b>${B(good)}</b>${ord.indexOf(first) ? ` (en sautant ${ord.slice(0, ord.indexOf(first)).map(([s]) => SYM[s]).join(' et ')}, vous dites : pas de contrôle là)` : ''}.` : `Aucun contrôle à montrer : <b>4${Ms}</b>.`} ${RULE}`;
+    const opts = [...new Set([good, ...ord.map(x => x[1]), '4' + M, '4N'])].slice(0, 4);
+    return { p: `${chTag('faire')}${seqO}${chHand(h)}Que dites-vous ?`, o: opts.map(b => [B(b), b === good ? 1 : 0, b === '4N' ? `4SA (Blackwood) trop tôt : vous comptez les clés sans savoir si une couleur est ouverte. Les contrôles d'abord. ${why}` : (b === good ? '' : 'Non. ') + why]) };
+  }
+  if (T === 'lire') {
+    // je suis le répondant ; l'ouvreur a annoncé le 2e contrôle de la liste (il a sauté le 1er)
+    const [s1] = ord[0], [s2, b2] = ord[1], [s3, b3] = ord[2];
+    const wantAll = Math.random() < .5;
+    const h = responder([16, 18], h => (wantAll ? ctlOf(h, s1) && ctlOf(h, s3) : !ctlOf(h, s1))); if (!h) return genCtlFr();
+    const good = wantAll ? '4N' : '4' + M;
+    const why = `<b>${B(b2)}</b> : contrôle ${NOM[s2]}… et, en sautant ${SYM[s1]}, <b>aucun contrôle ${NOM[s1]}</b>. ${wantAll ? `Vous, vous contrôlez ${NOMS[s1]} (${ctlTxt(h, s1)}) et ${NOMS[s3]} (${ctlTxt(h, s3)}) : toutes les couleurs sont tenues. Place au <b>4SA</b>, le Blackwood 5 clés, pour compter.` : `Vous non plus n'avez rien à ${NOM[s1]} (${HLD(h[s1])}) : l'adversaire peut encaisser deux levées. <b>Stop : 4${Ms}</b>, sans avoir dépassé la manche.`}`;
+    return { p: `${chTag('lire')}${seqR} Il dit <b>${B(b2)}</b>.${chHand(h)}Que dites-vous ?`, o: [['4N', good === '4N'], ['4' + M, good === '4' + M], [wantAll ? 'P' : b3, false]].map(([b, ok]) => [B(b), ok ? 1 : 0, (ok ? '' : 'Non. ') + why]) };
+  }
+  if (Math.random() < .5) {
+    // l'ouvreur dit 4M : il n'a rien à montrer → pas de cue-bid
+    const h = responder([16, 17], h => ord.some(([s]) => ctlOf(h, s))); if (!h) return genCtlFr();
+    const why = `Votre partenaire a dit <b>4${Ms}</b> : aucun contrôle à montrer sous la manche, et un minimum. Vous avez ${hcp(h)} H : 12 à 14 + ${hcp(h)}, c'est moins que les 33 points du chelem. Les cue-bids servent à <b>chercher</b> un chelem possible ; ici, il n'y en a pas : <b>passe</b>.`;
+    return { p: `${chTag('pas')}${seqR} Il dit <b>4${Ms}</b>.${chHand(h)}Que dites-vous ?`, o: [['P', 1], [ord.find(([s]) => ctlOf(h, s))[1], 0], ['4N', 0]].map(([b, ok]) => [B(b), ok, (ok ? '' : 'Non. ') + why]) };
+  }
+  const [s1, b1] = ord[0], [s2, b2] = ord[1];
+  const h = chGen({ shape: { [M]: [6, 6], [OT[0]]: [0, 3], [OT[1]]: [0, 3], [OT[2]]: [0, 3], [s1]: [2, 3] }, hcp: [12, 16] }, h => h[s1][0] === 12 && !ctlOf(h, s1) && ctlOf(h, s2)); if (!h) return genCtlFr();
+  const why = `${SYM[s1]} ${HLD(h[s1])} : une Dame n'est <b>pas</b> un contrôle (l'adversaire peut prendre l'As et le Roi). Vous sautez ${SYM[s1]} et montrez votre premier vrai contrôle : <b>${B(b2)}</b> (${ctlTxt(h, s2)}). ${RULE}`;
+  return { p: `${chTag('pas')}${seqO}${chHand(h)}Que dites-vous ?`, o: [[b2, 1], [b1, 0], ['4' + M, 0]].map(([b, ok]) => [B(b), ok, (ok ? '' : 'Non. ') + why]) };
+}
+// ---------- les textes fixes des chapitres, dans les deux versions ----------
+const FIT_TXT = [];
+function fitTxt(obj, path, fr, jac) { FIT_TXT.push({ obj, path, fr, jac }); }
+{
+  const set = (o, p, v) => { let x = o; for (let i = 0; i < p.length - 1; i++) x = x[p[i]]; x[p[p.length - 1]] = v; };
+  const get = (o, p) => p.reduce((x, k) => x[k], o);
+  const swap = (o, p, a, b) => { const v = get(o, p); if (typeof v !== 'string' || !v.includes(a)) { console.warn('fitTxt', p, a.slice(0, 40)); return; } fitTxt(o, p, v.replace(a, b), v); };
+  // Bergen
+  swap(CH_BERG, ['th'], "<b>2SA fitté</b> ou <b>splinter</b>', '13 et plus']".replace("', '13 et plus']", ''), "<b>4 de la majeure</b> (13 à 15) ; avec 16 et plus, une <b>nouvelle couleur</b> puis le fit ; ou un <b>splinter</b> avec une courte");
+  { const v = get(CH_BERG, ['th']); const i = FIT_TXT.length - 1; const a = '2SA fitté, ou splinter avec une courte', b = 'le chemin du cours : 4 de la majeure (13 à 15), une nouvelle couleur puis le fit (16 et plus) ; ou un splinter avec une courte';
+    if (FIT_TXT[i] && FIT_TXT[i].obj === CH_BERG && FIT_TXT[i].fr.includes(a)) FIT_TXT[i].fr = FIT_TXT[i].fr.replace(a, b); }
+  // Splinter
+  swap(CH_SPL, ['th'], "2SA fitté (votre honneur compte)", "le chemin du cours (votre honneur compte) : 4 de la majeure de 13 à 15, une nouvelle couleur avec 16 et plus");
+  { const i = FIT_TXT.length - 1; const a = '2SA fitté : vous dirigerez vers le chelem', b = 'une nouvelle couleur, puis le fit : vous dirigerez vers le chelem'; if (FIT_TXT[i].fr.includes(a)) FIT_TXT[i].fr = FIT_TXT[i].fr.replace(a, b); }
+  fitTxt(CH_SPL, ['qs', 1, 1, 0], 'Non : le chemin du cours (4 de la majeure, ou une nouvelle couleur)', CH_SPL.qs[1][1][0]);
+  // Cue-bids de contrôle
+  swap(CH_CTL, ['th'], "D'où l'intérêt du 2SA fitté et des soutiens forcing au palier de 3.", "D'où l'intérêt du <b>soutien différé</b> au palier de 3 : 1♥ – 2♣ – 2♥ – 3♥ est forcing de manche, avec le fit et l'envie d'un chelem.");
+  { const i = FIT_TXT.length - 1; let f = FIT_TXT[i].fr;
+    const a1 = '1♥ – 2SA (fitté) – 3♥ (15 H et plus, sans courte) – ? Vous avez ♠ D 7 4 ♥ R D 8 3 ♦ A 9 5 ♣ R 6 2.';
+    const b1 = 'Vous avez ouvert 1♥ avec ♠ D 7 4 ♥ R D 8 6 5 3 ♦ A 9 ♣ R 6. 1♥ – 2♣ – 2♥ – 3♥ (forcing, chelem en vue) – ?';
+    const a2 = 'Vous avez ouvert 1♥ avec ♠ 8 5 2 ♥ A V 9 7 4 ♦ R D V ♣ A 3. 1♥ – 2SA – 3♥ – <b>4♣</b>.';
+    const b2 = 'Vous avez répondu 2♣ avec ♠ 8 5 2 ♥ A V 9 ♦ R D V ♣ A R 7 3 (18 H). 1♥ – 2♣ – 2♥ – 3♥ – <b>4♣</b>.';
+    if (f.includes(a1) && f.includes(a2)) FIT_TXT[i].fr = f.replace(a1, b1).replace(a2, b2); else console.warn('fitTxt ctl ex'); }
+  fitTxt(CH_CTL, ['qs', 0, 0], '1♠ – 2♣ – 2♠ – 3♠ – 4♦ :', CH_CTL.qs[0][0]);
+  fitTxt(CH_CTL, ['ex', 0, 0], '1♥ – 2♣ – 2♥ – 3♥ – ? Vous avez ouvert avec ♠ A 8 3 ♥ R 10 7 6 4 2 ♦ D V ♣ R 9. Vous dites :', CH_CTL.ex[0][0]);
+  fitTxt(CH_CTL, ['ex', 1, 0], '1♠ – 2♣ – 2♠ – 3♠ – ? Vous avez ouvert avec ♠ R D 7 6 3 2 ♥ A 5 2 ♦ D V ♣ D 8. Vous dites :', CH_CTL.ex[1][0]);
+  window.applyFitMode = function () { const f = FIT2(); if (applyFitMode.last === f) return; applyFitMode.last = f; FIT_TXT.forEach(x => set(x.obj, x.path, f ? x.jac : x.fr)); };
+}
+// ---------- le choix, dans « Mon système » et dans les chapitres concernés ----------
+function fitCard(ctx) {
+  const f = FIT2();
+  return `<div class="card fitsel" data-fitctx="${ctx}"><h3>♥♠ Soutenir une majeure : votre système</h3>
+  <p class="small">Deux façons de faire, qui ne se mélangent jamais. Choisissez-en une : le cours, les exercices et les robots suivent votre choix.</p>
+  <div class="fitopts"><button class="fito${f ? '' : ' on'}" data-fitm="fr"><b>${f ? '' : '✓ '}🇫🇷 Enchères françaises</b><small>Avec le fit : 2 de la majeure (6-10), 3 (11-12), 4 (13-15) ; avec 16 et plus, une nouvelle couleur d'abord, puis le fit. 2SA = 11-12 H, régulier, sans fit.</small></button>
+  <button class="fito${f ? ' on' : ''}" data-fitm="2sa"><b>${f ? '✓ ' : ''}🎯 2SA fitté</b><small>4 atouts et 13 H ou plus : 2SA, forcing de manche ; l'ouvreur décrit sa main. Avec 3 atouts, rien ne change. 2SA n'est plus naturel : avec 11-12 H régulier sans fit, une nouvelle couleur d'abord, puis 2SA.</small></button></div></div>`;
+}
+const FIT_CH = ['chjac', 'chberg', 'chspl', 'chctl', 'chx'];
+const fitChOk = id => id !== 'chjac' || FIT2();
+function fitGate(c) {
+  const t = PTU();
+  show(`${topBar(`${c.ic} ${c.t}`, 'Pas dans votre système', 'cours')}<div class="wrap cours">${fitCard('ch:' + c.id)}
+  <div class="card th"><h2 class="ltit">${c.t}</h2><p>Ce chapitre appartient au système du <b>2SA fitté</b>. ${t ? 'Tu joues' : 'Vous jouez'} les <b>enchères françaises</b> : avec le fit et 13 à 15 points, on dit 4 de la majeure ; avec 16 et plus, une nouvelle couleur d'abord, puis le fit. Et 2SA reste naturel (11-12 H, régulier, sans fit).</p>
+  <p>Les deux systèmes ne se mélangent pas. Pour étudier ce chapitre, ${t ? 'choisis' : 'choisissez'} « 2SA fitté » ci-dessus : le cours, les exercices et les robots changeront avec ${t ? 'toi' : 'vous'}.</p></div>
+  <div class="acts"><button class="btn" data-nav="cours">Le cours ›</button></div></div>`);
+}
+{ const _cc = coursChap; coursChap = function (id) {
+    applyFitMode(); syncCours(); const [, c] = cFind(id) || [];
+    if (c && !fitChOk(c.id)) { C_LAST = id; return fitGate(c); }
+    const r = _cc.apply(this, arguments);
+    try { if (c && (FIT_CH.includes(c.id) || /je fitte au tour suivant/.test(c.th || ''))) { const w = app.querySelector('.wrap.cours'); if (w) w.insertAdjacentHTML('afterbegin', `<details class="fitd"><summary>Soutenir une majeure : <b>${FIT2() ? '🎯 2SA fitté' : '🇫🇷 Enchères françaises'}</b> <span>changer ›</span></summary>${fitCard('ch:' + c.id)}</details>`); } } catch (e) { }
+    return r; }; }
+{ const _q = coursQuiz; coursQuiz = function (id) { const [, c] = cFind(id) || []; if (c && !fitChOk(c.id)) return coursChap(id); applyFitMode(); return _q.apply(this, arguments); }; }
+{ const _sl = coursSlides; coursSlides = function (id) { const [, c] = cFind(id) || []; if (c && !fitChOk(c.id)) return coursChap(id); applyFitMode(); return _sl.apply(this, arguments); }; }
+{ const _ps = pSeries; pSeries = function (mode, id) { applyFitMode(); if (mode !== 'exam' && mode !== 'rev' && !fitChOk(String(id))) return coursChap(id); return _ps.apply(this, arguments); }; }
+{ const _pd = pDraw; pDraw = function (c, used) {
+    applyFitMode(); const q = _pd.apply(this, arguments); if (!q) return q;
+    if (!FIT2() && !['e10', 'conventions', 'chjac'].includes(c.id)) { const t = [q.prompt, q.html, q.why, ...(q.opts || []).map(o => o.t + ' ' + (o.why || ''))].join(' '); if (/Jacoby|2SA fitt|2SA \(fitt/.test(t)) return null; }
+    return q; }; }
+{ const _ts = t2Start; t2Start = function (id) { if (id === 'chjac' && !FIT2()) { const c = (cFind('chjac') || [])[1]; if (c) return fitGate(c); toast('Le 2SA fitté n\'est pas dans votre système'); return; } return _ts.apply(this, arguments); }; }
+T2_BATS.chjac.gen = (g => () => FIT2() ? g() : null)(T2_BATS.chjac.gen);
+{ const _sh = sysHome; sysHome = function () { const r = _sh.apply(this, arguments);
+    try { const d = app.querySelector('[data-cv="jacoby"]'); if (d) d.closest('details').remove(); const g = [...app.querySelectorAll('.sysw .grp')].find(x => /conventions au choix/.test(x.textContent)); if (g) g.insertAdjacentHTML('beforebegin', fitCard('sys')); } catch (e) { }
+    return r; }; }
+CONV.jacoby.t = 'Le 2SA fitté (Jacoby)';
+app.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-fitm]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const want = b.dataset.fitm === '2sa', id = sysId(); ST.opt.conv = ST.opt.conv || {}; ST.opt.conv[id] = ST.opt.conv[id] || {}; ST.opt.conv[id].jacoby = want; save(); applyFitMode();
+  toast(want ? '🎯 2SA fitté : le cours, les exercices et les robots suivent' : '🇫🇷 Enchères françaises : le cours, les exercices et les robots suivent');
+  const ctx = (b.closest('[data-fitctx]') || {}).dataset || {}; const cx = ctx.fitctx || '';
+  if (cx === 'sys') return sysHome(); if (cx.startsWith('ch:')) return coursChap(cx.slice(3));
+}, true);
+// ---------- 2SA fitté : plus de 2SA naturel, et 4 atouts + 13 H → 2SA ----------
+{ const s2 = C_SANSFIT.solve; C_SANSFIT.solve = function (h, c) { const r = s2.call(this, h, c); if (!r || !FIT2() || r.key !== '2N') return r;
+    const st = r.steps[0], lc = n(h, 'C'), ld = n(h, 'D'), b = ld > lc ? '2D' : '2C', v = hcp(h);
+    st.bid = b; st.accept = [b]; st.diag = () => null;
+    st.why = `Pas de fit, main régulière, ${v} H : 11 à 12. Mais avec le <b>2SA fitté</b>, 2SA n'est plus naturel (il promet 4 atouts et 13 H). Vous dites d'abord <b>${B(b)}</b> (forcing), puis 2SA au tour suivant.`;
+    st.traps = ['2SA : 11-12 H, régulier, une proposition.', '1SA : la réponse d\'attente suffit.', '3SA : 13 H et plus, régulier.'];
+    st.explain = `<p>Question 1 : fit ? Non, ${cnt(h, c.M)} seulement. Pas de fit, donc pas de points de distribution : ${v} H.</p><p>${st.why}</p>`;
+    return r; }; }
+{ const s1 = C_SOUTIEN.solve; C_SOUTIEN.solve = function (h, c) {
+    if (!(FIT2() && c && c.M && n(h, c.M) >= 4 && hcp(h) >= 13)) return s1.call(this, h, c);
+    const save0 = ST.opt.conv; let r; try { const id = sysId(); ST.opt.conv = JSON.parse(JSON.stringify(save0 || {})); ST.opt.conv[id] = Object.assign({}, ST.opt.conv[id], { jacoby: false }); r = s1.call(this, h, c); } finally { ST.opt.conv = save0; }
+    if (!r) return r; const st = r.steps[0], M = c.M, d = dist(h, M, 3);
+    st.bid = '2N'; st.accept = ['2N']; st.diag = () => null;
+    st.why = `Fit de ${n(h, M)} cartes et ${hcp(h)} H : avec le <b>2SA fitté</b>, 4 atouts et 13 H ou plus → <b>2SA</b>, forcing de manche. Votre partenaire va décrire sa main (une courte, sa force) : vous saurez vite si le chelem existe.`;
+    st.traps = ['4 de la majeure : 13 à 15 points, la manche.', '2SA : 11-12 H, régulier, sans fit.', 'Une nouvelle couleur d\'abord, puis le fit.'];
+    st.explain = `<p>${st.why}</p><p class="small">(${d.txt}.)</p>`;
+    return r; }; }
+// les tableaux du cours, quand on joue le 2SA fitté
+{ const _s = show; show = function (html) {
+    try { applyFitMode(); if (FIT2() && typeof html === 'string') {
+      html = html.replace(/<td>2SA<\/td><td>11 à 12 H, régulier<\/td>/g, '<td>2SA</td><td>🎯 <b>fitté</b> dans votre système : 4 atouts et 13 H ou plus. Avec 11-12 H, régulier, sans fit : une nouvelle couleur d\'abord, puis 2SA</td>');
+      html = html.replace(/<td>11 à 12, régulier<\/td><td>2SA<\/td>/g, '<td>11 à 12, régulier</td><td>2SA <small>(sur 1♥ ou 1♠, avec le 2SA fitté : une nouvelle couleur d\'abord, puis 2SA)</small></td>');
+      html = html.replace(/(Fit majeur, 16 et plus<\/td><td>2♣ ou 2♦, fit ensuite<\/td><\/tr>)/, '$1<tr><td><b class="o">🎯</b>2SA fitté : 4 atouts et 13 H ou plus</td><td>2SA, forcing de manche</td></tr>');
+      html = html.replace(/(Sinon : 6-10 · 11-12 · 13 et plus<\/td><td>1SA · 2SA · 3SA)(<\/td>)/, '$1<br><small>sur 1♥/1♠ avec 11-12 : une nouvelle couleur, puis 2SA</small>$2');
+      html = html.replace(/(je fitte au tour suivant[\s\S]*?<\/table>)/g, '$1<div class="fitnote">🎯 <b>Vous jouez le 2SA fitté.</b> Avec <b>4 atouts et 13 H ou plus</b>, dites <b>2SA</b> (forcing de manche) au lieu de 4 de la majeure ou d\'une nouvelle couleur. Avec 3 atouts, le tableau ne change pas.</div>');
+    } } catch (e) { }
+    arguments[0] = html; return _s.apply(this, arguments); };
+  Object.defineProperty(show, '_play', { get() { return _s._play; }, set(v) { _s._play = v; } }); }
+{ const L = CH_LIST[0][2]; const it = L.find(x => x[0] === 'chjac'); if (it) Object.defineProperty(it, 1, { get() { return FIT2() ? '2SA fitté' : '2SA fitté (seulement si vous le jouez)'; } }); }
+// robots, 2SA fitté : le répondant qui a dit 2♣/2♦ d'attente (11-12 régulier, sans fit) dit 2SA ensuite
+{ const _rd = robotDecide; robotDecide = function (seat, A) {
+    try { if (FIT2()) { const ev = A.ev, h = A.hands[seat], v = hcp(h), pa = partnerOf(seat), side = pairOf(seat);
+      const first = ev.find(e => e.b !== 'P'), mine = ev.filter(e => e.s === seat && e.b !== 'P'), his = ev.filter(e => e.s === pa && e.b !== 'P'), opp = ev.filter(e => pairOf(e.s) !== side && e.b !== 'P' );
+      if (first && first.s === pa && /^1[HS]$/.test(first.b) && !opp.length && mine.length === 1 && /^2[CD]$/.test(mine[0].b) && his.length === 2 && regular(h) && v >= 11 && v <= 12 && n(h, first.b[1]) <= 2 && n(h, mine[0].b[1]) < 6) {
+        const L = legalCalls(ev, seat), pb = his[1].b, D = (bid, why) => ({ bid, why, ctx: 'general', mean: bid === '2N' ? MM(11, 12, {}, { inv: 1 }) : bid === '3N' ? MM(12, 12, {}, { sign: 1 }) : null });
+        if (pb === '2N') return D(v >= 12 ? '3N' : 'P', `Mon 2${SYM[mine[0].b[1]]} attendait (11-12 régulier) : ${v >= 12 ? 'avec 12 H, la manche → 3SA' : 'avec 11 H, je passe'}.`);
+        if (pb === '3N' || pb[0] === '4') return D('P', 'Mon partenaire a conclu : je passe.');
+        if (L.includes('2N') && pb[0] === '2') return D('2N', `${v} H, régulier, sans fit : je le dis maintenant → 2SA (avec le 2SA fitté, je ne pouvais pas le dire tout de suite).`);
+        if (pb[0] === '3' && L.includes('3N')) return D('3N', `${v} H, régulier : 3SA.`);
+      }
+      // la réponse d'attente elle-même : 11-12 H, pas 6 cartes
+      if (first && first.s === pa && /^1[HS]$/.test(first.b) && !opp.length && !mine.length && regular(h) && v >= 11 && v <= 12 && n(h, first.b[1]) <= 2) {
+        const r = _rd.apply(this, arguments); if (r && /^2[CD]$/.test(r.bid) && n(h, r.bid[1]) < 6) r.mean = MM(11, 12, {}, { force: 1 }); return r; }
+    } } catch (e) { }
+    return _rd.apply(this, arguments); }; }
+
+applyFitMode();
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
