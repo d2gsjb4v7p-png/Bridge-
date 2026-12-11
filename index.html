@@ -1907,7 +1907,8 @@ body.tv .dx-in{max-width:980px;font-size:1.25em}
 .srchb{margin-left:auto;flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
 .srchb:hover{background:rgba(255,255,255,.24)}
 @media (max-width:420px){.hero .srchb span{display:none}
-.fitsel h3{margin:0 0 4px}.fitopts{display:grid;gap:8px;margin-top:8px}.fito{display:block;width:100%;text-align:left;border:2px solid var(--line,#c9b98f);border-radius:14px;padding:10px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.fito.on{border-color:var(--gold,#c9a13b);box-shadow:0 0 0 3px rgba(201,161,59,.25)}.fito b{display:block;font-size:1.02em}.fito small{display:block;opacity:.85;margin-top:4px;line-height:1.35}.rep12c{margin:0 0 12px}.rep12c p{margin:6px 0 10px}
+.fitsel h3{margin:0 0 4px}.fitopts{display:grid;gap:8px;margin-top:8px}.fito{display:block;width:100%;text-align:left;border:2px solid var(--line,#c9b98f);border-radius:14px;padding:10px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.fito.on{border-color:var(--gold,#c9a13b);box-shadow:0 0 0 3px rgba(201,161,59,.25)}.fito b{display:block;font-size:1.02em}.fito small{display:block;opacity:.85;margin-top:4px;line-height:1.35}.rep12l{display:grid;gap:8px}.rep12l .btn{text-align:left;white-space:normal}
+.rep12c{margin:0 0 12px}.rep12c p{margin:6px 0 10px}
 .fitd{margin:0 0 12px}.fitd>summary{cursor:pointer;list-style:none;padding:10px 14px;border-radius:14px;border:1.5px solid var(--gold,#c9a13b);background:rgba(201,161,59,.10);font-size:.95em}.fitd>summary::-webkit-details-marker{display:none}.fitd>summary span{float:right;margin-left:10px;opacity:.8;text-decoration:underline}.fitd[open]>summary{margin-bottom:8px}.fitnote{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,#c9a13b);background:rgba(201,161,59,.12);line-height:1.4}
 
 body.tz1:not(.tv) #app .wrap,body.tz1:not(.tv) #app .tabv{zoom:1.12}body.tz2:not(.tv) #app .wrap,body.tz2:not(.tv) #app .tabv{zoom:1.25}
@@ -6945,7 +6946,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v242';
+const APP_V = 'v243';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -14851,7 +14852,7 @@ function errCaseOk(id) { const L = errList(), i = L.findIndex(e => e.k === 'case
 function t2Start(id) {
   const B = T2_BATS[id];
   if (id === 'rev') { const due = shuffle(errDue()).slice(0, 10); T2 = { id, i: 0, n: due.length, ok: 0, q: null, order: due }; if (!due.length) return t2End(); return t2Next(); }
-  T2 = { id, i: 0, n: 10, ok: 0, q: null, order: B.bank ? shuffle(B.bank.slice()) : null }; t2Next();
+  T2 = { id, i: 0, n: (B && B.n) || 10, ok: 0, q: null, order: B.bank ? shuffle(B.bank.slice()) : null }; t2Next();
 }
 function t2Next() {
   const B = T2_BATS[T2.id]; if (T2.i >= T2.n || (T2.order && T2.i >= T2.order.length)) return t2End();
@@ -19217,14 +19218,15 @@ const REP12_POOL = {
   min: X => ['P', '1H', '1S', '1N', '2' + X, '3' + X, '2N', '3N'],
   bar: X => ['P', '3' + X, '4' + X, '2N', '3C', '3D'].filter(b => b !== '3' + X || true),
 };
-function rep12Gen() {
-  if (!T2 || T2.id !== 'rep12') return null;
+function rep12Gen() { return repGenCT(REP_SETS.rep12); }
+function repGenCT(CT) {
+  if (!T2) return null;
   if (T2.i === 0 || !T2._seen) T2._seen = new Set();
-  const CT = [[C_SOUTIEN, 'maj', 3], [C_SANSFIT, 'maj', 3], [C_MINEURE, 'min', 3], [C_BARRAGE, 'bar', 1.3], [C_FORTES, 'fort', .7]];
   for (let t = 0; t < 120; t++) {
     let r = Math.random() * CT.reduce((a, x) => a + x[2], 0), C = CT[0]; for (const x of CT) { if ((r -= x[2]) < 0) { C = x; break; } }
-    const [Cs, kind] = C;
-    let scs = Cs.scen; if (kind === 'fort') scs = scs.filter(s => s.key === 'r2c' || s.key === 'r2d');
+    if (C[0] === 'fn') { const q = C[1](); if (!q) continue; if (T2._seen.has(q.key) && t < 100) continue; T2._seen.add(q.key); return { p: q.p, o: q.o }; }
+    const [Cs, kind, , only] = C;
+    let scs = Cs.scen; if (only) scs = scs.filter(s => only.includes(s.key));
     const sc = scs[Math.floor(Math.random() * scs.length)], ctx = sc.ctx ? sc.ctx() : {}, spec = typeof sc.hand === 'function' ? sc.hand(ctx) : sc.hand;
     const h = genHand(spec); if (!h) continue; let ex; try { ex = Cs.solve(h, ctx); } catch (e) { continue; } if (!ex || !ex.steps || !ex.steps[0]) continue;
     const st = ex.steps[0], good = st.bid, open = ex.calls[0], X = ctx.M || ctx.m || (open && open[1]);
@@ -19250,12 +19252,74 @@ function rep12Gen() {
   }
   return null;
 }
-T2_BATS.rep12 = { ic: '🗣️', t: 'Répondre à une ouverture de 1 ou 2 en couleur', d: 'Sur 1♣, 1♦, 1♥, 1♠, 2♣, 2♦, 2♥ et 2♠ : la bonne réponse, et pourquoi', gen: rep12Gen };
 { const st = T2_PATH.find(x => /une à une/.test(x.t)); if (st) { const i = st.it.findIndex(x => x[1] === 'ouvrir'); st.it.splice(i + 1, 0, ['t2', 'rep12']); } }
 // un bouton dans le chapitre du cours qui enseigne les réponses
 { const _cc2 = coursChap; coursChap = function (id) { const r = _cc2.apply(this, arguments);
-    try { const [, c] = cFind(id) || []; if (c && /je fitte au tour suivant/.test(c.th || '') && fitChOk(c.id)) { const w = app.querySelector('.wrap.cours'); if (w && !w.querySelector('[data-t2="rep12"]')) { const box = `<div class="card rep12c"><b>🗣️ Batterie d'exercices : répondre à une ouverture de 1 ou 2 en couleur</b><p class="small">Dix mains, sur toutes les ouvertures en couleur. Chaque réponse est expliquée${FIT2() ? ', avec le 2SA fitté' : ', en enchères françaises'}.</p><button class="btn" data-t2="rep12">S'entraîner ›</button></div>`; const d = w.querySelector('.fitd'); if (d) d.insertAdjacentHTML('afterend', box); else w.insertAdjacentHTML('afterbegin', box); } } } catch (e) { }
+    try { const [, c] = cFind(id) || []; if (c && /je fitte au tour suivant/.test(c.th || '') && fitChOk(c.id)) { const w = app.querySelector('.wrap.cours'); if (w && !w.querySelector('[data-t2="rep12"]')) { const box = `<div class="card rep12c"><b>🗣️ S'entraîner : répondre à une ouverture de 1 ou 2 en couleur</b><p class="small">Une batterie de 8 mains par cas, puis le grand mélange de 16. Chaque réponse est expliquée${FIT2() ? ', avec le 2SA fitté' : ', en enchères françaises'}.</p><div class="rep12l">${REP_LIST.map(([id, ic, t]) => `<button class="btn sec t2b" data-t2="${id}">${ic} ${t}</button>`).join('')}</div></div>`; const d = w.querySelector('.fitd'); if (d) d.insertAdjacentHTML('afterend', box); else w.insertAdjacentHTML('afterbegin', box); } } } catch (e) { }
     return r; }; }
+
+// ====================================================================
+//  v243 — RÉPONDRE À UNE OUVERTURE : une batterie par cas (8) + le grand mélange (16)
+// ====================================================================
+// le fit et 16 points ou plus : quelle mineure, 1♠ d'abord, et le contraste avec 4M (13-15)
+function rep16Gen() {
+  const f = FIT2(), SUB = [['long', 4], ['egal', 2], ['pique', 1.5], ['manche', 2.5]];
+  let r = Math.random() * SUB.reduce((a, x) => a + x[1], 0), sub = SUB[0][0]; for (const x of SUB) { if ((r -= x[1]) < 0) { sub = x[0]; break; } }
+  const M = sub === 'pique' ? 'H' : pick(['H', 'S']), Ms = SYM[M], OM = M === 'H' ? 'S' : 'H';
+  const k = f ? 3 : pick([3, 3, 4]);
+  const P = h => dist(h, M, 3).p;
+  let h = null;
+  if (sub === 'long') h = chGen({ shape: { [M]: [k, k], [OM]: [0, 3] }, hcp: [12, 18] }, h => { const p = P(h), lc = n(h, 'C'), ld = n(h, 'D'); return p >= 16 && p <= 19 && lc !== ld && Math.max(lc, ld) >= 4; });
+  if (sub === 'egal') h = chGen({ shape: { [M]: [3, 3], [OM]: [0, 2] }, hcp: [12, 18] }, h => { const p = P(h), lc = n(h, 'C'), ld = n(h, 'D'); return p >= 16 && p <= 19 && lc === ld && lc >= 4; });
+  if (sub === 'pique') h = chGen({ shape: { H: [3, 3], S: [4, 4] }, hcp: [13, 18] }, h => { const p = P(h); return p >= 16 && p <= 19; });
+  if (sub === 'manche') h = chGen({ shape: { [M]: [k, k], [OM]: [0, 3] }, hcp: [10, 15] }, h => { const p = P(h), lc = n(h, 'C'), ld = n(h, 'D'); return p >= 13 && p <= 15 && Math.max(lc, ld) >= 4 && !(f && n(h, M) >= 4 && hcp(h) >= 13); });
+  if (!h) return null;
+  const d = dist(h, M, 3), p = d.p, lc = n(h, 'C'), ld = n(h, 'D'), longm = ld > lc ? 'D' : 'C', shortm = longm === 'C' ? 'D' : 'C';
+  const pl = (x, w) => `${x} ${w}${x > 1 ? 's' : ''}`;
+  const no4 = `Non : 4${Ms} promettrait 13 à 15 points et fermerait la porte du chelem. Vous en avez ${p}.`;
+  const no3 = `Non : 3${Ms}, c'est 11 à 12 points, une simple proposition. Vous en avez ${p}.`;
+  const no2N = b => `Non : 2SA, ce serait ${rep12Mean('maj', M, '2N')}.`;
+  let good, o, key, tag;
+  if (sub === 'long') {
+    good = '2' + longm; key = 'long' + M + longm; tag = 'La mineure la plus longue';
+    const why = `${d.txt} : 16 et plus → une mineure d'abord (forcing), puis le fit au tour suivant. ${pl(lc, 'trèfle')} et ${ld > 1 ? ld + ' carreaux' : '1 carreau'} : on nomme la plus longue → <b>${B(good)}</b>.`;
+    o = [[B(good), 1, why], [B('2' + shortm), 0, `Non : vous avez ${pl(n(h, shortm), 'carte')} à ${NOM[shortm]} et ${pl(n(h, longm), 'carte')} à ${NOM[longm]} : on nomme la mineure la plus longue.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
+  } else if (sub === 'egal') {
+    good = lc === 4 ? '2C' : '2D'; key = 'egal' + M + lc; tag = 'Autant de trèfles que de carreaux';
+    const why = `${d.txt} : 16 et plus → une mineure d'abord, puis le fit. ${lc} trèfles et ${ld} carreaux : autant des deux. Le cours accepte 2♣ ou 2♦ ; ${lc === 4 ? 'avec 4-4, on choisit volontiers <b>2♣</b>, la moins chère : elle laisse le plus de place à l\'ouvreur' : 'avec 5-5, on dit d\'habitude la plus chère, <b>2♦</b>'}. (Préférence à confirmer avec Nathalie.)`;
+    o = [[B(good), 1, why], [B('4' + M), 0, no4], [B('3' + M), 0, no3], [B('2N'), 0, no2N()]];
+  } else if (sub === 'pique') {
+    good = '1S'; key = 'pique'; tag = 'Le fit à cœur et 4 piques';
+    const mm = Math.max(lc, ld) >= 4 ? '2' + longm : '2C';
+    const why = `${d.txt} : 16 et plus avec le fit à cœur… mais aussi 4 piques. <b>1♠</b> d'abord : c'est moins cher que 2♣ ou 2♦, forcing aussi, et vous ne perdez pas un fit 4-4 à pique. Vous soutiendrez les cœurs au tour suivant. (Réponse à confirmer avec Nathalie.)`;
+    o = [[B(good), 1, why], [B(mm), 0, `Non : avec 4 piques, on les montre d'abord au palier de 1, forcing. La mineure ne sert que sans 4 piques.`], [B('4H'), 0, no4], [B('3H'), 0, no3]];
+  } else {
+    good = '4' + M; key = 'manche' + M; tag = '13 à 15 ou 16 et plus ?';
+    const why = `${d.txt} : 13 à 15 → <b>4${Ms}</b>, la manche, directement. La mineure d'abord, c'est pour 16 points et plus.`;
+    o = [[B(good), 1, why], [B('2' + longm), 0, `Non : passer par ${B('2' + longm)} annonce 16 points et plus avec le fit. Vous en avez ${p}.`], [B('3' + M), 0, no3], [B('2N'), 0, no2N()]];
+  }
+  const open = '1' + M;
+  return { key, p: `Votre partenaire ouvre <b>${B(open)}</b>, l'adversaire passe.${aucSimple('N', [open, 'P'], 'S', true)}${chHand(h)}Que répondez-vous ?`, o };
+}
+const REP_SETS = {
+  rep_fit: [[C_SOUTIEN, 'maj', 1, ['2M', 'P', '3M', '4M']]],
+  rep_16: [['fn', rep16Gen, 1]],
+  rep_sf: [[C_SANSFIT, 'maj', 1]],
+  rep_min: [[C_MINEURE, 'min', 1]],
+  rep_2: [[C_FORTES, 'fort', 1, ['r2c', 'r2d']], [C_BARRAGE, 'bar', 2.4]],
+  rep12: [[C_SOUTIEN, 'maj', 2.4, ['2M', 'P', '3M', '4M']], ['fn', rep16Gen, 1.4], [C_SANSFIT, 'maj', 3], [C_MINEURE, 'min', 3], [C_BARRAGE, 'bar', 1.3], [C_FORTES, 'fort', .7, ['r2c', 'r2d']]],
+};
+const REP_LIST = [
+  ['rep_fit', '🤝', 'Répondre avec le fit : 2, 3 ou 4 de la majeure ?', 'Sur 1♥ ou 1♠ avec 3 atouts ou plus : compter les points de distribution, choisir le palier'],
+  ['rep_16', '🚀', 'Répondre avec le fit et 16 points ou plus : 2♣, 2♦ ou 1♠ ?', 'La mineure la plus longue, autant de trèfles que de carreaux, 4 piques sur 1♥, et la différence avec 4 de la majeure'],
+  ['rep_sf', '🔀', 'Répondre sans fit à 1♥ ou 1♠', 'L\'autre majeure, une mineure 6e, 1SA, 2SA, 3SA ou passe'],
+  ['rep_min', '🌱', 'Répondre à 1♣ ou 1♦', 'La majeure de 4 cartes d\'abord, puis les Sans-Atout ou le soutien'],
+  ['rep_2', '💪', 'Répondre à 2♣, 2♦ et aux barrages 2♥ / 2♠', 'Le relais sur les ouvertures fortes, et monter ou non sur un barrage'],
+  ['rep12', '🗣️', 'Répondre à une ouverture en couleur : le grand mélange (16)', 'Seize mains qui mélangent tous les cas : fit, 16 points et plus, sans fit, mineures, ouvertures de 2'],
+];
+REP_LIST.forEach(([id, ic, t, d]) => { T2_BATS[id] = { ic, t, d: d + ' · réponses à une ouverture de 1 ou 2 en couleur', n: id === 'rep12' ? 16 : 8, gen: () => repGenCT(REP_SETS[id]) }; });
+{ const st = T2_PATH.find(x => /une à une/.test(x.t)); if (st) { const i = st.it.findIndex(x => x[0] === 't2' && x[1] === 'rep12'); if (i >= 0) st.it.splice(i, 1, ...REP_LIST.map(x => ['t2', x[0]])); } }
+SR_TOP.unshift({ k: 'repondre reponse reponses repond ouverture soutien soutenir fit 16 mineure batterie', t: 'Répondre à une ouverture de 1 ou 2 en couleur', a: 'Sur une majeure : le fit d\'abord (2, 3 ou 4 de la majeure selon les points ; avec 16 et plus, une mineure d\'abord puis le fit), sinon l\'autre majeure, sinon les Sans-Atout. Sur une mineure : la majeure de 4 cartes d\'abord. Sur 2♣ ou 2♦ : le relais.', th: [['cch', 'c6']], ex: REP_LIST.map(x => ['t2', x[0]]) });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
