@@ -6961,7 +6961,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v244';
+const APP_V = 'v245';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16432,7 +16432,7 @@ if (typeof SR_TOP !== 'undefined') {
 //  · LA 2e MAIN PETITE · LES CUE-BIDS DE CONTRÔLE (style italien)
 // ====================================================================
 // ---------- les quatre catégories ----------
-const CAT4 = ['Je suis débutant', 'Je sais jouer au bridge', 'Je suis un joueur confirmé', 'Je veux devenir un champion'];
+const CAT4 = ['Je suis débutant', 'Je sais jouer au bridge', 'Je suis un joueur confirmé', 'Je veux devenir un joueur professionnel'];
 COURS.forEach((L, i) => { if (CAT4[i]) { L.t = CAT4[i]; delete L.lab; } });
 if (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) ADULT_COURS.forEach((L, i) => { if (CAT4[i]) { L.t = CAT4[i]; delete L.lab; } });
 [1, 2, 3, 4].forEach(k => { if (!TIERS[k]) return; const g = Object.getOwnPropertyDescriptor(TIERS[k], 0), prev = g && g.get; const lab = `Saison ${k} · ${CAT4[k - 1]}`;
@@ -16624,7 +16624,7 @@ T2_BATS.champtest = { ic: '🎓', t: 'Le test d\'entrée Champions', d: '5 quest
 }; }
 // l'invitation : dans le cours (au-dessus des chapitres Champions), dans le chapitre d'introduction, et dans le parcours
 const ctInvite = () => { const c = ST.champ; return `<div class="ctinv"><b>🎓 Test d'entrée (facultatif)</b><span>5 questions de théorie et 5 exercices au hasard, pour savoir si vous avez le niveau.${c ? ` Dernier résultat : <b>${c.s}/${c.n}</b>.` : ''}</span><button class="btn small" data-t2="champtest">Faire le test</button></div>`; };
-{ const _h = coursHome; coursHome = function () { const r = _h.apply(this, arguments); try { const L = [...document.querySelectorAll('.clvl')].find(x => /devenir un champion/.test(x.textContent)); if (L && !L.querySelector('.ctinv')) { const at = L.querySelector('.cbar') || L.querySelector('.cchs'); if (at) at.insertAdjacentHTML('beforebegin', ctInvite()); } } catch (e) { } return r; }; }
+{ const _h = coursHome; coursHome = function () { const r = _h.apply(this, arguments); try { const L = [...document.querySelectorAll('.clvl')].find(x => /devenir un (champion|joueur professionnel)/.test(x.textContent)); if (L && !L.querySelector('.ctinv')) { const at = L.querySelector('.cbar') || L.querySelector('.cchs'); if (at) at.insertAdjacentHTML('beforebegin', ctInvite()); } } catch (e) { } return r; }; }
 { const X = COURS.find(L => L.n === 4) && COURS.find(L => L.n === 4).ch.find(c => c.id === 'chx');
   if (X && !/data-t2="champtest"/.test(X.th)) X.th = X.th.replace('<h3>La règle d\'or</h3>', `<div class="ex">🎓 <b>Avant de commencer</b>, un test facultatif : 5 questions de théorie et 5 exercices tirés au hasard dans les saisons 2 et 3. Vous saurez si vous avez le niveau, et ce qu'il faut revoir.<div class="acts"><button class="btn small" data-t2="champtest">Faire le test d'entrée</button></div></div>\n<h3>La règle d'or</h3>`); }
 { const C = T2_PATH.find(s => /Champions/.test(s.t)); if (C && !C.it.some(x => x[1] === 'champtest')) C.it.unshift(['t2', 'champtest']); }
@@ -16635,7 +16635,7 @@ if (typeof SR_TOP !== 'undefined') SR_TOP.push({ k: 'test entree niveau champion
 //  · Je joue : les univers, et pour les adultes les 4 niveaux (dont « Je veux devenir un champion »)
 //  · J'enseigne : 4 publics (7-10 ans, 11-12 ans, 13-17 ans, adultes), chacun dans son univers
 // ====================================================================
-PROFILES.champion = { t: 'Je veux devenir un champion', s: 'Le parcours Champions', d: 'Les conventions de compétition : les employer, ne pas les employer, comprendre le partenaire.' };
+PROFILES.champion = { t: 'Je veux devenir un joueur professionnel', s: 'Le parcours Champions', d: 'Les conventions de compétition : les employer, ne pas les employer, comprendre le partenaire.' };
 const TEACH4 = [['petit', 'kid', '7 à 10 ans', 'L\'École de Bridgelart', 'Le mini-bridge, puis des enchères simples, tout doucement. Dumblebridge raconte, la classe joue.', '🧙 🦉 ✨'],
   ['grand', 'kid', '11 à 12 ans', 'L\'École de Bridgelart', 'Le parcours complet des petits sorciers : enchères, jeu de la carte, défense.', '🧙 🧝 ⛏️'],
   ['ado', 'teen', '13 à 17 ans', 'La Comté', 'Les règles sans blabla, des défis, et le tournoi de Chelemdor au bout.', '🧝 ⛏️ 🌫️'],
@@ -16643,7 +16643,7 @@ const TEACH4 = [['petit', 'kid', '7 à 10 ans', 'L\'École de Bridgelart', 'Le m
 const teachGo = k => { ST.prof = 'enseignant'; ST.opt.tpub = (k === 'petit' || k === 'grand') ? 'enfant' : k; if (k === 'petit' || k === 'grand') ST.opt.kage = k; AGE_OK = true; save(); try { syncCours(); } catch (e) { } teachHome(); };
 // L'écran « Qui vient jouer ? » : dans chaque monde, d'abord le personnage (masculin / féminin),
 // puis, sous le monde, « J'enseigne le bridge aux … ». Le niveau de jeu se choisit à l'écran suivant.
-const NIV4 = [['debutant', '🌱 Je suis débutant', 'adulte'], ['joue', '🃏 Je sais jouer', 'confirme'], ['confirme', '🏆 Je suis un joueur confirmé', 'expert'], ['champion', '🥇 Je veux devenir un champion', 'champion']];
+const NIV4 = [['debutant', '🌱 Je suis débutant', 'adulte'], ['joue', '🃏 Je sais jouer', 'confirme'], ['confirme', '🏆 Je suis un joueur confirmé', 'expert'], ['champion', '🥇 Je veux devenir un joueur professionnel', 'champion']];
 const TEACH_OF = { kid: [['petit', '7-10 ans'], ['grand', '11-12 ans']], teen: [['ado', '13-17 ans']], adult: [['adulte', 'adultes']] };
 { const _ag = ageGate; ageGate = function () {
   _ag.apply(this, arguments);
@@ -16682,7 +16682,7 @@ document.addEventListener('click', e => {
   document.querySelectorAll('.courslink b').forEach(b => { b.textContent = b.textContent.replace('trois saisons', 'quatre saisons'); });
   return r; }; }
 // l'accueil selon le niveau choisi : le parcours Champions, ou le point de départ (enfants, ados)
-const NIV_TXT = { debutant: ['🌱', 'Tu débutes', 'Commence par la bibliothèque : le cours, leçon après leçon, depuis le tout début.'], joue: ['🃏', 'Tu sais jouer', 'Révise vite les bases du cours, puis va t\'entraîner : enchères, jeu de la carte, défense.'], confirme: ['🏆', 'Tu es un joueur confirmé', 'Le terrain d\'entraînement est pour toi : les exercices sans fin, les cascades et les donnes.'], champion: ['🥇', 'Tu veux devenir un champion', 'Entraîne-toi sans relâche, puis lance-toi dans les tournois : chaque défi réussi te rapproche du titre !'] };
+const NIV_TXT = { debutant: ['🌱', 'Tu débutes', 'Commence par la bibliothèque : le cours, leçon après leçon, depuis le tout début.'], joue: ['🃏', 'Tu sais jouer', 'Révise vite les bases du cours, puis va t\'entraîner : enchères, jeu de la carte, défense.'], confirme: ['🏆', 'Tu es un joueur confirmé', 'Le terrain d\'entraînement est pour toi : les exercices sans fin, les cascades et les donnes.'], champion: ['🥇', 'Tu veux devenir un joueur professionnel', 'Entraîne-toi sans relâche, puis lance-toi dans les tournois : chaque défi réussi te rapproche du titre !'] };
 new MutationObserver(() => { try {
   const g = app.querySelector('.wrap > .hubg'); if (!g || app.querySelector('.champhero,.nivhero')) return;
   if (ST.prof === 'champion' || (ST.prof === 'ado' && ST.opt.niv === 'champion')) return g.insertAdjacentHTML('beforebegin', `<div class="card champhero"><h2>🥇 ${ST.prof === 'ado' ? 'Ton' : 'Votre'} parcours Champions</h2><p>Les conventions de compétition, des plus jouées aux options. ${ST.prof === 'ado' ? 'Commence, si tu veux, par le test d\'entrée.' : 'Commencez, si vous le voulez, par le test d\'entrée.'}</p><div class="acts"><button class="btn" data-t2="champtest">🎓 Le test d'entrée</button><button class="btn sec" data-cch="chx">🗺 La carte des conventions</button></div></div>`);
@@ -17270,7 +17270,7 @@ function revHtml() {
 function moiHtml() {
   const tu = PTU(), Ls = pLevels(), all = Ls.flatMap(L => L.ch), ok = all.filter(c => pLesOk(c.id)).length, P = PS();
   let av = '🙂', nm = ''; try { const h = HERO[pTh()](); av = h[1]; nm = String(h[2] || ''); nm = nm.charAt(0).toUpperCase() + nm.slice(1); } catch (e) { }
-  const niv = tone() === 'adulte' ? ({ adulte: 'Je suis débutant', confirme: 'Je sais jouer', expert: 'Je suis un joueur confirmé', champion: 'Je veux devenir un champion' }[ST.prof] || '') : ({ debutant: 'Je débute', joue: 'Je sais jouer', confirme: 'Je suis confirmé', champion: 'Je veux devenir un champion' }[ST.opt.niv] || '');
+  const niv = tone() === 'adulte' ? ({ adulte: 'Je suis débutant', confirme: 'Je sais jouer', expert: 'Je suis un joueur confirmé', champion: 'Je veux devenir un joueur professionnel' }[ST.prof] || '') : ({ debutant: 'Je débute', joue: 'Je sais jouer', confirme: 'Je suis confirmé', champion: 'Je veux devenir un joueur professionnel' }[ST.opt.niv] || '');
   return `<div class="card moicard"><span class="moiav">${av}</span><div><h2>${nm || (tu ? 'Moi' : 'Mon profil')}</h2><p class="small">${niv}</p></div></div>
   <div class="moistats"><div><b>${ok}</b><small>${ok > 1 ? 'leçons validées' : 'leçon validée'}<br>sur ${all.length}</small></div><div><b>${Ls.filter(L => PS().ex[L.n]).length}</b><small>${tu ? 'examens réussis' : 'examens réussis'}</small></div><div><b>${P.days || 0}</b><small>🔥 ${tu ? 'jours de suite' : 'jours de suite'}</small></div></div>
   ${Ls.map(L => { const n = L.ch.filter(c => pLesOk(c.id)).length; return `<div class="moilv"><span>${cLvlName(L)}</span><div class="chbar"><i style="width:${Math.round(100 * n / L.ch.length)}%"></i></div><small>${n}/${L.ch.length}${PS().ex[L.n] ? ' · 🎓' : ''}</small></div>`; }).join('')}
@@ -19344,7 +19344,7 @@ SR_TOP.unshift({ k: 'repondre reponse reponses repond ouverture soutien soutenir
 //  Les parties avancent en parallèle. Les enfants gardent leur parcours.
 // ====================================================================
 const RC_N = 16, RC_PASS = 14;
-const ST_LV = ['', 'Débutant', 'Je sais jouer', 'Confirmé', 'Champion'];
+const ST_LV = ['', 'Débutant', 'Je sais jouer', 'Confirmé', 'Joueur professionnel'];
 const PARTS = [
   { id: 'P1', ic: '🗣️', t: 'Les enchères', s: 'Enchères', d: 'Ouvrir, répondre, redemander, les conventions, la compétition et le chelem.', ch: [
     { id: 'E1', lv: 1, ic: '🔢', t: 'Compter ses points et ouvrir', subs: ['c4', 'c5'] },
@@ -19352,8 +19352,9 @@ const PARTS = [
     { id: 'E3', lv: 2, ic: '🎩', t: 'Le Sans-Atout : Stayman et Texas', subs: ['d2', 'd3'] },
     { id: 'E4', lv: 2, ic: '💪', t: 'Les ouvertures fortes et les barrages', subs: ['d1', 'd4'] },
     { id: 'E5', lv: 2, ic: '⚔️', t: 'La compétition : intervenir et contrer', subs: ['d5', 'd6', 'e1', 'e2'] },
-    { id: 'E6', lv: 3, ic: '⛰️', t: 'Le chelem et les conventions européennes', subs: ['e3', 'e10'] },
-    { id: 'E7', lv: 4, ic: '🏅', t: 'Les conventions des champions', subs: ['chx', 'ch4c', 'chjac', 'chctl', 'chspl', 'chberg'] },
+    { id: 'E6', lv: 3, ic: '⛰️', t: 'Le chelem : Blackwood et cue-bids de contrôle', subs: ['e3', 'chctl'] },
+    { id: 'E7', lv: 3, ic: '4️⃣', t: 'La 4e couleur forcing', subs: ['ch4c'] },
+    { id: 'E8', lv: 4, ic: '🏅', t: 'Les conventions particulières', subs: ['chx', 'e10', 'chspl', 'chberg', 'chjac'] },
   ] },
   { id: 'P2', ic: '🃏', t: 'Le jeu de la carte', s: 'Jeu de la carte', d: 'Le pli, le plan de jeu, l\'entame, la défense, les techniques du déclarant.', ch: [
     { id: 'J1', lv: 1, ic: '🂡', t: 'Les bases : le pli, l\'atout, le mort', subs: ['c1', 'c2', 'c3'] },
@@ -19361,9 +19362,9 @@ const PARTS = [
     { id: 'J3', lv: 1, ic: '🛡️', t: 'L\'entame et la défense', subs: ['c10', 'd9'] },
     { id: 'J4', lv: 2, ic: '✂️', t: 'Gagner des levées : purger, couper, affranchir', subs: ['d8', 'd8c'] },
     { id: 'J5', lv: 2, ic: '📡', t: 'Les signaux et la défense à la couleur', subs: ['d10', 'd10c'] },
-    { id: 'J6', lv: 3, ic: '🔍', t: 'Compter et jouer en sécurité', subs: ['e4', 'e5', 'e7'] },
-    { id: 'J7', lv: 3, ic: '🎯', t: 'Les coups avancés du déclarant', subs: ['e6', 'e6m', 'e9'] },
+    { id: 'J6', lv: 3, ic: '🔍', t: 'Les techniques du déclarant : compter, sécurité, mise en main', subs: ['e4', 'e5', 'e7', 'e6'] },
     { id: 'J8', lv: 3, ic: '🧠', t: 'La défense avancée', subs: ['e8', 'e8i'] },
+    { id: 'J9', lv: 4, ic: '🎯', t: 'Les techniques particulières : mort inversé et squeeze', subs: ['e6m', 'e9'] },
   ] },
   { id: 'P3', ic: '🏆', t: 'Pour aller plus loin', s: 'Plus loin', d: 'La marque, le duplicate et les grands tournois qui mélangent tout.', ch: [
     { id: 'A1', lv: 1, ic: '🧮', t: 'La marque et le duplicate', subs: ['c8', 'd11'] },
