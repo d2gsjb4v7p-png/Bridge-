@@ -6962,7 +6962,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v247';
+const APP_V = 'v250';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11048,7 +11048,7 @@ app.addEventListener('click', e => { const t = e.target.closest('[data-qzgo]'); 
 // ---------------- le mode enseignement : une scène « Le principe » au début de chaque leçon ----------------
 const TPRINC = {
   pli: ['Le pli', [['Quatre cartes, une par joueur', 'c\'est un pli. Il y en a 13 par donne.'], ['Pourquoi des règles ?', 'pour que le plus fort gagne honnêtement : on doit suivre la couleur demandée.'], ['Et l\'atout ?', 'il permet à celui qui n\'a plus la couleur de prendre quand même.'], ['Le but', 'gagner le nombre de plis promis aux enchères.']]],
-  points: ['Compter ses points', [['Pourquoi compter ?', 'pour mesurer la force de sa main sans la montrer.'], ['Ce sont les honneurs qui gagnent les plis', 'As 4, Roi 3, Dame 2, Valet 1.'], ['Avec un fit', 'une couleur courte permet de couper : elle vaut aussi des points.']]],
+  points: ['Compter ses points', [['Pourquoi compter ?', 'pour mesurer la force de sa main sans la montrer.'], ['Ce sont les honneurs qui gagnent les plis', 'As 4, Roi 3, Dame 2, Valet 1.'], ['Pour ouvrir', '12 points d\'honneur ou plus, et seulement les honneurs.']]],
   ouvrir: ['L\'ouverture', [['Ouvrir, c\'est dire au partenaire', '« J\'ai au moins 12 points, et voici ma main. »'], ['Pourquoi 12 ?', '12 + 12, c\'est 24-25 points à deux : la zone de la manche.'], ['Dans quel ordre ?', 'la majeure 5e d\'abord (sauf si elle est moche), puis 1SA avec 15-17 régulier, sinon la meilleure mineure.']]],
   fit: ['Répondre avec le fit', [['Le fit', '8 cartes à deux dans une couleur : les adversaires n\'en ont plus que 5.'], ['Pourquoi soutenir tout de suite ?', 'pour que l\'ouvreur connaisse en une seule enchère le fit ET la force.'], ['Plus c\'est haut, plus c\'est fort', '2 = faible, 3 = proposition, 4 = la manche.']]],
   sa: ['1SA, Stayman et Texas', [['Sur 1SA', 'l\'ouvreur a tout dit : c\'est le répondant qui choisit le contrat.'], ['Le Stayman, pourquoi ?', 'un fit 4-4 en majeure rapporte souvent un pli de plus qu\'à Sans-Atout.'], ['Le Texas, pourquoi ?', 'faire jouer l\'ouvreur : sa main forte reste cachée, et l\'entame vient vers lui.']]],
@@ -11372,31 +11372,30 @@ ${KEEP('Plis à faire = 6 + palier. Le déclarant a nommé la couleur le premier
       ['Même donne. Qui entame ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 3, 'Le joueur à gauche de Sud : Ouest.'],
       ['Nord 1♠ – Sud 2♥ – Nord 2SA – Sud 3SA – passe ×3. Qui est le déclarant ?', null, ['Nord', 'Est', 'Sud', 'Ouest'], 0, 'Nord a dit Sans-Atout le premier (2SA).'],
       ['3SA joué par Sud. Nord-Sud font 10 plis. Le contrat est-il réussi ?', null, ['Oui, avec une levée de mieux', 'Non'], 0, 'Il fallait 9 plis : 10, c\'est une levée de mieux.']] },
-  { id: 'c4', ic: '🔢', t: 'Compter ses points', d: 'Les points d\'honneur, la distribution', slides: 'points', mini: 'pointsH', th: `
-<p>Pour savoir si une main est forte, on compte ses <b>points</b>.</p>
+  { id: 'c4', ic: '🔢', t: 'Compter ses points', d: 'Les points d\'honneur, pour savoir si l\'on ouvre', slides: 'points', mini: 'pointsH', th: `
+<p>Pour savoir si une main est assez forte pour <b>ouvrir</b>, on compte ses <b>points d'honneur</b>.</p>
 <h3>1. Les points d'honneur (H)</h3>
 ${TBL(['As', 'Roi', 'Dame', 'Valet'], [['4', '3', '2', '1']])}
-<p>Les autres cartes ne valent rien. Il y a <b>40 points</b> dans le jeu, donc <b>10</b> en moyenne par joueur.</p>
+<p>Les autres cartes ne valent rien : un 10 ne compte pas. Il y a <b>40 points</b> dans le jeu, donc <b>10</b> en moyenne par joueur.</p>
 <div class="ex">${cH('AK52.QJ63.K84.72', 'Votre main')}As 4 + Roi 3 + Dame 2 + Valet 1 + Roi 3 = <b>13 points d'honneur</b>.</div>
-<h3>2. La distribution, seulement avec un fit</h3>
-<p><b>Le fit</b> : c'est une couleur où les deux partenaires ont, <b>ensemble, au moins 8 cartes</b> (5 + 3, 4 + 4, 6 + 2…). Cette couleur deviendra l'atout. Avec 7 cartes à deux, il n'y a pas de fit. On découvre le fit pendant les enchères.</p>
-<div class="ex">${cH('A7.KJ52.KJ93.Q74', 'Nord')}${cH('K954.Q873.6.A852', 'Sud')}4 cœurs + 4 cœurs = <b>8 cœurs</b> : Nord-Sud ont un fit à cœur.</div>
-<p><b>Les couleurs courtes</b> : quand on a un fit, une couleur où l'on a peu de cartes rapporte des <b>points de distribution</b>. Quand l'adversaire la joue, on n'en a plus : on <b>coupe avec un atout</b>, et chaque coupe est un pli de plus.</p>
-${TBL(['Nom', 'Cartes dans la couleur', 'Points'], [['Chicane', 'aucune', '+3'], ['Singleton', 'une seule', '+2'], ['Doubleton', 'deux', '+1']])}
-<p>Sans fit, une couleur courte ne vaut <b>rien</b> : on n'a pas assez d'atouts pour couper.</p>
-<div class="ex">${cH('K954.Q873.6.A852', 'Sud, fit à cœur')}9 points d'honneur + 2 pour le <b>singleton</b> carreau = <b>11 points</b>.</div>
-<h3>3. Additionner avec le partenaire</h3>
+<p>Méthode rapide : couleur par couleur, sans rien oublier.</p>
+<h3>2. Pour ouvrir : les points d'honneur, rien d'autre</h3>
+<p>Avec <b>12 points d'honneur ou plus</b>, on ouvre ; avec moins, on passe. Au moment d'ouvrir, on ne sait encore rien de la main du partenaire : on ne compte <b>que les H</b>. Les couleurs courtes et les couleurs longues n'ajoutent rien.</p>
+<div class="ex">${cH('KQ9.A82.Q76.JT54', 'Votre main')}Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1 = <b>12 H</b> : vous ouvrez.</div>
+<h3>3. Pourquoi 12 ?</h3>
 ${TBL(['À deux', 'On peut jouer'], [['moins de 25', 'une partielle'], ['25', 'la manche (3SA, 4♥, 4♠)'], ['33', 'le petit chelem'], ['37', 'le grand chelem']])}
-${KEEP('As 4, Roi 3, Dame 2, Valet 1. 40 dans le jeu. Distribution seulement avec un fit. 25 à deux : la manche.')}`,
+<p>12 chez l'ouvreur + 12 à 13 chez le partenaire : on approche des 25 de la manche. Les points de <b>distribution</b> (les couleurs courtes) viendront plus tard, au chapitre suivant, quand les enchères auront trouvé un <b>fit</b>.</p>
+${KEEP('As 4, Roi 3, Dame 2, Valet 1. 40 dans le jeu. Pour ouvrir : 12 H, et seulement les H.')}`,
     qs: [['Combien vaut un Roi ?', ['2', '3', '4'], 1, 'As 4, Roi 3, Dame 2, Valet 1.'],
       ['Combien de points d\'honneur dans tout le jeu ?', ['30', '40', '52'], 1, '4 couleurs × 10 points.'],
-      ['Quand ajoute-t-on les points de distribution ?', ['Seulement avec un fit', 'Toujours', 'Jamais'], 0, 'Sans fit, une couleur courte ne sert à rien.'],
-      ['Avec un fit, un singleton vaut :', ['1', '2', '3'], 1, 'Chicane 3, singleton 2, doubleton 1.'],
-      ['Combien faut-il à deux pour la manche ?', ['20', '25', '33'], 1, '25 points : 3SA, 4♥, 4♠.']],
+      ['Combien vaut un 10 ?', ['0', '1', '10'], 0, 'Seuls les honneurs (As, Roi, Dame, Valet) comptent.'],
+      ['À partir de combien de points d\'honneur ouvre-t-on ?', ['10', '12', '15'], 1, 'Avec 12 H ou plus, on ouvre ; avec moins, on passe.'],
+      ['Pour décider d\'ouvrir, que compte-t-on ?', ['Seulement les points d\'honneur', 'Les points d\'honneur et les couleurs courtes', 'Les points d\'honneur et les couleurs longues'], 0, 'Au moment d\'ouvrir, aucun fit n\'est connu : seulement les H.']],
     ex: [['Combien de points d\'honneur ?', 'KQ9.A82.Q76.JT54', ['10', '11', '12', '13'], 2, 'Roi 3 + Dame 2 + As 4 + Dame 2 + Valet 1 = 12.'],
       ['Combien de points d\'honneur ?', 'AQJ7.K42.A93.Q85', ['14', '15', '16', '17'], 2, 'As 4 + Dame 2 + Valet 1 + Roi 3 + As 4 + Dame 2 = 16.'],
       ['Combien de points d\'honneur ?', 'J8642.Q7.K953.83', ['5', '6', '7'], 1, 'Valet 1 + Dame 2 + Roi 3 = 6.'],
-      ['Le partenaire a ouvert 1♠ ; vous avez 4 piques. Combien vaut votre main ?', 'Q852.7.KJ64.A953', ['10', '11', '12'], 2, '10 points d\'honneur, et le singleton cœur vaut 2 avec le fit : 12.']] },
+      ['Vous êtes le premier à parler. Ouvrez-vous ?', 'K8.7.AJ98642.Q53', ['Oui', 'Non'], 1, 'Roi 3 + As 4 + Valet 1 + Dame 2 = 10 H seulement. Le singleton et les 7 carreaux ne comptent pas pour ouvrir : je passe.'],
+      ['Vous êtes le premier à parler. Ouvrez-vous ?', 'AJ5.Q862.KJ4.Q73', ['Oui', 'Non'], 0, 'As 4 + Valet 1 + Dame 2 + Roi 3 + Valet 1 + Dame 2 = 13 H : j\'ouvre.']] },
   { id: 'c5', ic: '📣', t: 'Ouvrir', d: 'Au palier 1 : la majeure, 1SA, la mineure', slideEx: 8, slides: 'ouvrir', mini: 'ouvrir', th: `
 <p>L'<b>ouverture</b> est la première enchère de la donne : elle dit au partenaire « voici ma force, et voici ma couleur ». Avec <b>12 points d'honneur</b> ou plus, on ouvre ; avec moins, on <b>passe</b>. Ce chapitre couvre les ouvertures <b>au palier 1</b>, dans l'ordre.</p>
 <h3>1. 1♥ ou 1♠ : la majeure cinquième</h3>
@@ -11431,7 +11430,12 @@ ${KEEP('12 H pour ouvrir. Majeure 5e : 1♥/1♠, même à 15-17 (sauf majeure m
       ['Que dites-vous ?', 'A73.K842.AQ5.J96', ['1♥', '1SA', '1♣', 'Passe'], 2, '14 points, pas de majeure 5e, pas 4 carreaux : 1♣ (faux trèfle).'],
       ['Que dites-vous ?', 'K7.AJ6.KQ853.A42', ['1♦', '1SA', '2♦', 'Passe'], 1, '17 points, 5-3-3-2 avec cinq carreaux : 1SA.']] },
   { id: 'c6', ic: '🤝', t: 'Répondre et trouver le fit', d: 'Fit d\'abord, majeure ensuite, points enfin', slides: 'fit', mini: 'fit', th: `
-<p>Votre partenaire a ouvert. Pour répondre, on se pose <b>trois questions, dans l'ordre</b>.</p>
+<p>Votre partenaire a ouvert. Pour répondre, on se pose <b>trois questions, dans l'ordre</b>. Mais d'abord, une nouveauté : avec un fit, on compte aussi la distribution.</p>
+<h3>Le fit et les points de distribution</h3>
+<p><b>Le fit</b> : une couleur où les deux partenaires ont, <b>ensemble, au moins 8 cartes</b> (5 + 3, 4 + 4…). Cette couleur deviendra l'atout. Dès que le fit est trouvé, une couleur <b>courte</b> rapporte des points : quand l'adversaire la joue, on coupe avec un atout.</p>
+${TBL(['Nom', 'Cartes dans la couleur', 'Points'], [['Chicane', 'aucune', '+3'], ['Singleton', 'une seule', '+2'], ['Doubleton', 'deux', '+1']])}
+<p>On additionne : <b>points d'honneur + points de distribution</b>. Sans fit, une couleur courte ne vaut <b>rien</b>. Et la longueur ne se compte pas en points, sauf un cas : le répondant qui soutient la majeure 5e de l'ouvreur ajoute <b>+1 par atout au-delà du 3e</b>. Pour soutenir une mineure, il faut <b>9 cartes à deux</b> (5 carreaux sur 1♦, 6 trèfles sur 1♣) et on compte H + courtes, sans rien pour les atouts en plus.</p>
+<div class="ex">${cH('K954.Q873.6.A852', 'Sud')}Nord ouvre 1♥. Fit à cœur (5 + 4) : 9 H + singleton carreau 2 + 4e atout 1 = <b>12 points</b>.</div>
 <h3>Avant tout : ai-je 6 points ?</h3>
 <p>Avec 0 à 5 points, je <b>passe</b>. Dès 6 points, je réponds. <b>Une exception</b> : une majeure de 4 cartes à montrer au palier de 1 (1♠ sur 1♥ ; 1♥ ou 1♠ sur 1♣ ou 1♦) se dit <b>dès 5 points</b>.</p>
 <h3>Question 1 · Ai-je un fit ?</h3>
@@ -11443,10 +11447,13 @@ ${TBL(['Points', 'Je dis', ''], SOUTIEN_ROWS)}
 <p>Rien à montrer ? On donne ses points en Sans-Atout :</p>
 ${TBL(['Points', 'Je dis'], [['6 à 10', '1SA'], ['11 à 12, régulier', '2SA'], ['13 et plus, régulier', '3SA']])}
 <p>Sur 1♣ ou 1♦, 3SA s'arrête à <b>18 points</b> : avec 19 à 20, <b>4SA</b> (proposition de chelem) ; avec 21 et plus, <b>5SA</b>. Avec 9 atouts dans sa mineure et un jeu irrégulier, on soutient la mineure.</p>
-<div class="ex">${cH('Q72.K863.A54.J62', 'Votre main')}Nord ouvre 1♥. Fit (4 cœurs) et 10 points : <b>2♥</b>.</div>
+<div class="ex">${cH('Q72.K863.A54.J62', 'Votre main')}Nord ouvre 1♥. Fit (4 cœurs) : 10 H + 4e atout 1 = 11 points → <b>3♥</b>, proposition.</div>
 ${KEEP('Moins de 6 : passe, sauf une majeure 4e au palier de 1 (dès 5). Fit d\'abord, majeure ensuite, points enfin.')}`,
     qs: [['Combien de cartes à deux pour un fit ?', ['6', '7', '8'], 2, '8 cartes à deux.'],
       ['Le partenaire ouvre 1♥. Vous avez 3 cœurs et 8 points :', ['2♥', '3♥', '4♥', '1SA'], 0, 'Fit et 6 à 10 : soutien simple.'],
+      ['Quand ajoute-t-on les points de distribution ?', ['Seulement avec un fit', 'Toujours', 'Jamais'], 0, 'Sans fit, une couleur courte ne sert à rien.'],
+      ['Avec un fit, un singleton vaut :', ['1', '2', '3'], 1, 'Chicane 3, singleton 2, doubleton 1.'],
+      ['Combien faut-il à deux pour la manche ?', ['20', '25', '33'], 1, '25 points : 3SA, 4♥, 4♠.'],
       ['À partir de combien de points répond-on ?', ['6', '10', '12'], 0, 'Moins de 6 : passe. Seule exception : une majeure 4e au palier de 1, dès 5.'],
       ['Une nouvelle couleur du répondant est :', ['Forcing : l\'ouvreur doit reparler', 'Un ordre de passer', 'Un contrat final'], 0, 'L\'ouvreur ne peut pas passer.'],
       ['Sur 1♣, vous avez 4 cœurs et 7 points :', ['1♥', '1SA', '2♣'], 0, 'La majeure 4e d\'abord.']],
@@ -11465,7 +11472,7 @@ ${KEEP('Moins de 6 : passe, sauf une majeure 4e au palier de 1 (dès 5). Fit d\'
 <p>• Une <b>deuxième couleur</b> de 4 cartes : je l'annonce.</p>
 <h3>3 · Quelle est ma zone ?</h3>
 ${TBL(['Zone', 'Je fais'], ZONE_ROWS)}
-<div class="ex">${cH('KJ73.A5.AQ842.94', 'Votre main')}1♦ – 1♠ – ? Fit pique (4 cartes), 14 points, zone minimum : <b>2♠</b>. Avec 17 points : <b>3♠</b>.</div>
+<div class="ex">${cH('KJ73.A5.AQ842.94', 'Votre main')}1♦ – 1♠ – ? Fit pique (4 cartes) : je recompte, 14 H + doubleton ♥ 1 + doubleton ♣ 1 = 16 points, zone moyenne → <b>3♠</b>. Avec 12 H et la même forme (14 points) : <b>2♠</b>.</div>
 <div class="ex">${cH('K82.Q4.AJ5.KJ863', 'Votre main')}1♣ – 1♥ – ? Pas 4 cœurs, main régulière, 14 points : <b>1SA</b>.</div>
 <div class="ex">${cH('AKQT.7.KQJ8.QJ96', 'Votre main')}1♦ – 1♠ – ? Fit pique, 18 H + singleton = 20 points. Trop fort pour 3♠ (15-17), main pas régulière pour 2SA : <b>4♠</b>. Cette enchère dit : plus de 17 points et le fit.</div>
 <h3>Ensuite, le capitaine décide</h3>
@@ -11624,7 +11631,7 @@ const cFind = id => { for (const L of COURS) { const c = L.ch.find(x => x.id ===
 const cProg = () => (ST.cours = ST.cours || {});
 const cLvlName = L => L.lab || `Saison ${L.n} · ${L.t}`;
 // la théorie avec ses parties numérotées (N.1, N.2…) : la même numérotation dans l'application, le diaporama et le cahier
-const cTh = (c, k) => { let j = 0; return c.th.replace(/<h3>(?:\d+ · )?/g, () => `<h3><span class="secn">${k}.${++j}</span> `); };
+const cTh = (c, k) => { let j = 0; return c.th.replace(/<h3>(?:\d+(?: ·|\.) )?/g, () => `<h3><span class="secn">${k}.${++j}</span> `); };
 const cNo = id => { const [L, c] = cFind(id); return L ? L.ch.indexOf(c) + 1 : 0; };
 
 // ---------------- l'accueil du cours ----------------
@@ -14900,7 +14907,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-t2],
 { const _ob = onBid; onBid = function (b) { try { const st = X && X.ex && X.ex.steps[X.si]; if (X.phase === 'bid' && st && !st.accept.includes(b) && typeof m2Mean === 'function') { const SE = ['N', 'E', 'S', 'W'], d0 = SE.indexOf(X.ex.dealer || 'N'), cs = X.calls || [], who = cs.map((c, i) => SE[(d0 + i) % 4]).filter((w, i) => cs[i] !== 'P'); const c0 = cs.filter(c => c !== 'P'); const okSeq = who.every(w => w === 'N' || w === 'S') && (c0.length === 0 || (c0.length === 1 && who[0] === 'N') || (c0.length === 2 && who[0] === 'S' && who[1] === 'N')); const m = okSeq ? m2Mean(cs, b) : null; if (m && !/ce n'est pas l'enchère du système dans cette séquence/.test(m)) { const d0f = st._d0 !== undefined ? st._d0 : (st._d0 = st.diag || null); st.diag = bb => { const h = d0f ? d0f(bb) : null; return (h ? h + '<br>' : '') + `<b>Ce que veut dire votre enchère :</b> ${m}. C'est pour cela qu'elle ne convient pas à cette main.`; }; } else if (st._d0 !== undefined) st.diag = st._d0; } } catch (e) { } try { const st = X && X.phase === 'bid' && X.ex && X.ex.steps[X.si]; if (st && X.c && X.mode !== 'libre') { if (st.accept.includes(b)) errCaseOk(X.c.id); else errAddCase(X.c.id); } } catch (e) { } return _ob.apply(this, arguments); }; }
 // ---------- S'ENTRAÎNER : le parcours, dans l'ordre pédagogique ----------
 const T2_PATH = [
-  { ic: '🔢', t: 'Compter', d: 'Avant tout : les points, puis les levées.', les: ['c4'], it: [['mini', 'points'], ['mini', 'distrib'], ['case', 'compter'], ['mini', 'total'], ['t2', 'gagn'], ['t2', 'perd']] },
+  { ic: '🔢', t: 'Compter', d: 'Avant tout : les points, puis les levées.', les: ['c4'], it: [['mini', 'pointsH'], ['mini', 'ouvrir'], ['t2', 'gagn'], ['t2', 'perd']] },
   { ic: '🧭', t: 'Le plan du déclarant', d: 'Compter, puis choisir : ALC à Sans-Atout, CDI à la couleur.', les: ['c9', 'd7', 'd8', 'e5', 'e7'], it: [['t2', 'plan'], ['mini', 'impasse'], ['mini', 'longueur'], ['ecole', 'L\'école de la carte (10 marches)'], ['cas', 'saplan'], ['cas', 'coulplan']] },
   { ic: '🗡️', t: 'L\'entame', d: 'La première carte de la défense : souvent la plus importante.', les: ['c10'], it: [['t2', 'ent'], ['case', 'entsa'], ['case', 'entcoul'], ['case', 'entpart'], ['cas', 'entsa'], ['cas', 'entc']] },
   { ic: '🛡️', t: 'La défense', d: 'La 2e et la 3e main, les relances, les signaux, les défausses.', les: ['d9', 'd10', 'e8'], it: [['mini', 'defense'], ['t2', 'relance'], ['t2', 'sign'], ['mini', 'italLire'], ['mini', 'italFaire'], ['cas', 'def3']] },
@@ -14912,8 +14919,8 @@ const T2_PATH = [
 // leçon → exercices (fin de chaque chapitre du cours)
 const LES_T2 = {
   c1: [['mini', 'plisa']], c2: [['mini', 'pliat']], c3: [['mini', 'nbplis']],
-  c4: [['mini', 'points'], ['mini', 'distrib'], ['case', 'compter'], ['mini', 'total']],
-  c5: [['m2', 'Mémoriser : les ouvertures'], ['case', 'ouvrir']], c6: [['m2', 'Mémoriser : les réponses'], ['case', 'soutien'], ['case', 'sansfit'], ['case', 'mineure']], c7: [['m2', 'Mémoriser : les redemandes'], ['case', 'troisieme'], ['case', 'capitaine']],
+  c4: [['mini', 'pointsH'], ['mini', 'ouvrir']],
+  c5: [['m2', 'Mémoriser : les ouvertures'], ['case', 'ouvrir']], c6: [['m2', 'Mémoriser : les réponses'], ['case', 'compterB'], ['case', 'soutien'], ['case', 'sansfit'], ['case', 'mineure']], c7: [['m2', 'Mémoriser : les redemandes'], ['case', 'troisieme'], ['case', 'capitaine']],
   c8: [['sec', 'examens']], c9: [['t2', 'gagn'], ['t2', 'plan'], ['mini', 'longueur'], ['cas', 'saplan']], c10: [['t2', 'ent'], ['case', 'entsa'], ['case', 'entcoul'], ['case', 'entpart']],
   d1: [['case', 'fortes']], d2: [['case', 'sa1'], ['case', 'stayman'], ['case', 'texas'], ['cas', 'stay']], d3: [['case', 'texas']], d4: [['case', 'barrage'], ['cas', 'barr']],
   d5: [['case', 'intervenir']], d6: [['case', 'contre'], ['case', 'repcontre'], ['cas', 'xapp']], d7: [['t2', 'perd'], ['t2', 'plan'], ['cas', 'coulplan']], d8: [['t2', 'plan'], ['mini', 'impasse'], ['ecole', 'L\'école de la carte']],
@@ -15626,7 +15633,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-pb],
 // ====================================================================
 const CASC_BID = [
   { p: 'Les bases', ic: '🌱', L: [
-    { id: 'compter', ic: '🔢', t: 'Compter ses points', learn: 'Les points d\'honneur et la distribution.', rule: 'As 4, Roi 3, Dame 2, Valet 1 : ce sont les <b>points H</b>. Il y en a 40 dans le jeu, 10 en moyenne par main. On y ajoute la <b>distribution</b> quand on a une couleur longue.', les: 'c4' },
+    { id: 'compter', ic: '🔢', t: 'Compter ses points', learn: 'Les points d\'honneur.', rule: 'As 4, Roi 3, Dame 2, Valet 1 : ce sont les <b>points H</b>. Il y en a 40 dans le jeu, 10 en moyenne par main. Pour ouvrir, on ne compte que les H. Les points de <b>distribution</b> (les couleurs courtes) ne s\'ajoutent qu\'une fois le fit trouvé.', les: 'c4' },
     { id: 'ouvrir', ic: '📣', t: 'Ouvrir les enchères', learn: 'Quand ouvrir, et de quoi.', rule: 'On ouvre à partir de <b>12 H</b>. Une majeure de <b>5 cartes</b> : 1♥ ou 1♠. Une main <b>régulière de 15 à 17</b> : 1SA. Sinon, la meilleure mineure.', les: 'c5' } ] },
   { p: 'Répondre à l\'ouverture', ic: '🤝', L: [
     { id: 'soutien', ic: '💞', t: 'Soutenir la majeure', learn: 'Dire le fit tout de suite, selon sa force.', rule: 'Avec <b>3 cartes</b> dans la majeure du partenaire, on a le <b>fit</b> (8 cartes). On le dit tout de suite : le palier dépend de vos points.', les: 'c6' },
@@ -15977,7 +15984,7 @@ const SR_TOP = [
   { k: 'blackwood cles 4sa dame atout rois', t: 'Le Blackwood 5 clés', a: 'Réponses à 4SA : <b>5♣</b> 0 ou 3 clés · <b>5♦</b> 1 ou 4 · <b>5♥</b> 2 sans la Dame d\'atout · <b>5♠</b> 2 avec la Dame. Il manque 2 clés : stop à 5 ; 1 clé : petit chelem ; aucune : on cherche le grand (question à la Dame, puis 5SA pour les Rois).', th: [['cch', 'e3']], ex: [['case', 'bw'], ['case', 'bwcap'], ['case', 'dame'], ['t2', 'bwr'], ['t2', 'bwd'], ['t2', 'bwq'], ['dq', 'bw']] },
   { k: 'spoutnik contre negatif', t: 'Le contre Spoutnik', a: 'Votre partenaire a ouvert, l\'adversaire intervient au palier 1 : votre contre n\'est <b>pas punitif</b>. Il dit « j\'ai 4 cartes dans la majeure que personne n\'a nommée, et au moins 8 points ». Avec 5 cartes, on nomme la couleur.', th: [['chap', 'spoutnik'], ['cch', 'd6']], ex: [['t2', 'redint']] },
   { k: 'reveil contre reouverture', t: 'Le contre de réveil', a: 'L\'adversaire est intervenu, tout le monde a passé, et l\'ouvreur est <b>court</b> dans leur couleur : il contre pour réveiller. Son partenaire, qui avait peut-être de beaux atouts sans pouvoir contrer (à cause du Spoutnik), passe pour <b>punir</b>.', th: [['cch', 'e1']], ex: [['t2', 'redint']] },
-  { k: 'adversaire intervient intervention apres ouverture partenaire ouvert gene genes', t: 'Votre partenaire a ouvert, l\'adversaire intervient', a: 'Avec le <b>fit</b> : soutenez comme d\'habitude (le <b>cue-bid</b> de leur couleur = fit et 11 points et plus). Avec 4 cartes dans la majeure non nommée et 8 points : le <b>contre Spoutnik</b>. Avec 8-11 H et un arrêt chez eux : <b>1SA</b>. Sinon, votre couleur (« enchère libre »), ou passe.', th: [['chap', 'spoutnik'], ['chap', 'intervenir']], ex: [['t2', 'redint'], ['case', 'cuebid']] },
+  { k: 'adversaire intervient intervention apres ouverture partenaire ouvert gene genes', t: 'Votre partenaire a ouvert, l\'adversaire intervient', a: 'Avec le <b>fit</b> : soutenez comme d\'habitude (le <b>cue-bid</b> de leur couleur = fit et 11 points et plus). Avec 4 cartes dans la majeure non nommée : le <b>contre Spoutnik</b>, si votre système le joue (dans le système du cours, le contre reste punitif). Avec 8-11 H et un arrêt chez eux : <b>1SA</b>. Sinon, votre couleur (« enchère libre »), ou passe.', th: [['chap', 'spoutnik'], ['chap', 'intervenir']], ex: [['t2', 'redint'], ['case', 'cuebid']] },
   { k: 'contre appel', th: [['cch', 'd6']], ex: [['case', 'contre'], ['casc', 'contre'], ['case', 'repcontre'], ['casc', 'repcontre']] },
   { k: 'reponse contre appel repondre', t: 'Répondre au contre d\'appel', a: 'On répond <b>toujours</b>, même avec 0 point. 0 à 7 : une majeure de 4 cartes au plus bas, sinon sa couleur la plus longue ; avec deux majeures 4-4 : <b>les piques</b>. 8 à 11 : avec un saut. 12 et plus : la manche ou le cue-bid.', th: [['cch', 'd6']], ex: [['case', 'repcontre'], ['casc', 'repcontre']] },
   { k: 'intervention intervenir adversaire ouvert', t: 'Intervenir quand l\'adversaire a ouvert', th: [['cch', 'd5'], ['chap', 'intervenir']], ex: [['case', 'intervenir'], ['casc', 'intervenir']] },
@@ -16956,7 +16963,7 @@ function pFromEx(e, lab) {
     const nm = x => rk(+x.slice(1)) + SYM[x[0]];
     return { kind: 'mc', html: `<div class="label">Contrat : ${B(e.contract)} · joué par Sud</div>${e.calls && e.calls.length ? aucSimple(e.dealer || 'S', e.calls, 'O') : ''}<div class="label" style="margin-top:8px">${PTU() ? 'Ta main' : 'Votre main'} · Ouest</div>${handBlock(H)}`, prompt: st.q || 'Quelle carte entamez-vous ?', opts: pShuf(pickO).map(x => ({ t: nm(x), ok: x === good, why: '' })), why: st.why, lab };
   }
-  if (e.kind === 'count') return { kind: 'num', max: 40, html: handBlock(e.hand), prompt: st.q, value: st.value, why: st.explain || st.why || '', lab };
+  if (e.kind === 'count') { const tu = PTU(); return { kind: 'num', max: 40, html: `<div class="label">${tu ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(e.hand)}${e.calls && e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères jusqu'ici</div>${aucSimple(e.dealer || 'N', e.calls, 'S', true)}` : ''}`, prompt: tu ? 'Après ces enchères, combien de points comptes-tu (honneurs + distribution s\'il y a un fit) ?' : 'Après ces enchères, combien de points comptez-vous (honneurs + distribution s\'il y a un fit) ?', value: st.value, why: st.explain || st.why || '', lab }; }
   const SEAT = ['N', 'E', 'S', 'O'], d0 = SEAT.indexOf(heroDealer(e)), ev = e.calls.map((x, i) => ({ s: SEAT[(d0 + i) % 4], b: x }));
   let legal; try { legal = legalCalls(ev, 'S').filter(c => c !== 'XX'); } catch (x) { return null; }
   return { kind: 'bid', e, html: `<div class="label">${PTU() ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(e.hand)}${e.calls.length ? `<div class="label" style="margin-top:10px">Les enchères</div>${aucSimple(heroDealer(e), e.calls, 'S', true)}` : `<p class="small">${PTU() ? 'Tu es le donneur : tu parles le premier.' : 'Vous êtes le donneur : vous parlez le premier.'}</p>`}`, prompt: PTU() ? 'Ton enchère ?' : 'Votre enchère ?', legal, accept: st.accept || [st.bid], bid: st.bid, why: st.why, lab };
@@ -16967,7 +16974,7 @@ function pGens(c) {
     if (k === 't2') { const B = T2_BATS[v]; if (kid || !B || v === 'champtest' || v === 'rev') return; if (!B.gen && !(B.bank && B.bank.length)) return;
       out.push(() => { const q = B.gen ? B.gen() : pick(B.bank); if (!q) return null; return { kind: 'mc', prompt: q.p, opts: q.o.map(x => ({ t: x[0], ok: !!x[1], why: x[2] || '' })), why: '', lab: `${B.ic} ${B.t}`, t2: v }; }); }
     else if (k === 'mini') { const M = MINI[v]; if (!M) return; out.push(() => { const q = M.gen(); if (!q) return null; if (q.kind === 'tap') return pTap(q, '🎲 ' + M.t); return q.kind === 'num' ? { kind: 'num', max: q.max || 13, html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, value: q.value, why: q.expl || '', lab: '🎲 ' + M.t } : { kind: 'mc', html: (q.hand ? handBlock(q.hand) : '') + (q.html || ''), prompt: q.prompt, opts: q.opts.map((t, i) => ({ t, ok: i === q.a, why: '' })), why: q.expl || '', lab: '🎲 ' + M.t }; }); }
-    else if (k === 'case') { const C = CASES.find(x => x.id === v); if (!C) return; out.push(() => pFromEx(makeExercise(C), '🃏 ' + (C.short || C.title))); }
+    else if (k === 'case') { const C = CASES.find(x => x.id === v) || (typeof XCASES !== 'undefined' && XCASES[v]); if (!C) return; out.push(() => pFromEx(makeExercise(C), '🃏 ' + (C.short || C.title))); }
     else if (k === 'm2b') { const r = m2Bat(v), b = r && r[1]; if (!b) return; out.push(() => pFromEx(b.mk(), `${b.ic} ${b.t}`)); }
   };
   (M2_OF[id] || []).forEach(v => add('m2b', v));
@@ -18241,7 +18248,7 @@ ${KEEP('Mes petits atouts ne font des levées qu\'en coupant. Singleton en entam
     ['On évite d\'entamer un singleton quand :', ['Nos atouts font déjà des levées seuls (D V 10)', 'On a l\'As d\'atout', 'Le déclarant a un fit 8e'], 0, 'Couper avec un atout qui fait déjà sa levée ne rapporte rien.']],
   ex: [['Contre 4♥, votre main : ♠ 8 · ♥ A 7 3 · ♦ D V 10 9 · ♣ 9 8 6 5 2. Quelle entame ?', null, ['Le 8 de pique', 'La Dame de carreau', 'L\'As de cœur'], 0, 'Singleton et As d\'atout : une coupe, peut-être deux.'],
     ['Contre 4♠, votre main : ♠ D V 10 · ♥ 3 · ♦ 9 8 7 4 · ♣ R 8 6 5 2. Entamez-vous le 3 de cœur ?', null, ['Non : mes atouts font déjà des levées seuls', 'Oui, toujours', 'Oui, avec un honneur'], 0, 'D V 10 fera une levée de toute façon : couper ne rapporte rien.'],
-    ['Ouest joue 4♥. Nord entame le 2 de pique. Le mort a ♠ R D 9 5, vous ♠ A 8 7 4 3. Que jouez-vous ?', null, ['L\'As, puis pique', 'Le 3', 'L\'As, puis une autre couleur'], 0, 'Nord a un singleton : prenez et rendez.'],
+    ['Ouest joue 4♥. Nord entame le 2 de pique. Le mort a ♠ R D 9 5, vous ♠ A 8 7 4 3. Que jouez-vous ?', null, ['L\'As, puis pique', 'Le 3', 'L\'As, puis une autre couleur'], 0, 'Vous voyez 9 piques ; Nord en entame un petit : très probablement un singleton. Prenez et rendez avant que les atouts tombent.'],
     ['Ouest (déclarant) : ♥ A R D 8 7. Nord : ♥ 10 9 6. Vous : ♥ V 5. Vous coupez du Valet, Ouest surcoupe de la Dame. Combien de levées d\'atout pour la défense ?', null, ['1 : le 10 de Nord', '0', '2'], 0, 'Avant votre coupe, Ouest avait A R D 8 7. Il a dû dépenser sa <b>Dame</b> pour surcouper votre Valet : il ne lui reste que <b>A R 8 7</b>.<br>Nord a 10 9 6. Ouest tire l\'As (Nord met le 6), puis le Roi (Nord met le 9) : le <b>10 de Nord</b> est alors le plus gros atout. Une levée pour la défense.<br>Sans votre coupe, A R D faisaient tomber 10 9 6 : aucune levée. C\'est la <b>promotion d\'atout</b>.']] };
 const E6M = { id: 'e6m', ic: '🔄', t: 'Le mort inversé', d: 'Couper dans la main longue, pour faire du mort la main maîtresse à l\'atout', slides: null, th: `
 <p class="lead">D'habitude, couper dans la <b>main longue</b> ne rapporte rien. Le <b>mort inversé</b> est l'exception : on coupe <b>tant de fois</b> dans sa main longue qu'elle devient la plus courte. Ce sont alors les atouts du mort qui font tomber ceux des adversaires.</p>
@@ -19237,17 +19244,17 @@ const REP12_POOL = {
 };
 function rep12Gen() { return repGenCT(REP_SETS.rep12); }
 function repGenCT(CT) {
-  if (!T2) return null;
-  if (T2.i === 0 || !T2._seen) T2._seen = new Set();
+  const TT = (typeof T2 !== 'undefined' && T2) || (repGenCT._t = repGenCT._t || { i: 1 }); if (TT === repGenCT._t && TT._seen && TT._seen.size > 40) TT._seen.clear();
+  if (TT.i === 0 || !TT._seen) TT._seen = new Set();
   for (let t = 0; t < 120; t++) {
     let r = Math.random() * CT.reduce((a, x) => a + x[2], 0), C = CT[0]; for (const x of CT) { if ((r -= x[2]) < 0) { C = x; break; } }
-    if (C[0] === 'fn') { const q = C[1](); if (!q) continue; if (T2._seen.has(q.key) && t < 100) continue; T2._seen.add(q.key); return { p: q.p, o: q.o, bb: q.bb }; }
+    if (C[0] === 'fn') { const q = C[1](); if (!q) continue; if (TT._seen.has(q.key) && t < 100) continue; TT._seen.add(q.key); return { p: q.p, o: q.o, bb: q.bb }; }
     const [Cs, kind, , only] = C;
     let scs = Cs.scen; if (only) scs = scs.filter(s => only.includes(s.key));
     const sc = scs[Math.floor(Math.random() * scs.length)], ctx = sc.ctx ? sc.ctx() : {}, spec = typeof sc.hand === 'function' ? sc.hand(ctx) : sc.hand;
     const h = genHand(spec); if (!h) continue; let ex; try { ex = Cs.solve(h, ctx); } catch (e) { continue; } if (!ex || !ex.steps || !ex.steps[0]) continue;
     const st = ex.steps[0], good = st.bid, open = ex.calls[0], X = ctx.M || ctx.m || (open && open[1]);
-    const key = kind + open + good; if (T2._seen.has(key) && t < 100) continue;
+    const key = kind + open + good; if (TT._seen.has(key) && t < 100) continue;
     const acc = st.accept || [good];
     let opts;
     if (kind === 'fort') {
@@ -19262,7 +19269,7 @@ function repGenCT(CT) {
       const near = pool.map(b => [b, Math.abs((b === 'P' ? bidIdx('1C') : bidIdx(b)) - gi) + Math.random() * 4]).sort((a, b) => a[1] - b[1]).slice(0, 3).map(x => x[0]);
       opts = [[B(good), 1, st.why], ...near.map(b => [B(b), 0, `Non : ${B(b) === 'passe' ? 'passer' : B(b)}, ce serait ${rep12Mean(kind, X, b)}.`])];
     }
-    T2._seen.add(key);
+    TT._seen.add(key);
     const legal = legalFromCalls('N', [open, 'P'], 'S'), means = {};
     legal.forEach(b => { if (kind === 'fort') { const relay = open === '2C' ? '2D' : '2H'; if (b !== relay) means[b] = b === 'P' ? `Non : on ne passe jamais, ${open === '2C' ? '2♣ (22-23 H)' : '2♦ (24 H et plus)'} est forcing.` : `Non : sur ${B(open)}, on ne décrit pas encore sa main : d'abord le relais ${B(relay)}.`; } else { const m = rep12Mean(kind, X, b); if (m) means[b] = `Non : ${B(b) === 'passe' ? 'passer' : B(b)}, ce serait ${m}.`; } });
     const intro = kind === 'bar' ? ` (un barrage : 6 cartes, 6 à 10 H)` : open === '2C' ? ' (22 à 23 H)' : open === '2D' ? ' (24 H et plus)' : '';
@@ -19347,33 +19354,207 @@ SR_TOP.unshift({ k: 'repondre reponse reponses repond ouverture soutien soutenir
 //  Deux méthodes : 📖 la théorie d'abord, ou 🎯 la pratique d'abord (un exemple, révélé au ralenti, puis la série).
 //  Les parties avancent en parallèle. Les enfants gardent leur parcours.
 // ====================================================================
+// ====================================================================
+//  v249 — NIVEAU 2 « JE SAIS JOUER » : LES ENCHÈRES DANS L'ORDRE
+//  Les ouvertures (révision, fortes, barrages) puis un bilan de 16 ouvertures mélangées ;
+//  répondre à une majeure et la suite ; répondre à une mineure et la suite ; répondre à 1SA ; la compétition.
+// ====================================================================
+var XCASES = {
+  compterB: Object.assign({}, C_COMPTE, { id: 'compterB', scen: C_COMPTE.scen.filter(x => ['rep', 'nofit', 'ouv'].includes(x.key)) }),
+  capM: Object.assign({}, C_CAPI, { id: 'capM', scen: C_CAPI.scen.filter(x => ['a', 'f'].includes(x.key)) }),
+  capm: Object.assign({}, C_CAPI, { id: 'capm', scen: C_CAPI.scen.filter(x => ['b', 'c', 'd'].includes(x.key)) }),
+};
+const N2_O2R = { id: 'o2r', ic: '🔁', t: 'Réviser les ouvertures du débutant', d: 'Passe, la majeure 5e, 1SA, la mineure', slides: null, th: `
+<p>Avant les ouvertures fortes et les barrages, on reprend le chemin du débutant. Chaque main trouve son ouverture en suivant les questions <b>dans l'ordre</b>.</p>
+<h3>Le chemin, dans l'ordre</h3>
+${TBL(['Ma main', 'J\'ouvre'], [['moins de 12 H', 'Passe (sauf un barrage, au sous-chapitre 3)'], ['5 cartes à ♥ ou ♠, 12 H et plus', '1♥ ou 1♠ (5-5 : 1♠), même à 15-17 régulier'], ['15 à 17 H, régulière (ou majeure 5e sans honneur)', '1SA'], ['4 carreaux ou plus (pas plus de trèfles)', '1♦'], ['tout le reste', '1♣ (vrai ou faux trèfle)']])}
+<h3>Les pièges à éviter</h3>
+<p>• Pour ouvrir, on ne compte <b>que les points d'honneur</b> : ni les courtes, ni la longueur.</p>
+<p>• Une main <b>régulière</b> : ni chicane, ni singleton, au plus un doubleton (4-3-3-3, 4-4-3-2, 5-3-3-2).</p>
+<p>• <b>1♦ promet 4 carreaux</b>. Sans 4 carreaux, c'est 1♣, même avec seulement 3 ou 2 trèfles (le faux trèfle).</p>
+<div class="ex">${cH('AQ73.KJ84.Q52.86', 'Votre main')}12 H, pas de majeure 5e, pas régulière de 15-17, trois carreaux seulement : <b>1♣</b>.</div>
+<p>Les deux sous-chapitres suivants ajoutent les mains <b>hors normes</b> : très fortes (20 H et plus), ou faibles avec une longue couleur.</p>
+${KEEP('12 H pour ouvrir, et seulement les H. Majeure 5e d\'abord, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.')}`,
+  qs: [['Avec 5 cœurs, 5 piques et 13 H, vous ouvrez :', ['1♠', '1♥', '1♣'], 0, '5-5 en majeures : la plus chère, 1♠.'],
+    ['16 H, 5-3-3-2 avec cinq beaux cœurs. Vous ouvrez :', ['1♥', '1SA', '1♣'], 0, 'La majeure 5e passe avant 1SA, sauf si elle n\'a aucun honneur.'],
+    ['13 H, 4 piques, 4 cœurs, 3 carreaux, 2 trèfles. Vous ouvrez :', ['1♣', '1♦', '1♥'], 0, 'Pas 4 carreaux : 1♣ (faux trèfle).'],
+    ['Pour décider d\'ouvrir, on compte :', ['Seulement les points d\'honneur', 'Les honneurs et les courtes', 'Les honneurs et la longueur'], 0, 'Aucun fit n\'est connu : seulement les H.']],
+  ex: [] };
+const N2_RM1 = { id: 'rM1', ic: '♠', t: 'Répondre à 1♥ ou 1♠', d: 'Le fit d\'abord, l\'autre majeure ensuite, les Sans-Atout enfin', slides: null,
+  get th() { const f = FIT2(); return `
+<p>Votre partenaire ouvre 1♥ ou 1♠ : il promet <b>5 cartes</b> et au moins 12 H. Vous répondez en suivant <b>trois questions, dans l'ordre</b>.</p>
+<h3>Avant tout : ai-je 6 points ?</h3>
+<p>Avec 0 à 5 points, je <b>passe</b>. Seule exception : sur 1♥, <b>1♠</b> avec 4 piques se dit dès 5 H.</p>
+<h3>Question 1 · Ai-je le fit (3 cartes ou plus) ?</h3>
+<p>5 + 3 = 8 : le fit est garanti. Je compte <b>H + distribution</b> : chicane 3, singleton 2, doubleton 1, et <b>+1 par atout au-delà du 3e</b>. Puis je dis ma force tout de suite :</p>
+${TBL(['Points', 'Je dis', ''], f ? [['6 à 10', '2 de sa majeure', 'soutien simple'], ['11 à 12', '3 de sa majeure', 'proposition'], ['4 atouts et 13 H ou plus', '2SA fitté', 'forcing de manche'], ['13 à 15 (sinon)', '4 de sa majeure', 'manche'], ['16 et plus (sinon)', '2♣ ou 2♦ d\'abord', 'je fitte au tour suivant']] : SOUTIEN_ROWS)}
+<p>Avec <b>16 points et plus</b>, je dis d'abord une <b>nouvelle couleur</b> (forcing) : la mineure la plus longue, et 2♣ à égalité. Sur 1♥ avec 4 piques, <b>1♠</b> d'abord. Je montre le fit au tour suivant : l'ouvreur sait alors que la paire est forte.</p>
+<h3>Question 2 · Sans fit, ai-je une couleur à montrer ?</h3>
+${TBL(['Je dis', 'Il faut'], f ? SANSFIT_ROWS.map(r => r[0] === '2SA' ? ['2♣ / 2♦, puis 2SA', '11 à 12 H, régulier (2SA est réservé au fit)'] : r) : SANSFIT_ROWS)}
+<p>Sans fit, <b>pas de points de distribution</b> : seulement les H. Monter au palier de 2 dans une nouvelle couleur coûte <b>11 H</b>, et une nouvelle couleur du répondant est <b>forcing</b>.</p>
+<div class="ex">${cH('Q72.K863.A54.J62', 'Votre main')}Nord ouvre 1♥. Fit (4 cœurs) : 10 H + 4e atout 1 = 11 points → <b>3♥</b>, proposition.</div>
+${KEEP(f ? 'Fit d\'abord (H + courtes + atouts au-delà du 3e) : 2, 3, 2SA fitté (4 atouts, 13 H), 4, ou une nouvelle couleur avec 16. Sans fit : l\'autre majeure, une mineure 6e (11 H), puis les SA.' : 'Fit d\'abord (H + courtes + atouts au-delà du 3e) : 2 (6-10), 3 (11-12), 4 (13-15), une nouvelle couleur avec 16 et plus. Sans fit : l\'autre majeure, une mineure 6e (11 H), puis les SA.')}`; },
+  qs: [['Sur 1♠, vous avez 3 piques et 8 points avec la distribution :', ['2♠', '3♠', '1SA'], 0, 'Fit et 6 à 10 : soutien simple.'],
+    ['Sur 1♥, sans fit, avec 4 piques et 7 H :', ['1♠', '1SA', '2♣'], 0, 'L\'autre majeure d\'abord, dès 5 H.'],
+    ['Sur 1♠, sans fit, 6 trèfles et 9 H :', ['1SA', '2♣', '3♣'], 0, '2♣ demande 11 H : avec 9 H, la réponse d\'attente 1SA.'],
+    ['Sans fit, on compte :', ['Seulement les points d\'honneur', 'Les honneurs et les courtes', 'Les honneurs et +1 par carte au-delà de 4'], 0, 'Les courtes ne valent rien sans fit.']],
+  ex: [] };
+const N2_RM2 = { id: 'rM2', ic: '🔁', t: 'Après 1♥ ou 1♠ : la suite', d: 'L\'ouvreur recompte, le capitaine décide', slides: null, th: `
+<p>Le répondant a parlé. Maintenant, l'un des deux connaît le total de la paire : c'est le <b>capitaine</b>. Il décide : passer, proposer ou conclure.</p>
+<h3>1. Après un soutien simple : 1♥ – 2♥</h3>
+<p>Le répondant a dit 6 à 10 points. L'ouvreur est capitaine. Le fit est connu : il <b>recompte</b> ses points avec ses couleurs courtes (chicane 3, singleton 2, doubleton 1 ; l'ouvreur n'ajoute rien pour la longueur).</p>
+${TBL(['L\'ouvreur a', 'Il dit', 'Pourquoi'], [['12 à 14', 'Passe', '14 + 10 = 24 : jamais 25'], ['15 à 17', '3 de la majeure', 'il propose : 25 seulement si le répondant est en haut'], ['18 et plus', '4 de la majeure', 'il conclut : le soutien du répondant suffit pour la manche']])}
+<p>Après <b>1♥ – 2♥ – 3♥</b>, le répondant répond à la proposition : en <b>bas</b> de sa fourchette (6 ou 7 points), il passe ; en <b>haut</b> (9 ou 10), il dit <b>4♥</b>.</p>
+<h3>2. Après une proposition : 1♠ – 3♠</h3>
+<p>Le répondant a dit 11 à 12 points avec le fit. L'ouvreur recompte et additionne : si même le minimum du répondant (11) donne 25, il dit <b>4♠</b> ; si même son maximum (12) ne donne pas 25, il <b>passe</b>.</p>
+<h3>3. Après 1♥ – 1♠ : l'ouvreur renseigne</h3>
+<p>1♠ est forcing et n'a pas de maximum. L'ouvreur répond à trois questions, <b>fit, forme, zone</b> :</p>
+${TBL(['L\'ouvreur a', 'Il dit (12-14 · 15-17 · 18 et plus)'], [['4 piques (fit) : il recompte avec les courtes', '2♠ · 3♠ · 4♠'], ['6 cœurs, pas de fit : les H seulement', '2♥ · 3♥ · 4♥'], ['une main régulière', '1SA (12-14) · 2SA (18-19)']])}
+<h3>4. Le répondant capitaine</h3>
+<p>Quand l'ouvreur a dit sa zone, le répondant additionne <b>le minimum et le maximum</b> :</p>
+${TBL(['Feu', 'Condition', 'Je fais'], [['rouge', 'même son maximum ne donne pas 25', 'passe'], ['orange', 'seul son maximum donne 25', 'je propose'], ['vert', 'même son minimum donne 25', 'je conclus']])}
+<div class="ex">${cH('K82.QJ5.A964.743', 'Votre main')}1♥ – 2♥ – 3♥ – ? Fit, 10 H + 0 = 10 points : le haut de ma fourchette → <b>4♥</b>.</div>
+${KEEP('Celui qui connaît le total décide. Après un soutien, l\'ouvreur recompte : 12-14 passe, 15-17 propose, 18 et plus conclut. Sur une proposition : bas de fourchette passe, haut de fourchette la manche.')}`,
+  qs: [['1♥ – 2♥. L\'ouvreur a 14 points en recomptant :', ['Passe', '3♥', '4♥'], 0, '14 + 10 = 24 : pas de manche.'],
+    ['1♠ – 2♠ – 3♠ : que demande l\'ouvreur ?', ['Es-tu en haut ou en bas de ta fourchette ?', 'Combien as-tu d\'As ?', 'As-tu 4 piques ?'], 0, 'Il propose la manche.'],
+    ['Après 1♥ – 2♥, qui est le capitaine ?', ['L\'ouvreur', 'Le répondant', 'Personne'], 0, '2♥ est limité (6 à 10) : l\'ouvreur connaît le total.'],
+    ['Après 1♥ – 1♠, l\'ouvreur a 4 piques et 13 points :', ['2♠', '3♠', '4♠'], 0, 'Fit et zone minimum : au plus bas.']],
+  ex: [] };
+const N2_RMI1 = { id: 'rm1', ic: '♣', t: 'Répondre à 1♣ ou 1♦', d: 'La majeure 4e d\'abord, puis les Sans-Atout ou le soutien', slides: null, th: `
+<p>Votre partenaire ouvre 1♣ ou 1♦. Sa mineure peut être courte (le faux trèfle) : la priorité est de chercher un <b>fit en majeure</b>.</p>
+<h3>Les réponses, dans l'ordre</h3>
+${TBL(['Ma main', 'Je dis'], MIN_ROWS)}
+<h3>Les points</h3>
+<p>• Une <b>majeure de 4 cartes</b> se dit dès <b>5 H</b> : 1♥ ou 1♠ (avec 4-4 : 1♥ d'abord). C'est forcing.</p>
+<p>• Sans majeure 4e, il faut <b>6 H</b>. Main régulière : je dis mes points en Sans-Atout.</p>
+<p>• Main irrégulière avec un vrai fit : il faut <b>9 cartes à deux</b>, donc 5 carreaux sur 1♦ et 6 trèfles sur 1♣. Je compte alors <b>H + courtes</b> (chicane 3, singleton 2, doubleton 1), sans rien pour les atouts en plus : 6 à 10 → 2 de la mineure ; 11 à 12 → 3 de la mineure.</p>
+<div class="ex">${cH('8.J.AQT8542.J432', 'Votre main')}Nord ouvre 1♦. Pas de majeure 4e, main irrégulière, 7 carreaux : 8 H + singleton ♠ 2 + singleton ♥ 2 = 12 points → <b>3♦</b>.</div>
+<p>Pourquoi le soutien mineur en dernier ? La manche en mineure demande <b>29 points</b> et 11 levées ; 3SA ou 4 d'une majeure n'en demandent que 25.</p>
+${KEEP('Sur une mineure : la majeure 4e d\'abord (dès 5 H, 1♥ avec 4-4). Puis les SA si régulier. Le soutien mineur : 9 cartes à deux, H + courtes, sans bonus de longueur.')}`,
+  qs: [['Sur 1♦, vous avez 4 cœurs, 6 carreaux et 8 H :', ['1♥', '2♦', '1SA'], 0, 'La majeure 4e passe avant tout.'],
+    ['Sur 1♣, 4 cœurs et 4 piques :', ['1♥', '1♠'], 0, 'Avec 4-4 en majeures, 1♥ d\'abord : Nord pourra dire 1♠.'],
+    ['Pour soutenir 1♦, il faut :', ['5 carreaux', '3 carreaux', '4 carreaux'], 0, '1♦ promet 4 cartes : 4 + 5 = 9.'],
+    ['Soutien de 1♦ avec 7 carreaux : les atouts en plus rapportent-ils des points ?', ['Non', 'Oui, +1 par atout au-delà du 3e', 'Oui, +1 par atout au-delà du 5e'], 0, 'En mineure : H + courtes seulement.']],
+  ex: [] };
+const N2_RMI2 = { id: 'rm2', ic: '🔁', t: 'Après 1♣ ou 1♦ : la suite', d: 'Fit, forme, zone, puis le capitaine', slides: null, th: `
+<p>Le répondant a montré une majeure (1♥ ou 1♠, forcing, sans maximum). L'ouvreur <b>renseigne</b>, puis le répondant, qui connaît le total, devient le <b>capitaine</b>.</p>
+<h3>1. L'ouvreur : fit, forme, zone</h3>
+<p>Pour soutenir la majeure du répondant, il faut <b>4 cartes</b> (il n'en promet que 4).</p>
+${TBL(['L\'ouvreur a', 'Il dit (12-14 · 15-17 · 18 et plus)'], [['4 cartes dans la majeure du répondant : il recompte avec les courtes', '2 · 3 · 4 de sa majeure'], ['6 cartes dans sa mineure, pas de fit : les H seulement', '2 · 3 de sa mineure'], ['une main régulière', '1SA (12-14) · 2SA (18-19)']])}
+<p>Avec 4 piques après 1♣ – 1♥, l'ouvreur peut aussi dire <b>1♠</b> : une nouvelle couleur au palier de 1.</p>
+<div class="ex">${cH('KJ73.A5.AQ842.94', 'Votre main')}1♦ – 1♠ – ? Fit pique, 14 H + doubleton ♥ 1 + doubleton ♣ 1 = 16 points : zone moyenne → <b>3♠</b>.</div>
+<h3>2. Le répondant capitaine</h3>
+${TBL(['Feu', 'Condition', 'Je fais'], [['rouge', 'même son maximum ne donne pas 25', 'passe'], ['orange', 'seul son maximum donne 25', 'je propose'], ['vert', 'même son minimum donne 25', 'je conclus']])}
+<p>Exemple : 1♣ – 1♠ – 2♠ (12 à 14). Le répondant recompte avec le fit : jusqu'à 10, il passe ; 11 ou 12, il propose <b>3♠</b> ; 13 et plus, il conclut <b>4♠</b>.</p>
+<p>Après 1♣ – 1♠ – 3♠ (15 à 17, proposition) : en bas de fourchette, il passe ; sinon <b>4♠</b>.</p>
+${KEEP('L\'ouvreur renseigne : fit (4 cartes), forme, zone. Le répondant additionne le minimum et le maximum : rouge passe, orange propose, vert conclut.')}`,
+  qs: [['1♣ – 1♥ : pour soutenir les cœurs, l\'ouvreur doit avoir :', ['4 cœurs', '3 cœurs', '5 cœurs'], 0, 'Le répondant n\'en promet que 4.'],
+    ['1♦ – 1♠ – 1SA : l\'ouvreur montre :', ['12 à 14, régulier', '15 à 17, régulier', '18 à 19, régulier'], 0, 'Avec 15 à 17 régulier, il aurait ouvert 1SA.'],
+    ['1♣ – 1♥ – 2♥ : qui est le capitaine ?', ['Le répondant', 'L\'ouvreur'], 0, 'L\'ouvreur a dit sa zone (12 à 14) : le répondant connaît le total.'],
+    ['Feu orange : que fait le capitaine ?', ['Il propose', 'Il passe', 'Il conclut'], 0, 'Seul le maximum du partenaire donne 25.']],
+  ex: [] };
+{ const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
+  const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'd1')); if (!L2) return;
+    if (!L2.ch.includes(N2_O2R)) L2.ch.splice(L2.ch.findIndex(c => c.id === 'd1'), 0, N2_O2R);
+    const k = L2.ch.findIndex(c => c.id === 'd4'); [N2_RM1, N2_RM2, N2_RMI1, N2_RMI2].reverse().forEach(c => { if (!L2.ch.includes(c)) L2.ch.splice(k + 1, 0, c); }); };
+  put(AC); if (COURS !== AC) put(COURS);
+  try { CH_THEME.bid.push('o2r', 'rM1', 'rM2', 'rm1', 'rm2'); } catch (e) { } }
+Object.assign(LES_T2, {
+  o2r: [['m2b', 'ouv'], ['case', 'ouvrir'], ['mini', 'ouvrir']],
+  rM1: [['t2', 'rep_fit'], ['t2', 'rep_16'], ['t2', 'rep_sf'], ['case', 'soutien'], ['case', 'sansfit']],
+  rM2: [['m2b', 'redM'], ['case', 'capM']],
+  rm1: [['t2', 'rep_min'], ['case', 'mineure']],
+  rm2: [['m2b', 'redm'], ['case', 'capm']],
+});
+// le bilan du chapitre « Les ouvertures » : 16 ouvertures, tout mélangé (palier 1, fortes, barrages)
+const N2_OPOOL = [{ id: 'xo1', t: 'Ouvertures au palier 1' }, { id: 'xo2', t: 'Ouvertures fortes' }, { id: 'xo3', t: 'Barrages' }].map(c => Object.assign(c, { ic: '🗣️', qs: [], ex: [] }));
+LES_T2.xo1 = [['m2b', 'ouv']]; LES_T2.xo2 = [['m2b', 'ouvf']]; LES_T2.xo3 = [['m2b', 'ouvb']];
+// ====================================================================
+//  v250 — NIVEAU 2 : LA DÉFENSE ET LE CUE-BID
+//  Réviser l'entame et bâtir sa défense ; signaux, défausse italienne et défense à la couleur ;
+//  le cue-bid quand l'adversaire intervient sur l'ouverture du partenaire.
+// ====================================================================
+const N2_ENT = { id: 'ent2', ic: '🗡️', t: 'Réviser l\'entame et le jeu en défense', d: 'La bonne couleur, la bonne carte, puis 2e petit et 3e fort', slides: null, th: `
+<p>La défense commence avant de voir le mort : par l'<b>entame</b>. Une bonne entame, c'est souvent une levée de chute. Révisons, puis ajoutons ce que disent les enchères.</p>
+<h3>1. La couleur</h3>
+${TBL(['Contre Sans-Atout', 'Contre un contrat à la couleur'], [['1. La couleur du partenaire', '1. Un singleton, ou une tête de séquence de 2 honneurs (A R, R D, D V, V 10)'], ['2. Votre couleur la plus longue', '2. La couleur du partenaire'], ['3. En dernier recours : le top of nothing', '3. L\'atout, quand vous avez des honneurs partout'], ['', '4. Par défaut : un doubleton, la plus haute']])}
+<p>Contre une couleur : <b>jamais sous un As</b> (A 7 4 → pas le 4), et si possible pas sous un Roi.</p>
+<h3>2. La carte</h3>
+<p>• Une <b>séquence</b> (R D V, D V 10) : la plus haute. À Sans-Atout, aussi les séquences brisées (R D 10) et intérieures (R V 10 → le Valet).</p>
+<p>• Contre SA, une longue sans séquence : la <b>4e meilleure</b>.</p>
+<p>• Dans la couleur du partenaire, et contre une couleur : la <b>parité</b>. Nombre pair de cartes : l'avant-dernière ; impair : la plus petite.</p>
+<h3>3. Écouter les enchères</h3>
+<p>• Le partenaire a nommé une couleur (ouverture ou intervention) : entamez-la, c'est d'abord pour cela qu'il l'a nommée.</p>
+<p>• Ils ont nommé votre couleur longue : elle est sans doute tenue ; cherchez ailleurs.</p>
+<p>• 1SA – 3SA : rien n'est dit sur leurs couleurs. Attaquez votre longue : c'est la course à l'affranchissement.</p>
+<h3>4. Ensuite : qui joue en dernier ?</h3>
+${TBL(['Vous jouez…', 'Donc'], [['2e', 'une petite carte (sauf honneur sur honneur)'], ['3e', 'une carte forte (la plus petite de cartes qui se suivent)'], ['4e', 'gagnez au plus juste']])}
+${KEEP('La couleur du partenaire d\'abord. Contre SA : la longue, 4e meilleure. Contre une couleur : singleton ou séquence, jamais sous un As. 2e petit, 3e fort.')}`,
+  qs: [['Contre 4♥, vous avez ♣ A 7 4. Vous entamez le 4 ?', ['Non : jamais sous un As contre une couleur', 'Oui, c\'est la 4e meilleure', 'Oui, c\'est la parité'], 0, 'L\'As doit prendre un honneur, pas une petite carte.'],
+    ['1SA – 3SA, votre partenaire n\'a rien dit. Contre SA, vous entamez :', ['Votre couleur la plus longue', 'Un As', 'Votre singleton'], 0, 'À SA, on affranchit sa longue.'],
+    ['Contre 3SA, avec ♠ R V 10 7 3, vous entamez :', ['Le Valet', 'Le Roi', 'Le 7'], 0, 'Séquence intérieure : la plus haute des cartes qui se suivent.'],
+    ['En défense, vous jouez en 3e. Vous mettez :', ['Une carte forte', 'Une petite carte', 'N\'importe laquelle'], 0, 'Après vous, seul le déclarant joue.']],
+  ex: [] };
+const N2_CUE = { id: 'cue2', ic: '🎯', t: 'Le cue-bid : quand l\'adversaire intervient', d: 'Fit et 11 points : la couleur de l\'adversaire', slides: null, get th() { const sp = convOn('spout'); return `
+<p>Votre partenaire a ouvert, l'adversaire de droite intervient. Votre réponse habituelle est parfois impossible : la place a été prise. Le <b>cue-bid</b> règle le problème.</p>
+<h3>1. Le cue-bid : dire « fit et 11 points »</h3>
+<p>Annoncer la <b>couleur de l'adversaire</b>, c'est un code : vous ne voulez pas jouer dans sa couleur ; vous dites « <b>j'ai le fit avec toi et au moins 11 points</b> ».</p>
+${TBL(['Fit avec le partenaire, et…', 'Je dis'], [['moins de 6 points', 'passe'], ['6 à 10 points', '2 de sa majeure (soutien simple)'], ['11 points et plus', 'le cue-bid : leur couleur, au plus bas']])}
+<p>On compte comme d'habitude avec le fit : H + courtes + 1 par atout au-delà du 3e.</p>
+<div class="ex">${cH('K93.A864.5.QJ972', 'Votre main')}Nord ouvre 1♥, Est intervient 1♠. Fit cœur : 10 H + singleton ♦ 2 + 4e atout 1 = 13 points → <b>2♠</b>, le cue-bid.</div>
+<h3>2. Pas de saut à 3 ou 4 de la majeure</h3>
+<p>Avec le fit et 11 points ou plus, on ne saute pas : on passe <b>toujours</b> par le cue-bid. L'ouvreur connaît alors le fit et la force, et décide avec vous.</p>
+<h3>3. Après le cue-bid</h3>
+<p>L'ouvreur répond comme à une proposition : <b>minimum</b>, il revient dans sa majeure au plus bas ; <b>plus fort</b>, il dit la manche. Le répondant, s'il a 13 points ou plus, conclut lui-même la manche.</p>
+<h3>4. Sans fit</h3>
+<p>Avec 8 à 11 H et un arrêt dans leur couleur : <b>1SA</b>. Sinon une couleur à vous, ou passe. ${sp ? 'Votre système joue le <b>contre Spoutnik</b> : le contre du répondant promet 4 cartes dans la majeure non nommée.' : 'Dans notre système, le contre du répondant est <b>punitif</b> : il promet de beaux atouts dans leur couleur. (Beaucoup de clubs jouent le contre Spoutnik : c\'est une option, dans « Mon système ».)'}</p>
+${KEEP('Ils interviennent sur l\'ouverture du partenaire. Fit et 6-10 : 2 de la majeure. Fit et 11 et plus : le cue-bid, leur couleur.')}`; },
+  qs: [['1♠ (partenaire) – 2♥ (adversaire) – ? Vous avez 3 piques et 12 points. Vous dites :', ['3♥', '3♠', '4♠'], 0, 'Le cue-bid : fit et 11 points et plus.'],
+    ['1♥ – 1♠ (adversaire) – ? Fit cœur et 8 points :', ['2♥', '2♠', 'Passe'], 0, 'Soutien simple, comme sans intervention.'],
+    ['Que dit un cue-bid ?', ['Fit avec le partenaire et au moins 11 points', 'De beaux atouts dans leur couleur', 'Une main faible'], 0, 'C\'est un code, pas une envie de jouer leur couleur.'],
+    ['Après le cue-bid, l\'ouvreur minimum :', ['Revient dans sa majeure au plus bas', 'Dit la manche', 'Passe'], 0, 'Comme sur une proposition.']],
+  ex: [] };
+{ const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
+  const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'd1')); if (!L2) return;
+    if (!L2.ch.includes(N2_CUE)) { const k = L2.ch.findIndex(c => c.id === 'd5'); L2.ch.splice(k >= 0 ? k + 1 : L2.ch.length, 0, N2_CUE); }
+    if (!L2.ch.includes(N2_ENT)) { const k = L2.ch.findIndex(c => c.id === 'd10'); L2.ch.splice(k >= 0 ? k : L2.ch.length, 0, N2_ENT); } };
+  put(AC); if (COURS !== AC) put(COURS);
+  try { CH_THEME.bid.push('cue2'); CH_THEME.def.push('ent2'); } catch (e) { } }
+Object.assign(LES_T2, {
+  ent2: [['t2', 'ent'], ['case', 'entsa'], ['case', 'entcoul'], ['case', 'entpart'], ['mini', 'defense']],
+  cue2: [['case', 'cuebid'], ['t2', 'redint']],
+});
+// La défense avancée devient « Bâtir sa défense », au niveau 2
+{ const e8 = cFind('e8')[1]; if (e8) { e8.t = 'Bâtir sa défense : compter, attaquer ou attendre'; e8.d = 'Compter les levées de chute, défense active ou passive'; if (typeof e8.th === 'string') e8.th = e8.th.replace('Le défenseur confirmé ne réagit plus carte par carte', 'Le bon défenseur ne réagit pas carte par carte'); } }
 const RC_N = 16, RC_PASS = 14;
 const ST_LV = ['', 'Débutant', 'Je sais jouer', 'Confirmé', 'Joueur professionnel'];
 const PARTS = [
   { id: 'P1', ic: '🗣️', t: 'Les enchères', s: 'Enchères', d: 'Ouvrir, répondre, redemander, les conventions, la compétition et le chelem.', ch: [
     { id: 'E1', lv: 1, ic: '🔢', t: 'Compter ses points et ouvrir', subs: ['c4', 'c5'] },
     { id: 'E2', lv: 1, ic: '🤝', t: 'Répondre et redemander', subs: ['c6', 'c7'] },
-    { id: 'E3', lv: 2, ic: '🎩', t: 'Le Sans-Atout : Stayman et Texas', subs: ['d2', 'd3'] },
-    { id: 'E4', lv: 2, ic: '💪', t: 'Les ouvertures fortes et les barrages', subs: ['d1', 'd4'] },
-    { id: 'E5', lv: 2, ic: '⚔️', t: 'La compétition : intervenir et contrer', subs: ['d5', 'd6', 'e1', 'e2'] },
+    { id: 'E2o', lv: 2, ic: '📣', t: 'Les ouvertures : révision, ouvertures fortes, barrages', subs: ['o2r', 'd1', 'd4'], rcPool: 'open' },
+    { id: 'E2M', lv: 2, ic: '♠', t: 'Répondre à une ouverture en majeure, et la suite', subs: ['rM1', 'rM2'] },
+    { id: 'E2m', lv: 2, ic: '♣', t: 'Répondre à une ouverture en mineure, et la suite', subs: ['rm1', 'rm2'] },
+    { id: 'E3', lv: 2, ic: '🎩', t: 'Répondre à une ouverture à Sans-Atout : Stayman et Texas', subs: ['d2', 'd3'] },
+    { id: 'E5', lv: 2, ic: '⚔️', t: 'La compétition : intervenir, le cue-bid, contrer', subs: ['d5', 'cue2', 'd6', 'e1', 'e2'] },
     { id: 'E6', lv: 3, ic: '⛰️', t: 'Le chelem : Blackwood et cue-bids de contrôle', subs: ['e3', 'chctl'] },
     { id: 'E7', lv: 3, ic: '4️⃣', t: 'La 4e couleur forcing', subs: ['ch4c'] },
     { id: 'E8', lv: 4, ic: '🏅', t: 'Les conventions particulières', subs: ['chx', 'e10', 'chspl', 'chberg', 'chjac'] },
   ] },
   { id: 'P2', ic: '🃏', t: 'Le jeu de la carte', s: 'Jeu de la carte', d: 'Le pli, le plan de jeu, l\'entame, la défense, les techniques du déclarant.', ch: [
     { id: 'J1', lv: 1, ic: '🂡', t: 'Les bases : le pli, l\'atout, le mort', subs: ['c1', 'c2', 'c3'] },
-    { id: 'J2', lv: 1, ic: '🗺️', t: 'Le plan de jeu', subs: ['c9', 'd7'] },
     { id: 'J3', lv: 1, ic: '🛡️', t: 'L\'entame et la défense', subs: ['c10', 'd9'] },
+    { id: 'J2', lv: 2, ic: '🗺️', t: 'Le plan de jeu : ALC et CDI', subs: ['c9', 'd7'] },
     { id: 'J4', lv: 2, ic: '✂️', t: 'Gagner des levées : purger, couper, affranchir', subs: ['d8', 'd8c'] },
-    { id: 'J5', lv: 2, ic: '📡', t: 'Les signaux et la défense à la couleur', subs: ['d10', 'd10c'] },
+    { id: 'J5', lv: 2, ic: '📡', t: 'Les signaux, la défausse italienne et la défense à la couleur', subs: ['d10', 'e8i', 'd10c'] },
+    { id: 'J7', lv: 2, ic: '🛡️', t: 'Réviser l\'entame et bâtir sa défense', subs: ['ent2', 'e8'] },
     { id: 'J6', lv: 3, ic: '🔍', t: 'Les techniques du déclarant : compter, sécurité, mise en main', subs: ['e4', 'e5', 'e7', 'e6'] },
-    { id: 'J8', lv: 3, ic: '🧠', t: 'La défense avancée', subs: ['e8', 'e8i'] },
     { id: 'J9', lv: 4, ic: '🎯', t: 'Les techniques particulières : mort inversé et squeeze', subs: ['e6m', 'e9'] },
   ] },
   { id: 'P3', ic: '🏆', t: 'Pour aller plus loin', s: 'Plus loin', d: 'La marque, le duplicate et les grands tournois qui mélangent tout.', ch: [
     { id: 'A1', lv: 1, ic: '🧮', t: 'La marque et le duplicate', subs: ['c8', 'd11'] },
     { id: 'A2', lv: 1, ic: '🏟️', t: 'Le premier grand tournoi', subs: ['s1t'], need: ['E2', 'J3'] },
-    { id: 'A3', lv: 3, ic: '🏆', t: 'La grande finale', subs: ['s3t'], need: ['E6', 'J8'] },
+    { id: 'A3', lv: 3, ic: '🏆', t: 'La grande finale', subs: ['s3t'], need: ['E6', 'J6'] },
   ] },
 ];
 const STRUCT_ON = () => { try { return tone() !== 'enfant' && ST.prof !== 'enseignant'; } catch (e) { return false; } };
@@ -19686,6 +19867,17 @@ function psBidAnswer(code) {
   const ok = q.opts[i].ok; q.prompt = bbCell(q.prompt, code, ok); if (q.html) q.html = bbCell(q.html, code, ok); pSerAnswer('mc', i);
 }
 app.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-t2bid],[data-psbm]'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.t2bid) return t2BidAnswer(b.dataset.t2bid); return psBidAnswer(b.dataset.psbm); }, true);
+
+
+// v249 — le bilan des ouvertures : 16 ouvertures mélangées (palier 1, fortes, barrages), et rien d'autre
+{ const _s = rcStart; rcStart = function (gid) { const [, g] = grpById(gid); if (!g || g.rcPool !== 'open') return _s.apply(this, arguments);
+    SER = { mode: 'rc', id: gid, g, P: grpById(gid)[0], pool: N2_OPOOL, cnt: {}, goal: 999, k: 0, n: 0, good: 0, miss: {}, res: [], fails: 0, used: new Set(), sigs: new Set(), q: null, fb: null, c: { id: 'o2r', ic: '🎓', t: 'Le bilan' } }; rcNext(); };
+  const MAP = { xo1: 'o2r', xo2: 'd1', xo3: 'd4' };
+  const _e = rcEnd; rcEnd = function () { try { if (SER && SER.miss) Object.keys(SER.miss).forEach(k => { if (MAP[k]) { SER.miss[MAP[k]] = (SER.miss[MAP[k]] || 0) + SER.miss[k]; delete SER.miss[k]; } }); } catch (e) { } return _e.apply(this, arguments); }; }
+
+// v250 — « Quand ils interviennent » : sans le contre Spoutnik (le système du cours), on retire les questions qui le supposent
+{ const B = T2_BATS.redint; if (B && Array.isArray(B.bank)) { const all = B.bank, sp = q => /ne pouvait pas contrer pour punir|contre du partenaire promet|Spoutnik/.test(JSON.stringify(q));
+    Object.defineProperty(B, 'bank', { configurable: true, get() { return convOn('spout') ? all : all.filter(q => !sp(q)); } }); } }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
