@@ -6962,7 +6962,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v246';
+const APP_V = 'v247';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -18643,11 +18643,12 @@ function ptsExplain(h, dealer, calls) {
   const c = calls[nIdx], s = c[1], lvl = +c[0], opening = !calls.slice(0, nIdx).some(x => x !== 'P');
   const prom = opening ? (s === 'H' || s === 'S' ? 5 : s === 'D' ? 4 : 3) : 5;
   const mine = h[s].length, tot = mine + prom;
-  if (tot < 8) return out + `② Votre partenaire a nommé les ${NOMS[s]} (${prom} cartes ou plus) ; vous en avez ${mine} : ${mine + prom} cartes à deux, <b>pas de fit</b> (il en faut 8). On compte donc <b>seulement les H</b> : <b>${v} points</b>. Les courtes ne valent rien sans fit.</div>`;
+  const minor = s === 'C' || s === 'D', need = minor ? 9 : 8;
+  if (tot < need) return out + `② Votre partenaire a nommé les ${NOMS[s]} (${prom} cartes ou plus) ; vous en avez ${mine} : ${mine + prom} cartes à deux, <b>pas de soutien possible</b> (il en faut ${need}${minor ? ' pour soutenir une mineure : 5 carreaux sur 1♦, 6 trèfles sur 1♣' : ''}). On compte donc <b>seulement les H</b> : <b>${v} points</b>. Les courtes ne valent rien sans fit.</div>`;
   const parts = []; SU.filter(x => x !== s).forEach(x => { const l = h[x].length; if (l <= 2) parts.push([`${l === 0 ? 'chicane' : l === 1 ? 'singleton' : 'doubleton'} ${SYM[x]}`, l === 0 ? 3 : l === 1 ? 2 : 1]); });
-  if (tot >= 9) parts.push([`${tot === 9 ? '9e atout' : `${tot - 8} atouts au-delà du 8e`} du camp`, tot === 9 ? 2 : 2 + (tot - 9)]);
+  if (!minor && mine > 3) parts.push([mine - 3 === 1 ? '4e atout' : `${mine - 3} atouts au-delà du 3e`, mine - 3]);
   const d = parts.reduce((a, x) => a + x[1], 0);
-  return out + `② <b>Le fit est trouvé</b> : votre partenaire a ${prom} ${NOMS[s]} ou plus, vous ${mine}, soit ${tot} cartes à deux. On ajoute donc les points de distribution <b>D</b> (jamais avant le fit) : chicane 3, singleton 2, doubleton 1, hors atout ; et le 9e atout du camp vaut 2, puis +1 par atout de plus.<br>Ici : ${parts.length ? parts.map(x => `${x[0]} = ${x[1]}`).join(' ; ') : 'aucune courte, pas de 9e atout'} → <b>D = ${d}</b>.<br>③ Total <b>H + D = ${v} + ${d} = ${v + d} points</b>. (Pas de L : dans notre système, la longueur ne se compte pas en points.)</div>`;
+  return out + `② <b>Le fit est trouvé</b> : votre partenaire a ${prom} ${NOMS[s]} ou plus, vous ${mine}, soit ${tot} cartes à deux. On ajoute donc les points de distribution <b>D</b> (jamais avant le fit) : chicane 3, singleton 2, doubleton 1, hors atout${minor ? '. En mineure, <b>rien de plus</b> : vos atouts en plus ne rapportent pas de points' : ' ; et +1 par atout au-delà du 3e (le bonus du répondant qui soutient une majeure)'}.<br>Ici : ${parts.length ? parts.map(x => `${x[0]} = ${x[1]}`).join(' ; ') : 'aucune courte'} → <b>D = ${d}</b>.<br>③ Total <b>H + D = ${v} + ${d} = ${v + d} points</b>. (Pas de L : dans notre système, la longueur ne se compte pas en points. La variante FFB, avec la longueur et le 9e atout, ne sert que pour le chelem.)</div>`;
 }
 { const _r = pSerRender; pSerRender = function () {
   try { const q = SER && SER.q; if (q && !q._pts && (q.kind === 'mc' || q.kind === 'bid')) { q._pts = 1; let h = null, dealer = null, calls = null;
