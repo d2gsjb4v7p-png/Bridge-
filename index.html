@@ -6964,7 +6964,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v253';
+const APP_V = 'v254';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16871,7 +16871,7 @@ function genOuv20() {
   const T = pick(['ok', 'ok', 'ok', 'ok', 'sum', 'flat', 'qt', 'out', 'r15', 'r15']);
   if (T === 'r15') {
     const wantOpen = Math.random() < .5;
-    const h = chGen({ hcp: wantOpen ? [11, 12] : [12, 13] }, h => { const t = hcp(h) + n(h, 'S'); return (wantOpen ? t >= 15 : t < 15) && !SU.some(s => n(h, s) >= 6); }); if (!h) return genOuv20();
+    const h = chGen({ hcp: [10, 11] }, h => { const t = hcp(h) + n(h, 'S'); return (wantOpen ? t >= 15 : t < 15) && !SU.some(s => n(h, s) >= 6); }); if (!h) return genOuv20();
     const t = hcp(h) + n(h, 'S'), op = openingOf(h), ob = op && op.bid !== 'P' ? op.bid : n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C';
     const good = t >= 15 ? ob : 'P';
     const why = `<b>En 4e position, la règle de 15</b> : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre ${B(ob)}.` : `Moins de 15 : on passe, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} (En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.)`;
@@ -16929,7 +16929,7 @@ ${KEEP('12 H : j\'ouvre. 10-11 H : règle des 20 (H + mes deux plus longues ≥ 
 if (typeof SR_TOP !== 'undefined') {
   SR_TOP.push({ k: 'regle des 20 vingt ouvrir onze 11 dix 10 points leger', t: 'La règle des 20', a: 'Avec 10 ou 11 H : points d\'honneur + cartes des deux plus longues couleurs ≥ 20 → on ouvre au palier 1. Garde-fous : 2 levées de défense, honneurs dans les longues, jamais une main plate.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
   SR_TOP.push({ k: 'points longueur hl l cinquieme carte', t: 'Les points de longueur (HL)', a: '+1 par carte au-delà de la 4e dans une couleur. Certains cours ouvrent à 12-13 HL ; nous utilisons la règle des 20, qui exprime la même idée.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
-  SR_TOP.push({ k: 'regle de 15 quinze quatrieme position piques', t: 'La règle de 15 (4e position)', a: 'Après trois passes : H + nombre de piques ≥ 15 → on ouvre, sinon on passe.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
+  SR_TOP.push({ k: 'regle de 15 quinze quatrieme position piques', t: 'La règle de 15 (4e position)', a: 'Après trois passes, avec 10 ou 11 H : H + nombre de piques ≥ 15 → on ouvre, sinon on passe. Avec 12 H, on ouvre toujours.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
 }
 // le comptage à l'ouverture : toujours les H seuls ; avec 10-11 H, la longueur passe par la règle des 20
 { const _c = COUNTS.ouvrir; COUNTS.ouvrir = function (e) { const r = _c.apply(this, arguments); try { const v = hcp(e.hand); if (v >= 10 && v <= 11 && tone() !== 'enfant') r.why += ' Avec 10 ou 11 H, la longueur ne s\'ajoute pas en points : elle compte dans la règle des 20 (H + vos deux plus longues couleurs ≥ 20).'; } catch (x) { } return r; }; }
@@ -18498,7 +18498,7 @@ function r20Gen() {
   const mode = Math.random() < .25 ? 'r15' : 'r20';
   const T = pick(['ok', 'ok', 'ok', 'sum', 'sum', 'flat', 'qt', 'out']);
   for (let t = 0; t < 6000; t++) {
-    if (mode === 'r15') { const h = genHand({ hcp: [10, 13] }); if (!h || SU.some(s => n(h, s) >= 6)) continue; return { mode, h }; }
+    if (mode === 'r15') { const h = genHand({ hcp: [10, 11] }); if (!h || SU.some(s => n(h, s) >= 6)) continue; return { mode, h }; }
     const h = genHand({ hcp: [10, 11] }); if (!h) continue; const I = r20Info(h);
     if (SU.some(s => n(h, s) >= 6) && T !== 'sum') continue; // les mains à 6 cartes vont plutôt au barrage
     if (T === 'ok' && I.ok) return { mode, h };
@@ -19550,15 +19550,15 @@ ${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou 
 
 <h3>La règle de 15 : en 4e position</h3>
 <p>Les trois autres ont passé. Si vous passez aussi, <b>la donne est annulée</b> : personne ne marque. Vous n'ouvrez donc que si votre camp peut gagner la bataille.</p>
-<p><b>La règle</b> : points d'honneur + <b>nombre de piques</b>. <b>15 ou plus</b> : vous ouvrez, avec l'ouverture habituelle (majeure 5e, 1SA, 1♦, 1♣). <b>Moins de 15</b> : vous passez, même avec 12 H.</p>
+<p><b>Quand l'appliquer ?</b> En 4e position, avec une main limite de <b>10 ou 11 H</b>. Avec 12 H ou plus, on ouvre toujours, comme ailleurs. En 4e position, la règle de 15 <b>remplace</b> la règle des 20.</p>
+<p><b>La règle</b> : points d'honneur + <b>nombre de piques</b>. <b>15 ou plus</b> : vous ouvrez, avec l'ouverture habituelle (majeure 5e, 1♦, 1♣). <b>Moins de 15</b> : vous passez, et la donne est annulée.</p>
 <p><b>Pourquoi les piques ?</b> C'est la couleur la plus chère. Avec les piques, votre camp peut toujours surenchérir au même palier ; sans eux, les adversaires reprendront le contrat en pique.</p>
-${TBL(['Votre main (4e position)', 'H + piques', 'Vous dites'], [['12 H, 2 piques', '14', 'Passe : la donne est annulée'], ['11 H, 4 piques', '15', 'vous ouvrez'], ['13 H, 3 piques', '16', 'vous ouvrez']])}
-<p>En 4e position, c'est la règle de 15 qui décide, à la place de la règle des 20.</p>
-${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. 4e position : H + piques ≥ 15, sinon passe.')}`,
+${TBL(['Votre main (4e position)', 'H + piques', 'Vous dites'], [['11 H, 3 piques', '14', 'Passe : la donne est annulée'], ['11 H, 4 piques', '15', 'vous ouvrez'], ['10 H, 5 piques', '15', 'vous ouvrez'], ['12 H, 2 piques', '—', 'vous ouvrez : 12 H, la règle ne s\'applique pas']])}
+${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. 4e position avec 10-11 H : H + piques ≥ 15, sinon passe. 12 H : on ouvre, toujours.')}`,
   qs: [['Avec combien de points d\'honneur applique-t-on la règle des 20 ?', ['10 ou 11 H', '8 à 11 H', '12 H et plus'], 0, 'Avec 12 H, on ouvre toujours ; sous 10 H, jamais au palier 1.'],
     ['Règle des 20 : on additionne les H et…', ['Les cartes de ses deux couleurs les plus longues', 'Les cartes de sa couleur la plus longue', 'Le nombre de piques'], 0, 'Les deux plus longues.'],
     ['En 4e position, la règle de 15 additionne les H et…', ['Le nombre de piques', 'Les cartes des deux plus longues', 'Le nombre d\'As'], 0, 'Les piques gagnent la bataille du partiel.'],
-    ['En 4e position avec 12 H et 2 piques :', ['Je passe', 'J\'ouvre'], 0, '12 + 2 = 14 : moins de 15, la donne est annulée.']],
+    ['En 4e position avec 11 H et 3 piques :', ['Je passe', 'J\'ouvre'], 0, '11 + 3 = 14 : moins de 15, la donne est annulée.']],
   ex: [] };
 { const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
   const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'o2r')); if (!L2 || L2.ch.includes(N2_R2015)) return; L2.ch.splice(L2.ch.findIndex(c => c.id === 'o2r') + 1, 0, N2_R2015); };
@@ -19995,10 +19995,13 @@ function rlGen(set) {
     const vul = pick(['none', 'ns', 'ew', 'both']); let h = null, opt = { vul };
     const pos = Math.random(); if (pos < .55) { opt.dealer = 'S'; opt.calls = []; } else if (pos < .8) { opt.dealer = 'E'; opt.calls = ['P']; } else { opt.dealer = 'N'; opt.calls = ['P', 'P']; }
     if (key === 'R15') {
-      const want = Math.random() < .5; h = chGen({ hcp: want ? [11, 12] : [12, 13] }, x => { const t = hcp(x) + n(x, 'S'); return (want ? t >= 15 : t < 15) && !SU.some(s => n(x, s) >= 6) && !r20Info(x).ok; }); if (!h) continue;
+      if (Math.random() < .2) { h = chGen({ hcp: [12, 13] }, x => hcp(x) + n(x, 'S') < 15 && !SU.some(s => n(x, s) >= 6)); if (!h) continue; const A = rlAnswer(h, lvl, vul); if (!A || A.bid === 'P') continue;
+        A.why = `<b>${hcp(h)} H : on ouvre, même en 4e position.</b> La règle de 15 ne sert qu'aux mains limites de <b>10 ou 11 H</b>. Avec 12 H ou plus, on ouvre toujours, comme en 1re, 2e ou 3e position. ` + A.why; A.alt = { P: `!Avec ${hcp(h)} H, on ouvre toujours. La règle de 15 (H + piques = ${hcp(h) + n(h, 'S')}) ne s'applique qu'avec 10 ou 11 H.` };
+        return rlBuild(h, lvl, A, { vul, dealer: 'O', calls: ['P', 'P', 'P'], lab: '🎯 À la table : 4e position' }); }
+      const want = Math.random() < .5; h = chGen({ hcp: [10, 11] }, x => { const t = hcp(x) + n(x, 'S'); return (want ? t >= 15 : t < 15) && !SU.some(s => n(x, s) >= 6); }); if (!h) continue;
       const t = hcp(h) + n(h, 'S'), op = openingOf(h); let ob = op && op.bid !== 'P' ? op.bid : n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C';
-      const good = t >= 15 ? ob : 'P', w = `<b>En 4e position, la règle de 15</b> : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre <b>${BC(ob)}</b>.` : `Moins de 15 : on <b>passe</b>, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.`;
-      const alt = {}; if (good === 'P') alt[ob] = `!Avec ${hcp(h)} H, vous ouvririez en 1re, 2e ou 3e position. Mais en 4e, passer annule la donne : il faut 15 (H + piques), vous n'avez que ${t}.`; else alt.P = `!Passer annulerait la donne, alors que la règle de 15 est remplie (${t}) : la donne est pour vous.`;
+      const good = t >= 15 ? ob : 'P', w = `<b>En 4e position avec ${hcp(h)} H, la règle de 15</b> (elle remplace la règle des 20) : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre <b>${BC(ob)}</b>.` : `Moins de 15 : on <b>passe</b>, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.`;
+      const alt = {}; if (good === 'P') alt[ob] = `!En 4e position, avec 10 ou 11 H, c'est la règle de 15 qui décide (pas la règle des 20) : H + piques = ${t}, il faut 15. On passe, la donne est annulée.`; else alt.P = `!Passer annulerait la donne, alors que la règle de 15 est remplie (${t}) : la donne est pour vous.`;
       return rlBuild(h, lvl, { bid: good, why: w, alt }, { vul, dealer: 'O', calls: ['P', 'P', 'P'], pts: { v: t, q: PTU() ? 'D\'abord : points d\'honneur + nombre de piques ?' : 'D\'abord : points d\'honneur + nombre de piques ?', brk: `${rlBrk(h)}, + ${n(h, 'S')} piques = <b>${t}</b>` }, lab: '🎯 À la table : 4e position' });
     }
     if (key === 'R20') { h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return Math.random() < .55 ? I.ok && /^1/.test(openingOf(x).bid) : (I.sum >= 18 && openingOf(x) && openingOf(x).bid === 'P'); }); }
