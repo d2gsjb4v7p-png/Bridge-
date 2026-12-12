@@ -2166,6 +2166,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .qctx{display:block;font-weight:400;line-height:1.55}.qask{display:block;margin-top:10px;font-weight:800}
 .trk-h .hl{font-weight:800;letter-spacing:.05em;font-size:17px}
 .rlhead{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:8px}.rlpos{font-weight:600}.rlvul{font-size:.85em;padding:2px 8px;border-radius:10px;font-weight:600}.rlvul.red{background:#b3261e;color:#fff}.rlvul.grn{background:#2e7d32;color:#fff}.rlpts{margin:10px 0 4px;padding:8px 10px;border-radius:10px;font-size:.95em}.rlpts.ok{background:rgba(46,125,50,.15)}.rlpts.ko{background:rgba(179,38,30,.15)}
+.gddone{margin:10px 0;padding:8px 10px;border-left:3px solid #2e7d32;font-size:.92em}.gdok{margin:4px 0}.gdt{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -6963,7 +6964,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v252';
+const APP_V = 'v253';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20120,6 +20121,79 @@ N2_OPOOL.push(Object.assign({ id: 'xo4', t: 'Règle des 20 et de 15', ic: '⚖�
 { const d4 = cFind('d4')[1]; if (d4) thPatch(d4, 'th', x => { const i = x.indexOf('<h3>Ouvrir avec 10 ou 11 H'), j = x.indexOf('<h3>La vulnérabilité'); return i >= 0 && j > i ? x.slice(0, i) + `<p class="small">Ouvrir avec 10-11 H (la règle des 20) et la 4e position (la règle de 15) : voir le sous-chapitre « La règle des 20 et la règle de 15 ».</p>` + x.slice(j) : x; }); }
 // la recherche mène au nouveau sous-chapitre
 try { SR_TOP.forEach(e => { if (/règle des 20|règle de 15|points de longueur/i.test(e.t)) { e.th = [['cch', 'r2015']]; e.ex = []; } }); } catch (e) { }
+
+// ====================================================================
+//  v253 — LA RÈGLE DES 20, PAS À PAS (préambule de la série)
+//  5 mains. Pour chacune, une étape à la fois : vous répondez, on corrige, puis l'étape suivante.
+// ====================================================================
+let GD = null;
+function gdHand(kind) {
+  const no6 = x => SU.every(s => n(x, s) <= 5);
+  const P = { ok: x => r20Info(x).ok, sum: x => { const I = r20Info(x); return I.sum < 20 && I.sum >= 17; }, qt: x => { const I = r20Info(x); return I.sum >= 20 && I.qt < 2; }, out: x => { const I = r20Info(x); return I.sum >= 20 && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6); } }[kind];
+  return chGen({ hcp: [10, 11] }, x => no6(x) && P(x) && !(SU.map(s => n(x, s)).sort().join('') === '3334'));
+}
+function gdSteps(h) {
+  const I = r20Info(h), [a, b] = I.two, la = n(h, a), lb = n(h, b), tu = PTU(), fr = x => String(x).replace('.', ',');
+  const tie = SU.filter(s => s !== a && s !== b && n(h, s) === lb).length ? ` À égalité de longueur, on prend la couleur la plus riche en honneurs (ici ${NOMS[b]}) ; le nombre de cartes reste le même.` : '';
+  const QV = [0, .5, 1, 1.5, 2, 2.5, 3], QL = ['0', '½', '1', '1½', '2', '2½', '3 ou plus'];
+  const qtS = SU.map(s => { const c = h[s], A = c.includes(14), K = c.includes(13), Q = c.includes(12); const v = A && K ? 2 : A && Q ? 1.5 : A ? 1 : K && Q ? 1 : K && c.length >= 2 ? .5 : 0; return v ? `${SYM[s]} ${A && K ? 'As-Roi' : A && Q ? 'As-Dame' : A ? 'As' : K && Q ? 'Roi-Dame' : 'Roi accompagné'} = ${fr(v)}` : null; }).filter(Boolean);
+  const qi = QV.reduce((bi, v, i) => Math.abs(v - Math.min(3, I.qt)) < Math.abs(QV[bi] - Math.min(3, I.qt)) ? i : bi, 0);
+  const need = Math.ceil(I.v * .6), hon = s => h[s].filter(r => r >= 11).map(r => `${rk(r)}${SYM[s]} ${r - 10}`);
+  const S = [];
+  S.push({ t: '① Les points d\'honneur', q: tu ? 'Combien de points d\'honneur as-tu ?' : 'Combien de points d\'honneur avez-vous ?', kind: 'num', max: 20, v: I.v, ex: `${rlBrk(h)}. ${I.v === 10 || I.v === 11 ? '10 ou 11 H : c\'est exactement la zone de la règle des 20. On continue.' : ''}` });
+  S.push({ t: '② Les deux couleurs les plus longues', q: tu ? 'Combien de cartes ont, à elles deux, tes deux couleurs les plus longues ?' : 'Combien de cartes ont, à elles deux, vos deux couleurs les plus longues ?', kind: 'num', max: 13, v: la + lb, ex: `Vos deux plus longues : ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${la + lb} cartes</b>.${tie}` });
+  S.push({ t: '③ Le total', q: tu ? `Additionne : ${I.v} H + ${la + lb} cartes = ?` : `Additionnez : ${I.v} H + ${la + lb} cartes = ?`, kind: 'num', max: 30, v: I.sum, ex: `${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir. Reste à vérifier les trois garde-fous.' : 'Moins de 20 : <b>on passe</b>. Inutile d\'aller plus loin : les garde-fous ne servent que si le total atteint 20.'}` });
+  if (I.sum >= 20) {
+    S.push({ t: '④ Garde-fou n° 1 : les levées de défense', q: tu ? 'Combien de levées de défense as-tu ? (As-Roi 2 · As-Dame 1½ · As 1 · Roi-Dame 1 · Roi accompagné ½)' : 'Combien de levées de défense avez-vous ? (As-Roi 2 · As-Dame 1½ · As 1 · Roi-Dame 1 · Roi accompagné ½)', kind: 'mc', opts: QL, v: qi, ex: `${qtS.length ? qtS.join(' + ') : 'Aucun As, aucun Roi'} → <b>${fr(I.qt)}</b>. ${I.qt >= 2 ? 'Au moins 2 : ✅. Le partenaire pourra compter sur vous en défense.' : 'Moins de 2 : ❌. Le garde-fou n\'est pas rempli : on passera.'}` });
+    S.push({ t: '⑤ Garde-fou n° 2 : les honneurs dans les longues', q: tu ? `Combien de tes ${I.v} H sont dans tes deux longues (${NOMS[a]} et ${NOMS[b]}) ?` : `Combien de vos ${I.v} H sont dans vos deux longues (${NOMS[a]} et ${NOMS[b]}) ?`, kind: 'num', max: 11, v: I.inLong, ex: `${[...hon(a), ...hon(b)].join(' + ') || 'aucun honneur'} = <b>${I.inLong} H</b>. Il en faut au moins <b>${need}</b> (6 sur 10, 7 sur 11). ${I.inLong >= need ? '✅ Les honneurs sont là où se font les levées.' : '❌ Les honneurs sont ailleurs : les longues ne s\'affranchiront pas.'}` });
+    S.push({ t: '⑥ Garde-fou n° 3 : la main plate', q: tu ? 'Ta main est-elle plate (4-3-3-3) ?' : 'Votre main est-elle plate (4-3-3-3) ?', kind: 'mc', opts: ['Oui', 'Non'], v: 1, ex: `Répartition ${SU.map(s => n(h, s)).join('-')} : <b>non</b>, elle n'est pas plate ✅. (Avec un total de 20, elle ne peut d'ailleurs jamais l'être : une 4-3-3-3 donne au plus 11 + 7 = 18.)` });
+  }
+  const o = openingOf(h), good = o ? o.bid : 'P';
+  const fin = I.ok ? `Tout est vert : on ouvre <b>${BC(good)}</b>, exactement comme avec 12 H (ici : ${good === '1S' || good === '1H' ? 'la majeure 5e' : good === '1D' ? '4 carreaux ou plus, sans majeure 5e' : 'ni majeure 5e ni 4 carreaux'}).` : I.sum < 20 ? `Total sous 20 : <b>passe</b>.` : `Un garde-fou est rouge : <b>passe</b>.`;
+  S.push({ t: '⑦ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: good, ex: fin });
+  return S;
+}
+function gdStart() {
+  GD = { hands: ['ok', 'sum', 'ok', 'qt', 'out'].map(gdHand).filter(Boolean), i: 0, si: 0, fb: null, good: 0, tot: 0 };
+  GD.steps = gdSteps(GD.hands[0]); try { C_LAST = 'r2015'; } catch (e) { } gdRender();
+}
+function gdRender() {
+  const tu = PTU(), h = GD.hands[GD.i], st = GD.steps[GD.si], fb = GD.fb;
+  const done = GD.steps.slice(0, GD.si).map(x => `<div class="gdok"><b>${x.t}</b> · ${x.ex}</div>`).join('');
+  let inter = '';
+  if (!fb) { if (st.kind === 'num') inter = keypad('data-gdn', st.max); else if (st.kind === 'mc') inter = `<div class="psopts">${st.opts.map((o, i) => `<button class="btn sec" data-gda="${i}">${o}</button>`).join('')}</div>`; else inter = `<p class="small bbhint">${tu ? 'Ton enchère' : 'Votre enchère'} :</p>${bidGrid(RL_ALL, 'data-gdb')}`; }
+  const last = GD.si === GD.steps.length - 1, lastH = GD.i === GD.hands.length - 1;
+  show(`${topBar('🪜 La règle des 20, pas à pas', `Main ${GD.i + 1} / ${GD.hands.length} · étape ${GD.si + 1} / ${GD.steps.length}`, 'cchap')}<div class="wrap pser">
+  <div class="card"><div class="rlhead"><span class="rlpos">${tu ? 'Tu es le donneur' : 'Vous êtes le donneur'}</span><span class="rlvul grn">${RL_VUL.none}</span></div><div class="label">${tu ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(h)}
+  ${done ? `<div class="gddone">${done}</div>` : ''}
+  <h3 class="gdt">${st.t}</h3><p class="psq"><b>${st.q}</b></p>${inter}</div>
+  ${fb ? `<div class="card ${fb.ok ? 'ok' : 'bad'} gdfb"><p><b>${fb.ok ? '✅ Exact.' : `❌ ${tu ? 'Tu as répondu' : 'Vous avez répondu'} ${fb.mine}. La bonne réponse : ${fb.good}.`}</b></p><p>${st.ex}</p>
+  <button class="btn" data-gdnext="1">${!last ? 'Étape suivante ›' : !lastH ? 'Main suivante ›' : (tu ? 'Terminer' : 'Terminer')}</button></div>` : ''}</div>`);
+  try { app.querySelector(fb ? '.gdfb' : '.gdt').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+}
+function gdAnswer(val) {
+  if (!GD || GD.fb) return; const st = GD.steps[GD.si];
+  const ok = val === st.v, show_ = x => st.kind === 'mc' ? st.opts[x] : st.kind === 'bid' ? BC(x) : String(x);
+  GD.tot++; if (ok) GD.good++; GD.fb = { ok, mine: show_(val), good: show_(st.v) }; gdRender();
+}
+function gdNext() {
+  GD.fb = null;
+  if (GD.si < GD.steps.length - 1) { GD.si++; return gdRender(); }
+  if (GD.i < GD.hands.length - 1) { GD.i++; GD.si = 0; GD.steps = gdSteps(GD.hands[GD.i]); return gdRender(); }
+  const tu = PTU(); PS2().gd20 = 1; save();
+  show(`${topBar('🪜 La règle des 20, pas à pas', tu ? 'Terminé' : 'Terminé', 'cchap')}<div class="wrap pser"><div class="card"><h2>${GD.good} / ${GD.tot} ${tu ? 'étapes justes' : 'étapes justes'}</h2>
+  <p>${tu ? 'Tu as déroulé la règle des 20 sur 5 mains, étape par étape.' : 'Vous avez déroulé la règle des 20 sur 5 mains, étape par étape.'} Le réflexe à garder : <b>H → deux longues → total → trois garde-fous → l'ouverture habituelle</b>.</p>
+  <button class="btn" data-gdgo="ser">🎯 ${tu ? 'La série de 10' : 'La série de 10'}</button> <button class="btn sec" data-gdgo="again">🪜 ${tu ? 'Encore 5 mains pas à pas' : 'Encore 5 mains pas à pas'}</button> <button class="btn sec" data-gdgo="back">📖 ${tu ? 'Retour à la leçon' : 'Retour à la leçon'}</button></div></div>`);
+}
+app.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gdn],[data-gda],[data-gdb],[data-gdnext],[data-gdgo]'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation();
+  if (b.dataset.gdn != null) return gdAnswer(+b.dataset.gdn); if (b.dataset.gda != null) return gdAnswer(+b.dataset.gda); if (b.dataset.gdb != null) return gdAnswer(b.dataset.gdb);
+  if (b.dataset.gdnext) return gdNext();
+  const g = b.dataset.gdgo; if (g === 'ser') return pSeries('les', 'r2015'); if (g === 'again') return gdStart(); return coursChap('r2015'); }, true);
+// le préambule : la première fois, la série de la règle des 20 commence par le pas à pas
+{ const _s = pSeries; pSeries = function (mode, id) { if (id === 'r2015' && mode === 'les' && tone() !== 'enfant' && !PS2().gd20) return gdStart(); return _s.apply(this, arguments); }; }
+// un bouton dans la leçon, pour y revenir quand on veut
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'r2015' && tone() !== 'enfant' && !app.querySelector('[data-gdgo="again"]')) { const t = app.querySelector('.cours .card, .wrap .card'); if (t) t.insertAdjacentHTML('afterend', `<div class="card"><p><b>🪜 ${PTU() ? 'La règle des 20, pas à pas' : 'La règle des 20, pas à pas'}</b> · 5 mains, une étape à la fois : ${PTU() ? 'tu réponds' : 'vous répondez'}, on corrige, puis l'étape suivante.${PS2().gd20 ? '' : ` ${PTU() ? 'C\'est le préambule de la série de 10.' : 'C\'est le préambule de la série de 10.'}`}</p><button class="btn" data-gdgo="again">🪜 ${PS2().gd20 ? 'Recommencer le pas à pas' : 'Commencer le pas à pas'}</button></div>`); } } catch (e) { } return r; }; }
+try { SR_TOP.push({ k: 'regle des 20 pas a pas etape guide vingt', t: 'La règle des 20, pas à pas', a: '5 mains, une étape à la fois : les H, les deux longues, le total, les trois garde-fous, l\'ouverture.', th: [['cch', 'r2015']], ex: [] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
