@@ -2167,6 +2167,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .trk-h .hl{font-weight:800;letter-spacing:.05em;font-size:17px}
 .rlhead{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:8px}.rlpos{font-weight:600}.rlvul{font-size:.85em;padding:2px 8px;border-radius:10px;font-weight:600}.rlvul.red{background:#b3261e;color:#fff}.rlvul.grn{background:#2e7d32;color:#fff}.rlpts{margin:10px 0 4px;padding:8px 10px;border-radius:10px;font-size:.95em}.rlpts.ok{background:rgba(46,125,50,.15)}.rlpts.ko{background:rgba(179,38,30,.15)}
 .gddone{margin:10px 0;padding:8px 10px;border-left:3px solid #2e7d32;font-size:.92em}.gdok{margin:4px 0}.gdt{margin:12px 0 4px}
+.bbhint{font-size:1.05rem!important}.rlstep{display:block;font-size:.8em;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -6964,7 +6965,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v254';
+const APP_V = 'v255';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20020,8 +20021,8 @@ function rlGen(set) {
 function rlInter() {
   try { const q = SER && SER.q; if (!q || q.kind !== 'rl' || SER.fb || SER.done) return; const box = app.querySelector('.psq'); if (!box || box.querySelector('.rlbox')) return; const tu = PTU();
     let x = '';
-    if (q.rl.pts && q.rlP == null) x = `<p class="small bbhint"><b>${q.rl.pts.q}</b></p>${keypad('data-rlp', 30)}`;
-    else x = `<p class="small bbhint">${tu ? 'Ton enchère' : 'Votre enchère'} (toute la boîte est ouverte) :</p>${bidGrid(RL_ALL, 'data-rlb')}`;
+    if (q.rl.pts && q.rlP == null) { const qd = box.querySelector(':scope > .q'); if (qd) qd.innerHTML = '<span class="rlstep">Étape 1 · le compte</span>' + q.rl.pts.q.replace(/^D'abord : (.)/, (m, c) => c.toUpperCase()); x = keypad('data-rlp', 30); }
+    else { if (q.rl.pts) { const qd = box.querySelector(':scope > .q'); if (qd) qd.innerHTML = `<span class="rlstep">Étape 2 · l'enchère</span>${q.prompt}`; } x = `<div style="margin-top:10px">${bidGrid(RL_ALL, 'data-rlb')}</div>`; }
     box.insertAdjacentHTML('beforeend', `<div class="rlbox">${x}</div>`);
   } catch (e) { } }
 { const _a = pSerRender; pSerRender = function () { const r = _a.apply(this, arguments); rlInter(); return r; }; }
