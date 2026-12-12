@@ -2165,6 +2165,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .qhandc{display:block;margin:6px 0 8px}.hcards{margin:4px 0}
 .qctx{display:block;font-weight:400;line-height:1.55}.qask{display:block;margin-top:10px;font-weight:800}
 .trk-h .hl{font-weight:800;letter-spacing:.05em;font-size:17px}
+.rlhead{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:8px}.rlpos{font-weight:600}.rlvul{font-size:.85em;padding:2px 8px;border-radius:10px;font-weight:600}.rlvul.red{background:#b3261e;color:#fff}.rlvul.grn{background:#2e7d32;color:#fff}.rlpts{margin:10px 0 4px;padding:8px 10px;border-radius:10px;font-size:.95em}.rlpts.ok{background:rgba(46,125,50,.15)}.rlpts.ko{background:rgba(179,38,30,.15)}
 </style>
 </head>
 <body>
@@ -6962,7 +6963,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v250';
+const APP_V = 'v251';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -19878,6 +19879,169 @@ app.addEventListener('click', e => { const b = e.target.closest && e.target.clos
 // v250 — « Quand ils interviennent » : sans le contre Spoutnik (le système du cours), on retire les questions qui le supposent
 { const B = T2_BATS.redint; if (B && Array.isArray(B.bank)) { const all = B.bank, sp = q => /ne pouvait pas contrer pour punir|contre du partenaire promet|Spoutnik/.test(JSON.stringify(q));
     Object.defineProperty(B, 'bank', { configurable: true, get() { return convOn('spout') ? all : all.filter(q => !sp(q)); } }); } }
+
+// ====================================================================
+//  v251 — LES EXERCICES « REAL LIFE » POUR OUVRIR
+//  La donne comme à la table : la position, la vulnérabilité, la main. Si le compte est délicat,
+//  on demande d'abord les points ; puis toute la boîte à enchères (35 enchères et Passe).
+//  Une seule bonne réponse : la plus précise. Les enchères défendables mais moins précises
+//  sont expliquées. La vulnérabilité compte pour les barrages (niveau 2).
+// ====================================================================
+const RL_ALL = ['P'].concat(Array.from({ length: 35 }, (_, k) => (Math.floor(k / 5) + 1) + STR[k % 5]));
+const RL_VUL = { none: 'Personne n\'est vulnérable', ns: 'Vous êtes vulnérables, pas eux', ew: 'Eux sont vulnérables, pas vous', both: 'Tout le monde est vulnérable' };
+const rlOurVul = v => v === 'ns' || v === 'both';
+const rlFr = x => String(x).replace('.', ',');
+function rlBrk(h) { const L = []; SU.forEach(s => h[s].filter(r => r >= 11).forEach(r => L.push(`${rk(r)}${SYM[s]} ${r - 10}`))); return L.length ? L.join(' + ') + ` = <b>${hcp(h)} H</b>` : '<b>0 H</b>'; }
+function rlTricks(h, s) {
+  const c = h[s], L = c.length, k = Math.min(L, 3); let w = 0; if (c.includes(14)) w++; if (c.includes(13) && L >= 2) w++; if (c.includes(12) && L >= 3) w++;
+  let t = L - Math.max(0, k - w); const side = [];
+  SU.filter(x => x !== s).forEach(x => { const d = h[x], A = d.includes(14), K = d.includes(13), Q = d.includes(12); const v = A && K ? 2 : A && Q ? 1.5 : A ? 1 : K && Q ? 1 : K && d.length >= 2 ? .5 : 0; if (v) side.push(`${SYM[x]} ${rlFr(v)}`); t += v; });
+  return { t, inSuit: L - Math.max(0, k - w), side };
+}
+function rlScen(sc) { for (let k = 0; k < 60; k++) { const c = sc.ctx ? sc.ctx() : {}; const spec = typeof sc.hand === 'function' ? sc.hand(c) : sc.hand; const h = genHand(spec); if (h && (!sc.pred || sc.pred(h, c))) return h; } return null; }
+const rlSc = (C, key) => C.scen.filter(x => x.key === key);
+// la réponse du système, selon le niveau (niveau 1 : 12 H, rien d'autre)
+function rlAnswer(h, lvl, vul) {
+  const v = hcp(h), tu = PTU();
+  if (lvl === 1) {
+    if (v >= 20) return null;
+    if (v < 12) { const I = r20Info(h), long = SU.find(s => n(h, s) >= 6);
+      return { bid: 'P', why: `${rlBrk(h)}. Moins de 12 H : <b>passe</b>. Les couleurs longues et les courtes ne comptent pas pour ouvrir.${long && v >= 6 ? ` <span class="small">(Au niveau 2, une main faible avec ${n(h, long)} ${NOMS[long]} deviendra un <b>barrage</b>.)</span>` : I.ok ? ' <span class="small">(Au niveau 2, la règle des 20 permettra d\'ouvrir certaines mains de 10-11 H comme celle-ci.)</span>' : ''}`, alt: {} };
+    }
+  }
+  const o = openingOf(h); if (!o) return null; if (lvl === 1 && !/^1/.test(o.bid)) return null;
+  const r = C_OUVRIR.solve(h); if (!r) return null; const st = r.steps[0]; let bid = st.bid, why = st.why; const alt = {};
+  // les barrages et la vulnérabilité
+  if (/^B[234]$/.test(o.key)) {
+    const s = o.s, lv = +bid[0], T = rlTricks(h, s), need = lv + 6 - 2, ours = rlOurVul(vul);
+    const tr = `Vos levées de jeu : ${T.inSuit} à ${NOMS[s]}${T.side.length ? ' + ' + T.side.join(' + ') : ''} = <b>${rlFr(T.t)}</b>.`;
+    why += ` <b>Le palier :</b> longueur − 4 (6 cartes → palier 2, 7 → palier 3, 8 → palier 4).`;
+    if (ours && o.key === 'B2' && top3(h[s]) < 2) { alt[bid] = `Non vulnérable, ce deux faible serait parfait. <b>Vulnérable</b>, la couleur doit être solide : 2 des 3 gros honneurs (As, Roi, Dame). Ici, ${cardsTxt(h[s])} : trop fragile.`; bid = 'P'; why = `<b>Vulnérable, prudence.</b> Un deux faible contré et chuté coûte cher (−200, −500…). Vulnérable, il faut une couleur solide : <b>2 des 3 gros honneurs</b> (As, Roi, Dame). Ici, ${cardsTxt(h[s])} : <b>passe</b>.`; }
+    else if (ours && o.key !== 'B2' && T.t < need) { alt[bid] = `Non vulnérable, ce barrage serait juste. <b>Vulnérable</b> : ${tr} Pour ${BC(bid)} (${lv + 6} levées), il en faudrait ${need} : vous risquez 3 de chute contré, −800.`; bid = 'P'; why = `<b>Vulnérable : la règle des 2.</b> On accepte au plus <b>2 de chute</b>. ${tr} ${BC(alt ? Object.keys(alt)[0] : bid)} demande ${lv + 6} levées : il en faudrait au moins ${need}. Trop risqué → <b>passe</b>.`; }
+    else if (ours) why += ` <b>Vulnérable</b> : ${o.key === 'B2' ? `la couleur est solide (${cardsTxt(h[s])}), le deux faible est permis.` : `${tr} La règle des 2 est respectée (il en faut ${need} pour ${BC(bid)}).`}`;
+    else if (vul === 'ew') why += ` <b>Vert contre rouge</b> : c'est le moment idéal pour barrer. Même contré, une chute coûte moins que leur manche vulnérable (620 ou 650).`;
+    else why += ` <b>Non vulnérable</b> : les conditions habituelles suffisent (6 à 10 H, 2 honneurs dans la couleur).`;
+  }
+  // les enchères défendables, mais moins précises
+  const k = o.key;
+  if (k === '1Mreg') alt['1N'] = `1SA décrit bien la force et la forme, mais <b>la majeure 5e passe avant</b> : avec 3 cartes, le partenaire trouvera le fit 5-3. Vous pourrez montrer 15-17 plus tard.`;
+  if ((k === '1S' || k === '1Mreg' && bid === '1S') && n(h, 'H') >= 5) alt['1H'] = `Avec 5 piques et 5 cœurs, on ouvre <b>1♠</b> : on pourra nommer les cœurs ensuite, sans monter.`;
+  if (k === '1D' && n(h, 'C') === n(h, 'D')) alt['1C'] = `Avec 4 carreaux, on ouvre <b>1♦</b>, même avec autant de trèfles : 1♣ ne promet rien, 1♦ promet 4 cartes.`;
+  if ((k === '1C' || k === '1D') && v >= 18 && regular(h)) { alt['2N'] = `2SA, c'est 20 à 21 H. Avec ${v} H, on ouvre au palier 1 et on sautera à 2SA ensuite (18-19).`; alt['1N'] = `1SA, c'est 15 à 17 H : avec ${v} H, vous êtes trop fort.`; }
+  if (k === '2Cu' || k === '2Cm') alt['1' + o.s] = `${BC('1' + o.s)} décrit la couleur, mais pas la force : le partenaire passera avec 5 points, et une manche sera perdue. Ce sont les levées qui décident : 2♣.`;
+  if (k === '2N') alt['2C'] = `2♣ commence à 22 H. Avec ${v} H régulier : 2SA.`;
+  if (k === '2C' && regular(h)) alt['2N'] = `2SA, c'est 20 à 21 H. Avec ${v} H, 2♣ puis 2SA.`;
+  if (o.r20) alt.P = `Avec ${v} H, passer est le réflexe… mais la règle des 20 est remplie : ${r20Info(h).sum}, avec les trois garde-fous. On ouvre.`;
+  if (bid === 'P' && v >= 10 && v <= 11 && lvl >= 2 && !/^B/.test(k)) { const lo = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0]; alt['1' + lo] = r20Short(h, 'P', '1' + lo); }
+  delete alt[bid];
+  return { bid, why, alt };
+}
+// le compte des points : seulement quand il est délicat
+function rlPtsAsk(h, lvl) { const v = hcp(h), reg = regular(h); if ([11, 12].includes(v) || (lvl >= 2 && v === 10)) return true; return ((reg && [14, 15, 17, 18].includes(v)) || (v >= 19 && v <= 24) || v === 13) && Math.random() < .6; }
+function rlBuild(h, lvl, A, opt) {
+  opt = opt || {}; const tu = PTU(), vul = opt.vul, dealer = opt.dealer || 'S', calls = opt.calls || [];
+  const pos = calls.length === 0 ? (tu ? 'Tu es le donneur' : 'Vous êtes le donneur') : calls.length === 3 ? (tu ? 'Tu es en 4e position : les trois autres ont passé' : 'Vous êtes en 4e position : les trois autres ont passé') : (tu ? 'Avant toi, ' : 'Avant vous, ') + (calls.length === 1 ? 'Est a passé' : 'Nord et Est ont passé');
+  const html = `<div class="rlhead"><span class="rlpos">${pos}</span><span class="rlvul ${rlOurVul(vul) ? 'red' : 'grn'}">${RL_VUL[vul]}</span></div>${aucSimple(dealer, calls, 'S', true)}<div class="label" style="margin-top:8px">${tu ? 'Ta main' : 'Votre main'} · Sud</div>${handBlock(h)}`;
+  const pts = opt.pts || (rlPtsAsk(h, lvl) ? { v: hcp(h), q: tu ? 'D\'abord : combien de points d\'honneur as-tu ?' : 'D\'abord : combien de points d\'honneur avez-vous ?', brk: rlBrk(h) } : null);
+  return { kind: 'rl', html, prompt: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', rl: { h, bid: A.bid, why: A.why, alt: A.alt || {}, pts, calls, dealer }, why: A.why, lab: opt.lab || (tu ? '🎯 À la table : ouvrir' : '🎯 À la table : ouvrir') };
+}
+// les tirages
+const RL_TYPES = {
+  o1: [['1S', 1], ['1H', 1], ['1Mreg', .6], ['1N', 1], ['1D', 1], ['1C', 1], ['P', .9], ['P1011', .7], ['Pweak', .5], ['F1819', .4]],
+  o2: [['1S', .7], ['1H', .7], ['1Mreg', .4], ['1N', .7], ['1D', .6], ['1C', .6], ['P', .4], ['F1819', .4], ['2D', .4], ['2C', .5], ['2Cu', .5], ['2Cm', .3], ['2N', .6], ['B2', .8], ['B3', .8], ['B4', .4], ['P6m', .3], ['R20', .8], ['R15', .4]],
+  o2f: [['2D', 1], ['2C', 1], ['2Cu', 1], ['2Cm', .6], ['2N', 1.2], ['F1819', 1], ['F18i', 1]],
+  o2b: [['B2', 1.6], ['B3', 1.6], ['B4', .7], ['P6m', .3], ['R20', .8], ['R15', .5], ['Pweak', .2]],
+};
+function rlGen(set) {
+  const lvl = set === 'o1' ? 1 : 2, T = RL_TYPES[set];
+  for (let tries = 0; tries < 40; tries++) {
+    let r = Math.random() * T.reduce((a, x) => a + x[1], 0), key = T[0][0]; for (const [k, w] of T) { r -= w; if (r <= 0) { key = k; break; } }
+    const vul = pick(['none', 'ns', 'ew', 'both']); let h = null, opt = { vul };
+    const pos = Math.random(); if (pos < .55) { opt.dealer = 'S'; opt.calls = []; } else if (pos < .8) { opt.dealer = 'E'; opt.calls = ['P']; } else { opt.dealer = 'N'; opt.calls = ['P', 'P']; }
+    if (key === 'R15') {
+      const want = Math.random() < .5; h = chGen({ hcp: want ? [11, 12] : [12, 13] }, x => { const t = hcp(x) + n(x, 'S'); return (want ? t >= 15 : t < 15) && !SU.some(s => n(x, s) >= 6) && !r20Info(x).ok; }); if (!h) continue;
+      const t = hcp(h) + n(h, 'S'), op = openingOf(h); let ob = op && op.bid !== 'P' ? op.bid : n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C';
+      const good = t >= 15 ? ob : 'P', w = `<b>En 4e position, la règle de 15</b> : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre <b>${BC(ob)}</b>.` : `Moins de 15 : on <b>passe</b>, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.`;
+      const alt = {}; if (good === 'P') alt[ob] = `Avec ${hcp(h)} H, vous ouvririez en 1re, 2e ou 3e position. Mais en 4e, passer annule la donne : il faut 15 (H + piques), vous n'avez que ${t}.`; else alt.P = `Passer annulerait la donne, alors que la règle de 15 est remplie (${t}) : la donne est pour vous.`;
+      return rlBuild(h, lvl, { bid: good, why: w, alt }, { vul, dealer: 'O', calls: ['P', 'P', 'P'], pts: { v: t, q: PTU() ? 'D\'abord : points d\'honneur + nombre de piques ?' : 'D\'abord : points d\'honneur + nombre de piques ?', brk: `${rlBrk(h)}, + ${n(h, 'S')} piques = <b>${t}</b>` }, lab: '🎯 À la table : 4e position' });
+    }
+    if (key === 'R20') { h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return Math.random() < .55 ? I.ok && /^1/.test(openingOf(x).bid) : (I.sum >= 18 && openingOf(x) && openingOf(x).bid === 'P'); }); }
+    else if (key === 'P1011') h = chGen({ hcp: [10, 11] }, x => SU.every(s => n(x, s) <= 5));
+    else if (key === 'Pweak') h = chGen({ hcp: [6, 10] }, x => SU.some(s => n(x, s) >= 6 && n(x, s) <= 7));
+    else if (key === 'F1819') h = rlScen(pick(OUV_FORTE.scen.filter(x => x.hand && x.hand.reg)));
+    else if (key === 'F18i') h = rlScen(pick(OUV_FORTE.scen.filter(x => x.pred)));
+    else { const S = rlSc(C_OUVRIR, key); if (!S.length) continue; h = rlScen(pick(S)); }
+    if (!h) continue;
+    const A = rlAnswer(h, lvl, vul); if (!A) continue;
+    return rlBuild(h, lvl, A, opt);
+  }
+  return null;
+}
+// l'affichage : d'abord les points (si demandés), puis la boîte complète
+function rlInter() {
+  try { const q = SER && SER.q; if (!q || q.kind !== 'rl' || SER.fb || SER.done) return; const box = app.querySelector('.psq'); if (!box || box.querySelector('.rlbox')) return; const tu = PTU();
+    let x = '';
+    if (q.rl.pts && q.rlP == null) x = `<p class="small bbhint"><b>${q.rl.pts.q}</b></p>${keypad('data-rlp', 30)}`;
+    else x = `<p class="small bbhint">${tu ? 'Ton enchère' : 'Votre enchère'} (toute la boîte est ouverte) :</p>${bidGrid(RL_ALL, 'data-rlb')}`;
+    box.insertAdjacentHTML('beforeend', `<div class="rlbox">${x}</div>`);
+  } catch (e) { } }
+{ const _a = pSerRender; pSerRender = function () { const r = _a.apply(this, arguments); rlInter(); return r; }; }
+{ const _a = rcRender; rcRender = function () { const r = _a.apply(this, arguments); rlInter(); return r; }; }
+{ const _a = demoRender; demoRender = function () { const r = _a.apply(this, arguments); rlInter(); return r; }; }
+function rlRerender() { if (!SER) return; if (SER.mode === 'rc') rcRender(); else if (SER.mode === 'demo') demoRender(); else pSerRender(); }
+function rlPts(v) { const q = SER && SER.q; if (!q || q.kind !== 'rl' || q.rlP != null) return; q.rlP = v; const P = q.rl.pts, tu = PTU();
+  q.html += `<div class="rlpts ${v === P.v ? 'ok' : 'ko'}">${v === P.v ? `✅ ${v} : ${tu ? 'bien compté' : 'bien compté'}.` : `❌ ${tu ? 'Tu as compté' : 'Vous avez compté'} ${v}. Le bon compte : ${P.brk}.`}</div>`;
+  rlRerender(); }
+function rlBid(code) {
+  const q = SER && SER.q; if (!q || q.kind !== 'rl' || SER.done) return; const R = q.rl, tu = PTU();
+  const ptsOk = !R.pts || q.rlP === R.pts.v, good = code === R.bid, ok = good && ptsOk;
+  const corr = { t: BC(R.bid), ok: true, why: R.why };
+  let mine;
+  if (ok) mine = corr;
+  else if (good) mine = { t: BC(code), ok: false, why: `${tu ? 'Ton enchère est la bonne' : 'Votre enchère est la bonne'}, mais le compte était faux (${q.rlP} au lieu de ${R.pts.v}). À la table, un compte faux finit toujours par une mauvaise enchère : ${R.pts.brk}.` };
+  else if (R.alt[code]) mine = { t: BC(code), ok: false, why: `<b>Défendable, mais moins précis.</b> ${R.alt[code]}` };
+  else { let m = ''; try { m = m2Mean(R.calls.filter(x => x !== 'P').length ? R.calls : [], code); } catch (e) { } mine = { t: BC(code), ok: false, why: m ? `${m}.` : '' }; }
+  q.html = bbCell(q.html, code, ok);
+  q.kind = 'mc'; q.opts = ok ? [corr] : [mine, corr]; q.why = '';
+  pSerAnswer('mc', 0);
+}
+app.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rlp],[data-rlb]'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.rlp != null) return rlPts(+b.dataset.rlp); return rlBid(b.dataset.rlb); }, true);
+// le moteur des séries : la nouvelle source ['rl', jeu]
+{ const _g = pGens; pGens = function (c) { const out = _g.apply(this, arguments); try { if (tone() === 'enfant') return out; (LES_T2[c.kidOf || c.id] || []).forEach(([k, v]) => { if (k === 'rl' && RL_TYPES[v]) out.push(() => rlGen(v)); }); } catch (e) { } return out; }; }
+// les exercices fixes « quelle ouverture ? » deviennent eux aussi des donnes à la table
+{ const OPEN_SUBS = new Set(['c4', 'c5', 'o2r', 'd1', 'd4']);
+  const _f = pFixed; pFixed = function (c) {
+    if (tone() === 'enfant' || !OPEN_SUBS.has(c.id)) return _f.apply(this, arguments);
+    const lvl = c.id === 'c4' || c.id === 'c5' ? 1 : 2, tu = PTU(), out = [];
+    (c.qs || []).forEach(q => { if (/vous ouvrez|Vous êtes donneur|^4e position|Ouvrez-vous|\(1[01] H\)/i.test(q[0])) return; out.push(() => ({ kind: 'mc', prompt: q[0], opts: q[1].map((t, i) => ({ t, ok: i === q[2], why: '' })), why: q[3] || '', lab: tu ? '❓ Question sur la leçon' : '❓ Question sur la théorie' })); });
+    (c.ex || []).concat(c.hw || []).forEach(x => { if (c.id === 'c4' && /partenaire|fit/i.test(x[0])) return;
+      const isOpen = x[1] && /ouverture|^Que dites-vous \?|Vous êtes donneur|premier à parler|Ouvrez-vous/i.test(x[0]) && !/partenaire|Partenaire|ouvre 2|répondez/i.test(x[0]);
+      if (isOpen) { out.push(() => { const h = H7(x[1]); const A = rlAnswer(h, lvl, 'none'); const good = optBid(x[2][x[3]]) || (/^Oui/.test(x[2][x[3]]) && A ? A.bid : /^Non/.test(x[2][x[3]]) ? 'P' : null); if (!good) return null;
+          const why = A && A.bid === good ? A.why : (x[4] || ''); return rlBuild(h, lvl, { bid: good, why, alt: A && A.bid === good ? A.alt : {} }, { vul: 'none', dealer: 'S', calls: [], lab: '🎯 Exercice de la leçon' }); }); return; }
+      out.push(() => ({ kind: 'mc', html: x[1] ? `<div class="label">${tu ? 'Ta main' : 'Votre main'}</div>${typeof cardsHand === 'function' ? cardsHand(H7(x[1])) : cH(x[1])}` : '', prompt: x[0], opts: x[2].map((t, i) => ({ t, ok: i === x[3], why: '' })), why: x[4] || '', lab: '🃏 Exercice de la leçon' }));
+    });
+    return out; }; }
+// les sources des chapitres d'ouverture
+{ const c5 = cFind('c5')[1]; if (c5) delete c5.mini; const c4 = cFind('c4')[1];
+  LES_T2.c4 = [['mini', 'pointsH'], ['rl', 'o1']];
+  LES_T2.c5 = [['m2', 'Mémoriser : les ouvertures'], ['rl', 'o1']]; M2_OF.c5 = [];
+  LES_T2.o2r = [['rl', 'o2']];
+  LES_T2.d1 = [['rl', 'o2f'], ['case', 'fortes']]; M2_OF.d1 = [];
+  LES_T2.d4 = [['rl', 'o2b'], ['case', 'barrage'], ['cas', 'barr']]; M2_OF.d4 = [];
+  LES_T2.xo1 = [['rl', 'o2']]; LES_T2.xo2 = [['rl', 'o2f']]; LES_T2.xo3 = [['rl', 'o2b']]; }
+// la vulnérabilité dans la théorie des barrages
+{ const d4 = cFind('d4')[1]; const VSEC = `<h3>La vulnérabilité change le risque</h3>
+<p>Un barrage contré et chuté se paie : non vulnérable, 1 de chute contré coûte 100, 2 de chute 300, 3 de chute 500 ; <b>vulnérable</b>, 200, 500, 800. On regarde donc toujours l'étui avant de barrer.</p>
+${TBL(['Vulnérabilité', 'On barre…'], [['Eux vulnérables, pas vous (vert contre rouge)', 'le plus volontiers : leur manche vaut 620 ou 650'], ['Personne, ou tout le monde', 'avec les conditions habituelles (6 à 10 H, 2 honneurs)'], ['Vous vulnérables, pas eux', 'seulement avec une couleur solide']])}
+<p><b>Vulnérable, la règle des 2</b> : on accepte au plus <b>2 de chute</b>. Comptez vos <b>levées de jeu</b> : dans la longue, sa longueur moins ses perdantes (il en manque une par As, Roi, Dame absent parmi les trois premières cartes) ; ailleurs, un As 1, As-Roi 2, Roi-Dame 1, Roi second ½. Pour un barrage au palier 3 (9 levées), il en faut au moins 7. Pour un deux faible vulnérable : <b>2 des 3 gros honneurs</b> (As, Roi, Dame) dans la couleur.</p>
+<div class="ex">${cH('5.KQJ9763.84.Q62', 'Votre main')}7 cœurs, 8 H. À cœur : 7 cartes, une perdante (l'As) → 6 levées ; à côté, rien de sûr. Non vulnérable : <b>3♥</b>. Vulnérable : 6 levées, il en faudrait 7 → <b>passe</b>.</div>
+`;
+  if (d4) thPatch(d4, 'th', x => /règle des 2/.test(x) ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + VSEC : x.slice(0, i) + VSEC + x.slice(i); })()); }
+
+// v251 — les bilans d'ouverture : la main et l'enchère (et le compte), pas de questions de théorie
+{ const _d = pDraw; pDraw = function (c, used) { let q = _d.apply(this, arguments);
+    try { if (SER && SER.mode === 'rc' && (SER.id === 'E1' || SER.id === 'E2o')) for (let t = 0; t < 12 && q && /Question sur la/.test(q.lab || ''); t++) q = _d.apply(this, arguments); } catch (e) { }
+    return q; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
