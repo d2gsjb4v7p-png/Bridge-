@@ -6963,7 +6963,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v251';
+const APP_V = 'v252';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -19527,13 +19527,48 @@ Object.assign(LES_T2, {
 });
 // La défense avancée devient « Bâtir sa défense », au niveau 2
 { const e8 = cFind('e8')[1]; if (e8) { e8.t = 'Bâtir sa défense : compter, attaquer ou attendre'; e8.d = 'Compter les levées de chute, défense active ou passive'; if (typeof e8.th === 'string') e8.th = e8.th.replace('Le défenseur confirmé ne réagit plus carte par carte', 'Le bon défenseur ne réagit pas carte par carte'); } }
+
+// ====================================================================
+//  v252 — LA RÈGLE DES 20 ET LA RÈGLE DE 15 : un sous-chapitre à part, une série de 10
+// ====================================================================
+const N2_R2015 = { id: 'r2015', ic: '⚖️', t: 'La règle des 20 et la règle de 15', d: 'Ouvrir avec 10-11 H ; ouvrir ou passer en 4e position', slides: null, th: `
+<p>Deux règles pour les mains limites : la <b>règle des 20</b> (10 ou 11 H) et la <b>règle de 15</b> (en 4e position).</p>
+<h3>La règle des 20 : ouvrir avec 10 ou 11 H</h3>
+<p>Avec 12 H, on ouvre toujours. Avec 9 H ou moins, on n'ouvre pas au palier 1. <b>Entre les deux, avec 10 ou 11 H</b>, une main avec de longues couleurs fait autant de levées qu'une main de 12 H : la règle des 20 sert à le vérifier.</p>
+<p><b>Quand l'appliquer ?</b> Quand vous êtes le premier à pouvoir ouvrir (donneur, ou après un ou deux passes) avec <b>10 ou 11 H</b>. Jamais avec 12 H (on ouvre), jamais en dessous de 10 H. En 4e position, c'est une autre règle, la règle de 15 (plus bas).</p>
+<p><b>Comment ? Quatre étapes :</b></p>
+<ol><li>Comptez vos <b>points d'honneur</b> (As 4, Roi 3, Dame 2, Valet 1).</li>
+<li>Comptez les <b>cartes de vos deux couleurs les plus longues</b>.</li>
+<li><b>Additionnez</b>. Moins de 20 : vous passez. 20 ou plus : passez à l'étape 4.</li>
+<li>Vérifiez les <b>trois conditions</b> du tableau ci-dessous. Toutes vertes : vous ouvrez au palier 1, comme avec 12 H. Une seule rouge : vous passez.</li></ol>
+<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅ ; main non plate ✅. → <b>1♦</b>.</div>
+<p><b>Compter les levées de défense</b> : As-Roi dans la même couleur = 2 ; As-Dame = 1,5 ; un As seul = 1 ; Roi-Dame = 1 ; un Roi accompagné = ½.</p>
+<div class="ex">♠ A R 10 8 4 ♥ D V 9 6 3 ♦ 7 ♣ 5 2 : 10 + 5 + 5 = <b>20</b> → 1♠. &nbsp; ♠ R D 10 8 6 4 ♥ A 9 3 ♦ V 7 ♣ 8 5 : 10 + 6 + 3 = 19 → pas d'ouverture au palier 1 (mais 2♠ faible).</div>
+<p><b>Les trois garde-fous</b> des bons joueurs :</p>
+${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b> : au moins 6 de vos 10 H, ou 7 de vos 11 H', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent'], ['<b>Jamais une main plate</b> (4-3-3-3)', 'sans longue couleur, 11 H ne font pas 7 levées']])}
+
+<h3>La règle de 15 : en 4e position</h3>
+<p>Les trois autres ont passé. Si vous passez aussi, <b>la donne est annulée</b> : personne ne marque. Vous n'ouvrez donc que si votre camp peut gagner la bataille.</p>
+<p><b>La règle</b> : points d'honneur + <b>nombre de piques</b>. <b>15 ou plus</b> : vous ouvrez, avec l'ouverture habituelle (majeure 5e, 1SA, 1♦, 1♣). <b>Moins de 15</b> : vous passez, même avec 12 H.</p>
+<p><b>Pourquoi les piques ?</b> C'est la couleur la plus chère. Avec les piques, votre camp peut toujours surenchérir au même palier ; sans eux, les adversaires reprendront le contrat en pique.</p>
+${TBL(['Votre main (4e position)', 'H + piques', 'Vous dites'], [['12 H, 2 piques', '14', 'Passe : la donne est annulée'], ['11 H, 4 piques', '15', 'vous ouvrez'], ['13 H, 3 piques', '16', 'vous ouvrez']])}
+<p>En 4e position, c'est la règle de 15 qui décide, à la place de la règle des 20.</p>
+${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. 4e position : H + piques ≥ 15, sinon passe.')}`,
+  qs: [['Avec combien de points d\'honneur applique-t-on la règle des 20 ?', ['10 ou 11 H', '8 à 11 H', '12 H et plus'], 0, 'Avec 12 H, on ouvre toujours ; sous 10 H, jamais au palier 1.'],
+    ['Règle des 20 : on additionne les H et…', ['Les cartes de ses deux couleurs les plus longues', 'Les cartes de sa couleur la plus longue', 'Le nombre de piques'], 0, 'Les deux plus longues.'],
+    ['En 4e position, la règle de 15 additionne les H et…', ['Le nombre de piques', 'Les cartes des deux plus longues', 'Le nombre d\'As'], 0, 'Les piques gagnent la bataille du partiel.'],
+    ['En 4e position avec 12 H et 2 piques :', ['Je passe', 'J\'ouvre'], 0, '12 + 2 = 14 : moins de 15, la donne est annulée.']],
+  ex: [] };
+{ const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
+  const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'o2r')); if (!L2 || L2.ch.includes(N2_R2015)) return; L2.ch.splice(L2.ch.findIndex(c => c.id === 'o2r') + 1, 0, N2_R2015); };
+  put(AC); if (COURS !== AC) put(COURS); try { CH_THEME.bid.push('r2015'); } catch (e) { } }
 const RC_N = 16, RC_PASS = 14;
 const ST_LV = ['', 'Débutant', 'Je sais jouer', 'Confirmé', 'Joueur professionnel'];
 const PARTS = [
   { id: 'P1', ic: '🗣️', t: 'Les enchères', s: 'Enchères', d: 'Ouvrir, répondre, redemander, les conventions, la compétition et le chelem.', ch: [
     { id: 'E1', lv: 1, ic: '🔢', t: 'Compter ses points et ouvrir', subs: ['c4', 'c5'] },
     { id: 'E2', lv: 1, ic: '🤝', t: 'Répondre et redemander', subs: ['c6', 'c7'] },
-    { id: 'E2o', lv: 2, ic: '📣', t: 'Les ouvertures : révision, ouvertures fortes, barrages', subs: ['o2r', 'd1', 'd4'], rcPool: 'open' },
+    { id: 'E2o', lv: 2, ic: '📣', t: 'Les ouvertures : révision, ouvertures fortes, barrages', subs: ['o2r', 'r2015', 'd1', 'd4'], rcPool: 'open' },
     { id: 'E2M', lv: 2, ic: '♠', t: 'Répondre à une ouverture en majeure, et la suite', subs: ['rM1', 'rM2'] },
     { id: 'E2m', lv: 2, ic: '♣', t: 'Répondre à une ouverture en mineure, et la suite', subs: ['rm1', 'rm2'] },
     { id: 'E3', lv: 2, ic: '🎩', t: 'Répondre à une ouverture à Sans-Atout : Stayman et Texas', subs: ['d2', 'd3'] },
@@ -19618,7 +19653,7 @@ function grpPage(gid) {
   const [P, g] = grpById(gid); if (!g) return menu(); stMigrate(); const tu = PTU(), L = grpSubs(g), no = grpNo(g), op = grpOpen(g), allOk = grpSubsOk(g), done = grpDone(g);
   const node = (id, i) => { const c = cFind(id)[1], ok = pLesOk(id), o = subOpen(id), acc = typeof lessonOpen !== 'function' || lessonOpen(id) || o;
     const cur = !ok && o; const k = PS().s[id] || 0;
-    return `<button class="pnode ${ok ? 'ok' : cur ? 'cur' : o ? 'op' : 'lk'} ${i % 2 ? 'r' : 'l'}" ${acc ? `data-cch="${id}"` : `data-pslater="${id}"`}><span class="pnodeb">${ok ? '✓' : o ? `${no}.${i + 1}` : '🔒'}</span><span class="pnodet"><b>${c.t}</b>${cur ? `<small>${METH() === 'pr' ? (PS2().demo[id] ? `🎯 ${k} / ${PATH_GOAL()}` : '🔍 l\'exemple') : (PS().read[id] ? `🎯 ${k} / ${PATH_GOAL()}` : '📖 à lire')}</small>` : ''}</span></button>`; };
+    return `<button class="pnode ${ok ? 'ok' : cur ? 'cur' : o ? 'op' : 'lk'} ${i % 2 ? 'r' : 'l'}" ${acc ? `data-cch="${id}"` : `data-pslater="${id}"`}><span class="pnodeb">${ok ? '✓' : o ? `${no}.${i + 1}` : '🔒'}</span><span class="pnodet"><b>${c.t}</b>${cur ? `<small>${METH() === 'pr' ? (PS2().demo[id] ? `🎯 ${k} / ${(id === 'r2015' ? 10 : PATH_GOAL())}` : '🔍 l\'exemple') : (PS().read[id] ? `🎯 ${k} / ${(id === 'r2015' ? 10 : PATH_GOAL())}` : '📖 à lire')}</small>` : ''}</span></button>`; };
   show(`${topBar(`${g.ic} ${g.t}`, `${P.ic} ${P.t} · ${tu ? 'chapitre' : 'chapitre'} ${no} · ${tu ? 'niveau' : 'niveau'} ${g.lv}`, 'menu')}<div class="wrap">
   <div class="card pgrph"><div class="lkick">${P.t} · ${tu ? 'chapitre' : 'chapitre'} ${no}</div><h2>${g.t}</h2><p class="small">${L.length} ${tu ? 'sous-chapitres' : 'sous-chapitres'} : ${tu ? 'chacun se valide par' : 'chacun se valide par'} ${PATH_GOAL()} ${tu ? 'bonnes réponses d\'affilée' : 'bonnes réponses d\'affilée'}. ${tu ? 'Puis le bilan' : 'Puis le bilan'} : ${RC_N} ${tu ? 'questions sur tout le chapitre' : 'questions sur tout le chapitre'}, ${RC_PASS} ${tu ? 'bonnes pour passer au chapitre suivant' : 'bonnes pour passer au chapitre suivant'}.</p>${methHtml()}</div>
   ${!op ? `<div class="card plock"><b>🔒 ${g.need ? `Ce chapitre s'ouvrira quand ${g.need.map(x => { const [Pp, y] = grpById(x); return `« ${y.t} » (${Pp.t.toLowerCase()})`; }).join(' et ')} ${g.need.length > 1 ? 'seront validés' : 'sera validé'}.` : (tu ? 'Ce chapitre s\'ouvrira quand le précédent sera validé.' : 'Ce chapitre s\'ouvrira quand le précédent sera validé.')}</b><span class="small">${tu ? 'Tu le connais déjà ? Le bilan le valide tout de suite.' : 'Vous le connaissez déjà ? Le bilan le valide tout de suite.'}</span></div>` : ''}
@@ -19725,7 +19760,7 @@ function smReveal(fb) {
   const r = _cc.apply(this, arguments);
   try {
     if (!STRUCT_ON()) return r; const [P, g] = grpOfSub(id); if (!g) return r; const c = cFind(id)[1]; const w = app.querySelector('.wrap.cours'); if (!w) return r;
-    const tu = PTU(), no = grpNo(g), sn = subNo(id), L = grpSubs(g), k = L.indexOf(id), meth = METH(), ok = pLesOk(id), hasEx = pHasEx(c), demo = !!PS2().demo[id], G = PATH_GOAL(), s = PS().s[id] || 0;
+    const tu = PTU(), no = grpNo(g), sn = subNo(id), L = grpSubs(g), k = L.indexOf(id), meth = METH(), ok = pLesOk(id), hasEx = pHasEx(c), demo = !!PS2().demo[id], G = (id === 'r2015' && tone() !== 'enfant' ? 10 : PATH_GOAL()), s = PS().s[id] || 0;
     const sub = app.querySelector('.top .sub'); if (sub) sub.textContent = `${P.ic} ${P.t} · ${tu ? 'chapitre' : 'chapitre'} ${no} · ${tu ? 'sous-chapitre' : 'sous-chapitre'} ${sn}`;
     const th = w.querySelector('.card.th:not(.chero)'); if (th) { const lk = th.querySelector('.lkick'); if (lk) lk.textContent = `${tu ? 'Sous-chapitre' : 'Sous-chapitre'} ${sn}`; th.querySelectorAll('.secn').forEach((x, j) => { x.textContent = `${sn}.${j + 1}`; }); }
     w.insertAdjacentHTML('afterbegin', `<div class="pcrumb"><button data-partv2="${P.id}">${P.ic} ${P.t}</button><span>›</span><button data-grp="${g.id}">${tu ? 'Chapitre' : 'Chapitre'} ${no} · ${g.t}</button></div>${methHtml()}`);
@@ -19931,7 +19966,7 @@ function rlAnswer(h, lvl, vul) {
   if (k === '2Cu' || k === '2Cm') alt['1' + o.s] = `${BC('1' + o.s)} décrit la couleur, mais pas la force : le partenaire passera avec 5 points, et une manche sera perdue. Ce sont les levées qui décident : 2♣.`;
   if (k === '2N') alt['2C'] = `2♣ commence à 22 H. Avec ${v} H régulier : 2SA.`;
   if (k === '2C' && regular(h)) alt['2N'] = `2SA, c'est 20 à 21 H. Avec ${v} H, 2♣ puis 2SA.`;
-  if (o.r20) alt.P = `Avec ${v} H, passer est le réflexe… mais la règle des 20 est remplie : ${r20Info(h).sum}, avec les trois garde-fous. On ouvre.`;
+  if (o.r20) alt.P = `!Avec ${v} H, passer est le réflexe… mais la règle des 20 est remplie : ${r20Info(h).sum}, avec les trois garde-fous. On ouvre.`;
   if (bid === 'P' && v >= 10 && v <= 11 && lvl >= 2 && !/^B/.test(k)) { const lo = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0]; alt['1' + lo] = r20Short(h, 'P', '1' + lo); }
   delete alt[bid];
   return { bid, why, alt };
@@ -19962,7 +19997,7 @@ function rlGen(set) {
       const want = Math.random() < .5; h = chGen({ hcp: want ? [11, 12] : [12, 13] }, x => { const t = hcp(x) + n(x, 'S'); return (want ? t >= 15 : t < 15) && !SU.some(s => n(x, s) >= 6) && !r20Info(x).ok; }); if (!h) continue;
       const t = hcp(h) + n(h, 'S'), op = openingOf(h); let ob = op && op.bid !== 'P' ? op.bid : n(h, 'S') >= 5 && n(h, 'S') >= n(h, 'H') ? '1S' : n(h, 'H') >= 5 ? '1H' : n(h, 'D') >= 4 && n(h, 'D') >= n(h, 'C') ? '1D' : '1C';
       const good = t >= 15 ? ob : 'P', w = `<b>En 4e position, la règle de 15</b> : points d'honneur + nombre de piques = ${hcp(h)} + ${n(h, 'S')} = <b>${t}</b>. ${t >= 15 ? `15 ou plus : on ouvre <b>${BC(ob)}</b>.` : `Moins de 15 : on <b>passe</b>, et la donne est annulée. Sans les piques, les adversaires risquent de gagner la bataille du partiel.`} En 4e position, les trois autres ont passé : on n'ouvre que si l'on peut gagner le contrat.`;
-      const alt = {}; if (good === 'P') alt[ob] = `Avec ${hcp(h)} H, vous ouvririez en 1re, 2e ou 3e position. Mais en 4e, passer annule la donne : il faut 15 (H + piques), vous n'avez que ${t}.`; else alt.P = `Passer annulerait la donne, alors que la règle de 15 est remplie (${t}) : la donne est pour vous.`;
+      const alt = {}; if (good === 'P') alt[ob] = `!Avec ${hcp(h)} H, vous ouvririez en 1re, 2e ou 3e position. Mais en 4e, passer annule la donne : il faut 15 (H + piques), vous n'avez que ${t}.`; else alt.P = `!Passer annulerait la donne, alors que la règle de 15 est remplie (${t}) : la donne est pour vous.`;
       return rlBuild(h, lvl, { bid: good, why: w, alt }, { vul, dealer: 'O', calls: ['P', 'P', 'P'], pts: { v: t, q: PTU() ? 'D\'abord : points d\'honneur + nombre de piques ?' : 'D\'abord : points d\'honneur + nombre de piques ?', brk: `${rlBrk(h)}, + ${n(h, 'S')} piques = <b>${t}</b>` }, lab: '🎯 À la table : 4e position' });
     }
     if (key === 'R20') { h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return Math.random() < .55 ? I.ok && /^1/.test(openingOf(x).bid) : (I.sum >= 18 && openingOf(x) && openingOf(x).bid === 'P'); }); }
@@ -20036,12 +20071,55 @@ ${TBL(['Vulnérabilité', 'On barre…'], [['Eux vulnérables, pas vous (vert co
 <p><b>Vulnérable, la règle des 2</b> : on accepte au plus <b>2 de chute</b>. Comptez vos <b>levées de jeu</b> : dans la longue, sa longueur moins ses perdantes (il en manque une par As, Roi, Dame absent parmi les trois premières cartes) ; ailleurs, un As 1, As-Roi 2, Roi-Dame 1, Roi second ½. Pour un barrage au palier 3 (9 levées), il en faut au moins 7. Pour un deux faible vulnérable : <b>2 des 3 gros honneurs</b> (As, Roi, Dame) dans la couleur.</p>
 <div class="ex">${cH('5.KQJ9763.84.Q62', 'Votre main')}7 cœurs, 8 H. À cœur : 7 cartes, une perdante (l'As) → 6 levées ; à côté, rien de sûr. Non vulnérable : <b>3♥</b>. Vulnérable : 6 levées, il en faudrait 7 → <b>passe</b>.</div>
 `;
-  if (d4) thPatch(d4, 'th', x => /règle des 2/.test(x) ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + VSEC : x.slice(0, i) + VSEC + x.slice(i); })()); }
+  if (d4) thPatch(d4, 'th', x => /vulnérabilité change le risque/.test(x) ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + VSEC : x.slice(0, i) + VSEC + x.slice(i); })()); }
 
 // v251 — les bilans d'ouverture : la main et l'enchère (et le compte), pas de questions de théorie
 { const _d = pDraw; pDraw = function (c, used) { let q = _d.apply(this, arguments);
     try { if (SER && SER.mode === 'rc' && (SER.id === 'E1' || SER.id === 'E2o')) for (let t = 0; t < 12 && q && /Question sur la/.test(q.lab || ''); t++) q = _d.apply(this, arguments); } catch (e) { }
     return q; }; }
+
+// v252 — la série de la règle des 20 et de 15
+RL_TYPES.o2r20 = [['R20ok', 6], ['R20sum', 1.2], ['R20qt', .9], ['R20out', .9], ['R15', 3], ['P9', .6], ['C12', .7]];
+RL_TYPES.o2b = [['B2', 1.6], ['B3', 1.6], ['B4', .7], ['P6m', .3], ['Pweak', .2]];
+{ const _g = rlGen; rlGen = function (set) {
+    if (set !== 'o2r20') return _g.apply(this, arguments);
+    const T = RL_TYPES.o2r20, tu = PTU();
+    for (let tries = 0; tries < 40; tries++) {
+      let r = Math.random() * T.reduce((a, x) => a + x[1], 0), key = T[0][0]; for (const [k, w] of T) { r -= w; if (r <= 0) { key = k; break; } }
+      if (key === 'R15') { RL_TYPES._tmp = [['R15', 1]]; const q = _g('_tmp'); if (q) return q; continue; }
+      const vul = pick(['none', 'ns', 'ew', 'both']), pos = Math.random(), opt = { vul };
+      if (pos < .6) { opt.dealer = 'S'; opt.calls = []; } else if (pos < .85) { opt.dealer = 'E'; opt.calls = ['P']; } else { opt.dealer = 'N'; opt.calls = ['P', 'P']; }
+      const no6 = x => SU.every(s => n(x, s) <= 5);
+      let h = null;
+      if (key === 'R20ok') h = chGen({ hcp: [10, 11] }, x => r20Info(x).ok && no6(x));
+      else if (key === 'R20sum') h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return I.sum < 20 && I.sum >= 17 && no6(x); });
+      else if (key === 'R20qt') h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return I.sum >= 20 && I.qt < 2 && no6(x); });
+      else if (key === 'R20out') h = chGen({ hcp: [10, 11] }, x => { const I = r20Info(x); return I.sum >= 20 && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6) && no6(x); });
+      else if (key === 'P9') h = chGen({ hcp: [8, 9] }, x => { const I = r20Info(x); return I.sum >= 19 && no6(x); });
+      else if (key === 'C12') h = chGen({ hcp: [12, 12] }, x => r20Info(Object.assign({}, x)).sum >= 20 && no6(x));
+      if (!h) continue;
+      const A = rlAnswer(h, 2, vul); if (!A) continue;
+      const I = r20Info(h), [a, b] = I.two;
+      if (key === 'P9') A.why += ` <b>Attention :</b> la règle des 20 ne s'applique qu'avec <b>10 ou 11 H</b>. Avec ${I.v} H, même si H + vos deux longues font ${I.sum}, on passe.`;
+      if (key === 'C12') A.why += ` <b>Pas besoin de la règle des 20</b> : avec 12 H, on ouvre toujours.`;
+      if (key === 'P9') { const lo = '1' + a; A.alt[lo] = `!Non : la règle des 20 commence à 10 H. Avec ${I.v} H, on passe, quelle que soit la distribution.`; }
+      const sumAsk = key.startsWith('R20');
+      opt.pts = sumAsk ? { v: I.sum, q: tu ? 'D\'abord : tes points d\'honneur + les cartes de tes deux plus longues couleurs ?' : 'D\'abord : vos points d\'honneur + les cartes de vos deux plus longues couleurs ?', brk: `${rlBrk(h)}, + ${n(h, a)} ${NOMS[a]} + ${n(h, b)} ${NOMS[b]} = <b>${I.sum}</b>` } : { v: I.v, q: tu ? 'D\'abord : combien de points d\'honneur as-tu ?' : 'D\'abord : combien de points d\'honneur avez-vous ?', brk: rlBrk(h) };
+      opt.lab = '⚖️ Règle des 20 et de 15';
+      return rlBuild(h, 2, A, opt);
+    }
+    return null; }; }
+LES_T2.r2015 = [['rl', 'o2r20']]; LES_T2.xo4 = [['rl', 'o2r20']];
+N2_OPOOL.push(Object.assign({ id: 'xo4', t: 'Règle des 20 et de 15', ic: '⚖️', qs: [], ex: [] }));
+// une série de 10 pour ce sous-chapitre
+{ const _s = pSeries; pSeries = function (mode, id) { const r = _s.apply(this, arguments); try { if (SER && SER.c && SER.c.id === 'r2015' && SER.mode === 'les') { SER.goal = 10; pSerRender(); } } catch (e) { } return r; }; }
+// les explications « défendables » : seulement quand l'enchère l'est vraiment
+{ const _b = rlBid; rlBid = function (code) { const q = SER && SER.q; try { if (q && q.rl && q.rl.alt) Object.keys(q.rl.alt).forEach(k => { const v = q.rl.alt[k]; if (/^(!|Non\b)/.test(v)) q.rl.alt[k] = '\u0001' + v.replace(/^!/, ''); }); } catch (e) { } return _b.apply(this, arguments); }; }
+{ const _a = pSerAnswer; pSerAnswer = function (kind, v) { try { const q = SER && SER.q; if (q && q.opts) q.opts.forEach(o => { if (o.why && o.why.includes('\u0001')) o.why = o.why.replace('<b>Défendable, mais moins précis.</b> \u0001', '').replace('\u0001', ''); }); } catch (e) { } return _a.apply(this, arguments); }; }
+// la théorie des barrages ne reprend plus la règle des 20 (elle a son sous-chapitre)
+{ const d4 = cFind('d4')[1]; if (d4) thPatch(d4, 'th', x => { const i = x.indexOf('<h3>Ouvrir avec 10 ou 11 H'), j = x.indexOf('<h3>La vulnérabilité'); return i >= 0 && j > i ? x.slice(0, i) + `<p class="small">Ouvrir avec 10-11 H (la règle des 20) et la 4e position (la règle de 15) : voir le sous-chapitre « La règle des 20 et la règle de 15 ».</p>` + x.slice(j) : x; }); }
+// la recherche mène au nouveau sous-chapitre
+try { SR_TOP.forEach(e => { if (/règle des 20|règle de 15|points de longueur/i.test(e.t)) { e.th = [['cch', 'r2015']]; e.ex = []; } }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
