@@ -2168,6 +2168,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .rlhead{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:8px}.rlpos{font-weight:600}.rlvul{font-size:.85em;padding:2px 8px;border-radius:10px;font-weight:600}.rlvul.red{background:#b3261e;color:#fff}.rlvul.grn{background:#2e7d32;color:#fff}.rlpts{margin:10px 0 4px;padding:8px 10px;border-radius:10px;font-size:.95em}.rlpts.ok{background:rgba(46,125,50,.15)}.rlpts.ko{background:rgba(179,38,30,.15)}
 .gddone{margin:10px 0;padding:8px 10px;border-left:3px solid #2e7d32;font-size:.92em}.gdok{margin:4px 0}.gdt{margin:12px 0 4px}
 .bbhint{font-size:1.05rem!important}.rlstep{display:block;font-size:.8em;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.gdacc{border:2px solid #c9a227}.gdacc.done{border-color:#2e7d32}.gdacc-k{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#c9a227}.gdacc.done .gdacc-k{color:#2e7d32}.gdacc h3{margin:4px 0}
 </style>
 </head>
 <body>
@@ -6965,7 +6966,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v257';
+const APP_V = 'v258';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20300,6 +20301,24 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const _s = pSeries; pSeries = function (mode, id) { if (id === 'd1' && mode === 'les' && tone() !== 'enfant' && !PS2().gd2c) return g2cStart(); return _s.apply(this, arguments); }; }
 { const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'd1' && tone() !== 'enfant' && !app.querySelector('[data-gdgo="again2c"]')) { const t = app.querySelector('.cours .card, .wrap .card'); if (t) t.insertAdjacentHTML('afterend', `<div class="card"><p><b>🪜 Les 4 cas du 2♣, pas à pas</b> · une donne par cas, une étape à la fois : ${PTU() ? 'tu réponds' : 'vous répondez'}, on corrige, puis l'étape suivante. Des donnes nouvelles à chaque fois.${PS2().gd2c ? '' : ' C\'est le préambule de la série.'}</p><button class="btn" data-gdgo="again2c">🪜 ${PS2().gd2c ? 'Recommencer avec 4 nouvelles donnes' : 'Commencer le pas à pas'}</button></div>`); } } catch (e) { } return r; }; }
 try { SR_TOP.push({ k: '2 trefles deux trefles 4 cas quatre cas pas a pas ouverture forte unicolore levees de jeu', t: 'Les 4 cas du 2♣, pas à pas', a: '22-23 H régulière · unicolore majeur à 8 levées · unicolore mineur à 9 levées · 20-21 H avec une majeure superbe.', th: [['cch', 'd1']], ex: [] }); } catch (e) { }
+
+// v258 — le pas à pas bien visible : juste avant la série, et comme une étape du chemin du sous-chapitre
+{ const GDX = { d1: { flag: 'gd2c', go: 'again2c', t: 'Les 4 cas du 2♣, pas à pas', d: 'Une donne pour chaque cas où l\'on ouvre 2♣, une étape à la fois. Des donnes nouvelles à chaque fois.' },
+               r2015: { flag: 'gd20', go: 'again', t: 'La règle des 20, pas à pas', d: '5 mains, une étape à la fois : les H, les deux longues, le total, les trois garde-fous, l\'ouverture.' } };
+  const place = id => { try {
+    const X = GDX[id]; if (!X || tone() === 'enfant') return; const done = !!PS2()[X.flag], tu = PTU();
+    app.querySelectorAll('[data-gdgo="again2c"],[data-gdgo="again"]').forEach(b => { const c = b.closest('.card'); if (c && !c.classList.contains('gdacc')) c.remove(); });
+    if (app.querySelector('.gdacc')) return;
+    const card = `<div class="card gdacc ${done ? 'done' : ''}"><div class="gdacc-k">${done ? '✓ Fait' : 'Étape 2 · avant la série'}</div><h3>🪜 ${X.t}</h3><p>${X.d}</p><button class="btn" data-gdgo="${X.go}">🪜 ${done ? 'Recommencer, avec de nouvelles donnes' : 'Commencer le pas à pas'}</button></div>`;
+    const cta = app.querySelector('.pcta'); if (cta) cta.insertAdjacentHTML('beforebegin', card); else { const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', card); }
+    if (!done && cta) { const b = cta.querySelector('[data-psgo^="les:"]'); if (b) b.textContent = tu ? 'Le pas à pas, puis la série ›' : 'Le pas à pas, puis la série ›'; }
+    const ps = app.querySelector('.psteps'); if (ps && !ps.querySelector('.pst-gd')) { const all = ps.querySelectorAll('.pst'); if (all.length >= 2) {
+      all[0].insertAdjacentHTML('afterend', `<div class="pst pst-gd ${done ? 'done' : ''}"><span class="psn">${done ? '✓' : '2'}</span><b>🪜 Pas à pas</b><small>${done ? 'fait' : 'avant la série'}</small></div>`);
+      ps.querySelectorAll('.pst:not(.pst-gd)').forEach((e, i) => { if (i >= 1) { const n = e.querySelector('.psn'); if (n && n.textContent !== '✓') n.textContent = String(i + 2); } }); } }
+  } catch (e) { } };
+  const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); place(id); return r; };
+  // la règle des 20 et le 2♣ : à la fin du pas à pas, la page du sous-chapitre reflète l'état
+}
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
