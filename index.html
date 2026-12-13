@@ -6968,7 +6968,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v260';
+const APP_V = 'v261';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20381,6 +20381,47 @@ function countKind(q) { const t = ((q.prompt || '') + ' ' + (q.lab || '')).repla
 { const add = (id, before) => { const c = cFind(id)[1]; if (!c) return; thPatch(c, 'th', x => x.includes('Trois façons de compter') ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + COUNT_CMP : x.slice(0, i) + COUNT_CMP + x.slice(i); })()); };
   ['c9', 'd7', 'd1'].forEach(id => add(id)); }
 try { SR_TOP.push({ k: 'compter perdantes gagnantes levees sures levees de jeu difference comptage methode', t: 'Compter : levées sûres, perdantes, levées de jeu', a: 'Levées sûres (SA) : depuis l\'As, sans trou. Perdantes (couleur) : 3 premières cartes, une par As, Roi, Dame qui manque. Levées de jeu (enchères) : 13 − perdantes.', th: [['cch', 'd7']], ex: [] }); } catch (e) { }
+
+// ====================================================================
+//  v261 — L'ÉCHAUFFEMENT : 4 EXERCICES DE COMPTAGE DES PERDANTES, avant les 4 cas du 2♣
+//  Exercices 1 et 2 : couleur par couleur (on voit exactement où l'on se trompe).
+//  Exercices 3 et 4 : le total d'un coup ; en cas d'erreur, le détail de chaque couleur.
+// ====================================================================
+const PERD_RULE = L => L === 0 ? 'Chicane : <b>0</b> perdante.' : L === 1 ? 'Singleton : <b>1</b> perdante, sauf si c\'est l\'As (un Roi ou une Dame seuls seront pris).' : L === 2 ? 'Doubleton : on ne regarde que l\'<b>As</b> et le <b>Roi</b>. A R : 0 · A x ou R x : 1 · sinon 2 (une Dame seconde ne compte pas).' : 'Trois cartes ou plus : on regarde les <b>3 premières</b> et l\'on compte <b>une perdante par As, Roi, Dame qui manque</b>. Les cartes au-delà de la 3e ne perdent jamais (elles deviennent maîtresses).';
+function cntHand(seen) {
+  const tricky = x => SU.some(s => { const c = x[s]; return (c.length === 1 && c[0] !== 14 && c[0] >= 12) || (c.length === 2 && c.includes(12) && !c.includes(13)) || (c.length === 2 && c.includes(13) && !c.includes(14)); });
+  const mid = x => SU.some(s => { const c = x[s]; return c.length >= 3 && c.includes(12) && (!c.includes(13) || !c.includes(14)); });
+  return chGen({ hcp: [13, 20] }, x => !regular(x) && SU.some(s => n(x, s) >= 6) && tricky(x) && mid(x) && !seen.has(handKey(x)));
+}
+function cntSteps(h) {
+  const tu = PTU(), per = h._k === 'cnt1' || h._k === 'cnt2', S = [];
+  if (per) SU.forEach(x => { const o = perdOne(h, x); S.push({ t: `${SYM[x]} Les perdantes à ${NOMS[x]}`, q: tu ? `Combien de perdantes à ${NOMS[x]} (${n(h, x) ? cardsTxt(h[x]) : 'aucune carte'}) ?` : `Combien de perdantes à ${NOMS[x]} (${n(h, x) ? cardsTxt(h[x]) : 'aucune carte'}) ?`, kind: 'num', max: 3, v: o.p, ex: `${o.line}.`, meth: `<div class="cnt3"><div class="cnt3h">🧮 La règle pour ${n(h, x) === 0 ? 'une chicane' : n(h, x) === 1 ? 'un singleton' : n(h, x) === 2 ? 'un doubleton' : `une couleur de ${n(h, x)} cartes`}</div><p>${PERD_RULE(n(h, x))}</p></div>` }); });
+  const P = perdantes(h);
+  S.push({ t: per ? 'Σ Le total' : 'Σ Les perdantes de la main', q: per ? (tu ? 'Additionne : combien de perdantes en tout ?' : 'Additionnez : combien de perdantes en tout ?') : (tu ? 'D\'un coup, cette fois : combien de perdantes dans toute la main ?' : 'D\'un coup, cette fois : combien de perdantes dans toute la main ?'), kind: 'num', max: 12, v: P, ex: `${per ? SU.map(x => g2cLos(h, x)).join(' + ') + ` = <b>${P} perdantes</b>` : `Couleur par couleur :${perdTable(h)}Total : <b>${P} perdantes</b>`}, donc <b>${13 - P} levées de jeu</b> (13 − ${P}).`, meth: CNT_METH.perd, wrongEx: per ? null : (mine => `Couleur par couleur, pour trouver ${tu ? 'ton' : 'votre'} erreur (${tu ? 'tu as compté' : 'vous avez compté'} ${mine}, il fallait ${P}) :${perdTable(h)}`) });
+  return S;
+}
+{ const _s = g2cSteps; g2cSteps = function (h) { return h && /^cnt/.test(h._k) ? cntSteps(h) : _s.apply(this, arguments); }; }
+{ const _st = g2cStart; g2cStart = function () {
+    _st.apply(this, arguments);
+    const P = PS2(), seen = new Set(P.g2cSeen || []), C = [];
+    for (let i = 0; i < 4; i++) { const h = cntHand(seen); if (h) { h._k = 'cnt' + (i + 1); C.push(h); seen.add(handKey(h)); (P.g2cSeen = P.g2cSeen || []).push(handKey(h)); } }
+    save();
+    GD.hands = C.concat(GD.hands); GD.nCnt = C.length; GD.i = 0; GD.si = 0; GD.fb = null; GD.steps = g2cSteps(GD.hands[0]); gdRender();
+  }; }
+// l'affichage : le titre de chaque phase, la méthode au départ, et l'explication de l'erreur
+{ const _r = gdRender; gdRender = function () { const r = _r.apply(this, arguments);
+    try { if (!GD || GD.kind !== '2c') return r; const nc = GD.nCnt || 0, sub = app.querySelector('.top .sub');
+      if (sub) sub.textContent = GD.i < nc ? `Échauffement : compter les perdantes · exercice ${GD.i + 1} / ${nc} · étape ${GD.si + 1} / ${GD.steps.length}` : `Les 4 cas du 2♣ · cas ${GD.i - nc + 1} / ${GD.hands.length - nc} · étape ${GD.si + 1} / ${GD.steps.length}`;
+      const card = app.querySelector('.wrap .card'), st = GD.steps[GD.si];
+      if (card && GD.si === 0 && !GD.fb && (GD.i === 0 || GD.i === nc)) {
+        const intro = GD.i === 0 ? `<div class="cnt3"><div class="cnt3h">🧮 Avant les 4 cas : compter ses perdantes</div><p>Pour savoir si une main forte s'ouvre 2♣, on compte ses <b>levées de jeu</b> = 13 − <b>perdantes</b>. Quatre exercices pour s'échauffer : les deux premiers couleur par couleur, les deux suivants d'un coup.</p>${TBL(['Dans la couleur', 'Perdantes'], [['chicane', '0'], ['singleton', '1, sauf l\'As'], ['doubleton', 'A R : 0 · A x ou R x : 1 · sinon 2'], ['3 cartes et plus', 'sur les 3 premières : une par As, Roi, Dame qui manque']])}</div>` : `<div class="cnt3"><div class="cnt3h">🎯 Maintenant, les 4 cas du 2♣</div><p>Vous savez compter vos perdantes. Place aux quatre situations où l'on ouvre 2♣.</p></div>`;
+        card.insertAdjacentHTML('afterbegin', intro); }
+    } catch (e) { } return r; }; }
+const tu2 = () => PTU() ? 'Tu as compté' : 'Vous avez compté';
+
+{ const _a = gdAnswer; gdAnswer = function (val) { try { if (GD && GD.kind === '2c' && !GD.fb) { const st = GD.steps[GD.si], h = GD.hands[GD.i]; if (val !== st.v) {
+      if (st.wrongEx) st.ex = st.wrongEx(val) + `Total : <b>${perdantes(h)} perdantes</b>, donc <b>${13 - perdantes(h)} levées de jeu</b> (13 − ${perdantes(h)}).`;
+      else if (/^[♠♥♦♣] Les perdantes/.test(st.t)) st.ex = `${tu2()} ${val}, mais ${st.ex}`; } } } catch (e) { } return _a.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
