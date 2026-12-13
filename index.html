@@ -6965,7 +6965,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v255';
+const APP_V = 'v257';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20053,8 +20053,8 @@ app.addEventListener('click', e => { const b = e.target.closest && e.target.clos
   const _f = pFixed; pFixed = function (c) {
     if (tone() === 'enfant' || !OPEN_SUBS.has(c.id)) return _f.apply(this, arguments);
     const lvl = c.id === 'c4' || c.id === 'c5' ? 1 : 2, tu = PTU(), out = [];
-    (c.qs || []).forEach(q => { if (/vous ouvrez|Vous êtes donneur|^4e position|Ouvrez-vous|\(1[01] H\)/i.test(q[0])) return; out.push(() => ({ kind: 'mc', prompt: q[0], opts: q[1].map((t, i) => ({ t, ok: i === q[2], why: '' })), why: q[3] || '', lab: tu ? '❓ Question sur la leçon' : '❓ Question sur la théorie' })); });
-    (c.ex || []).concat(c.hw || []).forEach(x => { if (c.id === 'c4' && /partenaire|fit/i.test(x[0])) return;
+    const RESP = /partenaire|Sur 2SA|2♣ – 2♦/i; (c.qs || []).forEach(q => { if (/vous ouvrez|Vous êtes donneur|^4e position|Ouvrez-vous|\(1[01] H\)/i.test(q[0])) return; if ((c.id === 'd1' || c.id === 'd4') && RESP.test(q[0])) return; out.push(() => ({ kind: 'mc', prompt: q[0], opts: q[1].map((t, i) => ({ t, ok: i === q[2], why: '' })), why: q[3] || '', lab: tu ? '❓ Question sur la leçon' : '❓ Question sur la théorie' })); });
+    (c.ex || []).concat(c.hw || []).forEach(x => { if (c.id === 'c4' && /partenaire|fit/i.test(x[0])) return; if ((c.id === 'd1' || c.id === 'd4') && RESP.test(x[0])) return;
       const isOpen = x[1] && /ouverture|^Que dites-vous \?|Vous êtes donneur|premier à parler|Ouvrez-vous/i.test(x[0]) && !/partenaire|Partenaire|ouvre 2|répondez/i.test(x[0]);
       if (isOpen) { out.push(() => { const h = H7(x[1]); const A = rlAnswer(h, lvl, 'none'); const good = optBid(x[2][x[3]]) || (/^Oui/.test(x[2][x[3]]) && A ? A.bid : /^Non/.test(x[2][x[3]]) ? 'P' : null); if (!good) return null;
           const why = A && A.bid === good ? A.why : (x[4] || ''); return rlBuild(h, lvl, { bid: good, why, alt: A && A.bid === good ? A.alt : {} }, { vul: 'none', dealer: 'S', calls: [], lab: '🎯 Exercice de la leçon' }); }); return; }
@@ -20198,6 +20198,108 @@ app.addEventListener('click', e => { const b = e.target.closest && e.target.clos
 // un bouton dans la leçon, pour y revenir quand on veut
 { const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'r2015' && tone() !== 'enfant' && !app.querySelector('[data-gdgo="again"]')) { const t = app.querySelector('.cours .card, .wrap .card'); if (t) t.insertAdjacentHTML('afterend', `<div class="card"><p><b>🪜 ${PTU() ? 'La règle des 20, pas à pas' : 'La règle des 20, pas à pas'}</b> · 5 mains, une étape à la fois : ${PTU() ? 'tu réponds' : 'vous répondez'}, on corrige, puis l'étape suivante.${PS2().gd20 ? '' : ` ${PTU() ? 'C\'est le préambule de la série de 10.' : 'C\'est le préambule de la série de 10.'}`}</p><button class="btn" data-gdgo="again">🪜 ${PS2().gd20 ? 'Recommencer le pas à pas' : 'Commencer le pas à pas'}</button></div>`); } } catch (e) { } return r; }; }
 try { SR_TOP.push({ k: 'regle des 20 pas a pas etape guide vingt', t: 'La règle des 20, pas à pas', a: '5 mains, une étape à la fois : les H, les deux longues, le total, les trois garde-fous, l\'ouverture.', th: [['cch', 'r2015']], ex: [] }); } catch (e) { }
+
+// ====================================================================
+//  v256 — « Les ouvertures » ne parle que d'ouvrir. Les réponses (relais, 2SA, barrage du partenaire)
+//  passent dans un sous-chapitre à elles : « Répondre aux ouvertures fortes et aux barrages ».
+// ====================================================================
+{ const d1 = cFind('d1')[1], d4 = cFind('d4')[1];
+  const cut = (x, a, b) => { const i = x.indexOf(a); if (i < 0) return ['', x]; const j = b ? x.indexOf(b, i + a.length) : -1; const e = j < 0 ? x.length : j; return [x.slice(i, e), x.slice(0, i) + x.slice(e)]; };
+  const T1 = d1.th, T4 = d4.th;
+  const [relais] = cut(T1, '<h3>Le partenaire répond toujours', '<h3>Le 2♣ des mains');
+  const [soutien] = cut(T1, '<h3>Le partenaire soutient la majeure', '<div class="keep">');
+  const [rep4] = cut(T4, '<h3>Le partenaire a barré', '<div class="keep">');
+  const RF2 = { id: 'rf2', ic: '🤝', t: 'Répondre aux ouvertures fortes et aux barrages', d: 'Le relais, répondre à 2SA, le barrage du partenaire', slides: null,
+    th: `<p>Votre partenaire a ouvert <b>fort</b> (2SA, 2♣, 2♦) ou il a <b>barré</b>. Ses ouvertures sont vues au chapitre « Les ouvertures » ; ici, c'est vous qui répondez.</p>
+<h3>Rappel : ce que promet le partenaire</h3>
+${TBL(['Il ouvre', 'Il promet'], [['2SA', '20 ou 21 H, régulière'], ['2♣', '22 ou 23 H régulière, ou une main à levées'], ['2♦', '24 H et plus : la manche est obligatoire'], ['2♥ / 2♠, ou 3 et plus', 'une main faible (6 à 10 H) et une longue couleur']])}
+${relais}${soutien}${rep4}
+${KEEP('Sur 2♣ : 2♦, le relais. Sur 2♦ : 2♥, le relais, même avec 0 point. Sur 2SA : comme sur 1SA, un palier plus haut. Sur un barrage : je compte mes atouts.')}`,
+    qs: d1.qs.filter(q => /partenaire|Sur 2SA|2♣ – 2♦ – 2♠ – 4♠/i.test(q[0])).concat(d4.qs.filter(q => /barrage du partenaire/i.test(q[0]))),
+    ex: d1.ex.filter(x => /partenaire/i.test(x[0])).concat(d4.ex.filter(x => /Partenaire/.test(x[0]))), hw: (d1.hw || []).filter(x => /partenaire/i.test(x[0])).concat((d4.hw || []).filter(x => /partenaire/i.test(x[0]))) };
+  // ce qui reste aux ouvertures
+  d1.d = '2SA, 2♣, 2♦ et le 2♣ des mains à levées';
+  d1.qs = d1.qs.filter(q => !RF2.qs.includes(q)); d1.ex = d1.ex.filter(x => !RF2.ex.includes(x));
+  d4.qs = d4.qs.filter(q => !RF2.qs.includes(q)); d4.ex = d4.ex.filter(x => !RF2.ex.includes(x));
+  thPatch(d1, 'th', x => { let y = cut(x, '<h3>Le partenaire répond toujours', '<h3>Le 2♣ des mains')[1]; y = cut(y, '<h3>Le partenaire soutient la majeure', '<div class="keep">')[1];
+    return y.replace(' Le partenaire dit 2♥ (le relais). Vous dites <b>2SA</b> : « je suis régulier ». La manche est garantie.', ' Après 2♦, la manche est garantie : le partenaire ne pourra pas passer avant.')
+      .replace(' Le partenaire fait le relais : 2♦ sur 2♣, 2♥ sur 2♦, même avec 0 point.', ' Les réponses du partenaire : sous-chapitre « Répondre aux ouvertures fortes et aux barrages ».'); });
+  thPatch(d4, 'th', x => cut(x, '<h3>Le partenaire a barré', '<div class="keep">')[1].replace(' Sur un barrage du partenaire : je compte mes atouts.', ''));
+  { const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
+    const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'd3')); if (!L2 || L2.ch.includes(RF2)) return; L2.ch.splice(L2.ch.findIndex(c => c.id === 'd3') + 1, 0, RF2); };
+    put(AC); if (COURS !== AC) put(COURS); try { CH_THEME.bid.push('rf2'); } catch (e) { } }
+  LES_T2.rf2 = [['case', 'fortes'], ['case', 'barrage']];
+  LES_T2.d1 = [['rl', 'o2f']]; LES_T2.d4 = [['rl', 'o2b'], ['cas', 'barr']];
+  try { const g = PARTS[0].ch.find(c => c.id === 'E3'); if (g && !g.subs.includes('rf2')) { g.subs.push('rf2'); g.t = 'Répondre aux Sans-Atout, aux ouvertures fortes et aux barrages'; } } catch (e) { }
+  try { SR_TOP.forEach(e => { if (/relais|répondre à 2SA|barrage du partenaire|partenaire a barré/i.test(e.t + ' ' + (e.k || ''))) e.th = [['cch', 'rf2']]; }); SR_TOP.push({ k: 'relais 2 carreaux 2 coeurs repondre 2sa 2 trefles barrage partenaire reponse ouverture forte', t: 'Répondre aux ouvertures fortes et aux barrages', a: 'Sur 2♣ : 2♦ (relais). Sur 2♦ : 2♥ (relais). Sur 2SA : comme sur 1SA, un palier plus haut. Sur un barrage : je compte mes atouts.', th: [['cch', 'rf2']], ex: [] }); } catch (e) { }
+}
+
+// ====================================================================
+//  v257 — LES 4 CAS DU 2♣, PAS À PAS (préambule de la série des ouvertures fortes)
+//  Une main par cas, toujours nouvelle : 22-23 H régulière · unicolore majeur (8 levées) ·
+//  unicolore mineur (9 levées) · 20-21 H avec une majeure superbe.
+// ====================================================================
+const g2cLos = (h, s) => { const c = h[s], k = Math.min(c.length, 3); let w = 0; if (c.includes(14)) w++; if (c.includes(13) && c.length >= 2) w++; if (c.includes(12) && c.length >= 3) w++; return Math.max(0, k - w); };
+function g2cHand(kind, seen) {
+  const ok = x => !seen.has(handKey ? handKey(x) : JSON.stringify(x));
+  for (let t = 0; t < 30; t++) {
+    let h = null;
+    if (kind === 'reg') h = chGen({ hcp: [22, 23] }, x => regular(x) && ok(x));
+    else if (kind === 'maj') { const M = pick(['S', 'H']); h = chGen({ shape: { [M]: [6, 7] }, hcp: [17, 21] }, x => { const o = openingOf(x); return o && o.key === '2Cu' && o.s === M && ok(x); }); }
+    else if (kind === 'min') { const m = pick(['D', 'C']); h = chGen({ shape: { [m]: [7, 8] }, hcp: [17, 21] }, x => { const o = openingOf(x); return o && o.key === '2Cu' && o.s === m && ok(x); }); }
+    else { const M = pick(['S', 'H']); h = chGen({ shape: { [M]: [5, 6] }, hcp: [20, 21] }, x => { const o = openingOf(x); return o && o.key === '2Cm' && o.s === M && ok(x); }); }
+    if (h) { h._k = kind; return h; }
+  }
+  return null;
+}
+const handKey = h => SU.map(s => h[s].join('.')).join('/');
+function g2cSteps(h) {
+  const tu = PTU(), v = hcp(h), kind = h._k, o = openingOf(h), sh = SU.map(s => n(h, s)).join('-');
+  const S = [];
+  S.push({ t: '① Les points d\'honneur', q: tu ? 'Combien de points d\'honneur as-tu ?' : 'Combien de points d\'honneur avez-vous ?', kind: 'num', max: 30, v, ex: rlBrk(h) + '.' });
+  S.push({ t: '② La forme', q: tu ? 'Ta main est-elle régulière (ni chicane, ni singleton, au plus un doubleton) ?' : 'Votre main est-elle régulière (ni chicane, ni singleton, au plus un doubleton) ?', kind: 'mc', opts: ['Oui', 'Non'], v: regular(h) ? 0 : 1, ex: `Répartition ${sh} : <b>${regular(h) ? 'régulière' : 'irrégulière'}</b>.` });
+  if (kind === 'reg') {
+    S.push({ t: '③ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: '2C', ex: `<b>Cas 1 : 22 ou 23 H, main régulière → 2♣.</b> Trop fort pour 2SA (20-21), pas assez pour 2♦ (24 et plus). Le partenaire fera le relais 2♦, et vous direz 2SA : « 22-23 régulier ».` });
+    return S;
+  }
+  if (kind === 'maj' || kind === 'min') {
+    const s = o.s, need = isMaj(s) ? 8 : 9, P = perdantes(h), lev = 13 - P;
+    const det = SU.map(x => `${SYM[x]} ${g2cLos(h, x)}`).join(' · ');
+    S.push({ t: '③ La longue couleur', q: tu ? `Ta longue couleur (${n(h, s)} ${NOMS[s]}) : combien de perdantes ? (sur les 3 premières cartes, chaque As, Roi ou Dame qui manque)` : `Votre longue couleur (${n(h, s)} ${NOMS[s]}) : combien de perdantes ? (sur les 3 premières cartes, chaque As, Roi ou Dame qui manque)`, kind: 'num', max: 3, v: g2cLos(h, s), ex: `${cardsTxt(h[s])} : <b>${g2cLos(h, s)} perdante${g2cLos(h, s) > 1 ? 's' : ''}</b>. La couleur est forte (au moins 2 des 3 gros honneurs) : elle fera ses levées toute seule.` });
+    S.push({ t: '④ Les perdantes de la main', q: tu ? 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?' : 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?', kind: 'num', max: 12, v: P, ex: `${det} → <b>${P} perdantes</b>.` });
+    S.push({ t: '⑤ Les levées de jeu', q: tu ? 'Donc combien de levées de jeu (13 − perdantes) ?' : 'Donc combien de levées de jeu (13 − perdantes) ?', kind: 'num', max: 13, v: lev, ex: `13 − ${P} = <b>${lev} levées</b>. Avec une longue ${isMaj(s) ? 'majeure' : 'mineure'}, il en faut <b>${need}</b> : ✅.` });
+    S.push({ t: '⑥ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: '2C', ex: `<b>Cas ${isMaj(s) ? 2 : 3} : l'unicolore ${isMaj(s) ? 'majeur à 8 levées' : 'mineur à 9 levées'} → 2♣</b>, même avec seulement ${v} H. Ce sont les levées qui comptent : ouvert ${BC('1' + s)}, le partenaire passerait avec 5 points et la manche serait perdue. Au tour suivant, vous nommerez les ${NOMS[s]}.` });
+    return S;
+  }
+  const M = o.s, sup = n(h, M) >= 6 ? `${n(h, M)} cartes` : 'A R D cinquième';
+  S.push({ t: '③ La majeure', q: tu ? `Tes ${NOMS[M]} sont-ils « superbes » (A R D cinquième, ou 6 cartes et plus) ?` : `Vos ${NOMS[M]} sont-ils « superbes » (A R D cinquième, ou 6 cartes et plus) ?`, kind: 'mc', opts: ['Oui', 'Non'], v: 0, ex: `${cardsTxt(h[M])} : <b>oui</b> (${sup}).` });
+  S.push({ t: '④ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: '2C', ex: `<b>Cas 4 : ${v} H avec une majeure superbe → 2♣.</b> Pas 2SA (il faudrait une main régulière, sans majeure aussi belle), pas ${BC('1' + M)} (le partenaire passerait avec 4-5 points alors que la manche est sur table). Au tour suivant, vous nommerez les ${NOMS[M]}.` });
+  return S;
+}
+function g2cStart() {
+  const P = PS2(); P.g2cSeen = P.g2cSeen || []; const seen = new Set(P.g2cSeen);
+  const hands = ['reg', 'maj', 'min', 'beau'].map(k => g2cHand(k, seen)).filter(Boolean);
+  hands.forEach(h => P.g2cSeen.push(handKey(h))); if (P.g2cSeen.length > 400) P.g2cSeen = P.g2cSeen.slice(-400); save();
+  GD = { kind: '2c', sub: 'd1', title: '🪜 Les 4 cas du 2♣, pas à pas', hands, i: 0, si: 0, fb: null, good: 0, tot: 0 };
+  GD.steps = g2cSteps(hands[0]); try { C_LAST = 'd1'; } catch (e) { } gdRender();
+}
+{ const _n = gdNext; gdNext = function () {
+    if (!GD || GD.kind !== '2c') return _n.apply(this, arguments);
+    GD.fb = null;
+    if (GD.si < GD.steps.length - 1) { GD.si++; return gdRender(); }
+    if (GD.i < GD.hands.length - 1) { GD.i++; GD.si = 0; GD.steps = g2cSteps(GD.hands[GD.i]); return gdRender(); }
+    const tu = PTU(); PS2().gd2c = 1; save();
+    show(`${topBar(GD.title, 'Terminé', 'cchap')}<div class="wrap pser"><div class="card"><h2>${GD.good} / ${GD.tot} étapes justes</h2>
+  <p>${tu ? 'Tu as vu' : 'Vous avez vu'} les 4 cas où l'on ouvre 2♣ :</p>${TBL(['Cas', 'La main'], [['1', '22 ou 23 H, régulière'], ['2', 'unicolore majeur fort : 8 levées de jeu (dès 17 H)'], ['3', 'unicolore mineur fort : 9 levées de jeu (dès 17 H)'], ['4', '20 ou 21 H avec une majeure superbe (A R D cinquième, ou 6 cartes)']])}
+  <button class="btn" data-gdgo="ser2c">🎯 La série des ouvertures fortes</button> <button class="btn sec" data-gdgo="again2c">🪜 4 nouvelles donnes pas à pas</button> <button class="btn sec" data-gdgo="back2c">📖 Retour à la leçon</button></div></div>`);
+  }; }
+{ const _r = gdRender; gdRender = function () { const r = _r.apply(this, arguments); try { if (GD && GD.title) { const h1 = app.querySelector('.top h1'); if (h1) h1.textContent = GD.title; } } catch (e) { } return r; }; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gdgo$="2c"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const g = b.dataset.gdgo;
+  if (g === 'ser2c') return pSeries('les', 'd1'); if (g === 'again2c') return g2cStart(); return coursChap('d1'); }, true);
+// le préambule : la première fois, la série des ouvertures fortes commence par les 4 cas
+{ const _s = pSeries; pSeries = function (mode, id) { if (id === 'd1' && mode === 'les' && tone() !== 'enfant' && !PS2().gd2c) return g2cStart(); return _s.apply(this, arguments); }; }
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'd1' && tone() !== 'enfant' && !app.querySelector('[data-gdgo="again2c"]')) { const t = app.querySelector('.cours .card, .wrap .card'); if (t) t.insertAdjacentHTML('afterend', `<div class="card"><p><b>🪜 Les 4 cas du 2♣, pas à pas</b> · une donne par cas, une étape à la fois : ${PTU() ? 'tu réponds' : 'vous répondez'}, on corrige, puis l'étape suivante. Des donnes nouvelles à chaque fois.${PS2().gd2c ? '' : ' C\'est le préambule de la série.'}</p><button class="btn" data-gdgo="again2c">🪜 ${PS2().gd2c ? 'Recommencer avec 4 nouvelles donnes' : 'Commencer le pas à pas'}</button></div>`); } } catch (e) { } return r; }; }
+try { SR_TOP.push({ k: '2 trefles deux trefles 4 cas quatre cas pas a pas ouverture forte unicolore levees de jeu', t: 'Les 4 cas du 2♣, pas à pas', a: '22-23 H régulière · unicolore majeur à 8 levées · unicolore mineur à 9 levées · 20-21 H avec une majeure superbe.', th: [['cch', 'd1']], ex: [] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
