@@ -2169,6 +2169,8 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .gddone{margin:10px 0;padding:8px 10px;border-left:3px solid #2e7d32;font-size:.92em}.gdok{margin:4px 0}.gdt{margin:12px 0 4px}
 .bbhint{font-size:1.05rem!important}.rlstep{display:block;font-size:.8em;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .gdacc{border:2px solid #c9a227}.gdacc.done{border-color:#2e7d32}.gdacc-k{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#c9a227}.gdacc.done .gdacc-k{color:#2e7d32}.gdacc h3{margin:4px 0}
+.cntl{margin:6px 0 6px 18px;padding:0}.cntl li{margin:3px 0}
+.cnt3 table{width:100%;table-layout:fixed}.cnt3 td,.cnt3 th{white-space:normal!important;word-break:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -6966,7 +6968,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v258';
+const APP_V = 'v260';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -19952,7 +19954,7 @@ function rlAnswer(h, lvl, vul) {
   // les barrages et la vulnérabilité
   if (/^B[234]$/.test(o.key)) {
     const s = o.s, lv = +bid[0], T = rlTricks(h, s), need = lv + 6 - 2, ours = rlOurVul(vul);
-    const tr = `Vos levées de jeu : ${T.inSuit} à ${NOMS[s]}${T.side.length ? ' + ' + T.side.join(' + ') : ''} = <b>${rlFr(T.t)}</b>.`;
+    const tr = `Vos levées de jeu : 13 − ${13 - T.t} perdantes (${T.short}) = <b>${T.t}</b>.`;
     why += ` <b>Le palier :</b> longueur − 4 (6 cartes → palier 2, 7 → palier 3, 8 → palier 4).`;
     if (ours && o.key === 'B2' && top3(h[s]) < 2) { alt[bid] = `Non vulnérable, ce deux faible serait parfait. <b>Vulnérable</b>, la couleur doit être solide : 2 des 3 gros honneurs (As, Roi, Dame). Ici, ${cardsTxt(h[s])} : trop fragile.`; bid = 'P'; why = `<b>Vulnérable, prudence.</b> Un deux faible contré et chuté coûte cher (−200, −500…). Vulnérable, il faut une couleur solide : <b>2 des 3 gros honneurs</b> (As, Roi, Dame). Ici, ${cardsTxt(h[s])} : <b>passe</b>.`; }
     else if (ours && o.key !== 'B2' && T.t < need) { alt[bid] = `Non vulnérable, ce barrage serait juste. <b>Vulnérable</b> : ${tr} Pour ${BC(bid)} (${lv + 6} levées), il en faudrait ${need} : vous risquez 3 de chute contré, −800.`; bid = 'P'; why = `<b>Vulnérable : la règle des 2.</b> On accepte au plus <b>2 de chute</b>. ${tr} ${BC(alt ? Object.keys(alt)[0] : bid)} demande ${lv + 6} levées : il en faudrait au moins ${need}. Trop risqué → <b>passe</b>.`; }
@@ -20074,8 +20076,8 @@ app.addEventListener('click', e => { const b = e.target.closest && e.target.clos
 { const d4 = cFind('d4')[1]; const VSEC = `<h3>La vulnérabilité change le risque</h3>
 <p>Un barrage contré et chuté se paie : non vulnérable, 1 de chute contré coûte 100, 2 de chute 300, 3 de chute 500 ; <b>vulnérable</b>, 200, 500, 800. On regarde donc toujours l'étui avant de barrer.</p>
 ${TBL(['Vulnérabilité', 'On barre…'], [['Eux vulnérables, pas vous (vert contre rouge)', 'le plus volontiers : leur manche vaut 620 ou 650'], ['Personne, ou tout le monde', 'avec les conditions habituelles (6 à 10 H, 2 honneurs)'], ['Vous vulnérables, pas eux', 'seulement avec une couleur solide']])}
-<p><b>Vulnérable, la règle des 2</b> : on accepte au plus <b>2 de chute</b>. Comptez vos <b>levées de jeu</b> : dans la longue, sa longueur moins ses perdantes (il en manque une par As, Roi, Dame absent parmi les trois premières cartes) ; ailleurs, un As 1, As-Roi 2, Roi-Dame 1, Roi second ½. Pour un barrage au palier 3 (9 levées), il en faut au moins 7. Pour un deux faible vulnérable : <b>2 des 3 gros honneurs</b> (As, Roi, Dame) dans la couleur.</p>
-<div class="ex">${cH('5.KQJ9763.84.Q62', 'Votre main')}7 cœurs, 8 H. À cœur : 7 cartes, une perdante (l'As) → 6 levées ; à côté, rien de sûr. Non vulnérable : <b>3♥</b>. Vulnérable : 6 levées, il en faudrait 7 → <b>passe</b>.</div>
+<p><b>Vulnérable, la règle des 2</b> : on accepte au plus <b>2 de chute</b>. Comptez vos <b>levées de jeu</b>, comme pour le 2♣ : <b>13 − vos perdantes</b> (couleur par couleur, sur les 3 premières cartes, une perdante par As, Roi, Dame qui manque). Pour un barrage au palier 3 (9 levées), il en faut au moins 7. Pour un deux faible vulnérable : <b>2 des 3 gros honneurs</b> (As, Roi, Dame) dans la couleur.</p>
+<div class="ex">${cH('84.QJ98753.K52.6', 'Votre main')}7 cœurs, 6 H. Perdantes : ♠ 2 · ♥ 2 (l'As et le Roi manquent) · ♦ 2 · ♣ 1 → 7 perdantes, donc <b>6 levées de jeu</b>. Non vulnérable : <b>3♥</b>. Vulnérable : il en faudrait 7 (9 − 2) → <b>passe</b>.</div>
 `;
   if (d4) thPatch(d4, 'th', x => /vulnérabilité change le risque/.test(x) ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + VSEC : x.slice(0, i) + VSEC + x.slice(i); })()); }
 
@@ -20267,7 +20269,9 @@ function g2cSteps(h) {
     const s = o.s, need = isMaj(s) ? 8 : 9, P = perdantes(h), lev = 13 - P;
     const det = SU.map(x => `${SYM[x]} ${g2cLos(h, x)}`).join(' · ');
     S.push({ t: '③ La longue couleur', q: tu ? `Ta longue couleur (${n(h, s)} ${NOMS[s]}) : combien de perdantes ? (sur les 3 premières cartes, chaque As, Roi ou Dame qui manque)` : `Votre longue couleur (${n(h, s)} ${NOMS[s]}) : combien de perdantes ? (sur les 3 premières cartes, chaque As, Roi ou Dame qui manque)`, kind: 'num', max: 3, v: g2cLos(h, s), ex: `${cardsTxt(h[s])} : <b>${g2cLos(h, s)} perdante${g2cLos(h, s) > 1 ? 's' : ''}</b>. La couleur est forte (au moins 2 des 3 gros honneurs) : elle fera ses levées toute seule.` });
-    S.push({ t: '④ Les perdantes de la main', q: tu ? 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?' : 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?', kind: 'num', max: 12, v: P, ex: `${det} → <b>${P} perdantes</b>.` });
+    const fin = SU.filter(x => { const c = h[x]; return (c.includes(12) && !c.includes(13) && c.length >= 3) || (c.includes(13) && !c.includes(14) && c.length >= 2); });
+    const note = fin.length ? `<br><span class="small">⚠️ C'est une <b>estimation</b>, pas une garantie : ${fin.map(x => { const c = h[x]; return c.includes(12) && !c.includes(13) && c.length >= 3 ? `à ${NOMS[x]}, la Dame (${cardsTxt(c)}) compte comme gagnante, mais elle ne fera sa levée que si l'impasse au Roi réussit (1 chance sur 2)` : `à ${NOMS[x]}, le Roi (${cardsTxt(c)}) compte comme gagnant, mais il peut être pris par l'As`; }).join(' ; ')}. La méthode compte ces honneurs « à moitié chance » comme gagnants : c'est la règle, et le seuil de 8 ou 9 levées en tient compte.</span>` : '';
+    S.push({ t: '④ Les perdantes de la main', q: tu ? 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?' : 'Et dans toute la main, combien de perdantes (couleur par couleur, mêmes règles) ?', kind: 'num', max: 12, v: P, ex: `${det} → <b>${P} perdantes</b>.${note}` });
     S.push({ t: '⑤ Les levées de jeu', q: tu ? 'Donc combien de levées de jeu (13 − perdantes) ?' : 'Donc combien de levées de jeu (13 − perdantes) ?', kind: 'num', max: 13, v: lev, ex: `13 − ${P} = <b>${lev} levées</b>. Avec une longue ${isMaj(s) ? 'majeure' : 'mineure'}, il en faut <b>${need}</b> : ✅.` });
     S.push({ t: '⑥ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: '2C', ex: `<b>Cas ${isMaj(s) ? 2 : 3} : l'unicolore ${isMaj(s) ? 'majeur à 8 levées' : 'mineur à 9 levées'} → 2♣</b>, même avec seulement ${v} H. Ce sont les levées qui comptent : ouvert ${BC('1' + s)}, le partenaire passerait avec 5 points et la manche serait perdue. Au tour suivant, vous nommerez les ${NOMS[s]}.` });
     return S;
@@ -20319,6 +20323,64 @@ try { SR_TOP.push({ k: '2 trefles deux trefles 4 cas quatre cas pas a pas ouvert
   const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); place(id); return r; };
   // la règle des 20 et le 2♣ : à la fin du pas à pas, la page du sous-chapitre reflète l'état
 }
+
+// ====================================================================
+//  v260 — LE COMPTAGE, EXPLIQUÉ PARTOUT
+//  · une seule règle des perdantes, détaillée couleur par couleur
+//  · « levées de jeu » = 13 − perdantes, pour le 2♣ comme pour les barrages
+//  · à chaque compte faux (points, distribution, perdantes, levées), on réexplique la méthode
+//  · un tableau « Trois façons de compter » : levées sûres (SA), perdantes (couleur), levées de jeu (enchères)
+// ====================================================================
+function perdOne(h, x) {
+  const c = h[x], L = c.length, cs = L ? cardsTxt(c) : '—', top = c.slice(0, Math.min(3, L)), p = g2cLos(h, x);
+  const miss = []; if (!c.includes(14)) miss.push('l\'As'); if (L >= 2 && !c.includes(13)) miss.push('le Roi'); if (L >= 3 && !c.includes(12)) miss.push('la Dame');
+  let why;
+  if (L === 0) why = 'chicane : rien à perdre';
+  else if (L === 1) why = c[0] === 14 ? 'singleton As : il gagne' : 'singleton (pas l\'As) : il sera pris';
+  else if (L === 2) why = `doubleton : on regarde l'As et le Roi${miss.length ? ` ; il manque ${miss.join(' et ')}` : ' : les deux sont là'}${c.includes(12) && !c.includes(13) ? ' (la Dame seconde ne compte pas)' : ''}`;
+  else why = `on regarde les 3 premières cartes (${cardsTxt(top)}) : ${miss.length ? `il manque ${miss.join(', ').replace(/, ([^,]*)$/, ' et $1')}` : 'As, Roi, Dame sont là'}`;
+  return { line: `${SYM[x]} ${cs} : ${why} → <b>${p}</b>`, p };
+}
+const perdTable = h => `<ul class="cntl">${SU.map(x => `<li>${perdOne(h, x).line}</li>`).join('')}</ul>`;
+const CNT_METH = {
+  H: `<div class="cnt3"><div class="cnt3h">🧮 Compter les points d'honneur</div><p>As <b>4</b> · Roi <b>3</b> · Dame <b>2</b> · Valet <b>1</b> · les autres cartes : 0. On prend les couleurs <b>une par une</b> (♠, ♥, ♦, ♣), on additionne, puis on recompte une fois pour vérifier. Il y a 40 points dans le jeu.</p></div>`,
+  D: `<div class="cnt3"><div class="cnt3h">🧮 Compter avec un fit</div><p>Sans fit : <b>les H seulement</b>. Avec un fit : H + les couleurs courtes hors atout (<b>chicane 3, singleton 2, doubleton 1</b>). Le répondant qui soutient une majeure ajoute <b>+1 par atout au-delà du 3e</b> ; en mineure, rien de plus. Pas de points de longueur.</p></div>`,
+  perd: `<div class="cnt3"><div class="cnt3h">🧮 Compter les perdantes : la méthode</div>${TBL(['Dans la couleur', 'Perdantes'], [['aucune carte (chicane)', '<b>0</b>'], ['une carte (singleton)', '<b>1</b>, sauf si c\'est l\'As'], ['deux cartes (doubleton)', 'A R : <b>0</b> · A x ou R x : <b>1</b> · sinon <b>2</b> (la Dame seconde ne compte pas)'], ['trois cartes ou plus', 'on regarde les <b>3 premières</b> : <b>une perdante par As, Roi, Dame qui manque</b>']])}<p>Puis on additionne les quatre couleurs. C'est une <b>estimation</b> : une Dame avec l'As (A D x) compte comme gagnante, car l'impasse réussit une fois sur deux.</p></div>`,
+  lev: `<div class="cnt3"><div class="cnt3h">🧮 Les levées de jeu</div><p><b>Levées de jeu = 13 − perdantes</b>, avec votre main seule (on compte les perdantes couleur par couleur, sur les 3 premières cartes). Pour un 2♣ : 8 levées avec une longue majeure, 9 avec une longue mineure.</p></div>`,
+  sure: (typeof COUNT_SURE !== 'undefined' ? COUNT_SURE : ''),
+};
+const COUNT_CMP = `<div class="cnt3"><div class="cnt3h">⚖️ Trois façons de compter, à ne pas confondre</div>
+<p><b>1. Les levées sûres</b> · déclarant à <b>Sans-Atout</b>, avec le mort.<br>Depuis l'As, on compte les cartes qui se suivent <b>sans trou</b>. Prudent : seulement ce qui gagne à coup sûr.</p>
+<p><b>2. Les perdantes</b> · déclarant à la <b>couleur</b> (main longue en atout ; les honneurs du mort comptent).<br>Sur les 3 premières cartes de chaque couleur : une perdante par As, Roi, Dame qui manque. Une estimation moyenne : la Dame avec l'As compte comme gagnante.</p>
+<p><b>3. Les levées de jeu</b> · aux <b>enchères</b> (2♣ fort, barrage vulnérable), avec votre main seule.<br><b>13 − perdantes</b>, avec la même règle qu'au point 2.</p>
+<p><b>Exemple : à trèfle, A D 5.</b> Levées sûres : <b>1</b> (l'As ; la Dame dépend de l'impasse). Perdantes : <b>1</b> (le Roi manque). Pour les levées de jeu, la même perdante.</p></div>`;
+// le détail des barrages : 13 − perdantes
+rlTricks = function (h, s) { const P = perdantes(h); return { t: 13 - P, inSuit: 0, side: [], short: SU.map(x => `${SYM[x]} ${g2cLos(h, x)}`).join(' · ') }; };
+// le pas à pas du 2♣ : le détail couleur par couleur, et la méthode quand la réponse est fausse
+{ const _g = g2cSteps; g2cSteps = function (h) { const S = _g.apply(this, arguments);
+    S.forEach(st => {
+      if (/③ La longue couleur/.test(st.t)) { const s = SU.slice().sort((a, b) => n(h, b) - n(h, a))[0]; st.ex = `${perdOne(h, s).line}. La couleur est forte (au moins 2 des 3 gros honneurs) : elle fera ses levées toute seule.`; st.meth = CNT_METH.perd; }
+      if (/④ Les perdantes de la main/.test(st.t)) { const note = (st.ex.match(/<br><span class="small">⚠️[\s\S]*$/) || [''])[0]; st.ex = `Couleur par couleur :${perdTable(h)}Total : <b>${perdantes(h)} perdantes</b>.${note}`; st.meth = CNT_METH.perd; }
+      if (/⑤ Les levées de jeu/.test(st.t)) st.meth = CNT_METH.lev;
+      if (/① Les points d'honneur/.test(st.t)) st.meth = CNT_METH.H;
+    });
+    return S; }; }
+{ const _g = gdSteps; gdSteps = function (h) { const S = _g.apply(this, arguments); S.forEach(st => { if (/① Les points d'honneur/.test(st.t)) st.meth = CNT_METH.H; }); return S; }; }
+{ const _r = gdRender; gdRender = function () { const r = _r.apply(this, arguments); try { const st = GD.steps[GD.si]; if (GD.fb && !GD.fb.ok && st.meth) { const fb = app.querySelector('.gdfb'); const btn = fb && fb.querySelector('[data-gdnext]'); if (btn && !fb.querySelector('.cnt3')) btn.insertAdjacentHTML('beforebegin', st.meth); } } catch (e) { } return r; }; }
+// partout ailleurs : un compte faux → la méthode, en plus de la correction
+function countKind(q) { const t = ((q.prompt || '') + ' ' + (q.lab || '')).replace(/<[^>]+>/g, ' ');
+  if (/perdante/i.test(t)) return 'perd'; if (/levées de jeu/i.test(t)) return 'lev'; if (/levées sûres|gagnantes|levées maîtresses/i.test(t)) return 'sure';
+  if (/distribution|courtes|avec le fit|fit est trouvé|comptez-vous maintenant|comptes-tu|honneurs \+ distribution/i.test(t)) return 'D';
+  if (/points d'honneur|combien de points|combien de H|points H/i.test(t)) return 'H'; return null; }
+{ const _a = pSerAnswer; pSerAnswer = function (kind, v) { try { const q = SER && SER.q; if (q && !SER.done && (kind === 'num' || kind === 'mc')) { const wrong = kind === 'num' ? +v !== q.value : !(q.opts[v] || {}).ok; const k = countKind(q); if (wrong && k && CNT_METH[k] && !(q.why || '').includes('cnt3')) q.why = (q.why || '') + CNT_METH[k]; } } catch (e) { } return _a.apply(this, arguments); }; }
+// les exercices « à la table » : un compte faux → la méthode du compte demandé
+{ const _p = rlPts; rlPts = function (v) { const q = SER && SER.q; const r = _p.apply(this, arguments); try { if (q && q.rl && q.rl.pts && v !== q.rl.pts.v) { const k = /piques/.test(q.rl.pts.q) ? 'r15' : /longues/.test(q.rl.pts.q) ? 'r20' : 'H';
+      const m = k === 'H' ? CNT_METH.H : k === 'r20' ? `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle des 20</div><p>Vos <b>points d'honneur</b> + le nombre de cartes de vos <b>deux couleurs les plus longues</b> (à égalité, la plus riche). Exemple : 11 H avec 5 piques et 4 cœurs → 11 + 9 = 20.</p></div>` : `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle de 15</div><p>Vos <b>points d'honneur</b> + votre <b>nombre de piques</b>. Exemple : 11 H et 4 piques → 15.</p></div>`;
+      q.html = q.html.replace(/(<div class="rlpts ko">[\s\S]*?<\/div>)(?![\s\S]*rlpts)/, `$1${m}`); rlRerender(); } } catch (e) { } return r; }; }
+// le tableau des trois comptages dans la théorie
+{ const add = (id, before) => { const c = cFind(id)[1]; if (!c) return; thPatch(c, 'th', x => x.includes('Trois façons de compter') ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + COUNT_CMP : x.slice(0, i) + COUNT_CMP + x.slice(i); })()); };
+  ['c9', 'd7', 'd1'].forEach(id => add(id)); }
+try { SR_TOP.push({ k: 'compter perdantes gagnantes levees sures levees de jeu difference comptage methode', t: 'Compter : levées sûres, perdantes, levées de jeu', a: 'Levées sûres (SA) : depuis l\'As, sans trou. Perdantes (couleur) : 3 premières cartes, une par As, Roi, Dame qui manque. Levées de jeu (enchères) : 13 − perdantes.', th: [['cch', 'd7']], ex: [] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
