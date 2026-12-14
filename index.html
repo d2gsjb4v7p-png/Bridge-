@@ -2171,6 +2171,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .gdacc{border:2px solid #c9a227}.gdacc.done{border-color:#2e7d32}.gdacc-k{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#c9a227}.gdacc.done .gdacc-k{color:#2e7d32}.gdacc h3{margin:4px 0}
 .cntl{margin:6px 0 6px 18px;padding:0}.cntl li{margin:3px 0}
 .cnt3 table{width:100%;table-layout:fixed}.cnt3 td,.cnt3 th{white-space:normal!important;word-break:normal;overflow-wrap:anywhere}
+.clvl .pgrp{background:color-mix(in srgb,var(--cbg) 88%,#fff);color:var(--cink);border-color:color-mix(in srgb,var(--cgold) 55%,transparent)}.clvl .pgrp .pgrpi{background:color-mix(in srgb,var(--cbg) 70%,#fff)}.clvl .ppd{display:none}.clvl .plv{color:var(--cink)}
 </style>
 </head>
 <body>
@@ -6968,7 +6969,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v261';
+const APP_V = 'v262';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20422,6 +20423,20 @@ const tu2 = () => PTU() ? 'Tu as compté' : 'Vous avez compté';
 { const _a = gdAnswer; gdAnswer = function (val) { try { if (GD && GD.kind === '2c' && !GD.fb) { const st = GD.steps[GD.si], h = GD.hands[GD.i]; if (val !== st.v) {
       if (st.wrongEx) st.ex = st.wrongEx(val) + `Total : <b>${perdantes(h)} perdantes</b>, donc <b>${13 - perdantes(h)} levées de jeu</b> (13 − ${perdantes(h)}).`;
       else if (/^[♠♥♦♣] Les perdantes/.test(st.t)) st.ex = `${tu2()} ${val}, mais ${st.ex}`; } } } catch (e) { } return _a.apply(this, arguments); }; }
+
+// v262 — le réflexe « ouverture forte ? », l'accès direct à la série, et la lisibilité en mode sombre
+const FORT_REFLEX = `<div class="cnt3"><div class="cnt3h">🚦 Le réflexe : quand penser à une ouverture forte ?</div>
+<p><b>Question 1 · Ai-je 17 H ou plus ?</b> Non : aucune ouverture forte n'est possible, on ouvre normalement (ou on passe, ou on barre). Oui : question 2.</p>
+${TBL(['Ma main', 'J\'ouvre'], [['24 H et plus', '<b>2♦</b>'], ['22 ou 23 H', '<b>2♣</b>'], ['20 ou 21 H, régulière', '<b>2SA</b>'], ['20 ou 21 H avec une majeure superbe (A R D cinquième, ou 6 cartes)', '<b>2♣</b>'], ['17 H et plus avec une couleur de 6 cartes et plus, solide (2 des 3 gros honneurs), sans 2e couleur de 5', '<b>je compte mes levées de jeu</b> : 8 en majeure, 9 en mineure → <b>2♣</b>'], ['tout le reste', 'au palier 1, comme d\'habitude']])}
+<p><b>Les deux signaux d'alarme</b> : <b>20 H</b> → regarder la forme ; <b>17 H + une longue couleur solide</b> → compter les perdantes. Sans l'un de ces deux signaux, inutile de compter.</p></div>`;
+{ const d1 = cFind('d1')[1]; if (d1) thPatch(d1, 'th', x => x.includes('Le réflexe : quand penser') ? x : (() => { const i = x.indexOf('</p>'); return i < 0 ? FORT_REFLEX + x : x.slice(0, i + 4) + FORT_REFLEX + x.slice(i + 4); })()); }
+try { SR_TOP.push({ k: 'quand ouverture forte reflexe 17 h 20 h signal alarme evaluer 2 trefles', t: 'Quand penser à une ouverture forte ?', a: '17 H ou plus, sinon jamais. 24+ : 2♦. 22-23 : 2♣. 20-21 régulier : 2SA ; avec une majeure superbe : 2♣. 17+ avec une longue solide de 6 : compter les levées (8 en majeure, 9 en mineure) → 2♣.', th: [['cch', 'd1']], ex: [] }); } catch (e) { }
+// passer le pas à pas : directement la série
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try {
+    const X = { d1: ['gd2c', 'Je sais compter : directement les 8 donnes'], r2015: ['gd20', 'Je connais la règle : directement la série de 10'] }[id];
+    const card = app.querySelector('.gdacc'); if (X && card && !card.querySelector('[data-gdskip]')) card.querySelector('.btn').insertAdjacentHTML('afterend', ` <button class="btn sec" data-gdskip="${id}">⏭️ ${X[1]}</button>`);
+  } catch (e) { } return r; }; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gdskip]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const id = b.dataset.gdskip; PS2()[id === 'd1' ? 'gd2c' : 'gd20'] = 1; save(); pSeries('les', id); }, true);
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
