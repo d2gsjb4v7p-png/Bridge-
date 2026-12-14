@@ -6969,7 +6969,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v262';
+const APP_V = 'v263';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -20375,8 +20375,8 @@ function countKind(q) { const t = ((q.prompt || '') + ' ' + (q.lab || '')).repla
   if (/points d'honneur|combien de points|combien de H|points H/i.test(t)) return 'H'; return null; }
 { const _a = pSerAnswer; pSerAnswer = function (kind, v) { try { const q = SER && SER.q; if (q && !SER.done && (kind === 'num' || kind === 'mc')) { const wrong = kind === 'num' ? +v !== q.value : !(q.opts[v] || {}).ok; const k = countKind(q); if (wrong && k && CNT_METH[k] && !(q.why || '').includes('cnt3')) q.why = (q.why || '') + CNT_METH[k]; } } catch (e) { } return _a.apply(this, arguments); }; }
 // les exercices « à la table » : un compte faux → la méthode du compte demandé
-{ const _p = rlPts; rlPts = function (v) { const q = SER && SER.q; const r = _p.apply(this, arguments); try { if (q && q.rl && q.rl.pts && v !== q.rl.pts.v) { const k = /piques/.test(q.rl.pts.q) ? 'r15' : /longues/.test(q.rl.pts.q) ? 'r20' : 'H';
-      const m = k === 'H' ? CNT_METH.H : k === 'r20' ? `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle des 20</div><p>Vos <b>points d'honneur</b> + le nombre de cartes de vos <b>deux couleurs les plus longues</b> (à égalité, la plus riche). Exemple : 11 H avec 5 piques et 4 cœurs → 11 + 9 = 20.</p></div>` : `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle de 15</div><p>Vos <b>points d'honneur</b> + votre <b>nombre de piques</b>. Exemple : 11 H et 4 piques → 15.</p></div>`;
+{ const _p = rlPts; rlPts = function (v) { const q = SER && SER.q; const r = _p.apply(this, arguments); try { if (q && q.rl && q.rl.pts && v !== q.rl.pts.v) { const k = /perdantes/.test(q.rl.pts.q) ? 'perd' : /piques/.test(q.rl.pts.q) ? 'r15' : /longues/.test(q.rl.pts.q) ? 'r20' : 'H';
+      const m = k === 'perd' ? CNT_METH.perd : k === 'H' ? CNT_METH.H : k === 'r20' ? `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle des 20</div><p>Vos <b>points d'honneur</b> + le nombre de cartes de vos <b>deux couleurs les plus longues</b> (à égalité, la plus riche). Exemple : 11 H avec 5 piques et 4 cœurs → 11 + 9 = 20.</p></div>` : `<div class="cnt3"><div class="cnt3h">🧮 Le compte de la règle de 15</div><p>Vos <b>points d'honneur</b> + votre <b>nombre de piques</b>. Exemple : 11 H et 4 piques → 15.</p></div>`;
       q.html = q.html.replace(/(<div class="rlpts ko">[\s\S]*?<\/div>)(?![\s\S]*rlpts)/, `$1${m}`); rlRerender(); } } catch (e) { } return r; }; }
 // le tableau des trois comptages dans la théorie
 { const add = (id, before) => { const c = cFind(id)[1]; if (!c) return; thPatch(c, 'th', x => x.includes('Trois façons de compter') ? x : (() => { const i = x.lastIndexOf('<div class="keep">'); return i < 0 ? x + COUNT_CMP : x.slice(0, i) + COUNT_CMP + x.slice(i); })()); };
@@ -20437,6 +20437,11 @@ try { SR_TOP.push({ k: 'quand ouverture forte reflexe 17 h 20 h signal alarme ev
     const card = app.querySelector('.gdacc'); if (X && card && !card.querySelector('[data-gdskip]')) card.querySelector('.btn').insertAdjacentHTML('afterend', ` <button class="btn sec" data-gdskip="${id}">⏭️ ${X[1]}</button>`);
   } catch (e) { } return r; }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gdskip]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const id = b.dataset.gdskip; PS2()[id === 'd1' ? 'gd2c' : 'gd20'] = 1; save(); pSeries('les', id); }, true);
+
+// v263 — une main forte avec une longue solide : on demande d'abord les perdantes, détaillées couleur par couleur en cas d'erreur
+{ const _b = rlBuild; rlBuild = function (h, lvl, A, opt) { try { opt = opt || {}; const v = hcp(h); const s = SU.slice().sort((a, z) => n(h, z) - n(h, a))[0];
+    if (lvl >= 2 && !opt.pts && v >= 17 && v <= 21 && n(h, s) >= 6 && top3(h[s]) >= 2) { const P = perdantes(h);
+      opt.pts = { v: P, q: PTU() ? 'D\'abord : 17 H et une longue solide, compte tes perdantes. Combien ?' : 'D\'abord : 17 H et une longue solide, comptez vos perdantes. Combien ?', brk: `couleur par couleur :${perdTable(h)}Total : <b>${P} perdantes</b>, donc <b>${13 - P} levées de jeu</b>` }; } } catch (e) { } return _b.call(this, h, lvl, A, opt); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
