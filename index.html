@@ -2172,6 +2172,7 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .cntl{margin:6px 0 6px 18px;padding:0}.cntl li{margin:3px 0}
 .cnt3 table{width:100%;table-layout:fixed}.cnt3 td,.cnt3 th{white-space:normal!important;word-break:normal;overflow-wrap:anywhere}
 .clvl .pgrp{background:color-mix(in srgb,var(--cbg) 88%,#fff);color:var(--cink);border-color:color-mix(in srgb,var(--cgold) 55%,transparent)}.clvl .pgrp .pgrpi{background:color-mix(in srgb,var(--cbg) 70%,#fff)}.clvl .ppd{display:none}.clvl .plv{color:var(--cink)}
+.thbat{border:2px solid #c9a227}.thbat .t2b{margin:4px 4px 0 0}
 </style>
 </head>
 <body>
@@ -6969,7 +6970,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v263';
+const APP_V = 'v268';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -19318,9 +19319,9 @@ function rep16Gen() {
     const why = `${d.txt} : 16 et plus → une mineure d'abord (forcing), puis le fit au tour suivant. ${pl(lc, 'trèfle')} et ${ld > 1 ? ld + ' carreaux' : '1 carreau'} : on nomme la plus longue → <b>${B(good)}</b>.`;
     o = [[B(good), 1, why], [B('2' + shortm), 0, `Non : vous avez ${pl(n(h, shortm), 'carte')} à ${NOM[shortm]} et ${pl(n(h, longm), 'carte')} à ${NOM[longm]} : on nomme la mineure la plus longue.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
   } else if (sub === 'egal') {
-    good = lc === 4 ? '2C' : '2D'; key = 'egal' + M + lc; tag = 'Autant de trèfles que de carreaux';
-    const why = `${d.txt} : 16 et plus → une mineure d'abord, puis le fit. ${lc} trèfles et ${ld} carreaux : autant des deux. Le cours accepte 2♣ ou 2♦ ; ${lc === 4 ? 'avec 4-4, on choisit volontiers <b>2♣</b>, la moins chère : elle laisse le plus de place à l\'ouvreur' : 'avec 5-5, on dit d\'habitude la plus chère, <b>2♦</b>'}. (Préférence à confirmer avec Nathalie.)`;
-    o = [[B(good), 1, why], [B('4' + M), 0, no4], [B('3' + M), 0, no3], [B('2N'), 0, no2N()]];
+    good = '2C'; key = 'egal' + M + lc; tag = 'Autant de trèfles que de carreaux';
+    const why = `${d.txt} : 16 et plus → une mineure d'abord, puis le fit. ${lc} trèfles et ${ld} carreaux : autant des deux. La règle de Nathalie : on annonce la plus longue ; à égalité, <b>trèfle</b> → <b>2♣</b>. Au fond, cela n'a pas beaucoup d'importance : la mineure n'est qu'une étape d'attente, c'est le soutien au tour suivant qui compte.`;
+    o = [[B(good), 1, why], [B('2D'), 0, `Non : à égalité de longueur, on annonce trèfle, la moins chère (règle de Nathalie). 2♦ n'est pas une faute grave : ce n'est qu'une étape d'attente.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
   } else if (sub === 'pique') {
     good = '1S'; key = 'pique'; tag = 'Le fit à cœur et 4 piques';
     const mm = Math.max(lc, ld) >= 4 ? '2' + longm : '2C';
@@ -20442,6 +20443,260 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const _b = rlBuild; rlBuild = function (h, lvl, A, opt) { try { opt = opt || {}; const v = hcp(h); const s = SU.slice().sort((a, z) => n(h, z) - n(h, a))[0];
     if (lvl >= 2 && !opt.pts && v >= 17 && v <= 21 && n(h, s) >= 6 && top3(h[s]) >= 2) { const P = perdantes(h);
       opt.pts = { v: P, q: PTU() ? 'D\'abord : 17 H et une longue solide, compte tes perdantes. Combien ?' : 'D\'abord : 17 H et une longue solide, comptez vos perdantes. Combien ?', brk: `couleur par couleur :${perdTable(h)}Total : <b>${P} perdantes</b>, donc <b>${13 - P} levées de jeu</b>` }; } } catch (e) { } return _b.call(this, h, lvl, A, opt); }; }
+
+// ====================================================================
+//  v265 — SUR 1♣ / 1♦ : LA MAJEURE 4e AVANT LE FIT MINEUR
+//  Le cas de la vraie donne (♠ D 10 7 ♥ D 10 8 6 ♦ D 7 6 3 2 ♣ A, 1♦ → 1♥) : on a le soutien mineur,
+//  mais la majeure de 4 cartes passe d'abord. Batterie de 8, et dans « Répondre à 1♣ ou 1♦ ».
+// ====================================================================
+function repMmGen() {
+  const m = Math.random() < .6 ? 'D' : 'C', ms = SYM[m], open = '1' + m, need = m === 'D' ? 5 : 6;
+  const both = Math.random() < .2, M = both ? 'H' : pick(['H', 'S']), OM = M === 'H' ? 'S' : 'H';
+  const h = chGen({ shape: { [m]: [need, need === 5 ? 6 : 6], [M]: [4, 4], [OM]: both ? [4, 4] : [0, 3] }, hcp: [6, 12] }, x => !regular(x) && hcp(x) >= 6);
+  if (!h) return null;
+  const v = hcp(h), d = SU.filter(x => x !== m).map(x => n(h, x) === 0 ? [x, 3, 'chicane'] : n(h, x) === 1 ? [x, 2, 'singleton'] : n(h, x) === 2 ? [x, 1, 'doubleton'] : null).filter(Boolean);
+  const pts = v + d.reduce((a, x) => a + x[1], 0), sup = pts >= 11 ? '3' + m : '2' + m;
+  const good = both ? '1H' : '1' + M, Mg = good[1];
+  const ptxt = `${v} H${d.map(x => ` + ${x[2]} ${SYM[x[0]]} ${x[1]}`).join('')} = ${pts} points`;
+  const why = `${both ? '4 cœurs et 4 piques' : `${n(h, Mg)} ${NOMS[Mg]}`} : <b>la majeure de 4 cartes passe avant tout</b>, dès 5 H → <b>${B(good)}</b>${both ? ' (avec 4-4 en majeures, 1♥ d\'abord : Nord pourra dire 1♠)' : ''}. C'est forcing : Nord reparlera.<br>Vous avez pourtant le fit ${ms} (${n(h, m)} cartes en face de ${m === 'D' ? '4' : 'parfois 2 ou 3'}) : avec le fit, ${ptxt}, ce qui ferait ${B(sup)}. Mais le soutien attend le tour suivant : la manche à 4${SYM[Mg]} ou à 3SA (25 points) est plus facile que 5${ms} (29 points), et un fit 4-4 en majeure ne se retrouve plus si l'on soutient tout de suite.`;
+  const o = [[B(good), 1, why],
+    [B(sup), 0, `Non : ${B(sup)} montre le soutien ${ms} (${ptxt}), et c'est vrai… mais il cache vos ${NOMS[Mg]}. Sur une mineure, la majeure 4e passe d'abord ; le fit ${ms} se dira au tour suivant.`],
+    [B(sup === '3' + m ? '2' + m : '3' + m), 0, `Non : de toute façon, la majeure 4e passe d'abord. (Et le soutien, ce serait ${B(sup)} : ${ptxt}.)`],
+    both ? [B('1S'), 0, 'Non : avec 4 cœurs et 4 piques, 1♥ d\'abord, le moins cher : Nord pourra dire 1♠ et le fit 4-4 à pique ne se perd pas.'] : [B('1N'), 0, 'Non : 1SA promet une main régulière sans majeure de 4 cartes. Vous avez une majeure 4e, et votre main est irrégulière.']];
+  const legal = legalFromCalls('N', [open, 'P'], 'S'), means = {}; legal.forEach(b => { const mm = rep12Mean('min', m, b); if (mm) means[b] = `Non : ${B(b) === 'passe' ? 'passer' : B(b)}, ce serait ${mm}.`; });
+  return { key: 'mM' + m + Mg + (both ? '2' : ''), bb: { legal, means }, p: `Votre partenaire ouvre <b>${B(open)}</b>, l'adversaire passe.${aucSimple('N', [open, 'P'], 'S', true)}${chHand(h)}Que répondez-vous ?`, o };
+}
+REP_SETS.rep_min.push(['fn', repMmGen, .6]); REP_SETS.rep12.push(['fn', repMmGen, .8]);
+REP_SETS.rep_mM = [['fn', repMmGen, 1]];
+T2_BATS.rep_mM = { ic: '🔑', t: 'Sur 1♣ ou 1♦ : la majeure 4e avant le fit mineur', d: 'Vous avez le soutien en mineure, mais aussi 4 cartes en majeure : la majeure d\'abord · réponses à une ouverture de 1 ou 2 en couleur', n: 8, gen: () => repGenCT(REP_SETS.rep_mM) };
+try { REP_LIST.splice(4, 0, ['rep_mM', '🔑', T2_BATS.rep_mM.t, 'Le soutien mineur attend : la majeure de 4 cartes d\'abord']); } catch (e) { }
+LES_T2.rm1 = (LES_T2.rm1 || []).concat([['t2', 'rep_mM']]);
+{ const c = cFind('rm1')[1]; if (c) { c.ex = (c.ex || []).concat([['Nord ouvre 1♦, Est passe. Que répondez-vous ?', 'QT7.QT86.Q7632.A', ['1♥', '3♦', '2♦', '1SA'], 0, '4 cœurs : <b>la majeure 4e passe avant tout</b> → <b>1♥</b>, forcing. Le fit carreau est bien là (avec le fit : 10 H + singleton ♣ 2 = 12 points, ce qui ferait 3♦), mais il attendra le tour suivant : 4♥ ou 3SA (25 points) se gagnent plus facilement que 5♦ (29 points).']]); } }
+try { SR_TOP.push({ k: 'majeure 4e avant fit mineur soutien mineur 1 carreau 1 coeur reponse 1 trefle fit carreau', t: 'Sur 1♣ / 1♦ : la majeure 4e avant le fit mineur', a: 'Avec le soutien en mineure et 4 cartes en majeure : la majeure d\'abord (dès 5 H), le soutien au tour suivant.', th: [['cch', 'rm1']], ex: [['t2', 'rep_mM']] }); } catch (e) { }
+
+// ====================================================================
+//  v266 — LE 2e TOUR DU RÉPONDANT QUI A GARDÉ SON FIT MINEUR
+//  1m – 1M – (redemande de l'ouvreur) – ? : préférence, proposition, ou fit majeur retrouvé.
+// ====================================================================
+function repMm2Gen() {
+  const m = Math.random() < .65 ? 'D' : 'C', ms = SYM[m], open = '1' + m, need = m === 'D' ? 5 : 6;
+  const both = Math.random() < .3, M = both ? 'H' : pick(['H', 'S']), OM = M === 'H' ? 'S' : 'H', R = '1' + M;
+  const reb = pick([R === '1H' ? '1S' : null, '1N', '1N', '2' + m, '2' + M, '2' + M, m === 'D' ? '2C' : null].filter(Boolean));
+  const fitMaj = reb === '2' + M ? M : (reb === '1S' && both ? 'S' : null), F = fitMaj || m;
+  let h = null, P = 0, d = [];
+  for (let t = 0; t < 40 && !h; t++) {
+    const x = chGen({ shape: { [m]: [need, 6], [M]: [4, 4], [OM]: both ? [4, 4] : [0, 3] }, hcp: [6, 12] }, y => !regular(y) && hcp(y) >= 6);
+    if (!x) continue;
+    if (reb === '2C' && n(x, 'C') > 2) continue;
+    const dd = SU.filter(s => s !== F).map(s => n(x, s) === 0 ? [s, 3, 'chicane'] : n(x, s) === 1 ? [s, 2, 'singleton'] : n(x, s) === 2 ? [s, 1, 'doubleton'] : null).filter(Boolean);
+    const pp = hcp(x) + dd.reduce((a, s) => a + s[1], 0);
+    if (!fitMaj && pp > 12) continue;
+    if (fitMaj && pp > 15) continue;
+    h = x; P = pp; d = dd;
+  }
+  if (!h) return null;
+  const v = hcp(h), zone = P <= 10 ? 0 : P <= 12 ? 1 : 2;
+  const ptxt = `${v} H${d.map(x => ` + ${x[2]} ${SYM[x[0]]} ${x[1]}`).join('')} = <b>${P} points</b>`;
+  const NR = { '1S': `4 piques (12 à 17 environ), pas 4 cœurs`, '1N': `une main régulière de 12 à 14 H, sans 4 cartes dans votre majeure`, ['2' + m]: `6 ${NOMS[m]} ou plus, 12 à 14 H, pas de fit dans votre majeure`, ['2' + M]: `4 ${NOMS[M]} : le fit en majeure, avec 12 à 14 points`, '2C': `4 trèfles ou plus à côté de ses carreaux, 12 à 17 environ` }[reb];
+  let good, why;
+  if (fitMaj) {
+    const ff = NOMS[fitMaj], lev = reb === '1S' ? ['2S', '3S', '4S'] : ['P', '3' + M, '4' + M];
+    good = lev[zone];
+    why = `Nord montre ${NR}. ${reb === '1S' ? 'Vous avez aussi 4 piques : <b>fit pique 4-4 trouvé</b> !' : '<b>Le fit majeur est trouvé</b> !'} Oubliez le fit ${ms} : on joue en majeure. Avec le fit ${SYM[fitMaj]}, ${ptxt}. ${reb === '1S' ? 'Nord a de 12 à 17 environ : vous soutenez à votre zone : 6 à 10 → 2♠, 11-12 → 3♠ (proposition), 13 et plus → 4♠.' : 'Nord a 12 à 14 : jusqu\'à 10, la manche (25) est impossible → passe ; 11-12, seul son maximum la donne → 3' + SYM[M] + ' (proposition) ; 13 et plus → 4' + SYM[M] + '.'}`;
+  } else {
+    good = reb === '2' + m ? (zone ? '3' + m : 'P') : (zone ? '3' + m : '2' + m);
+    why = `Nord montre ${NR}. Pas de fit en majeure : <b>c'est le moment de montrer le fit ${ms}</b> que vous avez gardé. Avec le fit, ${ptxt}. ` +
+      (zone ? `11-12 : seul le maximum de Nord donne la manche → <b>${B(good)}</b>, une proposition : avec un maximum, Nord ira à 3SA ou 5${ms}.` :
+        reb === '2' + m ? `6 à 10 : Nord a 12 à 14, la manche est impossible, et ${ms} est le bon contrat → <b>passe</b>.` :
+        `6 à 10 : la manche est impossible → <b>${B(good)}</b>, pour jouer (on revient au fit, au plus bas). ${reb === '1N' ? 'Passer sur 1SA est défendable, mais avec un singleton, le contrat à ' + ms + ' rapporte en général davantage.' : ''}`);
+  }
+  const mean = b => {
+    if (b === 'P') return reb === '2' + m || reb === '2' + M ? 'arrêter là, avec 6 à 10 points' : (reb === '1N' ? 'jouer 1SA, avec une main faible et régulière' : 'impossible ici : 1♠ est une nouvelle couleur, forcing (votre partenaire n\'est pas limité)');
+    if (b === '2' + m && reb !== '2' + m) return `un retour au fit ${ms}, pour jouer : 6 à 10 points`;
+    if (b === '3' + m) return `une proposition avec le fit ${ms} : 11-12 points`;
+    if (b === '5' + m) return `la manche à ${ms} : 13 points et plus avec le fit (et 3SA impossible)`;
+    if (b === '2N') return '11-12 points, une main régulière, avec les arrêts';
+    if (b === '3N') return '13 points et plus, une main régulière, avec les arrêts';
+    if (b === '2' + M && reb !== '2' + M) return `5 ${NOMS[M]} au moins (vous n'en avez que 4)`;
+    if (reb === '1S' && ['2S', '3S', '4S'].includes(b)) return `un soutien à pique, avec 4 cartes : ${{ '2S': '6 à 10', '3S': '11-12', '4S': '13 et plus' }[b]} points`;
+    if (reb === '2' + M && b === '3' + M) return 'une proposition de manche : 11-12 points avec le fit';
+    if (reb === '2' + M && b === '4' + M) return 'la manche : 13 points et plus avec le fit';
+    if (b === '2D' && reb === '2C') return 'une préférence carreau : 6 à 10 points';
+    return null;
+  };
+  const legal = legalFromCalls('N', [open, 'P', R, 'P', reb, 'P'], 'S'), means = {};
+  legal.forEach(b => { const mm = mean(b); if (mm && b !== good) means[b] = `Non : ${b === 'P' ? 'passer' : B(b)}, ce serait ${mm}.${fitMaj && /^[235]/.test(b) && b[1] === m ? ' Le fit majeur est trouvé : on joue en majeure.' : ''}`; });
+  const cand = fitMaj ? (reb === '1S' ? ['2S', '3S', '4S', '3' + m] : ['P', '3' + M, '4' + M, '3' + m]) : (reb === '2' + m ? ['P', '3' + m, '2N', '5' + m] : ['2' + m, '3' + m, '2N', reb === '1N' ? 'P' : '2' + M]);
+  const o = [[B(good), 1, why]].concat(cand.filter(b => b !== good && legal.includes(b)).slice(0, 3).map(b => [b === 'P' ? 'Passe' : B(b), 0, (means[b] || `Non : ${B(b)} ne convient pas.`) + ` Avec le fit ${SYM[F]} : ${ptxt}.`]));
+  if (o[0][0] === 'passe') o[0][0] = 'Passe';
+  return { key: 'mM2' + m + M + reb + zone + (both ? 'b' : ''), bb: { legal, means }, p: `Nord ouvre <b>${B(open)}</b>, vous répondez <b>${B(R)}</b>, Nord redemande <b>${B(reb)}</b>.${aucSimple('N', [open, 'P', R, 'P', reb, 'P'], 'S', true)}${chHand(h)}Que dites-vous maintenant ?`, o };
+}
+REP_SETS.rep_mM2 = [['fn', repMm2Gen, 1]];
+T2_BATS.rep_mM2 = { ic: '🔁', t: 'Le 2e tour : montrer le fit mineur gardé', d: 'Vous avez répondu la majeure avant le fit mineur : au tour suivant, préférence, proposition, ou fit majeur trouvé', n: 10, gen: () => repGenCT(REP_SETS.rep_mM2) };
+try { REP_LIST.splice(5, 0, ['rep_mM2', '🔁', T2_BATS.rep_mM2.t, 'Après 1♦ – 1♥ – 1♠ (ou 1SA, 2♦, 2♥…) : que dire avec le fit mineur ?']); } catch (e) { }
+LES_T2.rm2 = (LES_T2.rm2 || []).concat([['t2', 'rep_mM2'], ['t2', 'rep_mM2']]);
+{ const c = cFind('rm2')[1]; if (c && typeof c.th === 'string') {
+    const sec = `<h3>3. Le répondant qui a gardé son fit mineur</h3><p>Sur 1♣ ou 1♦, vous avez répondu votre majeure 4e malgré le fit mineur. Au 2e tour, vous écoutez Nord, puis vous recomptez <b>avec le fit</b> (H + courtes).</p>${TBL(['Nord redemande', '6 à 10 points', '11-12 points'], [['votre majeure (2♥ / 2♠) : <b>fit majeur trouvé</b>', 'passe', '3 de la majeure (13 et plus : 4)'], ['1♠ et vous avez aussi 4 piques : fit pique', '2♠', '3♠ (13 et plus : 4♠)'], ['1♠, 1SA, ou 2♣ après 1♦', '2 de la mineure, pour jouer', '3 de la mineure, proposition'], ['2 de sa mineure (6 cartes, 12-14)', 'passe', '3 de la mineure, proposition']])}<div class="ex">${cH('QT7.QT86.Q7632.A', 'Votre main')}1♦ – 1♥ – 1♠ – ? Pas de fit majeur. Fit carreau : 10 H + singleton ♣ 2 = 12 points → <b>3♦</b>, proposition.</div>`;
+    const k = c.th.indexOf('<div class="keep">'); c.th = k > 0 ? c.th.slice(0, k) + sec + c.th.slice(k) : c.th + sec;
+    c.ex = (c.ex || []).concat([['Nord ouvre 1♦, vous répondez 1♥, Nord redemande 1♠. Que dites-vous ?', 'QT7.QT86.Q7632.A', ['3♦', '2♦', '2♠', '2SA'], 0, 'Pas de fit en majeure (3 piques seulement) : c\'est le moment de montrer le fit carreau. Avec le fit : 10 H + singleton ♣ 2 = 12 points → <b>3♦</b>, proposition (2♦ serait 6 à 10 ; 2♠ promettrait 4 piques ; 2SA, une main régulière).']]); } }
+try { SR_TOP.push({ k: 'deuxieme tour repondant fit mineur preference proposition 1 carreau 1 coeur 1 pique 3 carreaux redemande ouvreur', t: 'Le 2e tour : montrer le fit mineur gardé', a: 'Pas de fit majeur : 6-10 → 2 de la mineure (passe si Nord a répété sa mineure) ; 11-12 → 3 de la mineure. Fit majeur trouvé : on joue en majeure.', th: [['cch', 'rm2']], ex: [['t2', 'rep_mM2']] }); } catch (e) { }
+
+// ====================================================================
+//  v267 — LE 3e TOUR : APRÈS AVOIR LIMITÉ SA MAIN
+//  1m – 1M – … – (proposition ou soutien limité du répondant) – décision de Nord – ?
+// ====================================================================
+function repMm3Gen() {
+  const m = Math.random() < .65 ? 'D' : 'C', ms = SYM[m], open = '1' + m, need = m === 'D' ? 5 : 6;
+  const T = pick(['im', 'im', 'im', 'iM', 'iS', 'jM', 'jM', 'sS']);
+  const both = T === 'iS' || T === 'sS' || Math.random() < .2, M = both ? 'H' : pick(['H', 'S']), OM = M === 'H' ? 'S' : 'H', R = '1' + M;
+  const F = T === 'im' ? m : (T === 'iS' || T === 'sS') ? 'S' : M;
+  const range = { im: [11, 12], iM: [11, 12], iS: [11, 12], jM: [6, 12], sS: [6, 10] }[T];
+  let h = null, P = 0, d = [];
+  for (let t = 0; t < 60 && !h; t++) {
+    const x = chGen({ shape: { [m]: [need, 6], [M]: [4, 4], [OM]: both ? [4, 4] : [0, 3] }, hcp: [6, 12] }, y => !regular(y) && hcp(y) >= 6);
+    if (!x) continue;
+    const dd = SU.filter(s => s !== F).map(s => n(x, s) === 0 ? [s, 3, 'chicane'] : n(x, s) === 1 ? [s, 2, 'singleton'] : n(x, s) === 2 ? [s, 1, 'doubleton'] : null).filter(Boolean);
+    const pp = hcp(x) + dd.reduce((a, s) => a + s[1], 0);
+    if (pp < range[0] || pp > range[1]) continue;
+    h = x; P = pp; d = dd;
+  }
+  if (!h) return null;
+  const v = hcp(h), ptxt = `${v} H${d.map(x => ` + ${x[2]} ${SYM[x[0]]} ${x[1]}`).join('')} = <b>${P} points</b>`;
+  let calls, good, why, cand;
+  if (T === 'im') {
+    const reb = pick([R === '1H' && !both ? '1S' : '1N', '1N', '2' + m, m === 'D' ? '2C' : '1N']), fin = Math.random() < .7 ? '3N' : '5' + m;
+    calls = [open, 'P', R, 'P', reb, 'P', '3' + m, 'P', fin, 'P']; good = 'P';
+    why = `Par ${B('3' + m)}, vous avez <b>limité votre main</b> : fit ${ms}, 11-12 points (${ptxt}). Nord avait le maximum et il a choisi le contrat : <b>${B(fin)}</b>${fin === '3N' ? ', parce que 3SA (9 levées, 25 points) est plus facile que 5' + ms + ' (11 levées, 29 points) ; il a les arrêts' : ', parce qu\'il lui manque un arrêt pour jouer 3SA'}. Il est le capitaine : vous avez tout dit → <b>passe</b>.${fin === '3N' && d.some(x => x[1] >= 2) ? ` Votre ${d.find(x => x[1] >= 2)[2]} ne change rien : Nord connaît votre fit, et il a choisi 3SA en connaissance de cause.` : ''}`;
+    cand = fin === '3N' ? ['4' + m, '5' + m, '4' + M] : ['5N', '6' + m];
+  } else if (T === 'iM' || T === 'iS') {
+    const reb = T === 'iM' ? '2' + M : '1S', inv = T === 'iM' ? '3' + M : '3S', fin = T === 'iM' ? '4' + M : '4S';
+    calls = [open, 'P', R, 'P', reb, 'P', inv, 'P', fin, 'P']; good = 'P';
+    why = `Fit ${SYM[F]} trouvé, et par ${B(inv)} vous avez proposé la manche avec 11-12 points (${ptxt}). Nord avait le maximum : il conclut <b>${B(fin)}</b>. Vous avez tout dit → <b>passe</b>. Le chelem (33 points) est loin : 12 + 14 au plus = 26.`;
+    cand = ['5' + m, '4N', '5' + F];
+  } else if (T === 'jM') {
+    calls = [open, 'P', R, 'P', '3' + M, 'P'];
+    good = P >= 8 ? '4' + M : 'P';
+    why = `Nord saute à <b>${B('3' + M)}</b> : 4 ${NOMS[M]} et 15 à 17 points, une <b>proposition</b> de manche. C'est vous qui décidez. Avec le fit ${SYM[M]}, ${ptxt}. ${P >= 8 ? `${P} + 15 au moins = ${P + 15} : la manche est là → <b>${B('4' + M)}</b>.` : `Vous êtes en bas de fourchette (6-7) : ${P} + 17 au plus = ${P + 17}, la manche est trop risquée → <b>passe</b>.`} Votre fit ${ms} ne compte plus : le fit majeur passe avant.`;
+    cand = ['P', '4' + M, '4' + m, '3N'];
+  } else {
+    calls = [open, 'P', '1H', 'P', '1S', 'P', '2S', 'P', '3S', 'P'];
+    good = P >= 8 ? '4S' : 'P';
+    why = `Par ${B('2S')}, vous avez montré 4 piques et 6 à 10 points. Nord redemande <b>3♠</b> : une proposition (environ 16-17). À vous de décider selon le haut ou le bas de votre fourchette. Avec le fit ♠, ${ptxt}. ${P >= 8 ? `Haut de fourchette (8 à 10) → <b>4♠</b>.` : `Bas de fourchette (6-7) → <b>passe</b>.`}`;
+    cand = ['P', '4S', '3N', '4' + m];
+  }
+  const legal = legalFromCalls('N', calls, 'S');
+  const mean = b => {
+    if (b === 'P') return good === 'P' ? null : 'refuser la proposition : vous auriez le bas de votre fourchette';
+    if (T === 'jM' || T === 'sS') { if (b === '4' + (T === 'sS' ? 'S' : M)) return 'accepter la proposition : il faudrait le haut de votre fourchette (8 et plus)'; if (b === '3N') return 'jouer à SA alors que le fit majeur est trouvé : la couleur d\'atout est plus sûre'; }
+    if (/^[4-7]/.test(b) && good === 'P') return 'reprendre la décision de Nord : vous avez déjà limité votre main, et c\'est lui le capitaine';
+    return null;
+  };
+  const means = {}; legal.forEach(b => { if (b === good) return; const mm = mean(b); if (mm) means[b] = `Non : ${b === 'P' ? 'passer' : B(b)}, ce serait ${mm}.`; });
+  const o = [[good === 'P' ? 'Passe' : B(good), 1, why]].concat(cand.filter(b => b !== good && legal.includes(b)).slice(0, 3).map(b => [b === 'P' ? 'Passe' : B(b), 0, (means[b] || `Non : ${B(b)} ne convient pas ici.`) + ` (Avec le fit ${SYM[F]} : ${ptxt}.)`]));
+  const seq = calls.filter(c => c !== 'P').map(B).join(' – ');
+  return { key: 'mM3' + T + m + M + calls.join('') + (good === 'P' ? 'p' : 'g'), bb: { legal, means }, p: `La séquence : <b>${seq}</b> (vous êtes Sud, l'adversaire passe toujours).${aucSimple('N', calls, 'S', true)}${chHand(h)}Que dites-vous maintenant ?`, o };
+}
+REP_SETS.rep_mM3 = [['fn', repMm3Gen, 1]];
+T2_BATS.rep_mM3 = { ic: '🏁', t: 'Le 3e tour : après avoir limité sa main', d: 'Vous avez proposé ou soutenu : Nord conclut, ou il vous propose la manche. Passer, ou accepter ?', n: 10, gen: () => repGenCT(REP_SETS.rep_mM3) };
+try { REP_LIST.splice(6, 0, ['rep_mM3', '🏁', T2_BATS.rep_mM3.t, 'Après 1♦ – 1♥ – 1♠ – 3♦ – 3SA : on passe. Et quand Nord propose ?']); } catch (e) { }
+LES_T2.rm2 = (LES_T2.rm2 || []).concat([['t2', 'rep_mM3'], ['t2', 'rep_mM3']]);
+{ const c = cFind('rm2')[1]; if (c && typeof c.th === 'string') {
+    const sec = `<h3>4. Le 3e tour : qui décide ?</h3><p>Le joueur qui a <b>limité</b> sa main (une proposition, un soutien simple) a tout dit. C'est son partenaire, qui connaît la fourchette, qui décide.</p>${TBL(['Vous avez dit', 'Nord dit', 'Vous faites'], [['une proposition (3 de la mineure, 3 de la majeure), 11-12', '3SA, 5 de la mineure ou 4 de la majeure : il conclut', 'passe'], ['un soutien simple 2♠ (6 à 10)', '3♠ : il propose (16-17)', '6-7 : passe · 8 à 10 : 4♠'], ['votre majeure, et Nord saute à 3 (15-17, 4 cartes)', 'c\'est lui qui propose', '6-7 : passe · 8 et plus : 4 de la majeure']])}<div class="ex">${cH('QT7.QT86.Q7632.A', 'Votre main')}1♦ – 1♥ – 1♠ – 3♦ – 3SA – ? Vous avez proposé avec 12 points, Nord a le maximum et les arrêts : il choisit 3SA (9 levées) plutôt que 5♦ (11 levées) → <b>passe</b>.</div>`;
+    const k = c.th.indexOf('<div class="keep">'); c.th = k > 0 ? c.th.slice(0, k) + sec + c.th.slice(k) : c.th + sec;
+    c.ex = (c.ex || []).concat([['1♦ – 1♥ – 1♠ – 3♦ – 3SA. Que dites-vous ?', 'QT7.QT86.Q7632.A', ['Passe', '5♦', '4♦', '4♥'], 0, 'Par 3♦, vous avez limité votre main (fit carreau, 11-12). Nord, capitaine, a le maximum et choisit 3SA : 9 levées au lieu de 11 à 5♦ → <b>passe</b>.']]); } }
+try { SR_TOP.push({ k: 'troisieme tour proposition acceptee 3SA passe capitaine limite sa main accepter refuser proposition 3 pique', t: 'Le 3e tour : après avoir limité sa main', a: 'Vous avez proposé : si Nord conclut, vous passez. Si c\'est Nord qui propose : bas de fourchette passe, haut de fourchette la manche.', th: [['cch', 'rm2']], ex: [['t2', 'rep_mM3']] }); } catch (e) { }
+
+// ====================================================================
+//  v268 — SOUTENIR L'INTERVENTION DU PARTENAIRE (levées totales, cue-bid, barrage)
+//  + une batterie de 8 questions par thème, visible sur la page du sous-chapitre
+// ====================================================================
+function repIntGen() {
+  const PR = [['C', 'H'], ['C', 'S'], ['D', 'H'], ['D', 'S'], ['H', 'S'], ['H', 'S']], [X, F] = pick(PR);
+  const r = Math.random(), k = r < .1 ? 2 : r < .42 ? 3 : r < .72 ? 4 : r < .88 ? 5 : 6;
+  const raised = k === 2 || Math.random() < .7;
+  const strong = k >= 3 && Math.random() < .3;
+  const hr = strong ? [10, 14] : k === 3 ? [3, 9] : k === 2 ? [3, 8] : [2, 9];
+  const xr = k === 2 ? [2, 4] : k >= 5 && !strong ? [0, 1] : [0, 4];
+  const h = chGen({ shape: { [F]: [k, k], [X]: xr }, hcp: hr });
+  if (!h) return null;
+  const v = hcp(h), cue = (raised ? '3' : '2') + X, tot = 5 + k;
+  const good = k >= 3 && v >= 10 ? cue : k >= 5 ? '4' + F : k === 4 ? '3' + F : k === 3 && v >= 5 ? '2' + F : 'P';
+  const calls = raised ? ['1' + X, '1' + F, '2' + X] : ['1' + X, '1' + F, 'P'];
+  const fs = SYM[F], nf = NOMS[F];
+  const d = SU.filter(s => s !== F).map(s => n(h, s) === 0 ? 3 : n(h, s) === 1 ? 2 : n(h, s) === 2 ? 1 : 0).reduce((a, b) => a + b, 0);
+  const P = v + d + Math.max(0, k - 3);
+  const lev = `${k} ${nf} + les 5 promis par Nord = <b>${tot} atouts</b> ensemble`;
+  let why;
+  if (good === cue) why = `Fit ${fs} (${lev}), et <b>${v} H</b> : une vraie main, qui construit. Avec 10 H ou plus, on fait le <b>cue-bid ${B(cue)}</b> (leur couleur) : « fit et une bonne main ». Nord, s'il est minimum, reviendra à ${raised ? '3' : '2'}${fs} ; sinon, il dira la manche.`;
+  else if (good === 'P') why = k === 2 ? `Pas de fit : 2 ${nf} seulement, et ${v} H. Rien à dire de constructif : <b>passe</b>. (Le contre serait punitif : il promettrait de beaux atouts ${SYM[X]}.)` : `3 ${nf}, mais seulement ${v} H : trop faible même pour le soutien simple (il faut 5 H environ) → <b>passe</b>.`;
+  else why = `${lev}. ${v} H seulement : main faible, donc pas de cue-bid (il demande 10 H). On applique <b>la loi des levées totales</b> : 8 atouts → palier 2, 9 → palier 3, 10 et plus → palier 4. Ici → <b>${B(good)}</b>${good[0] === '2' ? ', le soutien simple' : good[0] === '3' ? ', un barrage : il enlève la place aux adversaires' : ', un barrage à la manche : ils ont sûrement un fit aussi, on leur prend toute la place'}.${k >= 5 && P >= 10 ? ` (Avec le fit, vous comptez ${P} points : mais ${P - v} viennent de la distribution. Ce sont des levées à l'atout, pas des points pour construire.)` : ''}`;
+  const mean = b => {
+    if (b === 'P') return 'renoncer à soutenir : il faut moins de 5 H avec 3 atouts, ou pas de fit';
+    if (b === 'X') return 'un contre punitif : de beaux atouts ' + SYM[X];
+    if (b === cue) return 'le cue-bid : fit et 10 H ou plus, une main qui construit';
+    if (b === '2' + F) return `le soutien simple : 3 ${nf}, 5 à 9 H`;
+    if (b === '3' + F) return `un barrage : 4 ${nf} (9 atouts ensemble), main faible`;
+    if (b === '4' + F) return `un barrage à la manche : 5 ${nf} ou plus (10 atouts et plus), main faible`;
+    if (/N$/.test(b)) return 'des Sans-Atout : une main sans fit, avec l\'arrêt ' + SYM[X];
+    return null;
+  };
+  const legal = legalFromCalls('O', calls, 'S'), means = {};
+  legal.forEach(b => { if (b === good) return; const mm = mean(b); if (mm) means[b] = `Non : ${b === 'P' ? 'passer' : B(b)}, ce serait ${mm}.`; });
+  const cand = shuffle(['P', '2' + F, '3' + F, '4' + F, cue, 'X'].filter(b => b !== good && legal.includes(b))).slice(0, 3);
+  const o = [[good === 'P' ? 'Passe' : B(good), 1, why]].concat(cand.map(b => [b === 'P' ? 'Passe' : B(b), 0, `${means[b] || 'Non.'} Vous avez ${k} ${nf} et ${v} H.`]));
+  return { key: 'int' + X + F + k + (raised ? 'r' : 'p') + good, bb: { legal, means }, p: `Ouest ouvre <b>${B('1' + X)}</b>, votre partenaire (Nord) intervient à <b>${B('1' + F)}</b>, Est ${raised ? `soutient à <b>${B('2' + X)}</b>` : 'passe'}.${aucSimple('O', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o };
+}
+REP_SETS.rep_int = [['fn', repIntGen, 1]];
+T2_BATS.rep_int = { ic: '🛡️', t: 'Soutenir l\'intervention du partenaire', d: 'Soutien simple, barrage, cue-bid : la loi des levées totales · compétition', n: 8, gen: () => repGenCT(REP_SETS.rep_int) };
+T2_BATS.rep_mM2.n = 8; T2_BATS.rep_mM3.n = 8;
+
+// la batterie des perdantes (8 mains)
+function perd8Gen() {
+  const h = chGen({ shape: {}, hcp: [12, 22] }, x => SU.some(s => n(x, s) >= 5)); if (!h) return null;
+  const tot = SU.reduce((a, s) => a + g2cLos(h, s), 0), lv = 13 - tot;
+  const nums = shuffle([...new Set([tot, tot - 1, tot + 1, tot + 2].filter(x => x >= 0 && x <= 12))]).slice(0, 4); if (!nums.includes(tot)) nums[0] = tot;
+  const tab = perdTable(h), why = `On compte couleur par couleur, sur les <b>3 premières cartes</b> au plus :${tab}Total : <b>${tot} perdante${tot > 1 ? 's' : ''}</b>, soit ${lv} levées de jeu (13 − ${tot}).`;
+  const o = nums.map(x => [`${x} perdante${x > 1 ? 's' : ''}`, x === tot ? 1 : 0, x === tot ? why : `Non : ${tot} perdante${tot > 1 ? 's' : ''}. Reprenons couleur par couleur :${tab}La règle : on ne regarde que les 3 premières cartes ; chaque As, Roi ou Dame qui manque parmi elles est une perdante (avec 2 cartes, seulement l'As et le Roi ; avec 1 carte, seulement l'As).`]);
+  return { key: 'perd' + chStr(h), p: `${chHand(h)}Combien de <b>perdantes</b> compte cette main ?`, o };
+}
+T2_BATS.perd8 = { ic: '🧮', t: 'Compter les perdantes', d: '8 mains : couleur par couleur, sur les 3 premières cartes · levées de jeu = 13 − perdantes', n: 8, gen: () => { for (let t = 0; t < 10; t++) { const q = perd8Gen(); if (q) return q; } return null; } };
+try { REP_LIST.splice(7, 0, ['rep_int', '🛡️', T2_BATS.rep_int.t, '1♥ – 1♠ – 2♥ – ? : soutien, barrage ou cue-bid']); } catch (e) { }
+
+const N2_RINT = { id: 'rint', ic: '🛡️', t: 'Soutenir l\'intervention du partenaire', d: 'Compter les atouts : soutien, barrage ou cue-bid', slides: null, get th() { return `
+<p>L'adversaire a ouvert, votre partenaire est <b>intervenu</b> (il promet <b>5 cartes</b> et 8 à 16 H environ). Souvent, l'autre adversaire soutient l'ouvreur. Que dire avec le fit ?</p>
+<h3>1. Comptez les atouts ensemble</h3>
+<p>5 (promis par le partenaire) + les vôtres. Puis regardez vos <b>H</b>.</p>
+${TBL(['Vous avez', 'Main faible (moins de 10 H)', '10 H et plus'], [['3 atouts (8 ensemble)', '2 de sa couleur (dès 5 H)', 'le cue-bid'], ['4 atouts (9 ensemble)', 'saut à 3 : barrage', 'le cue-bid'], ['5 atouts et plus (10 et plus)', 'saut à 4 : barrage', 'le cue-bid']])}
+<h3>2. Pourquoi monter si vite ? La loi des levées totales</h3>
+<p>Avec <b>8</b> atouts ensemble, on peut jouer au palier <b>2</b> sans grand danger ; avec <b>9</b>, au palier <b>3</b> ; avec <b>10 et plus</b>, au palier <b>4</b>. Les adversaires ont souvent un fit eux aussi : en montant tout de suite, on leur enlève la place pour s'entendre.</p>
+<h3>3. Le cue-bid demande de vrais points</h3>
+<p>Sur une <b>ouverture</b> du partenaire, on compte avec la distribution (11 points). Sur une <b>intervention</b>, le partenaire peut n'avoir que 8 H : le cue-bid (leur couleur, au plus bas) demande <b>10 H ou plus</b>, une main qui construit. Avec beaucoup d'atouts et peu de H, on <b>barre</b>.</p>
+<div class="ex">${cH('QJT542.9.8543.Q6', 'Votre main')}1♥ (Ouest) – 1♠ (Nord) – 2♥ (Est) – ? 6 piques + 5 = 11 atouts, 5 H seulement : pas de cue-bid. Barrage à la manche → <b>4♠</b>. (Avec le fit, la main compte 11 points, mais 6 viennent de la distribution : des levées à l'atout, pas des points pour construire.)</div>
+<h3>4. Sans fit</h3>
+<p>Avec 2 cartes seulement et une main faible : <b>passe</b>. Le contre ne sert pas à soutenir.</p>
+${KEEP('Partenaire intervenu : comptez les atouts ensemble. Main faible : 8 → palier 2, 9 → palier 3, 10 et plus → palier 4. Avec 10 H ou plus et le fit : le cue-bid.')}`; },
+  qs: [['Votre partenaire intervient à 1♠. Il promet :', ['5 piques au moins', '4 piques', '6 piques'], 0, 'Une intervention en couleur promet 5 cartes.'],
+    ['1♥ – 1♠ – 2♥ – ? Vous avez 4 piques et 6 H. Vous dites :', ['3♠', '2♠', '3♥'], 0, '9 atouts ensemble, main faible : barrage au palier 3.'],
+    ['1♦ – 1♥ – 2♦ – ? Vous avez 3 cœurs et 11 H. Vous dites :', ['3♦', '2♥', '4♥'], 0, 'Fit et 10 H ou plus : le cue-bid, leur couleur.'],
+    ['Avec 10 atouts ensemble et une main faible, on va :', ['Au palier 4', 'Au palier 2', 'Au palier 3'], 0, 'La loi des levées totales : 10 atouts → palier 4.']],
+  ex: [['1♥ (Ouest) – 1♠ (Nord) – 2♥ (Est). Que dites-vous ?', 'QJT542.9.8543.Q6', ['4♠', '3♥', '2♠', '3♠'], 0, '11 atouts ensemble, 5 H seulement : barrage à la manche → <b>4♠</b>. Le cue-bid 3♥ promettrait 10 H ou plus.']] };
+{ const AC = (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) || COURS;
+  const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'd1')); if (!L2 || L2.ch.includes(N2_RINT)) return; const k = L2.ch.findIndex(c => c.id === 'cue2'); L2.ch.splice(k >= 0 ? k + 1 : L2.ch.length, 0, N2_RINT); };
+  put(AC); if (COURS !== AC) put(COURS);
+  try { CH_THEME.bid.push('rint'); } catch (e) { }
+  const walk = o => { if (!o || typeof o !== 'object') return; if (o.id === 'E5' && Array.isArray(o.subs)) { if (!o.subs.includes('rint')) o.subs.splice(o.subs.indexOf('cue2') + 1, 0, 'rint'); return; } (Array.isArray(o) ? o : Object.values(o)).forEach(walk); };
+  walk(PARTS); }
+LES_T2.rint = [['t2', 'rep_int'], ['t2', 'rep_int'], ['t2', 'rep_int']];
+try { SR_TOP.push({ k: 'soutenir intervention partenaire loi des levees totales barrage 4 pique cue bid 1 coeur 1 pique 2 coeur', t: 'Soutenir l\'intervention du partenaire', a: 'Comptez les atouts ensemble. Main faible : 8 → palier 2, 9 → palier 3, 10 et plus → palier 4. Fit et 10 H et plus : le cue-bid.', th: [['cch', 'rint']], ex: [['t2', 'rep_int']] });
+  SR_TOP.push({ k: 'compter les perdantes batterie perdante exercices levees de jeu', t: 'Compter les perdantes : 8 mains', a: 'Sur les 3 premières cartes de chaque couleur : chaque As, Roi ou Dame qui manque est une perdante.', th: [['cch', 'd1']], ex: [['t2', 'perd8']] }); } catch (e) { }
+
+// une batterie de 8 par thème, affichée juste avant la série du sous-chapitre
+const THEME_BATS = { rm1: ['rep_mM'], rm2: ['rep_mM2', 'rep_mM3'], rint: ['rep_int'], d1: ['perd8'], c9: ['perd8'], d7: ['perd8'] };
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try {
+    const L = THEME_BATS[id]; if (L && tone() !== 'enfant' && !app.querySelector('.thbat')) {
+      const card = `<div class="card thbat"><div class="gdacc-k">Les batteries du thème</div><h3>🎯 8 questions pour assimiler</h3>${L.map(b => T2_BATS[b] ? `<button class="btn sec t2b" data-t2="${b}">${T2_BATS[b].ic} ${T2_BATS[b].t}</button>` : '').join(' ')}</div>`;
+      const cta = app.querySelector('.pcta'); if (cta) cta.insertAdjacentHTML('beforebegin', card); else { const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', card); } }
+  } catch (e) { } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
