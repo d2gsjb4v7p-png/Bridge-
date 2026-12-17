@@ -6982,7 +6982,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v288';
+const APP_V = 'v289';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21293,7 +21293,7 @@ const PM_STEPS = [
   { ic: '🔀', t: 'Répondre à 1♥ ou 1♠ sans fit', src: [['case', C_SANSFIT, null, 1]],
     flash: () => TBL(['Je dis', 'Il faut'], [['1♠ sur 1♥', '4 piques, dès 5 H'], ['2♥ sur 1♠', '5 cœurs et 11 H'], ['2♣ / 2♦', '6 cartes et 11 H'], ['1SA', '6-10 H'], ['2SA', '11-12 H régulier'], ['3SA', '13 H et plus régulier']]) + KEEP('Sans fit : les H seulement. L\'autre majeure d\'abord, les SA ensuite.') },
   { ic: '🌱', t: 'Répondre à 1♣ ou 1♦', src: [['case', C_MINEURE, null, 3], ['t2', 'rep_mM', 1], ['t2', 'regM', .7]],
-    flash: () => TBL(['Ma main', 'Je dis'], [['Majeure 4e, dès 5 H', '1♥ / 1♠ (4-4 : 1♥)'], ['Régulier 6-10', '1SA'], ['Régulier 11-12', '2SA'], ['Régulier 13-18', '3SA'], ['Irrégulier, 9 atouts', '2m (6-10) · 3m (11-12)']]) + KEEP('La majeure 4e passe avant tout, même avant le fit mineur.') },
+    flash: () => TBL(['Ma main', 'Je dis'], [['Majeure 4e, dès 5 H', '1♥ / 1♠ (4-4 : 1♥)'], ['Régulier 6-10', '1SA'], ['Régulier 11-12', '2SA'], ['Régulier 13-18', '3SA'], ['Pas de majeure 4e, main irrégulière, et le fit : 5 carreaux sur 1♦, 6 trèfles sur 1♣', 'je soutiens sa mineure : 2♣ / 2♦ avec 6-10 points, 3♣ / 3♦ avec 11-12 (H + courtes)']]) + KEEP('La majeure 4e passe avant tout, même avant le fit mineur. Le soutien mineur vient en dernier : il faut 9 atouts à deux (1♦ promet 4 carreaux, 1♣ parfois 3 trèfles seulement).') },
   { ic: '🔁', t: 'La redemande de l\'ouvreur', src: [['case', C_TROIS, null, 3], ['t2', 'saut', 1]],
     flash: () => TBL(['Zone', 'Je fais'], [['12-14', 'au plus bas'], ['15-17', 'je saute d\'un palier'], ['18 et plus', 'la manche, ou 2SA régulier (18-19), ou un saut dans ma 2e couleur']]) + KEEP('Fit d\'abord (4 cartes pour soutenir une réponse), forme ensuite, zone enfin.') },
   { ic: '🧭', t: 'Le répondant décide (2e et 3e tour)', src: [['t2', 'rep_mM2', 2], ['t2', 'rep_mM3', 1.5], ['t2', 'rep6', 1]],
