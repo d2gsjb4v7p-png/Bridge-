@@ -2189,6 +2189,14 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .pmqs{font-size:1.15em;font-weight:700;margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(18,85,58,.08);border-left:4px solid var(--acc,#12553a)}
 
 .btn.badb .r,.btn.badb .k,.btn.badb span,.btn.bad .r,.btn.bad .k,.btn.good .r,.btn.good .k,.btn.bad span,.btn.good span{color:#fff!important}
+
+.pmhub{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pmhb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:11px 14px;border-radius:14px;border:1px solid var(--line,#d6ddd9);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.pmhb b{font-size:1.02em}
+.pmhb span{font-size:.86em;opacity:.75}
+.pmhb.main{border:2px solid var(--acc,#12553a)}
+.pmhb.err{border-color:#c0392b}
+.pmhb:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -6986,7 +6994,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v290';
+const APP_V = 'v291';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -14935,7 +14943,7 @@ const T2_PATH = [
   { ic: '🧭', t: 'Le plan du déclarant', d: 'Compter, puis choisir : ALC à Sans-Atout, CDI à la couleur.', les: ['c9', 'd7', 'd8', 'e5', 'e7'], it: [['t2', 'plan'], ['mini', 'impasse'], ['mini', 'longueur'], ['ecole', 'L\'école de la carte (10 marches)'], ['cas', 'saplan'], ['cas', 'coulplan']] },
   { ic: '🗡️', t: 'L\'entame', d: 'La première carte de la défense : souvent la plus importante.', les: ['c10'], it: [['t2', 'ent'], ['case', 'entsa'], ['case', 'entcoul'], ['case', 'entpart'], ['cas', 'entsa'], ['cas', 'entc']] },
   { ic: '🛡️', t: 'La défense', d: 'La 2e et la 3e main, les relances, les signaux, les défausses.', les: ['d9', 'd10', 'e8'], it: [['mini', 'defense'], ['t2', 'relance'], ['t2', 'sign'], ['mini', 'italLire'], ['mini', 'italFaire'], ['cas', 'def3']] },
-  { ic: '🧠', t: 'Les enchères, une à une', d: 'D\'abord par cœur, puis en situation, dans l\'ordre du cours.', les: ['c5', 'c6', 'c7', 'd1', 'd2', 'd3', 'd4'], it: [['m2', 'Mémoriser les enchères (batteries)'], ['case', 'ouvrir'], ['case', 'soutien'], ['case', 'sansfit'], ['case', 'mineure'], ['case', 'troisieme'], ['case', 'capitaine'], ['case', 'sa1'], ['case', 'stayman'], ['case', 'texas'], ['case', 'fortes'], ['case', 'barrage']] },
+  { ic: '🧠', t: 'Les enchères, une à une', d: 'D\'abord par cœur, puis en situation, dans l\'ordre du cours.', les: ['c5', 'c6', 'c7', 'd1', 'd2', 'd3', 'd4'], it: [['m2', 'Séries « par cœur » (10 d\'affilée)'], ['case', 'ouvrir'], ['case', 'soutien'], ['case', 'sansfit'], ['case', 'mineure'], ['case', 'troisieme'], ['case', 'capitaine'], ['case', 'sa1'], ['case', 'stayman'], ['case', 'texas'], ['case', 'fortes'], ['case', 'barrage']] },
   { ic: '⚔️', t: 'Les enchères disputées', d: 'Quand les adversaires parlent aussi.', les: ['d5', 'd6', 'e1', 'e2'], it: [['case', 'intervenir'], ['case', 'contre'], ['case', 'repcontre'], ['case', 'cuebid'], ['case', 'deuxt'], ['case', 'bicolore'], ['case', 'repbico'], ['case', 'spoutnik']] },
   { ic: '👑', t: 'Le chelem et le Blackwood 5 clés', d: 'Les points, puis les clés, puis la décision.', les: ['e3'], it: [['case', 'hld'], ['case', 'potentiel'], ['case', 'quanti'], ['t2', 'bwr'], ['case', 'bw'], ['t2', 'bwd'], ['case', 'bwcap'], ['case', 'dame'], ['case', 'grand'], ['case', 'controle']] },
   { ic: '🔁', t: 'Tout ensemble', d: 'Lire les enchères pour jouer, puis des donnes complètes commentées.', les: ['e4'], it: [['t2', 'lire'], ['cas', ''], ['sec', 'donnes'], ['sec', 'libres'], ['sec', 'examens']] },
@@ -21293,7 +21301,7 @@ const PM_STEPS = [
   { ic: '📣', t: 'Ouvrir au palier 1', src: [['case', C_OUVRIR, ['1S', '1H', '1Mreg', '1N', '1D', '1C', 'P'], 4, /^(1[CDHSN]|P)$/], ['t2', 'mino', 1]],
     flash: () => TBL(['Ma main', 'J\'ouvre'], [['moins de 12 H', 'Passe'], ['5 cartes à ♥ ou ♠', '1♥ / 1♠ (5-5 : 1♠), même 15-17 régulier'], ['15-17 H régulier', '1SA'], ['4 carreaux et plus', '1♦ (4-4 et 5-5 mineurs : 1♦)'], ['tout le reste', '1♣']]) + KEEP('Pour ouvrir : les H seulement. Majeure 5e, puis 1SA, puis 1♦, sinon 1♣.') },
   { ic: '🤝', t: 'Répondre à 1♥ ou 1♠ avec le fit', src: [['case', C_SOUTIEN, ['2M', 'P', '3M', '4M'], 1]],
-    flash: () => TBL(['Fit (3 cartes) : H + courtes + atouts au-delà du 3e', 'Je dis'], [['0-5', 'Passe'], ['6-10', '2 de sa majeure'], ['11-12', '3 (proposition)'], ['13-15', '4 (la manche)']]) + KEEP('Chicane 3, singleton 2, doubleton 1, +1 par atout au-delà du 3e.') },
+    flash: () => TBL(['Fit (3 cartes) : H + courtes + atouts au-delà du 3e', 'Je dis'], [['0-5', 'Passe'], ['6-10', '2 de sa majeure'], ['11-12', '3 (proposition)'], ['13-15', '4 (la manche)'], ['16 et plus', '2♣ / 2♦ d\'abord, le fit ensuite']]) + KEEP('Chicane 3, singleton 2, doubleton 1, +1 par atout au-delà du 3e.') },
   { ic: '🔀', t: 'Répondre à 1♥ ou 1♠ sans fit', src: [['case', C_SANSFIT, null, 1]],
     flash: () => TBL(['Je dis', 'Il faut'], [['1♠ sur 1♥', '4 piques, dès 5 H'], ['2♥ sur 1♠', '5 cœurs et 11 H'], ['2♣ / 2♦', '6 cartes et 11 H'], ['1SA', '6-10 H'], ['2SA', '11-12 H régulier'], ['3SA', '13 H et plus régulier']]) + KEEP('Sans fit : les H seulement. L\'autre majeure d\'abord, les SA ensuite.') },
   { ic: '🌱', t: 'Répondre à 1♣ ou 1♦', src: [['case', C_MINEURE, null, 3], ['t2', 'rep_mM', 1], ['t2', 'regM', .7]],
@@ -21473,6 +21481,81 @@ PMQ.forEach((F, k) => {
 T2_BATS.pmqall = { ic: '🧠', t: 'QCM de mémoire · tout le système', d: 'Toutes les étapes mélangées', n: 12, gen: gen10(() => pmqGen(Math.floor(Math.random() * PMQ.length))) };
 { const _ps = pmStep; pmStep = function (k) { _ps(k); try { const a = app.querySelector('.acts'); if (a && PMQ[k]) { const b = document.createElement('button'); b.className = 'btn sec'; b.dataset.t2 = 'pmq' + k; b.textContent = '🧠 QCM de mémoire (8 questions)'; a.prepend(b); const p = document.createElement('p'); p.className = 'small'; p.innerHTML = 'Conseil : la fiche, puis le <b>QCM de mémoire</b> (les règles, dans les deux sens), puis les <b>8 questions</b> avec des mains.'; a.parentNode.insertBefore(p, a); } } catch (e) { } }; }
 { const _ph = pmHome; pmHome = function () { _ph(); try { const a = app.querySelector('.acts'); if (a) { const b = document.createElement('button'); b.className = 'btn sec'; b.dataset.t2 = 'pmqall'; b.textContent = '🧠 QCM de mémoire : tout le système (12 questions)'; a.appendChild(b); } } catch (e) { } }; }
+
+
+// v291 — Réviser : « Mémoriser les enchères » — fiche, QCM 2 sens, vrai/faux, la bonne enchère, comprendre l'enchère, carnet d'erreurs
+const PM_RK = r => ({ 14: 'A', 13: 'R', 12: 'D', 11: 'V', 10: '10' })[r] || String(r);
+function pmHandTxt(h) { return SU.map(s => `${SYM[s]}\u00a0${h[s].length ? h[s].slice().sort((a, b) => b - a).map(PM_RK).join('\u00a0') : '—'}`).join(' · ') + ` (${hcp(h)}\u00a0H)`; }
+function pmCaseItem(C, keys) {
+  let scs = C.scen || []; if (keys) scs = scs.filter(s => keys.includes(s.key)); if (!scs.length) return null;
+  const sc = scs[Math.floor(Math.random() * scs.length)];
+  try { const ctx = sc.ctx ? sc.ctx() : {}; const spec = typeof sc.hand === 'function' ? sc.hand(ctx) : sc.hand; const h = genHand(spec); if (!h) return null; const ex = C.solve(h, ctx); if (!ex || !ex.steps || !ex.steps[0] || !ex.steps[0].bid) return null; const st = ex.steps[0]; return { h, good: st.bid, why: st.why, calls: ex.calls || [], dealer: ex.dealer || 'S', q: st.q }; } catch (e) { return null; }
+}
+function pmBidNm(b) { return b === 'P' ? 'Passe' : b === 'X' ? 'Contre' : b === 'XX' ? 'Surcontre' : /N$/.test(b) ? b[0] + 'SA' : B(b); }
+function pmcGen(k) {
+  const cs = PM_STEPS[k].src.filter(x => x[0] === 'case');
+  if (!cs.length) return pmqGen(k, true);
+  for (let t = 0; t < 6; t++) {
+    const x = pmPick(cs), A = pmCaseItem(x[1], x[2]); if (!A || (x[4] && !x[4].test(A.good))) continue;
+    const ctxKey = A.dealer + A.calls.join(','), others = [], seen = new Set([A.good]);
+    for (let u = 0; u < 60 && others.length < 2; u++) {
+      const Bi = pmCaseItem(x[1], x[2]); if (!Bi || Bi.dealer + Bi.calls.join(',') !== ctxKey || seen.has(Bi.good)) continue;
+      seen.add(Bi.good); others.push(Bi);
+    }
+    if (others.length < 2) continue;
+    const auc = aucSimple(A.dealer, A.calls.concat([A.good]), 'S', false);
+    return { key: 'pmc' + k + A.good + chStr(A.h).slice(0, 10), p: `Dans cette séquence, Sud a dit <b>${pmBidNm(A.good)}</b>.${auc}Quelle main Sud peut-il avoir ?`,
+      o: [[pmHandTxt(A.h), 1, `Avec cette main, Sud dit bien <b>${pmBidNm(A.good)}</b>. ${A.why}`]].concat(others.map(o => [pmHandTxt(o.h), 0, `Non : avec cette main, Sud aurait dit <b>${pmBidNm(o.good)}</b>. ${o.why}`])) };
+  }
+  return pmqGen(k, true);
+}
+{ const _q = pmqGen; pmqGen = function (k, forceRev) { if (!forceRev) return _q(k); for (let t = 0; t < 12; t++) { const q = _q(k); if (q && /^pmq\d+r/.test(q.key)) return q; } return _q(k); }; }
+function pmvfGen(k) {
+  const F = PMQ[k], i = Math.floor(Math.random() * F.length), [sit, ans] = F[i], truth = Math.random() < .5;
+  let shown = ans;
+  if (!truth) { const w1 = s => s.split(/[ :(]/)[0].toLowerCase(); const pool = F.filter(f => f[1] !== ans && w1(f[1]) !== w1(ans)); if (!pool.length) return null; shown = pick(pool)[1]; }
+  const rule = `<b>${sit}</b> → <b>${ans}</b>.`;
+  return { key: 'pmvf' + k + i + (truth ? 'v' : 'f' + shown), p: `<p class="pmqs">${sit} → ${shown}</p>Vrai ou faux ?`,
+    o: [['Vrai', truth ? 1 : 0, truth ? `Oui : ${rule}` : `Non, c'est faux : ${rule}<br>« ${shown} », c'est pour : ${(F.find(f => f[1] === shown) || ['une autre situation'])[0].replace(/^./, c => c.toLowerCase())}.`],
+        ['Faux', truth ? 0 : 1, truth ? `Non, c'est vrai : ${rule}` : `Oui, c'est faux. La règle : ${rule}`]] };
+}
+PMQ.forEach((F, k) => {
+  const s = PM_STEPS[k];
+  T2_BATS['pmc' + k] = { ic: '🔍', t: `Comprendre l'enchère · ${s.t}`, d: 'Une enchère est dite : quelle main peut-on avoir ?', n: 8, gen: gen10(() => pmcGen(k)) };
+  T2_BATS['pmvf' + k] = { ic: '✔️', t: `Vrai ou faux · ${s.t}`, d: 'Une règle par question : vrai ou faux ?', n: 10, gen: gen10(() => pmvfGen(k)) };
+  T2_BATS['pmh' + k] = { ic: '🃏', t: `La bonne enchère · ${s.t}`, d: 'Une main, une séquence : quelle enchère ?', n: 8, gen: gen10(() => pmGenOne(s.src)) };
+  PMQ_SUBS[k].forEach(sub => { THEME_BATS[sub] = (THEME_BATS[sub] || []).concat(['pmc' + k]); });
+});
+T2_BATS.pmcall = { ic: '🔍', t: 'Comprendre l\'enchère · tout le système', d: 'Toutes les étapes mélangées', n: 10, gen: gen10(() => pmcGen(Math.floor(Math.random() * PMQ.length))) };
+T2_BATS.pmvfall = { ic: '✔️', t: 'Vrai ou faux express · tout le système', d: '15 règles, 15 réflexes', n: 15, gen: gen10(() => pmvfGen(Math.floor(Math.random() * PMQ.length))) };
+function pmErrs() { return errList().filter(e => e.k === 'q' && /^pm/.test(e.src || '')); }
+T2_BATS.pmerr = { ic: '📒', t: 'Mes erreurs d\'enchères', d: 'Toutes les questions d\'enchères ratées, à revoir', n: 10, bank: [] };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'pmerr') { T2_BATS.pmerr.bank = pmErrs().map(e => ({ p: e.p, o: e.o })); T2_BATS.pmerr.n = Math.min(10, T2_BATS.pmerr.bank.length) || 1; } return _s.apply(this, arguments); }; }
+// le hub de l'étape : fiche + 4 façons de s'entraîner
+pmStep = function (k) {
+  const s = PM_STEPS[k], nE = pmErrs().length;
+  show(`${topBar(`${s.ic} Étape ${k + 1} · ${s.t}`, `Tour ${pmTour()} · fiche et exercices`, 'menu')}<div class="wrap">
+  <div class="card"><h2>📋 La fiche flash</h2><p class="small">Lisez-la une fois, cachez-la, et récitez-la dans votre tête.</p>${s.flash()}</div>
+  <div class="card"><h2>🎯 S'entraîner, dans l'ordre</h2>
+  <div class="pmhub">
+   <button class="pmhb" data-t2="pmq${k}"><b>1 · 🧠 QCM de mémoire</b><span>La règle, dans les deux sens : situation → enchère, enchère → situation</span></button>
+   <button class="pmhb" data-t2="pmvf${k}"><b>2 · ✔️ Vrai ou faux</b><span>Dix règles, dix réflexes</span></button>
+   <button class="pmhb" data-t2="pmc${k}"><b>3 · 🔍 Comprendre l'enchère</b><span>Une enchère est dite : quelle main peut-on avoir ?</span></button>
+   <button class="pmhb main" data-pmgo="${k}"><b>4 · 🃏 La bonne enchère</b><span>Votre main, la séquence : 7 justes sur 8 valident l'étape</span></button>
+  </div></div>
+  <div class="acts"><button class="btn sec" data-pmhome="1">‹ Le parcours</button>${nE ? `<button class="btn sec" data-t2="pmerr">📒 Mes erreurs d'enchères (${nE})</button>` : ''}</div></div>`);
+};
+// la carte « Mémoriser les enchères » en tête de Réviser
+{ const _rv = revHtml; revHtml = function () { let r = _rv.apply(this, arguments); try { r = r.replace(/<div class="card pmcard">[\s\S]*?<\/button><\/div><\/div>/, ''); const t = pmTour(), done = PM_STEPS.filter((_, k) => pmTours(k) >= t).length, nE = pmErrs().length;
+  return `<div class="card pmcard"><h2>🧠 Mémoriser les enchères</h2><p class="small">14 étapes progressives, sans les conventions compliquées. Pour chaque étape : la fiche, le QCM de mémoire dans les deux sens, le vrai ou faux, comprendre l'enchère dite, et trouver la bonne enchère. Tour ${t} · ${done} / 14 étapes.</p>
+  <div class="pmhub">
+   <button class="pmhb main" data-pm="1"><b>🧭 Le parcours, étape par étape</b><span>${done || t > 1 ? 'Continuer' : 'Commencer'} · à refaire en plusieurs tours (sans chrono, 20 s, 10 s)</span></button>
+   <button class="pmhb" data-t2="pmqall"><b>🧠 QCM de mémoire · tout le système</b><span>12 règles mélangées, dans les deux sens</span></button>
+   <button class="pmhb" data-t2="pmvfall"><b>✔️ Vrai ou faux express</b><span>15 règles en rafale</span></button>
+   <button class="pmhb" data-t2="pmcall"><b>🔍 Comprendre l'enchère · tout le système</b><span>Quelle main a pu dire cette enchère ?</span></button>
+   <button class="pmhb" ${pmTours(0) >= 1 ? 'data-pmrev="1"' : 'data-pm="1"'}><b>⚡ Révision flash</b><span>10 mains mélangées sur les étapes déjà faites</span></button>
+   <button class="pmhb${nE ? ' err' : ''}" ${nE ? 'data-t2="pmerr"' : 'disabled'}><b>📒 Mes erreurs d'enchères${nE ? ` (${nE})` : ''}</b><span>${nE ? 'Chaque question ratée est gardée ici, pour la revoir quand vous voulez' : 'Vide pour l\'instant : chaque question ratée y sera gardée'}</span></button>
+  </div></div>` + r; } catch (e) { return r; } }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
