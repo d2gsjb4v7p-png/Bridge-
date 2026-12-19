@@ -2197,6 +2197,15 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .pmhb.main{border:2px solid var(--acc,#12553a)}
 .pmhb.err{border-color:#c0392b}
 .pmhb:disabled{opacity:.5;cursor:default}
+
+.pmchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pmchip{width:38px;height:38px;border-radius:50%;border:1px solid var(--acc,#12553a);background:var(--card,#fff);color:var(--acc,#12553a);font:inherit;font-weight:700;cursor:pointer}
+.pmfd{background:var(--card,#fff);border:1px solid var(--line,#d6ddd9);border-radius:14px;margin:0 0 8px;padding:0 12px;scroll-margin-top:90px}
+.pmfd summary{cursor:pointer;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}
+.pmfd summary::-webkit-details-marker{display:none}
+.pmfd summary .pmn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc,#12553a);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.pmfd[open] summary{border-bottom:1px solid var(--line,#d6ddd9)}
+.pmfb{padding:8px 0 10px}
 </style>
 </head>
 <body>
@@ -6994,7 +7003,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v291';
+const APP_V = 'v292';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21556,6 +21565,29 @@ pmStep = function (k) {
    <button class="pmhb" ${pmTours(0) >= 1 ? 'data-pmrev="1"' : 'data-pm="1"'}><b>⚡ Révision flash</b><span>10 mains mélangées sur les étapes déjà faites</span></button>
    <button class="pmhb${nE ? ' err' : ''}" ${nE ? 'data-t2="pmerr"' : 'disabled'}><b>📒 Mes erreurs d'enchères${nE ? ` (${nE})` : ''}</b><span>${nE ? 'Chaque question ratée est gardée ici, pour la revoir quand vous voulez' : 'Vide pour l\'instant : chaque question ratée y sera gardée'}</span></button>
   </div></div>` + r; } catch (e) { return r; } }; }
+
+
+// v292 — Étape 0 : les 14 fiches flash, en libre consultation
+function pmFiches(open) {
+  const idx = PM_STEPS.map((s, k) => `<button class="pmchip" data-pmf="${k}">${k + 1}</button>`).join('');
+  const body = PM_STEPS.map((s, k) => `<details class="pmfd" id="pmf${k}"${open === k || open === 'all' ? ' open' : ''}><summary><span class="pmn">${k + 1}</span> ${s.ic} ${s.t}</summary><div class="pmfb">${s.flash()}<div class="acts"><button class="btn sec" data-pmstep="${k}">S'entraîner sur cette étape ›</button></div></div></details>`).join('');
+  show(`${topBar('📋 Étape 0 · Les 14 fiches flash', 'À consulter librement, dans l\'ordre ou au hasard', 'menu')}<div class="wrap">
+  <div class="card"><p class="small">Touchez un numéro pour ouvrir sa fiche, ou ouvrez-les toutes. Astuce : lisez une fiche, cachez-la, récitez-la.</p><div class="pmchips">${idx}</div><div class="acts"><button class="btn sec" data-pmfall="1">Tout ouvrir</button><button class="btn sec" data-pmfnone="1">Tout fermer</button><button class="btn sec" data-pmhome="1">‹ Le parcours</button></div></div>
+  ${body}</div>`);
+  if (typeof open === 'number') setTimeout(() => { const d = document.getElementById('pmf' + open); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-pmf],[data-pmfall],[data-pmfnone],[data-pmfiches]'); if (!a) return;
+  e.stopPropagation(); e.preventDefault();
+  if (a.dataset.pmf != null) { const d = document.getElementById('pmf' + a.dataset.pmf); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+  if (a.dataset.pmfall != null) return document.querySelectorAll('.pmfd').forEach(d => d.open = true);
+  if (a.dataset.pmfnone != null) return document.querySelectorAll('.pmfd').forEach(d => d.open = false);
+  return pmFiches();
+}, true);
+{ const _ph = pmHome; pmHome = function () { _ph(); try { const L = app.querySelector('.pmlist'); if (L) L.insertAdjacentHTML('afterbegin', `<button class="pmrow" data-pmfiches="1"><span class="pmn">0</span><span class="pmt">📋 Les 14 fiches flash</span><span class="pmst">libre ›</span></button>`); } catch (e) { } }; }
+{ const _rv = revHtml; revHtml = function () { let r = _rv.apply(this, arguments); try { r = r.replace('<div class="pmhub">\n   <button class="pmhb main" data-pm="1">', '<div class="pmhub">\n   <button class="pmhb" data-pmfiches="1"><b>📋 Étape 0 · Les 14 fiches flash</b><span>Toutes les règles, à consulter librement</span></button>\n   <button class="pmhb main" data-pm="1">'); } catch (e) { } return r; }; }
+
+PM_STEPS.forEach(s => { const f = s.flash; s.flash = () => f().replace(/ = /g, '\u00a0=\u00a0').replace(/(\d) H\b/g, '$1\u00a0H').replace(/ ([:;?!)])/g, '\u00a0$1'); });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
