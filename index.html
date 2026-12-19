@@ -2185,6 +2185,10 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .pmex{margin-top:6px}
 
 .cdil{margin:4px 0;padding:4px 8px;border-left:3px solid var(--acc,#12553a);font-size:.95em}
+
+.pmqs{font-size:1.15em;font-weight:700;margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(18,85,58,.08);border-left:4px solid var(--acc,#12553a)}
+
+.btn.badb .r,.btn.badb .k,.btn.badb span,.btn.bad .r,.btn.bad .k,.btn.good .r,.btn.good .k,.btn.bad span,.btn.good span{color:#fff!important}
 </style>
 </head>
 <body>
@@ -6982,7 +6986,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v289';
+const APP_V = 'v290';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21428,6 +21432,47 @@ const SQ_CDIT = [
 T2_BATS.cdit = { ic: '🧭', t: 'C-D-I : l\'ordre du choix et l\'ordre du jeu', d: 'Quand l\'impasse se fait en même temps que la coupe', bank: SQ_CDIT, n: 9 };
 THEME_BATS.d7 = (THEME_BATS.d7 || []).concat(['cdit']); LES_T2.d7 = (LES_T2.d7 || []).concat([['t2', 'cdit']]);
 try { SR_TOP.push({ k: 'cdi coupe defausse impasse ordre jeu impasse en meme temps que la coupe communications', t: 'C-D-I : l\'ordre du choix et l\'ordre du jeu', a: 'C-D-I classe les outils par sûreté. Dans le jeu, une impasse se fait parfois tôt, en même temps que les coupes.', th: [['cch', 'd7']], ex: [['t2', 'cdit']] }); } catch (e) { }
+
+
+// v290 — QCM de mémoire : une batterie de questions à choix multiples par étape du parcours (dans les deux sens)
+const PMQ = [
+  [['Moins de 12 H', 'Passe'], ['12 à 19 H avec 5 cœurs', '1♥'], ['12 à 19 H avec 5 piques', '1♠'], ['5 cœurs et 5 piques', '1♠ (la plus chère)'], ['15 à 17 H, main régulière sans majeure 5e', '1SA'], ['Pas de majeure 5e, 4 carreaux ou plus', '1♦'], ['4 carreaux et 4 trèfles', '1♦ (4-4 mineur)'], ['3 carreaux et 3 trèfles', '1♣ (3-3 mineur)'], ['Pour ouvrir, on compte', 'les H seulement']],
+  [['Fit (3 cartes) et 0 à 5 points', 'Passe'], ['Fit et 6 à 10 points', '2 de sa majeure'], ['Fit et 11 à 12 points', '3 de sa majeure (proposition)'], ['Fit et 13 à 15 points', '4 de sa majeure'], ['Fit et 16 points et plus', '2♣ ou 2♦ d\'abord, le fit ensuite'], ['Avec le fit, une chicane vaut', '3 points'], ['Avec le fit, un singleton vaut', '2 points'], ['Chaque atout au-delà du 3e', '+1 point']],
+  [['1♠ en réponse à 1♥', '4 piques, dès 5 H'], ['2♥ en réponse à 1♠', '5 cœurs et 11 H'], ['2♣ ou 2♦ en réponse à 1♥ / 1♠', '6 cartes et 11 H (forcing)'], ['1SA en réponse à 1♥ / 1♠', '6 à 10 H, rien d\'autre'], ['2SA en réponse à 1♥ / 1♠', '11-12 H régulier, sans fit'], ['3SA en réponse à 1♥ / 1♠', '13 H et plus régulier, sans fit'], ['Sans fit, on compte', 'les H seulement']],
+  [['Sur 1♣ / 1♦ : majeure 4e, dès 5 H', '1♥ ou 1♠'], ['Sur 1♣ / 1♦ : 4 cœurs et 4 piques', '1♥ d\'abord'], ['Sur 1♣ / 1♦ : régulier 6-10, pas de majeure 4e', '1SA'], ['Sur 1♣ / 1♦ : régulier 11-12', '2SA'], ['Sur 1♣ / 1♦ : régulier 13 à 18', '3SA'], ['Fit mineur (5♦ sur 1♦, 6♣ sur 1♣), 6-10', '2 de sa mineure'], ['Fit mineur, 11-12', '3 de sa mineure'], ['Sur 1♣ / 1♦ : 0 à 4 H', 'Passe']],
+  [['L\'ouvreur a 12 à 14', 'il redemande au plus bas'], ['L\'ouvreur a 15 à 17', 'il saute d\'un palier'], ['L\'ouvreur a 18 et plus', 'la manche, 2SA (18-19 régulier), ou un saut dans sa 2e couleur'], ['Redemande de 1SA', '12-14 H régulier'], ['Redemande de 2SA', '18-19 H régulier'], ['L\'ouvreur répète sa couleur', '6 cartes'], ['L\'ouvreur soutient la réponse 1♥ / 1♠', '4 cartes dans la majeure'], ['Saut dans une 2e couleur (1♦ – 1♥ – 3♣)', '18 H et plus, forcing de manche']],
+  [['Même le maximum du partenaire ne donne pas 25', 'Passe (feu rouge)'], ['Seul le maximum du partenaire donne 25', 'Proposer (feu orange)'], ['Même le minimum du partenaire donne 25', 'Conclure (feu vert)'], ['Il propose, et je suis en bas de ma fourchette', 'Passe : je refuse'], ['Il propose, et je suis en haut de ma fourchette', 'La manche : j\'accepte'], ['J\'ai limité ma main, il conclut', 'Passe : j\'ai tout dit'], ['Manche à 3SA, 4♥, 4♠', '25 points à deux'], ['Manche à 5♣, 5♦', '29 points à deux'], ['Petit chelem', '33 points à deux']],
+  [['L\'ouverture de 1SA', '15-17 H régulier'], ['2♦ sur 1SA', 'Texas : 5 cœurs, dès 0 H'], ['2♥ sur 1SA', 'Texas : 5 piques, dès 0 H'], ['2♣ sur 1SA', 'Stayman : 4 cartes en majeure et 8 H'], ['Sur 1SA, 0 à 7 H sans majeure 5e', 'Passe'], ['Sur 1SA, 8-9 H', '2SA'], ['Sur 1SA, 10 à 15 H', '3SA'], ['Sur 1SA, 16-17 H', '4SA (quantitatif)'], ['Réponse 2♦ au Stayman', 'aucune majeure 4e']],
+  [['24 H et plus', '2♦'], ['22-23 H régulier', '2♣ puis 2SA'], ['20-21 H régulier', '2SA'], ['Unicolore majeur, 8 levées de jeu', '2♣ puis sa majeure'], ['Unicolore mineur, 9 levées de jeu', '2♣ puis 3 de sa mineure'], ['6 belles cartes, 6 à 10 H', '2♥ / 2♠ (deux faible)'], ['7 cartes, 6 à 10 H', 'un barrage au palier 3'], ['8 cartes, 6 à 10 H', 'un barrage au palier 4']],
+  [['Réponse à 2♣', '2♦ (relais), même avec 0 H'], ['Réponse à 2♦', '2♥ (relais), même avec 0 H'], ['Sur 2SA, 4 cartes en majeure et 5 H', '3♣ (Stayman)'], ['Sur 2SA, 5 cœurs', '3♦ (Texas)'], ['Sur 2SA, 0 à 4 H', 'Passe'], ['Après 2♣ – 2♦ – 2♠, presque rien', '4♠ (le saut est faible)'], ['Après 2♣ – 2♦ – 2♠, des points', '3♠ (chelem possible)'], ['Sur un barrage : 3 atouts, moins de 14 H', '3 de sa couleur'], ['Sur un barrage : 4 atouts, moins de 14 H', '4 de sa couleur'], ['Sur un barrage : fit et 15 H et plus', '2SA']],
+  [['Intervention au palier 1', '8 H et 5 belles cartes'], ['Intervention au palier 2', '11 H et 6 cartes (ou 14 H et 5 solides)'], ['Intervention de 1SA', '16-18 H régulier avec l\'arrêt'], ['En réveil : une couleur', '8-9 H'], ['En réveil : le contre', '~10 H, court dans leur couleur'], ['En réveil : 1SA', '11-14 H régulier avec l\'arrêt']],
+  [['Contre d\'appel sur 1♣ / 1♦', '12 H, 3 + 4 en majeures'], ['Contre d\'appel sur 1♥ / 1♠', '12 H, l\'autre majeure par 4'], ['Contre, quelle que soit la forme', '18 H et plus'], ['Contre de l\'ouverture adverse de 1SA', 'punitif (15 H et plus)'], ['Contre quand le partenaire a déjà parlé', 'punitif'], ['Surcontre après un contre d\'appel', '10 H et plus']],
+  [['Réponse au contre : 0-7 H, majeure 4e', 'la majeure au palier 1'], ['Réponse au contre : 8-10 H, majeure 4e', 'saut : 2 de la majeure'], ['Réponse au contre : 8-10 H, pas de majeure 4e, arrêt', '1SA'], ['Réponse au contre : 5 cartes en majeure', '3 de la majeure'], ['Réponse au contre : 6 cartes en majeure', '4 de la majeure'], ['Réponse au contre : 4 piques et 4 cœurs, 0-7 H', '1♠'], ['Passer sur le contre d\'appel', 'seulement avec 5 beaux atouts dans leur couleur']],
+  [['Ils interviennent : fit et moins de 6 points', 'Passe'], ['Ils interviennent : fit et 6 à 10 points', '2 de sa majeure'], ['Ils interviennent : fit et 11 points et plus', 'le cue-bid : leur couleur, au plus bas'], ['Ils interviennent : pas de fit, 8-11 H et l\'arrêt', '1SA'], ['Ils interviennent : le contre du répondant', 'punitif']],
+  [['Réponse 5♣ au Blackwood', '0 ou 3 clés'], ['Réponse 5♦ au Blackwood', '1 ou 4 clés'], ['Réponse 5♥ au Blackwood', '2 clés sans la Dame d\'atout'], ['Réponse 5♠ au Blackwood', '2 clés avec la Dame d\'atout'], ['Les 5 clés', 'les 4 As et le Roi d\'atout'], ['4SA sans atout fixé, après des SA', 'une proposition de 6SA'], ['4SA quand l\'atout est fixé', 'le Blackwood 5 clés']],
+];
+function pmqGen(k) {
+  const F = PMQ[k], i = Math.floor(Math.random() * F.length), [sit, ans] = F[i];
+  const uniq = F.filter(f => f[1] === ans).length === 1 && F.filter(f => f[0] === sit).length === 1;
+  const rev = uniq && Math.random() < .45;
+  const w1 = s => s.split(/[ :(]/)[0].toLowerCase(), seenA = new Set([ans]);
+  const pool = F.filter((f, j) => { if (j === i) return false; if (rev) return f[0] !== sit; if (seenA.has(f[1]) || w1(f[1]) === w1(ans)) return false; seenA.add(f[1]); return true; });
+  const dis = shuffle(pool.slice()).slice(0, Math.min(3, pool.length));
+  if (dis.length < 2) return null;
+  if (!rev) {
+    return { key: 'pmq' + k + 'f' + i, p: `<p class="pmqs">${sit}</p>Que dit le système ?`, o: [[ans, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[1], 0, `Non : « ${f[1]} », c'est pour : ${f[0].charAt(0).toLowerCase() + f[0].slice(1)}.<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
+  }
+  return { key: 'pmq' + k + 'r' + i, p: `<p class="pmqs">${ans}</p>À quoi cela correspond-il ?`, o: [[sit, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[0], 0, `Non : là, le système dit « ${f[1]} ».<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
+}
+const PMQ_SUBS = [['c5', 'o2r'], ['rM1', 'c6'], ['rM1'], ['rm1'], ['c7', 'rm2'], ['rM2', 'rm2'], ['d2', 'sa1'], ['d1', 'd4'], ['d1', 'd4'], ['d5', 'e1'], ['d6', 'e2'], ['d6'], ['cue2'], ['e3']];
+PMQ.forEach((F, k) => {
+  const id = 'pmq' + k, s = PM_STEPS[k];
+  T2_BATS[id] = { ic: '🧠', t: `QCM de mémoire · ${s.t}`, d: 'Les conventions, dans les deux sens : situation → enchère, enchère → sens', n: 8, gen: gen10(() => pmqGen(k)) };
+  PMQ_SUBS[k].forEach(sub => { THEME_BATS[sub] = (THEME_BATS[sub] || []).concat([id]); });
+});
+T2_BATS.pmqall = { ic: '🧠', t: 'QCM de mémoire · tout le système', d: 'Toutes les étapes mélangées', n: 12, gen: gen10(() => pmqGen(Math.floor(Math.random() * PMQ.length))) };
+{ const _ps = pmStep; pmStep = function (k) { _ps(k); try { const a = app.querySelector('.acts'); if (a && PMQ[k]) { const b = document.createElement('button'); b.className = 'btn sec'; b.dataset.t2 = 'pmq' + k; b.textContent = '🧠 QCM de mémoire (8 questions)'; a.prepend(b); const p = document.createElement('p'); p.className = 'small'; p.innerHTML = 'Conseil : la fiche, puis le <b>QCM de mémoire</b> (les règles, dans les deux sens), puis les <b>8 questions</b> avec des mains.'; a.parentNode.insertBefore(p, a); } } catch (e) { } }; }
+{ const _ph = pmHome; pmHome = function () { _ph(); try { const a = app.querySelector('.acts'); if (a) { const b = document.createElement('button'); b.className = 'btn sec'; b.dataset.t2 = 'pmqall'; b.textContent = '🧠 QCM de mémoire : tout le système (12 questions)'; a.appendChild(b); } } catch (e) { } }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
