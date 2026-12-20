@@ -2216,6 +2216,13 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .revtile b{font-size:1.1em}
 .revtile small{grid-column:3;opacity:.75}
 .ccta-b.one{grid-template-columns:1fr}
+
+.t2seq{margin:2px 0 12px}
+.t2lbl{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.4px;opacity:.7;margin-bottom:6px}
+.t2bids{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.t2bid{font-size:1.35em;font-weight:800;padding:6px 12px;border-radius:10px;background:rgba(18,85,58,.10);border:1px solid rgba(18,85,58,.3)}
+.t2arr{opacity:.45;font-size:1.2em}
+.t2hand{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -7013,7 +7020,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v295';
+const APP_V = 'v296';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21700,6 +21707,29 @@ T2_BATS.alc = { ic: '🧭', t: 'A-L-C : le plan à Sans-Atout', d: 'Affranchir, 
 THEME_BATS.c9 = (THEME_BATS.c9 || []).concat(['alc']); LES_T2.c9 = (LES_T2.c9 || []).concat([['t2', 'alc']]);
 REV_JEU_BATS.splice(REV_JEU_BATS.indexOf('gagn') + 1, 0, 'alc');
 try { SR_TOP.push({ k: 'alc a-l-c affranchir laisser passer communications sans atout plan debloquer', t: 'A-L-C : le plan à Sans-Atout', a: 'Affranchir d\'abord, Laisser passer la couleur d\'entame, garder les Communications.', th: [['cch', 'c9']], ex: [['t2', 'alc']] }); } catch (e) { }
+
+
+// v296 — questions écrites : la séquence en grand, la main en cartes
+const T2_RK = { A: 14, R: 13, D: 12, V: 11, '10': 10 }, T2_SS = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' };
+function t2Enhance(p) {
+  if (!p || typeof p !== 'string' || /data-hand|class="auc|t2seq|mhand/.test(p)) return p;
+  let out = p, extra = '';
+  const G = '[♠♥♦♣]\\uFE0E?\\s*(?:—|-|(?:(?:10|[ARDV2-9])(?:\\s(?=10|[ARDV2-9]))?)+)';
+  const reH = new RegExp(`${G}(?:\\s*·\\s*${G}){3}`);
+  const m = out.match(reH);
+  if (m) {
+    const h = { S: [], H: [], D: [], C: [] }, seen = new Set(); let ok = true;
+    m[0].split(/\s*·\s*/).forEach(g => { const s = T2_SS[g.trim()[0]]; if (!s || seen.has(s)) { ok = false; return; } seen.add(s); (g.slice(1).match(/10|[ARDV2-9]/g) || []).forEach(r => h[s].push(T2_RK[r] || +r)); });
+    const n = SU.reduce((a, s) => a + h[s].length, 0);
+    if (ok && seen.size === 4 && n === 13) { out = out.replace(m[0], 'la main ci-dessous'); extra = `<div class="t2hand"><div class="t2lbl">Votre main · ${hcp(h)} H</div>${drawHand(h)}</div>`; }
+  }
+  const B1 = '(?:[1-7]\\s?(?:SA|[♠♥♦♣])|Passe|Contre|Surcontre)(?:\\s?\\([^)]{1,20}\\))?';
+  const reA = new RegExp(`${B1}(?:\\s*[–-]\\s*${B1})+\\.?`);
+  const a = out.match(reA);
+  if (a) { const bids = a[0].replace(/\.$/, '').split(/\s*[–-]\s*/); const seq = `<div class="t2seq"><div class="t2lbl">${/entam/i.test(p) ? 'Les enchères des adversaires, dans l\'ordre' : 'Les enchères, dans l\'ordre'}</div><div class="t2bids">${bids.map(b => { const mm = b.match(/^(\S+?)\s?(\([^)]*\))?$/) || [b, b]; return `<span class="t2bid">${mm[1].replace(/\s/g, '')}${mm[2] ? `<small> ${mm[2]}</small>` : ''}</span>`; }).join('<span class="t2arr">›</span>')}</div></div>`; out = out.replace(a[0], '').replace(/^\s*[.,]?\s*/, ''); out = seq + out; }
+  return out + extra;
+}
+{ const _r = t2Render; t2Render = function () { try { if (T2 && T2.q && !T2.q._enh) { T2.q._enh = 1; T2.q.p = t2Enhance(T2.q.p); } } catch (e) { } return _r.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
