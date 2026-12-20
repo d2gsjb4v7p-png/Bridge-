@@ -2206,6 +2206,16 @@ body[data-th=adulte] .pnode .pnodeb{box-shadow:inset 0 0 0 2px color-mix(in srgb
 .pmfd summary .pmn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc,#12553a);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .pmfd[open] summary{border-bottom:1px solid var(--line,#d6ddd9)}
 .pmfb{padding:8px 0 10px}
+
+.pmqc{margin:0 0 4px;font-size:.88em;font-weight:600;opacity:.8}
+
+.revtiles{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.revtile{display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--acc,#12553a);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.revtile .rvn{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--acc,#12553a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.revtile .rvi{grid-row:1/3;font-size:28px}
+.revtile b{font-size:1.1em}
+.revtile small{grid-column:3;opacity:.75}
+.ccta-b.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -7003,7 +7013,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v292';
+const APP_V = 'v295';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21456,7 +21466,7 @@ const PMQ = [
   [['Moins de 12 H', 'Passe'], ['12 à 19 H avec 5 cœurs', '1♥'], ['12 à 19 H avec 5 piques', '1♠'], ['5 cœurs et 5 piques', '1♠ (la plus chère)'], ['15 à 17 H, main régulière sans majeure 5e', '1SA'], ['Pas de majeure 5e, 4 carreaux ou plus', '1♦'], ['4 carreaux et 4 trèfles', '1♦ (4-4 mineur)'], ['3 carreaux et 3 trèfles', '1♣ (3-3 mineur)'], ['Pour ouvrir, on compte', 'les H seulement']],
   [['Fit (3 cartes) et 0 à 5 points', 'Passe'], ['Fit et 6 à 10 points', '2 de sa majeure'], ['Fit et 11 à 12 points', '3 de sa majeure (proposition)'], ['Fit et 13 à 15 points', '4 de sa majeure'], ['Fit et 16 points et plus', '2♣ ou 2♦ d\'abord, le fit ensuite'], ['Avec le fit, une chicane vaut', '3 points'], ['Avec le fit, un singleton vaut', '2 points'], ['Chaque atout au-delà du 3e', '+1 point']],
   [['1♠ en réponse à 1♥', '4 piques, dès 5 H'], ['2♥ en réponse à 1♠', '5 cœurs et 11 H'], ['2♣ ou 2♦ en réponse à 1♥ / 1♠', '6 cartes et 11 H (forcing)'], ['1SA en réponse à 1♥ / 1♠', '6 à 10 H, rien d\'autre'], ['2SA en réponse à 1♥ / 1♠', '11-12 H régulier, sans fit'], ['3SA en réponse à 1♥ / 1♠', '13 H et plus régulier, sans fit'], ['Sans fit, on compte', 'les H seulement']],
-  [['Sur 1♣ / 1♦ : majeure 4e, dès 5 H', '1♥ ou 1♠'], ['Sur 1♣ / 1♦ : 4 cœurs et 4 piques', '1♥ d\'abord'], ['Sur 1♣ / 1♦ : régulier 6-10, pas de majeure 4e', '1SA'], ['Sur 1♣ / 1♦ : régulier 11-12', '2SA'], ['Sur 1♣ / 1♦ : régulier 13 à 18', '3SA'], ['Fit mineur (5♦ sur 1♦, 6♣ sur 1♣), 6-10', '2 de sa mineure'], ['Fit mineur, 11-12', '3 de sa mineure'], ['Sur 1♣ / 1♦ : 0 à 4 H', 'Passe']],
+  [['Majeure 4e, dès 5 H', '1♥ ou 1♠'], ['4 cœurs et 4 piques', '1♥ d\'abord'], ['Régulier 6-10, pas de majeure 4e', '1SA'], ['Régulier 11-12', '2SA'], ['Régulier 13 à 18', '3SA'], ['Fit mineur (5♦ sur 1♦, 6♣ sur 1♣), 6-10', '2 de sa mineure'], ['Fit mineur, 11-12', '3 de sa mineure'], ['0 à 4 H', 'Passe']],
   [['L\'ouvreur a 12 à 14', 'il redemande au plus bas'], ['L\'ouvreur a 15 à 17', 'il saute d\'un palier'], ['L\'ouvreur a 18 et plus', 'la manche, 2SA (18-19 régulier), ou un saut dans sa 2e couleur'], ['Redemande de 1SA', '12-14 H régulier'], ['Redemande de 2SA', '18-19 H régulier'], ['L\'ouvreur répète sa couleur', '6 cartes'], ['L\'ouvreur soutient la réponse 1♥ / 1♠', '4 cartes dans la majeure'], ['Saut dans une 2e couleur (1♦ – 1♥ – 3♣)', '18 H et plus, forcing de manche']],
   [['Même le maximum du partenaire ne donne pas 25', 'Passe (feu rouge)'], ['Seul le maximum du partenaire donne 25', 'Proposer (feu orange)'], ['Même le minimum du partenaire donne 25', 'Conclure (feu vert)'], ['Il propose, et je suis en bas de ma fourchette', 'Passe : je refuse'], ['Il propose, et je suis en haut de ma fourchette', 'La manche : j\'accepte'], ['J\'ai limité ma main, il conclut', 'Passe : j\'ai tout dit'], ['Manche à 3SA, 4♥, 4♠', '25 points à deux'], ['Manche à 5♣, 5♦', '29 points à deux'], ['Petit chelem', '33 points à deux']],
   [['L\'ouverture de 1SA', '15-17 H régulier'], ['2♦ sur 1SA', 'Texas : 5 cœurs, dès 0 H'], ['2♥ sur 1SA', 'Texas : 5 piques, dès 0 H'], ['2♣ sur 1SA', 'Stayman : 4 cartes en majeure et 8 H'], ['Sur 1SA, 0 à 7 H sans majeure 5e', 'Passe'], ['Sur 1SA, 8-9 H', '2SA'], ['Sur 1SA, 10 à 15 H', '3SA'], ['Sur 1SA, 16-17 H', '4SA (quantitatif)'], ['Réponse 2♦ au Stayman', 'aucune majeure 4e']],
@@ -21464,10 +21474,11 @@ const PMQ = [
   [['Réponse à 2♣', '2♦ (relais), même avec 0 H'], ['Réponse à 2♦', '2♥ (relais), même avec 0 H'], ['Sur 2SA, 4 cartes en majeure et 5 H', '3♣ (Stayman)'], ['Sur 2SA, 5 cœurs', '3♦ (Texas)'], ['Sur 2SA, 0 à 4 H', 'Passe'], ['Après 2♣ – 2♦ – 2♠, presque rien', '4♠ (le saut est faible)'], ['Après 2♣ – 2♦ – 2♠, des points', '3♠ (chelem possible)'], ['Sur un barrage : 3 atouts, moins de 14 H', '3 de sa couleur'], ['Sur un barrage : 4 atouts, moins de 14 H', '4 de sa couleur'], ['Sur un barrage : fit et 15 H et plus', '2SA']],
   [['Intervention au palier 1', '8 H et 5 belles cartes'], ['Intervention au palier 2', '11 H et 6 cartes (ou 14 H et 5 solides)'], ['Intervention de 1SA', '16-18 H régulier avec l\'arrêt'], ['En réveil : une couleur', '8-9 H'], ['En réveil : le contre', '~10 H, court dans leur couleur'], ['En réveil : 1SA', '11-14 H régulier avec l\'arrêt']],
   [['Contre d\'appel sur 1♣ / 1♦', '12 H, 3 + 4 en majeures'], ['Contre d\'appel sur 1♥ / 1♠', '12 H, l\'autre majeure par 4'], ['Contre, quelle que soit la forme', '18 H et plus'], ['Contre de l\'ouverture adverse de 1SA', 'punitif (15 H et plus)'], ['Contre quand le partenaire a déjà parlé', 'punitif'], ['Surcontre après un contre d\'appel', '10 H et plus']],
-  [['Réponse au contre : 0-7 H, majeure 4e', 'la majeure au palier 1'], ['Réponse au contre : 8-10 H, majeure 4e', 'saut : 2 de la majeure'], ['Réponse au contre : 8-10 H, pas de majeure 4e, arrêt', '1SA'], ['Réponse au contre : 5 cartes en majeure', '3 de la majeure'], ['Réponse au contre : 6 cartes en majeure', '4 de la majeure'], ['Réponse au contre : 4 piques et 4 cœurs, 0-7 H', '1♠'], ['Passer sur le contre d\'appel', 'seulement avec 5 beaux atouts dans leur couleur']],
-  [['Ils interviennent : fit et moins de 6 points', 'Passe'], ['Ils interviennent : fit et 6 à 10 points', '2 de sa majeure'], ['Ils interviennent : fit et 11 points et plus', 'le cue-bid : leur couleur, au plus bas'], ['Ils interviennent : pas de fit, 8-11 H et l\'arrêt', '1SA'], ['Ils interviennent : le contre du répondant', 'punitif']],
+  [['0-7 H, majeure 4e', 'la majeure au palier 1'], ['8-10 H, majeure 4e', 'saut : 2 de la majeure'], ['8-10 H, pas de majeure 4e, arrêt', '1SA'], ['5 cartes en majeure', '3 de la majeure'], ['6 cartes en majeure', '4 de la majeure'], ['4 piques et 4 cœurs, 0-7 H', '1♠'], ['Passer sur le contre d\'appel', 'seulement avec 5 beaux atouts dans leur couleur']],
+  [['Fit et moins de 6 points', 'Passe'], ['Fit et 6 à 10 points', '2 de sa majeure, malgré l\'intervention'], ['Fit et 11 points et plus', 'le cue-bid : leur couleur, au plus bas'], ['Pas de fit, 8-11 H et l\'arrêt', '1SA'], ['Le contre du répondant', 'punitif']],
   [['Réponse 5♣ au Blackwood', '0 ou 3 clés'], ['Réponse 5♦ au Blackwood', '1 ou 4 clés'], ['Réponse 5♥ au Blackwood', '2 clés sans la Dame d\'atout'], ['Réponse 5♠ au Blackwood', '2 clés avec la Dame d\'atout'], ['Les 5 clés', 'les 4 As et le Roi d\'atout'], ['4SA sans atout fixé, après des SA', 'une proposition de 6SA'], ['4SA quand l\'atout est fixé', 'le Blackwood 5 clés']],
 ];
+const PMQ_CTX = ['Vous ouvrez (premier à parler)', 'Le partenaire ouvre 1♥ ou 1♠, vous avez le fit', 'Le partenaire ouvre 1♥ ou 1♠, vous n\'avez pas le fit', 'Le partenaire ouvre 1♣ ou 1♦', 'Vous avez ouvert, le partenaire a répondu : votre redemande', 'Le capitaine : qui décide du contrat ?', 'Le partenaire ouvre 1SA (aucune intervention)', 'Vous ouvrez avec une main forte ou une longue couleur', 'Le partenaire ouvre 2♣, 2♦, 2SA ou un barrage', 'Un adversaire a ouvert : vous intervenez ou vous réveillez', 'Le contre d\'appel et le contre punitif', 'Un adversaire a ouvert, le partenaire a contré, vous répondez', 'Le partenaire ouvre 1♥ ou 1♠, un adversaire intervient', 'Le chelem : le Blackwood 5 clés'];
 function pmqGen(k) {
   const F = PMQ[k], i = Math.floor(Math.random() * F.length), [sit, ans] = F[i];
   const uniq = F.filter(f => f[1] === ans).length === 1 && F.filter(f => f[0] === sit).length === 1;
@@ -21477,9 +21488,9 @@ function pmqGen(k) {
   const dis = shuffle(pool.slice()).slice(0, Math.min(3, pool.length));
   if (dis.length < 2) return null;
   if (!rev) {
-    return { key: 'pmq' + k + 'f' + i, p: `<p class="pmqs">${sit}</p>Que dit le système ?`, o: [[ans, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[1], 0, `Non : « ${f[1]} », c'est pour : ${f[0].charAt(0).toLowerCase() + f[0].slice(1)}.<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
+    return { key: 'pmq' + k + 'f' + i, p: `<p class="pmqc">📍 ${PMQ_CTX[k]}</p><p class="pmqs">${sit}</p>Que dit le système ?`, o: [[ans, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[1], 0, `Non : « ${f[1]} », c'est pour : ${f[0].charAt(0).toLowerCase() + f[0].slice(1)}.<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
   }
-  return { key: 'pmq' + k + 'r' + i, p: `<p class="pmqs">${ans}</p>À quoi cela correspond-il ?`, o: [[sit, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[0], 0, `Non : là, le système dit « ${f[1]} ».<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
+  return { key: 'pmq' + k + 'r' + i, p: `<p class="pmqc">📍 ${PMQ_CTX[k]}</p><p class="pmqs">${ans}</p>À quelle situation cela correspond-il ?`, o: [[sit, 1, `<b>${sit}</b> → <b>${ans}</b>.`]].concat(dis.map(f => [f[0], 0, `Non : là, le système dit « ${f[1]} ».<br>Ici : <b>${sit}</b> → <b>${ans}</b>.`])) };
 }
 const PMQ_SUBS = [['c5', 'o2r'], ['rM1', 'c6'], ['rM1'], ['rm1'], ['c7', 'rm2'], ['rM2', 'rm2'], ['d2', 'sa1'], ['d1', 'd4'], ['d1', 'd4'], ['d5', 'e1'], ['d6', 'e2'], ['d6'], ['cue2'], ['e3']];
 PMQ.forEach((F, k) => {
@@ -21524,7 +21535,7 @@ function pmvfGen(k) {
   let shown = ans;
   if (!truth) { const w1 = s => s.split(/[ :(]/)[0].toLowerCase(); const pool = F.filter(f => f[1] !== ans && w1(f[1]) !== w1(ans)); if (!pool.length) return null; shown = pick(pool)[1]; }
   const rule = `<b>${sit}</b> → <b>${ans}</b>.`;
-  return { key: 'pmvf' + k + i + (truth ? 'v' : 'f' + shown), p: `<p class="pmqs">${sit} → ${shown}</p>Vrai ou faux ?`,
+  return { key: 'pmvf' + k + i + (truth ? 'v' : 'f' + shown), p: `<p class="pmqc">📍 ${PMQ_CTX[k]}</p><p class="pmqs">${sit} → ${shown}</p>Vrai ou faux ?`,
     o: [['Vrai', truth ? 1 : 0, truth ? `Oui : ${rule}` : `Non, c'est faux : ${rule}<br>« ${shown} », c'est pour : ${(F.find(f => f[1] === shown) || ['une autre situation'])[0].replace(/^./, c => c.toLowerCase())}.`],
         ['Faux', truth ? 0 : 1, truth ? `Non, c'est vrai : ${rule}` : `Oui, c'est faux. La règle : ${rule}`]] };
 }
@@ -21571,7 +21582,7 @@ pmStep = function (k) {
 function pmFiches(open) {
   const idx = PM_STEPS.map((s, k) => `<button class="pmchip" data-pmf="${k}">${k + 1}</button>`).join('');
   const body = PM_STEPS.map((s, k) => `<details class="pmfd" id="pmf${k}"${open === k || open === 'all' ? ' open' : ''}><summary><span class="pmn">${k + 1}</span> ${s.ic} ${s.t}</summary><div class="pmfb">${s.flash()}<div class="acts"><button class="btn sec" data-pmstep="${k}">S'entraîner sur cette étape ›</button></div></div></details>`).join('');
-  show(`${topBar('📋 Étape 0 · Les 14 fiches flash', 'À consulter librement, dans l\'ordre ou au hasard', 'menu')}<div class="wrap">
+  show(`${topBar('📋 Les 14 fiches flash', 'À consulter librement, dans l\'ordre ou au hasard', 'menu')}<div class="wrap">
   <div class="card"><p class="small">Touchez un numéro pour ouvrir sa fiche, ou ouvrez-les toutes. Astuce : lisez une fiche, cachez-la, récitez-la.</p><div class="pmchips">${idx}</div><div class="acts"><button class="btn sec" data-pmfall="1">Tout ouvrir</button><button class="btn sec" data-pmfnone="1">Tout fermer</button><button class="btn sec" data-pmhome="1">‹ Le parcours</button></div></div>
   ${body}</div>`);
   if (typeof open === 'number') setTimeout(() => { const d = document.getElementById('pmf' + open); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -21584,10 +21595,111 @@ document.addEventListener('click', e => {
   if (a.dataset.pmfnone != null) return document.querySelectorAll('.pmfd').forEach(d => d.open = false);
   return pmFiches();
 }, true);
-{ const _ph = pmHome; pmHome = function () { _ph(); try { const L = app.querySelector('.pmlist'); if (L) L.insertAdjacentHTML('afterbegin', `<button class="pmrow" data-pmfiches="1"><span class="pmn">0</span><span class="pmt">📋 Les 14 fiches flash</span><span class="pmst">libre ›</span></button>`); } catch (e) { } }; }
-{ const _rv = revHtml; revHtml = function () { let r = _rv.apply(this, arguments); try { r = r.replace('<div class="pmhub">\n   <button class="pmhb main" data-pm="1">', '<div class="pmhub">\n   <button class="pmhb" data-pmfiches="1"><b>📋 Étape 0 · Les 14 fiches flash</b><span>Toutes les règles, à consulter librement</span></button>\n   <button class="pmhb main" data-pm="1">'); } catch (e) { } return r; }; }
+{ const _ph = pmHome; pmHome = function () { _ph(); try { const L = app.querySelector('.pmlist'); if (L) L.insertAdjacentHTML('afterbegin', `<button class="pmrow" data-pmfiches="1"><span class="pmn">📋</span><span class="pmt">Les 14 fiches flash</span><span class="pmst">libre ›</span></button>`); } catch (e) { } }; }
+{ const _rv = revHtml; revHtml = function () { let r = _rv.apply(this, arguments); try { r = r.replace('<div class="pmhub">\n   <button class="pmhb main" data-pm="1">', '<div class="pmhub">\n   <button class="pmhb" data-pmfiches="1"><b>📋 Les 14 fiches flash</b><span>Toutes les règles, à consulter librement</span></button>\n   <button class="pmhb main" data-pm="1">'); } catch (e) { } return r; }; }
 
 PM_STEPS.forEach(s => { const f = s.flash; s.flash = () => f().replace(/ = /g, '\u00a0=\u00a0').replace(/(\d) H\b/g, '$1\u00a0H').replace(/ ([:;?!)])/g, '\u00a0$1'); });
+
+
+// v294 — Réviser en 3 catégories : les enchères, le jeu de la carte, les points et la vulnérabilité
+const REV_PTS = ['c4', 'r2015', 'c8', 'd11', 'hld', 'points', 'compter'];
+function revCatOf(id) {
+  if (REV_PTS.includes(id)) return 'pts';
+  for (const P of PARTS) for (const c of P.ch) if (c.id === id || (c.subs || []).includes(id)) { if (c.subs && c.subs.some(s => REV_PTS.includes(s)) && c.id === id && P.id === 'P3') return 'pts'; return P.id === 'P1' ? 'enc' : 'jeu'; }
+  return 'enc';
+}
+let _revBase = null;
+function revParse() {
+  const tpl = document.createElement('template'); tpl.innerHTML = _revBase ? _revBase() : '';
+  const C = tpl.content, q = s => C.querySelector(s), out = x => x ? x.outerHTML : '';
+  const casc = (() => { if (!REV_CASC) return null; const tp = document.createElement('template'); tp.innerHTML = REV_CASC; return tp.content.firstElementChild; })();
+  const cascFor = cat => { if (!casc) return ''; const k = casc.cloneNode(true); k.querySelectorAll('.ccta-b > *').forEach(b => { const isJ = /jeu de la carte/i.test(b.textContent); if ((cat === 'jeu') !== isJ) b.remove(); }); return k.outerHTML.replace('class="ccta-b"', 'class="ccta-b one"'); };
+  const chips = { enc: [], jeu: [], pts: [] };
+  C.querySelectorAll('.revles [data-psgo]').forEach(b => { const id = (b.dataset.psgo || '').replace(/^les:/, ''); chips[revCatOf(id)].push(b.outerHTML); });
+  const btn = s => out(q(s));
+  return { pm: out(q('.pmcard')), day: out(q('.revday')), err: out(q('.revcar')), casc: cascFor, chips, dist: '<button class="card distcard" data-distx=""><span class="dci">📐</span><span><b>Les points de distribution</b><small>Quand les compter, comment, et surtout pourquoi.</small></span></button>', m2: REV_M2, exam: btn('[data-sec="examens"]'), old: out(q('.tabold')) };
+}
+const REV_CATS = {
+  enc: { ic: '🗣️', t: 'Les enchères', d: 'Mémoriser le système, comprendre les enchères, s\'entraîner étape par étape' },
+  jeu: { ic: '🃏', t: 'Le jeu de la carte', d: 'Le plan de jeu, l\'entame, la défense, les techniques' },
+  pts: { ic: '🧮', t: 'Les points et la vulnérabilité', d: 'Compter ses points, la marque, exploiter sa vulnérabilité' },
+};
+const REV_JEU_BATS = ['gagn', 'perd', 'cdit', 'plan', 'lire', 'ent', 'relance', 'sign'];
+function revChips(L, t) { return L.length ? `<div class="tabsec"><div class="tabh">🎯 ${t}</div><div class="revles">${L.join('')}</div></div>` : ''; }
+function revBatBtns(ids) { return ids.filter(k => T2_BATS[k]).map(k => `<button class="pmhb" data-t2="${k}"><b>${T2_BATS[k].ic} ${T2_BATS[k].t}</b><span>${T2_BATS[k].d || ''}</span></button>`).join(''); }
+function revCat(cat) {
+  const P = revParse(), C = REV_CATS[cat]; let body = '';
+  if (cat === 'enc') body = P.pm + P.casc('enc') + revChips(P.chips.enc, 'Refaire une leçon d\'enchères') + (P.m2 ? `<div class="menu">${P.m2}</div>` : '');
+  if (cat === 'jeu') body = P.casc('jeu') + `<div class="card"><h2>🎯 S'entraîner</h2><div class="pmhub">${revBatBtns(REV_JEU_BATS)}</div></div>` + revChips(P.chips.jeu, 'Refaire une leçon de jeu de la carte');
+  if (cat === 'pts') body = `<div class="card"><h2>⚖️ Exploiter sa vulnérabilité</h2><p class="small">Barrer, intervenir, déclarer les manches, se sacrifier, contrer : la vulnérabilité change tout.</p><div class="pmhub"><button class="pmhb main" data-vulth="1"><b>📖 La leçon</b><span>Les 4 situations, ce qu'elles rapportent, et comment en profiter</span></button>${revBatBtns(['vulx'])}</div></div>`
+    + P.dist + `<div class="card"><h2>📚 Les leçons</h2><div class="pmhub">${[['c4', '🔢 Compter ses points'], ['hld', '📈 Compter en HL et HLD'], ['r2015', '⚖️ La règle des 20 et la règle de 15'], ['c8', '🏁 La manche et la marque']].map(([id, t]) => `<button class="pmhb" data-cch="${id}"><b>${t}</b></button>`).join('')}</div></div>` + revBatBtns(['c_marque']).replace(/^(.+)$/, '<div class="card"><div class="pmhub">$1</div></div>') + revChips(P.chips.pts, 'Refaire une leçon');
+  show(`${topBar(`${C.ic} ${C.t}`, C.d, 'menu')}<div class="wrap revcat">${body}${cat !== 'pts' ? '<span class="distcard" hidden></span>' : ''}</div>`);
+}
+{ const _rv = revHtml; _revBase = () => _rv(); revHtml = function () {
+  let P; try { P = revParse(); } catch (e) { return _rv(); }
+  const nE = { enc: P.chips.enc.length, jeu: P.chips.jeu.length, pts: P.chips.pts.length };
+  const tiles = `<div class="revtiles">${Object.entries(REV_CATS).map(([k, c], i) => `<button class="revtile" data-revcat="${k}"><span class="rvn">${i + 1}</span><span class="rvi">${c.ic}</span><b>${c.t}</b><small>${c.d}</small></button>`).join('')}</div>`;
+  return P.day + P.err + tiles;
+}; }
+// ---------- Exploiter sa vulnérabilité : la leçon ----------
+function vulLesson() {
+  show(`${topBar('⚖️ Exploiter sa vulnérabilité', 'Ce que rapporte et ce que coûte chaque situation', 'menu')}<div class="wrap">
+  <div class="card"><h2>Les 4 situations</h2>${TBL(['Situation', 'On dit', 'L\'esprit'], [['Personne vulnérable', 'égalité', 'jeu normal'], ['Tout le monde vulnérable', 'égalité', 'jeu normal, chutes chères'], ['Eux seuls vulnérables', 'vert contre rouge', 'la meilleure : on barre, on intervient, on se sacrifie'], ['Nous seuls vulnérables', 'rouge contre vert', 'la pire : prudence en compétition']])}</div>
+  <div class="card"><h2>Ce que ça rapporte</h2>${TBL(['', 'Non vulnérable', 'Vulnérable'], [['Partielle (ex. 2♠)', '110', '110'], ['Manche 4♥ / 4♠', '420', '620'], ['Manche 3SA', '400', '600'], ['Petit chelem en majeure', '980', '1430']])}
+  <h3>Ce que ça coûte (chutes contrées)</h3>${TBL(['Chute', 'Non vulnérable', 'Vulnérable'], [['1', '100', '200'], ['2', '300', '500'], ['3', '500', '800'], ['4', '800', '1100']])}<p class="small">Sans contre : 50 par levée de chute non vulnérable, 100 vulnérable.</p></div>
+  <div class="card"><h2>Comment en profiter</h2>
+  <p><b>1 · Les manches limites.</b> Vulnérable, la prime de manche est de 500 (contre 300) : aux IMP, au milieu de la fourchette, on accepte la manche. Non vulnérable, on reste prudent.</p>
+  <p><b>2 · Les barrages.</b> Vert contre rouge, on barre le plus volontiers. Rouge contre vert, il faut une couleur solide (règle des 2 : 7 levées de jeu pour un barrage au palier 3).</p>
+  <p><b>3 · Les interventions.</b> Non vulnérable, on intervient plus légèrement pour gêner et indiquer l'entame. Vulnérable, une intervention contrée coûte cher : couleur solide.</p>
+  <p><b>4 · Le sacrifice.</b> Quand l'adversaire va gagner sa manche, chuter contré peut coûter moins cher :</p>
+  ${TBL(['Vulnérabilité', 'Chute maximale rentable (face à leur manche en majeure)'], [['Vert contre rouge (leur manche = 620)', '3 de chute (−500)'], ['Personne vulnérable (420)', '2 de chute (−300)'], ['Tous vulnérables (620)', '2 de chute (−500)'], ['Rouge contre vert (420)', '1 de chute (−200), donc presque jamais']])}
+  <p><b>5 · Le contre punitif.</b> Quand ils sont vulnérables, chaque chute contrée vaut 200, puis 300 : 2 de chute contrées rapportent 500, bien plus que leur partielle. Attention : s'ils gagnent, la partielle contrée peut devenir une manche.</p>
+  ${KEEP('Vert contre rouge : attaquez (barrages, interventions, sacrifices). Rouge contre vert : prudence. Vulnérable : déclarez vos manches limites.')}</div>
+  <div class="acts"><button class="btn" data-t2="vulx">🎯 Les 8 questions</button><button class="btn sec" data-revcat="pts">‹ Les points et la vulnérabilité</button></div></div>`);
+}
+const SQ_VULX = [
+  { p: 'Vous êtes vulnérables, vos adversaires ne le sont pas. Comment s\'appelle cette situation ?', o: [['Rouge contre vert : la plus défavorable', 1, 'Rouge = vulnérable, vert = non vulnérable. Vous risquez plus (chutes chères) et les adversaires peuvent vous gêner à bon compte.'], ['Vert contre rouge : la plus favorable', 0, 'Non : vert contre rouge, c\'est l\'inverse (vous non vulnérables, eux vulnérables).'], ['Égalité', 0, 'Non : l\'égalité, c\'est quand les deux camps ont la même vulnérabilité.']] },
+  { p: 'Combien rapporte la manche de <b>4♥</b> gagnée juste, <b>vulnérable</b> ?', o: [['620', 1, '120 pour les levées (4 × 30) + 500 de prime de manche vulnérable = 620.'], ['420', 0, 'Non : 420, c\'est non vulnérable (120 + 300).'], ['450', 0, 'Non : 450, c\'est 4♥ avec une levée de mieux, non vulnérable.']] },
+  { p: 'Combien coûte une chute de <b>3 levées contrée, non vulnérable</b> ?', o: [['500', 1, 'Non vulnérable contré : 100 la première, 200 la deuxième, 200 la troisième = 500.'], ['300', 0, 'Non : 300, c\'est 2 de chute contrées non vulnérable.'], ['800', 0, 'Non : 800, c\'est 3 de chute contrées vulnérable.']] },
+  { p: 'Vert contre rouge. Les adversaires vont gagner <b>4♠ vulnérable</b> (620). Vous pouvez vous sacrifier à 5♦ contré. Jusqu\'à combien de chute est-ce rentable ?', o: [['Jusqu\'à 3 de chute (−500)', 1, 'Non vulnérable, 3 de chute contrées coûtent 500, moins que leurs 620. À 4 de chute (−800), c\'est perdant.'], ['Jusqu\'à 1 de chute seulement', 0, 'Non : vous êtes non vulnérables face à leur manche vulnérable, vous pouvez chuter davantage : jusqu\'à 3 (−500 < 620).'], ['Jusqu\'à 4 de chute', 0, 'Non : 4 de chute contrées non vulnérable = 800, plus que leurs 620.']] },
+  { p: 'Personne n\'est vulnérable. Les adversaires vont gagner <b>4♥</b> (420). Jusqu\'à combien de chute un sacrifice contré est-il rentable ?', o: [['Jusqu\'à 2 de chute (−300)', 1, 'Non vulnérable : 2 de chute contrées = 300, moins que 420. 3 de chute = 500 : trop cher.'], ['Jusqu\'à 3 de chute (−500)', 0, 'Non : 500, c\'est plus que leurs 420.'], ['Jamais', 0, 'Non : à égalité non vulnérable, une chute de 1 ou 2 contrée reste moins chère que leur manche.']] },
+  { p: 'Vert contre rouge, en 3e position, vous avez <b>♥ R D 9 7 6 5</b> et 7 H en tout. Que faites-vous ?', o: [['J\'ouvre 2♥ : c\'est la meilleure vulnérabilité pour barrer', 1, 'Six belles cartes et 6 à 10 H : c\'est un deux faible. Vert contre rouge, le barrage est le plus rentable : une chute non vulnérable coûte peu, et vous gênez des adversaires qui ont tout à perdre.'], ['Je passe : il faut 12 H pour ouvrir', 0, 'Non : le deux faible n\'est pas une ouverture normale, il se fait avec 6 à 10 H et une belle couleur 6e.'], ['J\'ouvre 3♥', 0, 'Non : le palier 3 demande 7 cartes.']] },
+  { p: 'Aux IMP, vous êtes <b>vulnérables</b>. Votre partenaire propose la manche, et vous êtes au milieu de votre fourchette. Que faites-vous ?', o: [['J\'accepte : vulnérable, la prime de manche (500) vaut le risque', 1, 'Vulnérable, la manche rapporte 500 de prime : aux IMP, on la déclare dès qu\'elle a environ 4 chances sur 10. Non vulnérable, on attend plutôt d\'être en haut de la fourchette.'], ['Je passe : on ne prend pas de risque vulnérable', 0, 'Non : c\'est en attaque l\'inverse. La prime vulnérable est grosse : la manche limite se tente. La prudence vulnérable, c\'est pour les interventions et les sacrifices.'], ['Je dis le chelem', 0, 'Non : au milieu de la fourchette, il ne manque pas 8 points pour un chelem.']] },
+  { p: 'Les adversaires, <b>vulnérables</b>, jouent <b>2♠</b>. Vous êtes sûr de les faire chuter de 2. Que faites-vous ?', o: [['Je contre : 2 de chute contrées vulnérable rapportent 500', 1, 'Sans contre : 200. Contré : 500, bien plus que ce que vous auriez gagné en jouant vous-même une partielle. Attention : si vous vous trompez, 2♠ contré gagné vulnérable devient une manche (670).'], ['Je passe : 200 points, c\'est bien', 0, 'Non : si vous êtes sûr des 2 chutes, le contre double presque le gain (500 au lieu de 200).'], ['Je surenchéris à 3♥', 0, 'Non : vous quittez un contrat où ils chutent sûrement de 2, pour un contrat incertain.']] },
+];
+T2_BATS.vulx = { ic: '⚖️', t: 'Exploiter sa vulnérabilité', d: 'Barrer, intervenir, se sacrifier, contrer : 8 questions', bank: SQ_VULX, n: 8 };
+THEME_BATS.c8 = (THEME_BATS.c8 || []).concat(['vulx']);
+try { SR_TOP.push({ k: 'vulnerabilite vert rouge sacrifice barrage contre punitif manche limite prime', t: 'Exploiter sa vulnérabilité', a: 'Vert contre rouge : on attaque (barrages, interventions, sacrifices jusqu\'à 3 de chute). Rouge contre vert : prudence. Vulnérable : déclarer les manches limites.', th: [['cch', 'c8']], ex: [['t2', 'vulx']] }); } catch (e) { }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-revcat],[data-vulth]'); if (!a) return; e.stopPropagation(); e.preventDefault();
+  if (a.dataset.vulth != null) return vulLesson();
+  return revCat(a.dataset.revcat);
+}, true);
+
+let REV_CASC = '', REV_M2 = '';
+{ const _m = menu; menu = function () { const r = _m.apply(this, arguments); try { const V = app.querySelector('[data-tabv="reviser"]'); if (V) {
+  const c = V.querySelector('.ccta'); if (c) REV_CASC = c.outerHTML; const m2 = V.querySelector('[data-m2home]'); if (m2) REV_M2 = m2.outerHTML;
+  const ex = V.querySelector('[data-sec="examens"]'); const sec = c ? c.closest('.tabsec') : null;
+  if (sec) { const keep = ex ? ex.cloneNode(true) : null; sec.remove(); if (keep) { const d = document.createElement('div'); d.className = 'menu'; d.appendChild(keep); const old = V.querySelector('.tabold'); old ? V.insertBefore(d, old) : V.appendChild(d); } }
+  V.querySelectorAll('.distcard').forEach(x => x.remove());
+} } catch (e) { console.log('rev3', e); } return r; }; }
+
+
+// v295 — A-L-C : le plan à Sans-Atout (8 questions)
+const SQ_ALC = [
+  { p: 'Que veut dire <b>A-L-C</b>, le plan à Sans-Atout ?', o: [['Affranchir d\'abord, Laisser passer, garder les Communications', 1, 'C\'est la méthode à Sans-Atout, après avoir compté ses gagnantes : <b>A</b>ffranchir les levées qui manquent tout de suite, <b>L</b>aisser passer la couleur d\'entame pour couper le contact entre les adversaires, garder les <b>C</b>ommunications (les reprises) pour encaisser.'], ['Atout, Levées, Coupe', 0, 'Non : à Sans-Atout, il n\'y a pas d\'atout ni de coupe. C\'est C-D-I qui parle de coupe, à la couleur.'], ['Attaquer, Lâcher, Couper', 0, 'Non : A-L-C = Affranchir, Laisser passer, Communications.']] },
+  { p: 'Vous jouez <b>3SA</b>. Vous comptez 7 gagnantes. Vous avez <b>♦ R D V 10</b>, le mort ♦ 4 3 2 (l\'As de carreau manque). Que faites-vous d\'abord ?', o: [['Je chasse tout de suite l\'As de carreau, avant d\'encaisser mes levées sûres', 1, '<b>A</b> : affranchir d\'abord. Vos As et Rois sont vos arrêts : ils vous rendront la main quand les adversaires attaqueront. Encaissés trop tôt, ils ne protègent plus rien.'], ['J\'encaisse d\'abord mes 7 levées sûres', 0, 'Non : vous videz vos arrêts. Quand vous jouerez carreau, l\'adversaire prendra et encaissera toutes les levées de sa couleur.'], ['Je fais une impasse à carreau', 0, 'Non : il n\'y a rien à prendre en impasse, l\'As est forcément dehors. Il faut le chasser.']] },
+  { p: 'Vous jouez <b>3SA</b>. Ouest entame le 5 de pique. Vous avez <b>♠ A 7 3</b>, le mort ♠ 8 4. Pour gagner, vous devez rendre la main une fois à carreau, et c\'est <b>Est</b> qui a l\'As de carreau. Quand prenez-vous l\'As de pique ?', o: [['Au 3e tour : je laisse passer deux fois', 1, '<b>L</b> : laisser passer. Ouest a sans doute 5 piques, Est 3. Après trois tours, Est n\'a plus de pique : quand il prendra de l\'As de carreau, il ne pourra plus rejouer la couleur d\'Ouest.'], ['Tout de suite', 0, 'Non : Est garde des piques. Quand il prend de l\'As de carreau, il rejoue pique et Ouest encaisse toute sa couleur.'], ['Au 2e tour', 0, 'Non : Est aurait encore un pique à rejouer. Avec 3 cartes (A 7 3), on prend au 3e tour.']] },
+  { p: 'Vous jouez <b>3SA</b>. Vous comptez déjà <b>9 gagnantes</b>, sans avoir à rendre la main. Ouest entame pique ; vous avez ♠ A 7 3. Que faites-vous ?', o: [['Je prends tout de suite et j\'encaisse mes 9 levées', 1, 'On ne laisse passer que si l\'on doit rendre la main. Ici, rien à affranchir : en laissant passer, vous risquez qu\'ils changent pour une couleur plus dangereuse.'], ['Je laisse passer deux fois, comme toujours', 0, 'Non : le « L » sert quand vous devez rendre la main. Avec vos 9 levées, prenez et encaissez.'], ['Je joue d\'abord une autre couleur pour affranchir', 0, 'Non : vous avez déjà le compte. Rendre la main ne peut que vous coûter.']] },
+  { p: 'Vous jouez <b>3SA</b>. Le mort a <b>♣ A R 6 5 4</b> et <b>aucune autre reprise</b> ; vous avez ♣ 3 2. Il vous faut 4 levées de trèfle. Comment jouez-vous ?', o: [['Je cède le premier trèfle (petit des deux côtés), puis A, R et les deux derniers', 1, '<b>C</b> : les communications. En cédant le <b>premier</b> tour, vous gardez un petit trèfle en main pour aller au mort plus tard. Si les trèfles adverses sont 3-3, A et R font tomber le reste, et le 6 et le 5 sont maîtres : 4 levées.'], ['As, Roi, puis un 3e trèfle pour affranchir', 0, 'Non : vous n\'avez plus de trèfle pour retourner au mort. Les deux trèfles affranchis restent coincés, faute de reprise.'], ['Je joue l\'As et le Roi, puis j\'espère', 0, 'Non : il manque toujours le troisième tour, et sans reprise au mort, la couleur meurt.']] },
+  { p: 'Au mort <b>♦ A R 5 4 2</b>, sans autre reprise. En main <b>♦ D 3</b>. Par quelle carte commencez-vous les carreaux ?', o: [['La Dame : d\'abord l\'honneur de la main courte', 1, 'On <b>débloque</b> l\'honneur de la main courte en premier. Puis le 3 vers A R : si les carreaux adverses sont 3-3, vous faites 5 levées sans rester bloqué en main.'], ['Le 3 vers l\'As, puis l\'As et le Roi', 0, 'Non : après As et Roi, votre Dame reste seule en main, et vous n\'avez plus de carreau pour retourner au mort : la couleur est bloquée.'], ['Petit des deux côtés d\'abord', 0, 'Non : vous cédez une levée pour rien. Avec D 3 en face de A R, il suffit de débloquer la Dame.']] },
+  { p: 'Vous devez affranchir une couleur longue <b>au mort</b>, et le mort a peu de reprises. Quelles reprises utilisez-vous d\'abord ?', o: [['Celles de ma main ; je garde les reprises du mort pour encaisser la couleur affranchie', 1, '<b>C</b> : garder les communications. Les reprises de la main longue sont précieuses : on les garde pour le moment où la couleur est affranchie.'], ['Celles du mort, pendant qu\'elles sont là', 0, 'Non : une fois la couleur affranchie, vous ne pourrez plus aller la chercher.'], ['Peu importe', 0, 'Non : l\'ordre des reprises décide souvent du contrat. Gardez celles de la main longue.']] },
+  { p: 'Vous avez deux couleurs à affranchir : dans l\'une il manque l\'As, dans l\'autre le Roi (une impasse possible). Laquelle jouez-vous en premier ?', o: [['Celle où il manque l\'As : je perdrai la main de toute façon, autant le faire pendant que j\'ai encore mes arrêts', 1, 'On affranchit d\'abord la couleur où la levée est <b>sûrement</b> perdue, tant que vous tenez encore la couleur d\'entame. L\'impasse, qui ne fait peut-être rien perdre, vient ensuite.'], ['L\'impasse d\'abord : si elle réussit, je n\'aurai peut-être pas besoin de l\'autre couleur', 0, 'Non : si l\'impasse échoue, vous perdez la main deux fois, et votre arrêt dans la couleur d\'entame risque de tomber avant que l\'autre couleur soit affranchie.'], ['J\'encaisse d\'abord mes levées sûres', 0, 'Non : affranchir d\'abord. Les levées sûres sont vos arrêts et vos reprises.']] },
+];
+T2_BATS.alc = { ic: '🧭', t: 'A-L-C : le plan à Sans-Atout', d: 'Affranchir, Laisser passer, garder les Communications', bank: SQ_ALC, n: 8 };
+THEME_BATS.c9 = (THEME_BATS.c9 || []).concat(['alc']); LES_T2.c9 = (LES_T2.c9 || []).concat([['t2', 'alc']]);
+REV_JEU_BATS.splice(REV_JEU_BATS.indexOf('gagn') + 1, 0, 'alc');
+try { SR_TOP.push({ k: 'alc a-l-c affranchir laisser passer communications sans atout plan debloquer', t: 'A-L-C : le plan à Sans-Atout', a: 'Affranchir d\'abord, Laisser passer la couleur d\'entame, garder les Communications.', th: [['cch', 'c9']], ex: [['t2', 'alc']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
