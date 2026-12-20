@@ -2509,7 +2509,7 @@ const C_SANSFIT = {
 // ====================================================================
 //  CAS 4 — RÉPONDRE À 1♣ / 1♦
 // ====================================================================
-const MIN_ROWS = [['Majeure 4e', '1♥ ou 1♠ dès 5 H (4-4 : 1♥ d\'abord)'], ['Régulier 6-10', '1SA'], ['Régulier 11-12', '2SA'], ['Régulier 13-18', '3SA'], ['Régulier 19-20', '4SA (proposition de chelem)'], ['Régulier 21 et plus', '5SA'], ['Irrégulier, 9 atouts', 'soutien : 2m (6-10), 3m (11-12)'], ['0 à 4 H (5 sans majeure)', 'passe']];
+const MIN_ROWS = [['Majeure 4e', '1♥ ou 1♠ dès 5 H (4-4 : 1♥ d\'abord)'], ['Régulier 6-10', '1SA'], ['Régulier 11-12', '2SA'], ['Régulier 13-18', '3SA'], ['Régulier 19-20', '4SA (proposition de chelem)'], ['Régulier 21 et plus', '5SA'], ['Pas de majeure 4e, main irrégulière, et le fit dans sa mineure (5 carreaux sur 1♦, 6 trèfles sur 1♣)', 'je soutiens sa mineure : 2♣ ou 2♦ avec 6 à 10 points, 3♣ ou 3♦ avec 11-12 (H + courtes)'], ['0 à 4 H (5 sans majeure)', 'passe']];
 const C_MINEURE = {
   id: 'mineure', track: 'bid', title: 'Répondre à 1♣ ou 1♦', short: 'Sur une mineure',
   memo: `<p>Sur une mineure, la <b>majeure 4e passe avant tout</b>, dès 5 H. Avec 4 cœurs et 4 piques : 1♥ d'abord.</p>${memoTable(['Ma main', 'Je dis'], MIN_ROWS)}`,
@@ -7020,7 +7020,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v297';
+const APP_V = 'v301';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -14448,9 +14448,9 @@ function sysPage() {
 <div class="sysf encf"><header><div class="suits">♣ ♦ ♥ ♠</div><h1>Cours de bridge, initiation</h1><p class="sub">Les enchères : tout le système enseigné, en une feuille recto verso.</p><div class="meta"><span>Majeure cinquième</span><span>·</span><span>1SA 15-17</span><span>·</span><span>Blackwood 5 clés</span></div></header>
 <div class="grid">
 ${S(1, 'Les ouvertures', `<p class="lead">On suit le chemin dans l'ordre et on s'arrête à la première réponse « oui ».</p>${T(['Ma main', 'J\'ouvre'], [[`${O(1)}Mes points : moins de 12 H`, 'Passe (ou un barrage, section 6)'], [`${O(1)}Mes points : 20 H et plus`, '2SA, 2♣ ou 2♦ (section 5)'], [`${O(2)}12 à 19 H, 5 cartes ou plus à ♥ ou ♠`, '1♥ ou 1♠ (1♠ avec 5-5)'], ['<span class="sub2">… sauf 15 à 17 H régulier avec une majeure 5e sans honneur</span>', '1SA'], [`${O(3)}15 à 17 H régulier : 4-3-3-3, 4-4-3-2, 5-3-3-2 (5 cartes en mineure)`, '1SA'], [`${O(4)}4 carreaux ou plus (pas plus de trèfles)`, '1♦ : toujours 4 carreaux'], [`${O(5)}Tout le reste`, '1♣ : vrai trèfle (4+) ou faux trèfle']])}`, 1)}
-${S(2, 'Répondre à 1 à la couleur', `<p class="lead">Dans l'ordre : les points, le fit, une majeure, puis les points à Sans-Atout.</p>${T(['Ma main', 'Je dis'], [[`${O(1)}0 à 5 H`, 'passe (sauf une majeure 4e au palier 1 : dès 5 H)'], [`${O(2)}Fit majeur (3 cartes), 6 à 10`, '2 de sa majeure'], [`${O(2)}Fit majeur, 11 à 12`, '3 de sa majeure'], [`${O(2)}Fit majeur, 13 à 15`, '4 de sa majeure'], [`${O(2)}Fit majeur, 16 et plus`, '2♣ ou 2♦, fit ensuite'], [`${O(3)}Sur 1♣/1♦ : majeure de 4 cartes, dès 5 H`, '1♥ ou 1♠ (4-4 : 1♥)'], [`${O(3)}Sur 1♥ : 4 piques, dès 5 H`, '1♠'], [`${O(3)}Sur 1♠ : 5 cœurs, dès 11 H`, '2♥'], [`${O(4)}Mineure de 6 cartes, dès 11 H`, '2♣ ou 2♦'], [`${O(5)}Sinon : 6-10 · 11-12 · 13 et plus`, '1SA · 2SA · 3SA'], ['Sur une mineure : régulier, 13 à 18 · 19-20 · 21+', '3SA · 4SA · 5SA'], ['Sur une mineure : 9 atouts, irrégulier', '2m (6-10), 3m (11-12)']])}<p class="note">Une nouvelle couleur du répondant est <b>forcing</b>. Avec un fit : chicane 3, singleton 2, doubleton 1, et +1 par atout au-delà du 3e.</p>`)}
+${S(2, 'Répondre à 1 à la couleur', `<p class="lead">Dans l'ordre : les points, le fit, une majeure, puis les points à Sans-Atout.</p>${T(['Ma main', 'Je dis'], [[`${O(1)}0 à 5 H`, 'passe (sauf une majeure 4e au palier 1 : dès 5 H)'], [`${O(2)}Fit majeur (3 cartes), 6 à 10`, '2 de sa majeure'], [`${O(2)}Fit majeur, 11 à 12`, '3 de sa majeure'], [`${O(2)}Fit majeur, 13 à 15`, '4 de sa majeure'], [`${O(2)}Fit majeur, 16 et plus`, '2♣ ou 2♦, fit ensuite'], [`${O(3)}Sur 1♣/1♦ : majeure de 4 cartes, dès 5 H`, '1♥ ou 1♠ (4-4 : 1♥)'], [`${O(3)}Sur 1♥ : 4 piques, dès 5 H`, '1♠'], [`${O(3)}Sur 1♠ : 5 cœurs, dès 11 H`, '2♥'], [`${O(4)}Mineure de 6 cartes, dès 11 H`, '2♣ ou 2♦'], [`${O(5)}Sinon : 6-10 · 11-12 · 13 et plus`, '1SA · 2SA · 3SA'], ['Sur une mineure : régulier, 13 à 18 · 19-20 · 21+', '3SA · 4SA · 5SA'], ['Sur 1♣ / 1♦ : pas de majeure 4e, main irrégulière, fit (5 carreaux sur 1♦, 6 trèfles sur 1♣)', 'je soutiens sa mineure : 2♣ / 2♦ avec 6 à 10 points, 3♣ / 3♦ avec 11-12 (H + courtes)']])}<p class="note">Une nouvelle couleur du répondant est <b>forcing</b>. Avec un fit : chicane 3, singleton 2, doubleton 1, et +1 par atout au-delà du 3e.</p>`)}
 ${S(3, 'La redemande de l\'ouvreur', `<p class="lead">Dans l'ordre : le fit, la forme, puis la zone.</p>${T(['Ma main', 'Je dis'], [[`${O(1)}4 cartes dans sa majeure`, 'je le soutiens'], [`${O(2)}Main régulière`, 'Sans-Atout'], [`${O(2)}Couleur de 6 cartes`, 'je la répète'], [`${O(2)}Deuxième couleur de 4 cartes`, 'je l\'annonce']])}${T(['Zone', 'Je fais'], [[`${O(3)}Minimum, 12 à 14`, 'au plus bas'], [`${O(3)}Moyenne, 15 à 17`, 'je saute d\'un palier'], [`${O(3)}Forte, 18 et plus`, 'la manche (2SA avec 18-19 régulier)']])}<p class="note">Le répondant devient <b>capitaine</b> : 25 points à deux, la manche.</p>`)}
-${S(4, 'Sur 1SA (et 2SA)', `<p class="lead">Le répondant se pose quatre questions, dans l'ordre.</p>${T(['Ma main', 'Je dis'], [[`${O(1)}5 cartes en majeure, dès 0 H`, 'Texas : 2♦ = cœurs, 2♥ = piques'], ['<span class="sub2">… 5 dans une majeure + 4 dans l\'autre</span>', '0-7 : Texas · 8-9 : Stayman puis la 5e au palier 2 · 10+ : Stayman puis la 5e au palier 3'], ['<span class="sub2">… 5 cœurs et 5 piques</span>', '0-9 H : Texas dans la plus solide · 10 H et plus : 4♦'], [`${O(2)}6 cartes en mineure, 0 à 9 H`, 'Texas mineur : 2♠ = trèfles, 3♣ = carreaux'], [`${O(3)}4 cartes en majeure et 8 H`, 'Stayman 2♣'], [`${O(4)}Sinon : 0-7 · 8-9 · 10-15`, 'passe · 2SA · 3SA'], [`${O(4)}16-17 · 18-19 · 20 et plus`, '4SA (proposition) · 6SA · 5SA']])}<p class="note"><b>Stayman</b> : 2♦ pas de majeure 4e · 2♥ · 2♠ · 2SA les deux. <b>Sur 2♦</b> (souvent une majeure par 3) : avec 10 H et plus, ma meilleure majeure au palier 3, sinon 3SA. <b>Sur 2SA</b> : je compte mes points, la manche au palier 4 dans ma meilleure majeure. <b>Après le Texas</b> : 0-7 passe ; 8-9 : 2SA (5 cartes) ou 3M (6 cartes) ; 10-15 : 3SA (5 cartes) ou 4M (6 cartes). <b>Sur 2SA</b> : un palier plus haut : Texas 3♦/3♥ dès 0 H, Stayman 3♣ dès 5 H (3SA = les deux majeures), pas de 4♦ ; sinon passe (0-4) ou 3SA (5-10).</p>`, 1)}
+${S(4, 'Sur 1SA (et 2SA)', `<p class="lead">Le répondant se pose quatre questions, dans l'ordre.</p>${T(['Ma main', 'Je dis'], [[`${O(1)}5 cartes en majeure, dès 0 H`, 'Texas : 2♦ = cœurs, 2♥ = piques'], ['<span class="sub2">… 5 dans une majeure + 4 dans l\'autre</span>', '0-7 : Texas · 8-9 : Stayman puis la 5e au palier 2 · 10+ : Stayman puis la 5e au palier 3'], ['<span class="sub2">… 5 cœurs et 5 piques</span>', '0-9 H : Texas dans la plus solide · 10 H et plus : 4♦'], [`${O(2)}6 cartes en mineure, 0 à 9 H`, 'Texas mineur : 2♠ = trèfles, 3♣ = carreaux'], [`${O(3)}4 cartes en majeure et 8 H`, 'Stayman 2♣'], [`${O(4)}Sinon : 0-7 · 8-9 · 10-15`, 'passe · 2SA · 3SA'], [`${O(4)}16-17 · 18-19 · 20 et plus`, '4SA (proposition) · 6SA · 5SA']])}<p class="note"><b>Stayman</b> : 2♦ pas de majeure 4e · 2♥ · 2♠ · 2SA les deux. <b>Sur 2♦</b> (souvent une majeure par 3) : avec 10 H et plus, ma meilleure majeure au palier 3, sinon 3SA. <b>Sur 2SA</b> : je compte mes points, la manche au palier 4 dans ma meilleure majeure. <b>Après le Texas</b> : 0-7 passe ; 8-9 : 2SA (5 cartes) ou 3 de la majeure (6 cartes) ; 10-15 : 3SA (5 cartes) ou 4 de la majeure (6 cartes). <b>Sur 2SA</b> : un palier plus haut : Texas 3♦/3♥ dès 0 H, Stayman 3♣ dès 5 H (3SA = les deux majeures), pas de 4♦ ; sinon passe (0-4) ou 3SA (5-10).</p>`, 1)}
 ${S(5, 'Les ouvertures fortes', `${T(['Ouverture', 'Main', 'Le partenaire'], [['<b>2SA</b>', '20-21, régulier', 'passe avec 0-4 H, sinon comme sur 1SA'], ['<b>2♣</b>', 'fort indéterminé : 4 mains (ci-dessous)', '2♦ : relais, quelle que soit la main'], ['<b>2♦</b>', '24 et plus', '2♥ : relais, manche forcée']])}${T(['Le 2♣ montre', 'Après le relais 2♦'], [[`${O(1)}22-23 H régulier`, '2SA'], [`${O(2)}Irrégulier, unicolore fort : 8 levées en majeure (dès 17 H)`, '2♥ ou 2♠'], [`${O(3)}Irrégulier, unicolore fort : 9 levées en mineure (dès 17 H)`, '3♣ ou 3♦'], [`${O(4)}Irrégulier, 20-23 H, majeure A R D x x ou 6 cartes`, '2♥ ou 2♠']])}<p class="note">Après 2♣ – 2♦ – 2♥/2♠ : <b>3 de la majeure</b> = je suis fort, chelem possible · <b>4 de la majeure</b> = l'arrêt, la manche sans chelem.</p>`)}
 ${S(6, 'Deux faibles et barrages', `<p class="lead">6 à 10 H, une longue et belle couleur (deux des cinq gros honneurs), et pas de majeure 4e à côté (en majeure : pas 4 cartes dans l'autre majeure).</p>${T(['Longueur', 'J\'ouvre'], [['6 cartes à ♥ ou ♠', '2♥ ou 2♠'], ['7 cartes', 'au palier 3'], ['8 cartes', 'au palier 4']])}${T(['Sur le barrage du partenaire', 'Je dis'], [['3 atouts, moins de 14 H', '3 de sa couleur'], ['4 atouts ou plus, moins de 14 H', '4 de sa couleur'], ['Fit et 15 H et plus', '2SA'], ['Sans fit, 15 H et plus, 6 cartes', '3♣ ou 3♦']])}`)}
 ${S(7, 'Intervenir et contrer', `${T(['Ils ont ouvert, je dis', 'Il me faut'], [['Une couleur au palier 1', '8 H et 5 belles cartes'], ['Une couleur au palier 2', '11 H et 6 cartes, ou 14 H et 5 solides'], ['1SA', '16-18, régulier, un arrêt chez eux'], ['Contre d\'appel sur une mineure', '12 H et 7 cartes en majeures (3 + 4)'], ['Contre d\'appel sur une majeure', '12 H et l\'autre majeure par 4'], ['Contre d\'appel, toute ouverture', '18 H et plus']])}${T(['Sur le contre d\'appel du partenaire', 'Je dis'], [['0 à 8 H', 'ma meilleure couleur au plus bas, majeure d\'abord'], ['9 à 11 H', 'un saut'], ['12 H et plus', 'la manche, ou le cue-bid']])}<p class="note"><b>Appel ou punitif ?</b> Partenaire muet et palier bas : appel. Partenaire qui a parlé, contre de 1SA, d'une manche ou d'un chelem : punitif.</p>`)}
@@ -16234,7 +16234,7 @@ const chGen = (spec, pred) => { for (let t = 0; t < 600; t++) { const h = genHan
 const OM = M => (M === 'S' ? 'H' : 'S');
 // une main d'ouverture d'une majeure cinquième (12-17 H), sans 4 cartes dans l'autre majeure
 const chOpener = (M, pred) => chGen({ shape: { [M]: [5, 6], [OM(M)]: [0, 3] }, hcp: [12, 17] }, h => !SU.some(s => s !== M && n(h, s) >= 5) && (!pred || pred(h)));
-// le splinter : l'enchère qui montre la courte x après 1M
+// le splinter : l'enchère qui montre la courte x après 1♥/1♠
 const splBid = (M, x) => (M === 'H' && x === 'S' ? '3S' : '4' + x);
 
 // ---------------------------------------------------------------- 1 · LA 4e COULEUR FORCING
@@ -16262,7 +16262,7 @@ function genF4() {
     const o = [['2' + f, 1, why], ['3N', 0, `3SA sans arrêt à ${NOM[f]} : l'entame ${NOM[f]} peut faire chuter tout de suite. ${why}`], ['2N', 0, `2SA promettrait un arrêt à ${NOM[f]} et seulement 11-12 H. ${why}`], ['2' + q.r1, 0, `2${SYM[q.r1]} serait faible et non forcing : votre partenaire pourrait passer avec la manche sur la table. ${why}`]];
     return { p: `${chTag('faire')}${f4Seq(q)}${chHand(h)}Que dites-vous ?`, o: o.map(x => [B(x[0]), x[1], x[2]]) };
   }
-  // pas : l'arrêt (→ 3SA), le fit (→ 4M) ou la main faible
+  // pas : l'arrêt (→ 3SA), le fit (→ 4 de la majeure) ou la main faible
   const v = pick(['st', 'fit', 'faible']);
   if (v === 'fit' && !(q.o2 === 'S' || q.o1 === 'H')) return genF4();
   if (v === 'faible' && q.o2 !== 'S') return genF4();
@@ -16428,7 +16428,7 @@ ${TBL(['La situation', 'Ce qu\'on fait'], [['3 atouts seulement', '2 de la majeu
 <h3>🤝 Comprendre le partenaire : l'ouvreur conclut</h3>
 ${TBL(['Il a dit', 'J\'ai (H + courtes)', 'Je dis'], [['3♣ (7-10)', 'moins de 15', '3 de la majeure'], ['3♣ (7-10)', '15 et plus', '4 de la majeure'], ['3♦ (11-12)', '12', '3 de la majeure'], ['3♦ (11-12)', '13 et plus', '4 de la majeure']])}
 <p>On ne passe jamais 3♣ ou 3♦ : on joue dans la majeure.</p>
-${KEEP('Bergen, 4 atouts : 3♣ = 7-10, 3♦ = 11-12, 3M = 0-6. Jamais après une intervention, jamais avec 3 atouts.')}`,
+${KEEP('Bergen, 4 atouts : 3♣ = 7-10, 3♦ = 11-12, 3 de la majeure = 0-6. Jamais après une intervention, jamais avec 3 atouts.')}`,
   qs: [['1♥ – 3♣ (Bergen) : votre partenaire a :', ['4 cœurs et 7 à 10 points', 'Des trèfles', '3 cœurs et 11 points'], 0, 'Artificiel : 4 atouts, constructif.'],
     ['1♠ – 3♠ (Bergen) :', ['4 piques et 0 à 6 points, pour barrer', '11-12 points', 'Forcing'], 0, 'Le barrage.'],
     ['1♠ – (2♥) – 3♣ :', ['Naturel : des trèfles', 'Bergen'], 0, 'Après intervention, Bergen s\'arrête.']],
@@ -16448,7 +16448,7 @@ ${TBL(['La main', 'Dites plutôt'], [['Singleton As ou Roi', '2SA fitté (votre 
 <h3>🤝 Comprendre le partenaire : l'ouvreur juge</h3>
 <p>Je <b>retire</b> mes Roi, Dame, Valet dans sa courte (l'As garde sa valeur). Il me reste <b>15 H utiles et plus</b> → <b>4SA</b> (Blackwood 5 clés). Moins → la manche dans la majeure.</p>
 <div class="ex">1♠ – 4♦. Vous avez ♠ A D 8 6 3 ♥ R 5 ♦ 9 7 4 ♣ A D 5 : aucun honneur perdu à carreau, 16 H utiles → <b>4SA</b>. Avec ♠ A D 8 6 3 ♥ 9 5 ♦ R D 4 ♣ A 7 5 : 5 H perdus à carreau, 11 H utiles → <b>4♠</b>.</div>
-${KEEP('Splinter = double saut : 4 atouts, singleton ou chicane, 11-15 H. L\'ouvreur retire ses R, D, V dans la courte : 15 H utiles → 4SA, sinon 4M.')}`,
+${KEEP('Splinter = double saut : 4 atouts, singleton ou chicane, 11-15 H. L\'ouvreur retire ses R, D, V dans la courte : 15 H utiles → 4SA, sinon 4 de la majeure.')}`,
   qs: [['1♥ – 3♠ :', ['Fit cœur, court à pique, 11-15 H', 'Des piques', 'Un barrage'], 0, 'Le splinter.'],
     ['Splinter avec un singleton Roi ?', ['Non : 2SA fitté', 'Oui'], 0, 'L\'honneur compte, l\'ouvreur le retirerait à tort.'],
     ['L\'ouvreur a R D x en face du singleton :', ['Ces 5 H sont perdus', 'Ils valent double'], 0, 'On coupera la couleur.']],
@@ -16465,7 +16465,7 @@ ${TBL(['La main', 'Dites plutôt'], [['Un singleton (11-15 H)', 'le <b>splinter<
 <h3>🤝 Comprendre le partenaire : l'ouvreur décrit</h3>
 ${TBL(['J\'ai (l\'ouvreur)', 'Je dis'], [['Un singleton ou une chicane', '<b>3 de la courte</b>'], ['Pas de courte, 15 H et plus', '<b>3 de la majeure</b> : chelem possible'], ['Pas de courte, un minimum', '<b>4 de la majeure</b> : stop']])}
 <div class="ex">1♠ – 2SA. Vous avez ♠ A R 9 6 4 ♥ 7 ♦ R D 8 3 ♣ 10 5 2 → <b>3♥</b> (singleton cœur). Avec ♠ R D 8 6 4 ♥ D 7 ♦ R 8 3 ♣ D 5 2 (12 H) → <b>4♠</b>.</div>
-${KEEP('2SA fitté : 4 atouts, 13 H et plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus → 3M ; minimum → 4M.')}`,
+${KEEP('2SA fitté : 4 atouts, 13 H et plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus → 3 de la majeure ; minimum → 4 de la majeure.')}`,
   qs: [['1♠ – 2SA (fitté) promet :', ['4 piques et 13 H ou plus', '11-12 H régulier', '3 piques'], 0, 'Forcing de manche.'],
     ['Après 1♥ – 2SA, l\'ouvreur a un singleton trèfle :', ['3♣', '4♥', '3♥'], 0, 'Il montre la courte.'],
     ['1♠ – (2♥) – 2SA :', ['Naturel : arrêt cœur', 'Fitté'], 0, 'Après intervention, le cue-bid montre le fit.']],
@@ -16485,8 +16485,8 @@ ${KEEP('2SA fitté : 4 atouts, 13 H et plus, forcing de manche. L\'ouvreur : cou
 // la recherche
 if (typeof SR_TOP !== 'undefined') {
   SR_TOP.push({ k: 'bergen soutien 3 trefle 3 carreau quatre atouts', t: 'Les soutiens Bergen', a: 'Après 1♥/1♠, avec <b>4 atouts</b> : 3♣ = 7 à 10 points, 3♦ = 11-12, 3 de la majeure = 0 à 6 (barrage). Pas après une intervention, pas avec 3 atouts.', th: [['cch', 'chberg']], ex: [['t2', 'chberg']] });
-  SR_TOP.push({ k: 'splinter singleton chicane double saut', t: 'Le splinter', a: 'Un <b>double saut</b> dans une couleur après 1♥/1♠ : 4 atouts, singleton ou chicane dans cette couleur, 11-15 H. L\'ouvreur retire ses R, D, V dans la courte : 15 H utiles → 4SA, sinon 4M.', th: [['cch', 'chspl']], ex: [['t2', 'chspl']] });
-  SR_TOP.push({ k: 'jacoby truscott 2sa fitte fit fort forcing manche', t: 'Le 2SA fitté', a: 'Après 1♥/1♠ : <b>2SA</b> = 4 atouts et 13 H ou plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus sans courte → 3M ; minimum → 4M.', th: [['cch', 'chjac']], ex: [['t2', 'chjac']] });
+  SR_TOP.push({ k: 'splinter singleton chicane double saut', t: 'Le splinter', a: 'Un <b>double saut</b> dans une couleur après 1♥/1♠ : 4 atouts, singleton ou chicane dans cette couleur, 11-15 H. L\'ouvreur retire ses R, D, V dans la courte : 15 H utiles → 4SA, sinon 4 de la majeure.', th: [['cch', 'chspl']], ex: [['t2', 'chspl']] });
+  SR_TOP.push({ k: 'jacoby truscott 2sa fitte fit fort forcing manche', t: 'Le 2SA fitté', a: 'Après 1♥/1♠ : <b>2SA</b> = 4 atouts et 13 H ou plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus sans courte → 3 de la majeure ; minimum → 4 de la majeure.', th: [['cch', 'chjac']], ex: [['t2', 'chjac']] });
   SR_TOP.push({ k: 'quatrieme 4e couleur forcing', t: 'La 4e couleur forcing', a: 'La couleur que personne n\'a dite : <b>12 H et plus</b>, pas d\'enchère naturelle (pas d\'arrêt pour SA, pas de fit). Artificielle, forcing de manche. L\'ouvreur : 3 cartes dans la majeure du répondant → soutien ; arrêt → SA ; sinon il décrit.', th: [['cch', 'ch4c']], ex: [['t2', 'ch4c']] });
   SR_TOP.push({ k: 'champions conventions competition niveau', t: 'Le niveau Champions', a: 'Un 4e niveau après les trois saisons : les conventions de compétition, des plus jouées aux options. Pour chacune : quand l\'employer, quand ne pas l\'employer, comprendre le partenaire.', th: [['cch', 'chx']], ex: [['t2', 'ch4c']] });
 }
@@ -16635,11 +16635,11 @@ ${TBL(['Contrôle', 'Je tiens', 'L\'adversaire fait'], [['du 1er tour', 'l\'As o
 ${TBL(['Ce que je sais', 'Je dis'], [['Une couleur n\'est tenue par personne', 'la manche (4 de la majeure) : stop'], ['Toutes les couleurs sont tenues', '<b>4SA</b> : le Blackwood 5 clés, pour compter'], ['Il reste une couleur à éclaircir', 'mon contrôle suivant']])}
 <div class="ex">Vous avez ouvert 1♥ avec ♠ 8 5 2 ♥ A V 9 7 4 ♦ R D V ♣ A 3. 1♥ – 2SA – 3♥ – <b>4♣</b>. Il a sauté 3♠ : rien à pique. Vous non plus : <b>4♥</b>, l'adversaire a deux piques à prendre.</div>
 <h3>🚫 Quand ne PAS faire de cue-bid</h3>
-${TBL(['La situation', 'Pourquoi'], [['L\'atout n\'est pas fixé', 'l\'enchère serait naturelle : « j\'ai cette couleur »'], ['Le partenaire a montré un minimum (4M directement) et je n\'ai pas d\'extra', 'pas de chelem à chercher : je passe'], ['Une Dame ou un doubleton', 'ce n\'est pas un contrôle']])}
-${KEEP('L\'atout fixé au niveau de 3 : je montre mes contrôles (As, Roi, singleton, chicane) du moins cher au plus cher, sous la manche. Sauter une couleur = rien dedans. Couleur ouverte des deux côtés → 4M ; tout est tenu → 4SA.')}`,
+${TBL(['La situation', 'Pourquoi'], [['L\'atout n\'est pas fixé', 'l\'enchère serait naturelle : « j\'ai cette couleur »'], ['Le partenaire a montré un minimum (4 de la majeure directement) et je n\'ai pas d\'extra', 'pas de chelem à chercher : je passe'], ['Une Dame ou un doubleton', 'ce n\'est pas un contrôle']])}
+${KEEP('L\'atout fixé au niveau de 3 : je montre mes contrôles (As, Roi, singleton, chicane) du moins cher au plus cher, sous la manche. Sauter une couleur = rien dedans. Couleur ouverte des deux côtés → 4 de la majeure ; tout est tenu → 4SA.')}`,
   qs: [['1♠ – 2SA – 3♠ – 4♦ :', ['Contrôle carreau, pas de contrôle trèfle', 'Des carreaux', 'Contrôle carreau et trèfle'], 0, 'Il a sauté 4♣.'],
     ['En style italien, un Roi est :', ['Un contrôle (du 2e tour)', 'Pas un contrôle'], 0, 'As, Roi, singleton, chicane.'],
-    ['Pourquoi fixer l\'atout au niveau de 3 ?', ['Pour avoir la place de montrer ses contrôles sous la manche', 'Pour gêner les adversaires'], 0, 'Sous 4M, chaque contrôle ne coûte rien.']],
+    ['Pourquoi fixer l\'atout au niveau de 3 ?', ['Pour avoir la place de montrer ses contrôles sous la manche', 'Pour gêner les adversaires'], 0, 'Sous la manche à 4 de la majeure, chaque contrôle ne coûte rien.']],
   ex: [['1♥ – 2SA – 3♥ – ? ♠ A 8 3 ♥ R 10 6 4 ♦ D V 2 ♣ R 9 5. Vous dites :', null, ['3♠', '4♣', '4♥'], 0, 'L\'As de pique : le contrôle le moins cher.'],
     ['1♠ – 2SA – 3♠ – ? ♠ R D 7 3 ♥ A 5 2 ♦ D V 4 ♣ D 8 6. Vous dites :', null, ['4♥', '4♣', '4♠'], 0, 'Rien à trèfle ni à carreau (des Dames) : 4♥, l\'As.']] };
 { const L = COURS.find(x => x.n === 4); if (L && !L.ch.some(c => c.id === 'chctl')) { const i = L.ch.findIndex(c => c.id === 'chjac'); L.ch.splice(i + 1, 0, CH_CTL); } }
@@ -17854,7 +17854,7 @@ ${sec('La redemande de l\'ouvreur', path([
 ${box('Le capitaine', '<p>Après la redemande, le <b>répondant</b> connaît la main de l\'ouvreur : il additionne. 25 points à deux : la manche. Une couleur nouvelle du répondant est <b>forcing</b> : l\'ouvreur doit reparler.</p>', 'gold')}`);
   const p3 = page(3, 4, K, 'Le Sans-Atout et les ouvertures fortes', `
 ${sec('Sur 1SA (15-17) : quatre questions, dans l\'ordre', path([
-    ['5 cartes à ♥ ou à ♠ ?', 'Le Texas', 'Dès 0 H. <b>2♦</b> = 5 cœurs, <b>2♥</b> = 5 piques ; l\'ouvreur complète. Puis : 0-7 passe · 8-9 : 2SA (5 cartes) ou 3M (6 cartes) · 10-15 : 3SA (5 cartes) ou 4M (6 cartes).'],
+    ['5 cartes à ♥ ou à ♠ ?', 'Le Texas', 'Dès 0 H. <b>2♦</b> = 5 cœurs, <b>2♥</b> = 5 piques ; l\'ouvreur complète. Puis : 0-7 passe · 8-9 : 2SA (5 cartes) ou 3 de la majeure (6 cartes) · 10-15 : 3SA (5 cartes) ou 4 de la majeure (6 cartes).'],
     ['6 cartes en mineure ?', 'Le Texas mineur', 'Dès 0 H : <b>2♠</b> = trèfles, <b>3♣</b> = carreaux.'],
     ['4 cartes à ♥ ou à ♠ et 8 H ?', 'Le Stayman 2♣', 'L\'ouvreur répond : <b>2♦</b> aucune majeure 4e · <b>2♥</b> · <b>2♠</b> · <b>2SA</b> les deux.'],
     ['Sinon : mes points', 'Sans-Atout', '0-7 passe · 8-9 2SA · 10-15 3SA · 16-17 4SA (proposition) · 18-19 6SA · 20+ 5SA.']]))}
@@ -19130,7 +19130,7 @@ function genCtlFr() {
     return { p: `${chTag('lire')}${seqR} Il dit <b>${B(b2)}</b>.${chHand(h)}Que dites-vous ?`, o: [['4N', good === '4N'], ['4' + M, good === '4' + M], [wantAll ? 'P' : b3, false]].map(([b, ok]) => [B(b), ok ? 1 : 0, (ok ? '' : 'Non. ') + why]) };
   }
   if (Math.random() < .5) {
-    // l'ouvreur dit 4M : il n'a rien à montrer → pas de cue-bid
+    // l'ouvreur dit 4 de la majeure : il n'a rien à montrer → pas de cue-bid
     const h = responder([16, 17], h => ord.some(([s]) => ctlOf(h, s))); if (!h) return genCtlFr();
     const why = `Votre partenaire a dit <b>4${Ms}</b> : aucun contrôle à montrer sous la manche, et un minimum. Vous avez ${hcp(h)} H : 12 à 14 + ${hcp(h)}, c'est moins que les 33 points du chelem. Les cue-bids servent à <b>chercher</b> un chelem possible ; ici, il n'y en a pas : <b>passe</b>.`;
     return { p: `${chTag('pas')}${seqR} Il dit <b>4${Ms}</b>.${chHand(h)}Que dites-vous ?`, o: [['P', 1], [ord.find(([s]) => ctlOf(h, s))[1], 0], ['4N', 0]].map(([b, ok]) => [B(b), ok, (ok ? '' : 'Non. ') + why]) };
@@ -19345,7 +19345,7 @@ function repGenCT(CT) {
 // ====================================================================
 //  v243 — RÉPONDRE À UNE OUVERTURE : une batterie par cas (8) + le grand mélange (16)
 // ====================================================================
-// le fit et 16 points ou plus : quelle mineure, 1♠ d'abord, et le contraste avec 4M (13-15)
+// le fit et 16 points ou plus : quelle mineure, 1♠ d'abord, et le contraste avec 4 de la majeure (13-15)
 function rep16Gen() {
   const f = FIT2(), SUB = [['long', 4], ['egal', 2], ['pique', 1.5], ['manche', 2.5]];
   let r = Math.random() * SUB.reduce((a, x) => a + x[1], 0), sub = SUB[0][0]; for (const x of SUB) { if ((r -= x[1]) < 0) { sub = x[0]; break; } }
@@ -20779,7 +20779,7 @@ function repArrGen() {
   const o = [[good === '3N' ? '3SA' : B(good), 1, why]].concat(cand.map(b => [b === 'P' ? 'Passe' : b === '3N' ? '3SA' : B(b), 0, means[b] || 'Non.']));
   return { key: 'arr' + m + M + Y + (want ? 's' : 'n') + chStr(h).slice(0, 4), bb: { legal, means }, p: `Vous ouvrez <b>${B('1' + m)}</b>, Nord répond <b>${B('1' + M)}</b>, vous sautez à <b>${B('3' + m)}</b> (6 ${NOMS[m]} et plus, 15 à 17). Nord dit <b>${B('3' + Y)}</b>.${aucSimple('S', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o };
 }
-T2_BATS.rep_arr = { ic: '🛑', t: 'Après 3♣ ou 3♦ : chercher 3SA avec les arrêts', d: '1m – 1M – 3m – nouvelle couleur : un relais forcing. Tenez-vous les deux couleurs non nommées ?', n: 8, gen: () => { for (let t = 0; t < 10; t++) { const q = repArrGen(); if (q) return q; } return null; } };
+T2_BATS.rep_arr = { ic: '🛑', t: 'Après 3♣ ou 3♦ : chercher 3SA avec les arrêts', d: '1♣/1♦ – 1♥/1♠ – 3♣/3♦ – nouvelle couleur : un relais forcing. Tenez-vous les deux couleurs non nommées ?', n: 8, gen: () => { for (let t = 0; t < 10; t++) { const q = repArrGen(); if (q) return q; } return null; } };
 try { REP_LIST.splice(8, 0, ['rep_arr', '🛑', T2_BATS.rep_arr.t, '1♣ – 1♥ – 3♣ – 3♦ – ? : 3SA ou 4♣ ?']); } catch (e) { }
 LES_T2.rm2 = (LES_T2.rm2 || []).concat([['t2', 'rep_arr']]);
 THEME_BATS.rm2.push('rep_arr');
@@ -20891,7 +20891,7 @@ THEME_BATS.o2r = (THEME_BATS.o2r || []).concat(['mino']); THEME_BATS.c5 = (THEME
 THEME_BATS.rm2 = (THEME_BATS.rm2 || []).concat(['redmin']); THEME_BATS.c7 = (THEME_BATS.c7 || []).concat(['redmin']);
 LES_T2.o2r = (LES_T2.o2r || []).concat([['t2', 'mino']]); LES_T2.rm2 = (LES_T2.rm2 || []).concat([['t2', 'redmin']]);
 try { SR_TOP.push({ k: 'quelle mineure ouvrir 1 trefle 1 carreau plus longue 4-4 5-5 3-3 choix mineure', t: 'Quelle mineure ouvrir ?', a: 'La plus longue. À égalité : 4-4 → 1♦ ; 5-5 → 1♦ ; 3-3 → 1♣.', th: [['cch', 'o2r']], ex: [['t2', 'mino']] });
-  SR_TOP.push({ k: 'redemande 2 trefles 2 carreaux bicolore cher 6 trefles 4 carreaux minimum', t: '6 trèfles et 4 carreaux : 2♣ ou 2♦ ?', a: 'Après 1♣ – 1M : minimum → 2♣ ; 2♦ est un bicolore cher (17 H et plus).', th: [['cch', 'rm2']], ex: [['t2', 'redmin']] }); } catch (e) { }
+  SR_TOP.push({ k: 'redemande 2 trefles 2 carreaux bicolore cher 6 trefles 4 carreaux minimum', t: '6 trèfles et 4 carreaux : 2♣ ou 2♦ ?', a: 'Après 1♣ – 1♥/1♠ : minimum → 2♣ ; 2♦ est un bicolore cher (17 H et plus).', th: [['cch', 'rm2']], ex: [['t2', 'redmin']] }); } catch (e) { }
 
 // ====================================================================
 //  v274 — SUR 1♣/1♦ : MAIN RÉGULIÈRE AVEC UNE MAJEURE 4e → LA MAJEURE, PAS SA
@@ -21139,7 +21139,7 @@ function rep6Gen() {
   const cand = shuffle(['2' + M, '3' + M, '4' + M, '3N', 'P'].filter(b => b !== good)).slice(0, 3);
   return { key: 'rep6' + m + M + good + chStr(h).slice(0, 6), bb: { legal, means }, p: `Nord ouvre <b>${B('1' + m)}</b>, vous répondez <b>${B('1' + M)}</b>, Nord redemande <b>1SA</b>.${aucSimple('N', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o: [[nm(good), 1, why]].concat(cand.map(b => [nm(b), 0, means[b] || 'Non.'])) };
 }
-T2_BATS.rep6 = { ic: '6️⃣', t: 'Majeure 6e après 1SA de l\'ouvreur', d: '1m – 1M – 1SA – ? : le fit est sûr ; avec le fit, 6-10 → 2, 11-12 → 3, 13 et plus → 4', n: 8, gen: gen10(rep6Gen) };
+T2_BATS.rep6 = { ic: '6️⃣', t: 'Majeure 6e après 1SA de l\'ouvreur', d: '1♣/1♦ – 1♥/1♠ – 1SA – ? : le fit est sûr ; avec le fit, 6-10 → 2, 11-12 → 3, 13 et plus → 4', n: 8, gen: gen10(rep6Gen) };
 THEME_BATS.rm2 = (THEME_BATS.rm2 || []).concat(['rep6']); LES_T2.rm2 = (LES_T2.rm2 || []).concat([['t2', 'rep6']]);
 try { SR_TOP.push({ k: 'majeure 6e apres 1SA ouvreur repondant 2e tour 1 trefle 1 pique 1SA 4 pique', t: 'Majeure 6e après 1SA de l\'ouvreur', a: 'Le fit est sûr (l\'ouvreur régulier a 2 cartes au moins) : comptez avec le fit ; 6-10 → 2, 11-12 → 3, 13+ → 4.', th: [['cch', 'rm2']], ex: [['t2', 'rep6']] }); } catch (e) { }
 
@@ -21350,7 +21350,7 @@ const PM_STEPS = [
     flash: () => TBL(['Ma main', 'Je dis'], [['0-7 H', 'majeure 4e au palier 1 (4-4 : les piques)'], ['8-10 H, majeure 4e', 'saut : 2 de la majeure'], ['8-10 H sans majeure, arrêt', '1SA'], ['5 cartes en majeure', '3 de la majeure'], ['6 cartes en majeure', '4 de la majeure']]) + KEEP('On répond toujours, même avec 0 point. Pensez majeures.') },
   { ic: '🎯', t: 'Le cue-bid quand ils interviennent', src: [['case', C_CUE, null, 1]],
     flash: () => TBL(['Fit avec le partenaire, et…', 'Je dis'], [['moins de 6 points', 'Passe'], ['6-10', '2 de sa majeure'], ['11 et plus', 'leur couleur, au plus bas (le cue-bid)']]) + KEEP('Avec le fit et 11 points ou plus : jamais de saut, toujours le cue-bid.') },
-  { ic: '🔑', t: 'Le Blackwood 5 clés', src: [['t2', 'bwr', 2], ['t2', 'bw4n', 1.2]],
+  { ic: '🔑', t: 'Le Blackwood 5 clés', src: [['t2', 'bwr', 2], ['t2', 'bw4n', 1.2], ['t2', 'q6sa', 1.2]],
     flash: () => TBL(['Réponse à 4SA', 'Clés (4 As + Roi d\'atout)'], [['5♣', '0 ou 3'], ['5♦', '1 ou 4'], ['5♥', '2 sans la Dame d\'atout'], ['5♠', '2 avec la Dame d\'atout']]) + KEEP('Blackwood seulement si l\'atout est fixé. Après des SA, 4SA est une proposition de 6SA.') },
 ];
 const PM_LIMIT = t => t <= 1 ? 0 : t === 2 ? 20 : 10;
@@ -21740,6 +21740,213 @@ function pmBal(gen) {
   return best;
 }
 { const _g1 = pmGenOne; pmGenOne = function (src) { return pmBal(() => _g1(src)); }; }
+
+
+// v299 — 4SA : Blackwood ou proposition (reconnaître) · Proposition de 6SA : j'accepte ? (compter en HL)
+const Q4_BW = 'Blackwood 5 clés : il demande mes clés', Q4_Q = 'Proposition de 6SA : « es-tu maximum ? »';
+const Q4_R = '<br><b>La règle</b> : 4SA est un Blackwood seulement si un atout a été <b>fixé</b> (une couleur soutenue par les deux). Sans atout fixé, après des Sans-Atout, c\'est une proposition de 6SA.';
+const q4 = (seq, who, fit, why) => ({ p: `${seq}. ${who} Que veut dire le 4SA de votre partenaire ?`, o: fit ? [[Q4_BW, 1, why + Q4_R], [Q4_Q, 0, 'Non : un atout est fixé (vous l\'avez soutenu, ou il a soutenu le vôtre). 4SA demande les clés.' + Q4_R]] : [[Q4_Q, 1, why + Q4_R], [Q4_BW, 0, 'Non : aucune couleur n\'a été soutenue. Sans atout fixé, pas de Blackwood : 4SA propose le chelem à Sans-Atout.' + Q4_R]] });
+const SQ_4SA = [
+  q4('1SA – 4SA', 'Vous avez ouvert de 1SA.', 0, 'Aucune couleur n\'a été nommée : 4SA propose 6SA. Il a 16-17 H : avec un minimum vous passez, avec un maximum vous dites 6SA.'),
+  q4('2SA – 4SA', 'Vous avez ouvert de 2SA.', 0, 'Comme sur 1SA : 4SA propose 6SA. Il a 11-12 H.'),
+  q4('1SA – 2♣ – 2♦ – 4SA', 'Vous avez ouvert de 1SA, il a fait le Stayman, vous n\'avez pas de majeure.', 0, 'Le Stayman n\'a pas trouvé de fit : on reste à Sans-Atout, et 4SA propose 6SA.'),
+  q4('2SA – 3♣ – 3♦ – 4SA', 'Vous avez ouvert de 2SA, il a fait le Stayman, vous n\'avez pas de majeure.', 0, 'C\'est la donne type : pas de fit majeur, 4SA propose le petit chelem à Sans-Atout.'),
+  q4('1SA – 2♣ – 2♥ – 4SA', 'Vous avez ouvert de 1SA, il a fait le Stayman, vous avez montré 4 cœurs.', 0, 'S\'il avait 4 cœurs, il les aurait soutenus. Il ne l\'a pas fait : il avait 4 piques, pas de fit, et 4SA propose 6SA.'),
+  q4('1♦ – 1♥ – 2SA – 4SA', 'Vous avez ouvert de 1♦, il a répondu 1♥, vous avez redemandé 2SA (18-19).', 0, 'Vous n\'avez pas soutenu les cœurs (2SA nie 4 cœurs) : pas d\'atout fixé, 4SA propose 6SA.'),
+  q4('1♥ – 3♥ – 4SA', 'Il a ouvert de 1♥, vous avez soutenu à 3♥.', 1, 'Vous avez soutenu ses cœurs : l\'atout est fixé, 4SA est un Blackwood 5 clés.'),
+  q4('1♠ – 2♠ – 4SA', 'Il a ouvert de 1♠, vous avez soutenu à 2♠.', 1, 'Le soutien fixe l\'atout pique : 4SA est un Blackwood.'),
+  q4('1♣ – 1♥ – 2♥ – 4SA', 'Vous avez ouvert de 1♣, il a répondu 1♥, vous l\'avez soutenu à 2♥.', 1, 'Votre soutien fixe l\'atout cœur : 4SA est un Blackwood.'),
+  q4('1♦ – 1♠ – 2♠ – 4SA', 'Vous avez ouvert de 1♦, il a répondu 1♠, vous l\'avez soutenu à 2♠.', 1, 'Votre soutien fixe l\'atout pique : 4SA est un Blackwood.'),
+];
+T2_BATS.q4sa = { ic: '🔍', t: '4SA : Blackwood ou pas ?', d: 'Lire la séquence : un atout fixé, ou pas ?', bank: SQ_4SA, n: 8 };
+// --- Proposition de 6SA : j'accepte ? (HL : +1 par carte au-delà de la 4e)
+function q6Gen() {
+  const z = pick([0, 0, 1, 1, 2, 3]);
+  let ope, lo, hi, calls, ctx;
+  if (z === 0) { ope = '1N'; lo = 15; hi = 17; calls = ['1N', 'P', '4N', 'P']; ctx = 'Vous avez ouvert de 1SA (15-17).'; }
+  else if (z === 1) { ope = '2N'; lo = 20; hi = 21; calls = ['2N', 'P', '4N', 'P']; ctx = 'Vous avez ouvert de 2SA (20-21).'; }
+  else if (z === 2) { ope = '1N'; lo = 15; hi = 17; calls = ['1N', 'P', '2C', 'P', '2D', 'P', '4N', 'P']; ctx = 'Vous avez ouvert de 1SA (15-17), il a fait le Stayman, vous avez nié une majeure 4e.'; }
+  else { ope = '2N'; lo = 20; hi = 21; calls = ['2N', 'P', '3C', 'P', '3D', 'P', '4N', 'P']; ctx = 'Vous avez ouvert de 2SA (20-21), il a fait le Stayman, vous avez nié une majeure 4e.'; }
+  const stay = z >= 2;
+  // choix de la force : HL = H + 1 par carte au-delà de la 4e (une mineure 5e)
+  const opts = ope === '1N' ? [[15, 0], [15, 0], [17, 0], [16, 1]] : [[20, 0], [20, 0], [21, 0], [20, 1]];
+  const [H, long] = pick(opts);
+  const h = chGen({ hcp: [H, H] }, x => regular(x) && n(x, 'H') <= (stay ? 3 : 4) && n(x, 'S') <= (stay ? 3 : 4) && (long ? (n(x, 'C') === 5 || n(x, 'D') === 5) : SU.every(s => n(x, s) <= 4)));
+  if (!h) return null;
+  const hl = H + SU.reduce((a, s) => a + Math.max(0, n(h, s) - 4), 0), max = hl >= hi, good = max ? '6N' : 'P';
+  const lng = SU.find(s => n(h, s) === 5);
+  const calc = `${H} H${lng ? ` + 1 (la 5e carte à ${NOMS[lng]})` : ''} = <b>${hl} HL</b>`;
+  const why = `Aucun atout n'est fixé : 4SA propose 6SA. Pour le chelem, on compte en HL : ${calc}. Votre ouverture promet ${lo} à ${hi} : ${max ? `vous êtes au <b>maximum</b> → <b>6SA</b>.${lng ? ' La couleur longue fait passer du minimum au maximum : c\'est la donne de 2SA – 3♣ – 3♦ – 4SA.' : ''}` : `vous êtes au <b>minimum</b> → <b>passe</b>, on joue 4SA.`}`;
+  const legal = legalFromCalls('S', calls, 'S');
+  const nm = b => b === 'P' ? 'Passe' : /N$/.test(b) ? b[0] + 'SA' : B(b);
+  const means = { '5D': 'Non : 5♦ répondrait à un Blackwood. Ici, aucun atout n\'est fixé : 4SA est une proposition.', '5C': 'Non : 5♣ répondrait à un Blackwood. Ici, aucun atout n\'est fixé : 4SA est une proposition.' };
+  if (max) means.P = `Non : passer, c'est dire « je suis minimum ». Avec ${hl} HL, vous êtes au maximum : 6SA.`; else means['6N'] = `Non : 6SA, c'est dire « je suis maximum ». Avec ${hl} HL, vous êtes au minimum : passez.`;
+  return { key: 'q6' + z + H + long + chStr(h).slice(0, 8), bb: { legal, means }, p: `${ctx} Votre partenaire dit <b>4SA</b>.${aucSimple('S', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o: [[nm(good), 1, why], [nm(max ? 'P' : '6N'), 0, means[max ? 'P' : '6N']], ['5♦', 0, means['5D']]] };
+}
+T2_BATS.q6sa = { ic: '🎯', t: 'Proposition de 6SA : j\'accepte ?', d: 'Compter en HL : une couleur longue vaut un point de plus', n: 8, gen: gen10(q6Gen) };
+THEME_BATS.e3 = (THEME_BATS.e3 || []).concat(['q4sa', 'q6sa']); LES_T2.e3 = (LES_T2.e3 || []).concat([['t2', 'q4sa'], ['t2', 'q6sa']]);
+THEME_BATS.d2 = (THEME_BATS.d2 || []).concat(['q4sa', 'q6sa']);
+try { SR_TOP.push({ k: '4sa blackwood quantitatif proposition 6sa accepter hl chelem stayman', t: '4SA : Blackwood ou pas ? Et j\'accepte ?', a: 'Atout fixé → Blackwood. Sinon, proposition de 6SA : on compte en HL (+1 par carte au-delà de la 4e) ; maximum → 6SA, minimum → passe.', th: [['cch', 'e3']], ex: [['t2', 'q4sa'], ['t2', 'q6sa']] }); } catch (e) { }
+
+// v300 — Sur 1SA, une mineure 6e et 10 H ou plus : 3SA, 4SA ou 6SA (HL) · Après 2♣ – 2♦ – redemande : le répondant
+function msa6Gen() {
+  const ans = pick(['3N', '3N', '4N', '6N']);
+  const HL = ans === '3N' ? pick([12, 13, 14, 15, 15]) : ans === '4N' ? pick([16, 17]) : pick([18, 19]);
+  const H = HL - 2, m = pick(['C', 'D']), o = other(m);
+  const h = chGen({ hcp: [H, H], shape: { [m]: [6, 6], S: [2, 3], H: [2, 3], [o]: [2, 3] } }, x => n(x, 'S') <= 3 && n(x, 'H') <= 3);
+  if (!h) return null;
+  const calls = ['1N', 'P'];
+  const legal = legalFromCalls('N', calls, 'S');
+  const lo = HL + 15, hi = HL + 17;
+  const calc = `${H} H + 2 (la 5e et la 6e carte à ${NOM[m]}) = <b>${HL} HL</b>`;
+  const zone = ans === '3N' ? `Face à 15-17, cela fait ${lo} à ${hi} : jamais les 33 du chelem. La manche suffit → <b>3SA</b>.`
+    : ans === '4N' ? `Face à 15-17, cela fait ${lo} à ${hi} : 33 seulement si votre partenaire est au maximum. Vous proposez le chelem → <b>4SA</b>. Il passe s'il est minimum, il dit 6SA s'il est maximum.`
+    : `Face à 15-17, cela fait ${lo} à ${hi} : toujours 33 et plus, jamais 37. Le petit chelem est sûr → <b>6SA</b>.`;
+  const why = `Avec 10 H et plus, la mineure 6e ne sert pas au Texas mineur (réservé aux mains faibles) : on reste à Sans-Atout. On compte en HL : ${calc}. ${zone}`;
+  const means = {
+    '3N': `Non : 3SA dit « pas de chelem ». Avec ${HL} HL, ${ans === '4N' ? 'le chelem est possible si votre partenaire est maximum : proposez-le par 4SA' : 'le chelem est sûr : dites 6SA'}.`,
+    '4N': ans === '3N' ? `Non : 4SA propose le chelem (16-17 HL). Avec ${HL} HL, même face à 17, vous n'atteignez que ${hi} : 3SA.` : `Non : 4SA demande « es-tu maximum ? ». Avec ${HL} HL, même face à 15, vous avez ${lo} : le chelem est sûr, dites-le.`,
+    '6N': `Non : 6SA promet 18-19 HL. Avec ${HL} HL, ${ans === '3N' ? `vous n'avez que ${lo} à ${hi} : 3SA` : `le chelem dépend du maximum de votre partenaire : 4SA, et il décide`}.`,
+    '2S': 'Non : le Texas mineur (2♠ pour les trèfles) montre une main faible, moins de 10 H.',
+    '3C': 'Non : le Texas mineur (3♣ pour les carreaux) montre une main faible, moins de 10 H.',
+    '2C': 'Non : le Stayman cherche une majeure 4e. Vous n\'en avez pas.',
+  };
+  const nm = b => b[0] + 'SA';
+  const o3 = ['3N', '4N', '6N'];
+  return { key: 'msa6' + H + m + chStr(h).slice(0, 10), bb: { legal, means }, p: `Votre partenaire ouvre de <b>1SA</b> (15-17).${aucSimple('N', calls, 'S', true)}${chHand(h)}Que répondez-vous ?`, o: o3.map(b => [nm(b), b === ans ? 1 : 0, b === ans ? why : means[b]]) };
+}
+T2_BATS.msa6 = { ic: '📏', t: 'Sur 1SA, une mineure 6e : 3SA, 4SA ou 6SA ?', d: '10 H et plus : on compte en HL (+2 pour la mineure 6e)', n: 8, gen: gen10(msa6Gen) };
+
+// --- Après 2♣ – 2♦ – redemande de l'ouvreur : le répondant
+function rep2cGen() {
+  const z = pick(['2N', '2N', 'H', 'S', 'H', 'S', '3C', '3D']);
+  let h, ans, why, opts, ctxt, means = {};
+  const T = 'Le tableau « Le partenaire, après la redemande »';
+  if (z === '2N') {
+    const t = pick(['P', '3N', '3N', 'tx', 'st']);
+    if (t === 'P') { h = chGen({ hcp: [0, 2], shape: { S: [0, 3], H: [0, 3] } }); ans = 'P'; }
+    else if (t === '3N') { h = chGen({ hcp: [3, 9], shape: { S: [2, 3], H: [2, 3], C: [2, 4], D: [2, 4] } }); ans = '3N'; }
+    else if (t === 'tx') { const M = pick(['H', 'S']); h = chGen({ hcp: [3, 9], shape: { [M]: [5, 5], [OM(M)]: [0, 3] } }); ans = M === 'H' ? '3D' : '3H'; }
+    else { const M = pick(['H', 'S']); h = chGen({ hcp: [3, 9], shape: { [M]: [4, 4], [OM(M)]: [0, 3] } }); ans = '3C'; }
+    if (!h) return null;
+    ctxt = 'il a <b>22 à 23 H, main régulière</b>';
+    const v = hcp(h);
+    why = ans === 'P' ? `${v} H : face à 22-23, cela fait au plus 25. Comme sur une ouverture de 2SA, avec 0 à 2 H on passe → <b>passe</b>.`
+      : ans === '3N' ? `${v} H, pas de majeure 4e : face à 22-23, la manche est là → <b>3SA</b>.`
+      : ans === '3C' ? `${v} H et 4 ${NOMS[h.S.length === 4 ? 'S' : 'H']} : comme sur 2SA, on cherche le fit 4-4 par le <b>Stayman 3♣</b>.`
+      : `${v} H et 5 ${NOMS[ans === '3D' ? 'H' : 'S']} : comme sur 2SA, le <b>Texas</b> → <b>${B(ans)}</b> (${ans === '3D' ? '3♦ pour les cœurs' : '3♥ pour les piques'}). L'ouvreur jouera le contrat.`;
+    opts = [...new Set([ans, 'P', '3N', ans === '3N' || ans === 'P' ? '4N' : null].filter(Boolean))].slice(0, 3);
+    means = { P: 'Non : avec 3 H et plus, face à 22-23, la manche est là.', '3N': ans === 'P' ? 'Non : avec 0 à 2 H, on passe : 22-23 plus vos points ne font pas 25.' : 'Non : avec une majeure, on la cherche d\'abord, comme sur 2SA (Stayman ou Texas).', '4N': 'Non : 4SA proposerait le chelem. Il faudrait 10 à 11 H en face de 22-23.' };
+  } else if (z === 'H' || z === 'S') {
+    const M = z, t = pick(['4', '4', '3N', 'P', 'Pf']);
+    if (t === '4') h = chGen({ hcp: [3, 9], shape: { [M]: [3, 4] } });
+    else if (t === '3N') h = chGen({ hcp: [6, 9], shape: { [M]: [0, 2], [OM(M)]: [2, 4] } }, x => SU.every(s => n(x, s) <= 5));
+    else if (t === 'P') h = chGen({ hcp: [0, 5], shape: { [M]: [0, 2] } });
+    else h = chGen({ hcp: [0, 2], shape: { [M]: [3, 4] } });
+    if (!h) return null;
+    const v = hcp(h), k = n(h, M);
+    ans = t === '4' ? '4' + M : t === '3N' ? '3N' : 'P';
+    ctxt = `il a un <b>unicolore fort à ${NOM[M]}</b> (8 levées de jeu au moins)`;
+    why = t === '4' ? `${k} ${NOMS[M]} et ${v} H : avec 3 cartes et 3 H et plus, on dit la manche → <b>${B(ans)}</b>.`
+      : t === '3N' ? `${k} ${k === 1 ? NOM[M] : NOMS[M]} seulement, pas de fit, mais ${v} H : sans fit, 6 H et plus → <b>3SA</b>.`
+      : t === 'P' ? `${k} ${k === 1 ? NOM[M] : NOMS[M]} et ${v} H : pas de fit et moins de 6 H. On peut passer → <b>passe</b>.`
+      : `${k} ${NOMS[M]}, mais ${v} H seulement : il faut 3 H et plus pour la manche. On peut passer → <b>passe</b>.`;
+    opts = ['P', '4' + M, '3N'];
+    means = { P: `Non : ${t === '4' ? '3 cartes et 3 H et plus : la manche' : 'sans fit, avec 6 H et plus : 3SA'}.`, ['4' + M]: t === '3N' ? `Non : il faut 3 cartes à ${NOM[M]} pour soutenir. Sans fit, avec 6 H et plus : 3SA.` : `Non : la manche demande 3 cartes et 3 H et plus. Ici, ${t === 'Pf' ? `${v} H seulement` : 'pas de fit'}.`, '3N': t === '4' ? `Non : vous avez le fit à ${NOM[M]}. La manche se joue à ${NOM[M]} : ${B(ans)}.` : `Non : 3SA demande 6 H et plus sans fit. Ici, ${t === 'Pf' ? `${v} H, et vous avez le fit` : `${v} H`}.` };
+  } else {
+    const m = z[1], t = pick(['3N', 'P']);
+    h = chGen({ hcp: t === '3N' ? [4, 9] : [0, 3], shape: { S: [0, 4], H: [0, 4] } }, x => SU.every(s => n(x, s) <= 5));
+    if (!h) return null;
+    const v = hcp(h); ans = t;
+    ctxt = `il a un <b>unicolore fort à ${NOM[m]}</b> (8 levées de jeu au moins)`;
+    why = t === '3N' ? `${v} H : sur 3♣ ou 3♦, avec 4 H et plus, on dit <b>3SA</b>. C'est la manche la plus courte : 9 levées au lieu de 11.` : `${v} H : sur 3♣ ou 3♦, il faut 4 H et plus pour 3SA. Sinon on passe → <b>passe</b>.`;
+    opts = ['P', '3N', '5' + m];
+    means = { P: 'Non : avec 4 H et plus, on dit 3SA.', '3N': `Non : 3SA demande 4 H et plus. Ici, ${v} H.`, ['5' + m]: `Non : 5${SYM[m]} demande 11 levées. Avec 4 H et plus, on choisit 3SA (9 levées), sinon on passe.` };
+  }
+  const reb = z === '2N' ? '2N' : z.length === 1 ? '2' + z : z;
+  const calls = ['2C', 'P', '2D', 'P', reb, 'P'];
+  const legal = legalFromCalls('N', calls, 'S');
+  const nm = b => b === 'P' ? 'Passe' : /N$/.test(b) ? b[0] + 'SA' : B(b);
+  const full = why + `<br><b>La règle</b> (${T}) : sur 2SA, comme sur une ouverture de 2SA · sur 2♥ ou 2♠, 3 cartes et 3 H et plus → la manche, sans fit et 6 H et plus → 3SA, sinon passe · sur 3♣ ou 3♦, 4 H et plus → 3SA, sinon passe.`;
+  return { key: 'r2c' + z + ans + chStr(h).slice(0, 10), bb: { legal, means }, p: `Votre partenaire ouvre de <b>2♣</b>, vous faites le relais <b>2♦</b>. Il redemande <b>${nm(reb)}</b> : ${ctxt}.${aucSimple('N', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o: shuffle(opts.map(b => [nm(b), b === ans ? 1 : 0, b === ans ? full : (means[b] || 'Non.')])) };
+}
+T2_BATS.rep2c = { ic: '💪', t: 'Après 2♣ – 2♦ : que dit le répondant ?', d: 'La redemande de l\'ouvreur, puis la manche ou passe', n: 8, gen: gen10(rep2cGen) };
+
+THEME_BATS.d2 = (THEME_BATS.d2 || []).concat(['msa6']); LES_T2.d2 = (LES_T2.d2 || []).concat([['t2', 'msa6']]);
+THEME_BATS.e3 = (THEME_BATS.e3 || []).concat(['msa6']);
+THEME_BATS.d1 = (THEME_BATS.d1 || []).concat(['rep2c']); LES_T2.d1 = (LES_T2.d1 || []).concat([['t2', 'rep2c']]);
+try {
+  SR_TOP.push({ k: '1sa mineure 6e longue hl 3sa 4sa 6sa chelem reponse', t: 'Sur 1SA, une mineure 6e et 10 H ou plus', a: 'On compte en HL (H + 2) : 12 à 15 → 3SA ; 16 à 17 → 4SA ; 18 à 19 → 6SA.', th: [['cch', 'd2']], ex: [['t2', 'msa6']] });
+  SR_TOP.push({ k: '2 trefle 2♣ fort relais 2 carreau unicolore repondant redemande manche', t: 'Après 2♣ – 2♦ : le répondant', a: 'Sur 2♥ ou 2♠ : 3 cartes et 3 H → la manche ; sans fit, 6 H → 3SA. Sur 3♣ ou 3♦ : 4 H → 3SA.', th: [['cch', 'd1']], ex: [['t2', 'rep2c']] });
+} catch (e) { }
+
+// v301 — Chelem à un point près : 32 ou 33 (petit), 36 ou 37 (grand). Vous tranchez toujours.
+// HL = H + 1 par carte au-delà de la 4e. Règle : toujours 33 → 6SA ; jamais 33 → 3SA ; toujours 37 → 7SA ; jamais 37 → 6SA.
+const CH1_SC = {
+  // [contexte, donneur, enchères, mon rôle, fourchette du partenaire [lo, hi], libellé du partenaire, mes HL pour « non », mes HL pour « oui »]
+  p: [
+    { ctx: 'Votre partenaire ouvre de <b>1SA</b> (15-17).', d: 'N', calls: ['1N', 'P'], lo: 15, hi: 17, lab: '15 à 17 (1SA)', no: 15, yes: 18, me: 'r' },
+    { ctx: 'Votre partenaire ouvre de <b>2SA</b> (20-21).', d: 'N', calls: ['2N', 'P'], lo: 20, hi: 21, lab: '20 à 21 (2SA)', no: 11, yes: 13, me: 'r' },
+    { ctx: 'Votre partenaire ouvre de <b>2♣</b>, vous faites le relais 2♦, il redemande <b>2SA</b> (22-23).', d: 'N', calls: ['2C', 'P', '2D', 'P', '2N', 'P'], lo: 22, hi: 23, lab: '22 à 23 (2♣ puis 2SA)', no: 9, yes: 11, me: 'r' },
+    { ctx: 'Vous ouvrez de <b>1SA</b> (15-17). Votre partenaire dit <b>4SA</b> : une proposition de 6SA, avec 16 à 17 HL.', d: 'S', calls: ['1N', 'P', '4N', 'P'], lo: 16, hi: 17, lab: '16 à 17 (4SA quantitatif)', no: 15, yes: 17, me: 'o' },
+    { ctx: 'Vous ouvrez de <b>2SA</b> (20-21). Votre partenaire dit <b>4SA</b> : une proposition de 6SA, avec 12 HL.', d: 'S', calls: ['2N', 'P', '4N', 'P'], lo: 12, hi: 12, lab: '12 (4SA quantitatif)', no: 20, yes: 21, me: 'o' },
+    { ctx: 'Vous ouvrez de <b>2♣</b>, il fait le relais 2♦, vous redemandez <b>2SA</b> (22-23). Il dit <b>4SA</b> : une proposition de 6SA, avec 10 HL.', d: 'S', calls: ['2C', 'P', '2D', 'P', '2N', 'P', '4N', 'P'], lo: 10, hi: 10, lab: '10 (4SA quantitatif)', no: 22, yes: 23, me: 'o' },
+  ],
+  g: [
+    { ctx: 'Votre partenaire ouvre de <b>1SA</b> (15-17).', d: 'N', calls: ['1N', 'P'], lo: 15, hi: 17, lab: '15 à 17 (1SA)', no: 19, yes: 22, me: 'r' },
+    { ctx: 'Votre partenaire ouvre de <b>2SA</b> (20-21).', d: 'N', calls: ['2N', 'P'], lo: 20, hi: 21, lab: '20 à 21 (2SA)', no: 15, yes: 17, me: 'r' },
+    { ctx: 'Votre partenaire ouvre de <b>2♣</b>, vous faites le relais 2♦, il redemande <b>2SA</b> (22-23).', d: 'N', calls: ['2C', 'P', '2D', 'P', '2N', 'P'], lo: 22, hi: 23, lab: '22 à 23 (2♣ puis 2SA)', no: 13, yes: 15, me: 'r' },
+    { ctx: 'Vous ouvrez de <b>1SA</b> (15-17). Votre partenaire dit <b>5SA</b> : une proposition de grand chelem, forcing, avec 20 à 21 HL.', d: 'S', calls: ['1N', 'P', '5N', 'P'], lo: 20, hi: 21, lab: '20 à 21 (5SA)', no: 15, yes: 17, me: 'o' },
+    { ctx: 'Vous ouvrez de <b>2SA</b> (20-21). Votre partenaire dit <b>5SA</b> : une proposition de grand chelem, forcing, avec 16 HL.', d: 'S', calls: ['2N', 'P', '5N', 'P'], lo: 16, hi: 16, lab: '16 (5SA)', no: 20, yes: 21, me: 'o' },
+    { ctx: 'Vous ouvrez de <b>2♣</b>, il fait le relais 2♦, vous redemandez <b>2SA</b> (22-23). Il dit <b>5SA</b> : une proposition de grand chelem, forcing, avec 14 HL.', d: 'S', calls: ['2C', 'P', '2D', 'P', '2N', 'P', '5N', 'P'], lo: 14, hi: 14, lab: '14 (5SA)', no: 22, yes: 23, me: 'o' },
+  ],
+};
+const ch1Hand = (HL, me) => {
+  const long = me === 'r' && RNG() < .4;
+  const H = HL - (long ? 1 : 0), m = pick(['C', 'D']);
+  const spec = long ? { hcp: [H, H], shape: { [m]: [5, 5], S: [2, 3], H: [2, 3], [other(m)]: [2, 3] } } : { hcp: [H, H], shape: { S: [2, me === 'r' ? 3 : 4], H: [2, me === 'r' ? 3 : 4], C: [2, 4], D: [2, 4] } };
+  const h = chGen(spec, x => regular(x)); return h ? { h, H, m: long ? m : null } : null;
+};
+function ch1Gen(kind) {
+  const k = kind || pick(['p', 'g']), sc = pick(CH1_SC[k]), yes = RNG() < .5, HL = yes ? sc.yes : sc.no;
+  const r = ch1Hand(HL, sc.me); if (!r) return null;
+  const { h, H, m } = r, lo = HL + sc.lo, hi = HL + sc.hi, T = k === 'p' ? 33 : 37;
+  const calc = `${H} H${m ? ` + 1 (la 5e carte à ${NOM[m]})` : ''} = <b>${HL} HL</b>`;
+  const tot = lo === hi ? `<b>${lo}</b>` : `<b>${lo} à ${hi}</b>`;
+  const near = yes ? (lo === T ? ` C'est <b>tout juste</b> : ${T}, la barre est atteinte, on y va.` : '') : (hi === T - 1 ? ` C'est <b>à un point près</b> : ${T - 1} ne suffit pas, on reste prudent.` : '');
+  let good, opts, verdict, means = {};
+  const nm = b => b === 'P' ? 'Passe' : /N$/.test(b) ? b[0] + 'SA' : B(b);
+  if (k === 'p') {
+    good = yes ? '6N' : (sc.me === 'r' ? '3N' : 'P');
+    verdict = yes ? `Toujours ${T} ou plus → le petit chelem, <b>6SA</b>.` : `Jamais ${T} → pas de chelem : ${sc.me === 'r' ? '<b>3SA</b>' : '<b>passe</b>, on joue 4SA'}.`;
+    opts = sc.me === 'r' ? ['3N', '4N', '6N'] : ['P', '6N', '7N'];
+    means = { '3N': `Non : 3SA renonce au chelem. Le total va de ${lo} à ${hi} : toujours ${T} ou plus. 6SA.`, P: `Non : passer, c'est dire « je suis minimum ». Le total fait ${lo === hi ? lo : `${lo} à ${hi}`} : la barre des ${T} est atteinte. 6SA.`,
+      '4N': `Non : 4SA propose et laisse le partenaire décider. Ici, vous savez déjà : le total va de ${lo} à ${hi}. ${yes ? 'Toujours 33 : dites-le.' : 'Jamais 33 : concluez à 3SA.'}`,
+      '6N': `Non : 6SA demande 33 à deux. Le total ${lo === hi ? `fait ${lo}` : `va de ${lo} à ${hi}`} : il manque un point. ${sc.me === 'r' ? '3SA' : 'Passez'}.`,
+      '7N': `Non : 7SA demande 37 à deux. Ici, le total ${lo === hi ? `fait ${lo}` : `va de ${lo} à ${hi}`}.` };
+  } else {
+    good = yes ? '7N' : '6N';
+    verdict = yes ? `Toujours ${T} ou plus → le grand chelem, <b>7SA</b>.` : `Jamais ${T}, mais toujours 33 → le petit chelem seulement, <b>6SA</b>.`;
+    opts = sc.me === 'r' ? ['5N', '6N', '7N'] : ['P', '6N', '7N'];
+    means = { '5N': `Non : 5SA propose le grand chelem et laisse le partenaire décider. Ici, vous savez déjà : le total va de ${lo} à ${hi}. ${yes ? 'Toujours 37 : 7SA.' : 'Jamais 37 : 6SA.'}`,
+      '6N': `Non : 6SA s'arrête au petit chelem. Le total ${lo === hi ? `fait ${lo}` : `va de ${lo} à ${hi}`} : toujours 37, le grand chelem est là. 7SA.`,
+      '7N': `Non : 7SA demande 37 à deux. Le total ${lo === hi ? `fait ${lo}` : `va de ${lo} à ${hi}`} : il manque un point, et une levée de moins coûte le chelem entier. 6SA.`,
+      P: 'Non : 5SA est forcing. Vous devez choisir entre 6SA et 7SA.' };
+  }
+  const why = `Vous : ${calc}. Votre partenaire : ${sc.lab}. À deux : ${tot}. ${verdict}${near}<br><b>La règle</b> : 33 à deux pour le petit chelem, 37 pour le grand. On compte les HL : +1 par carte au-delà de la 4e.`;
+  const legal = legalFromCalls(sc.d, sc.calls, 'S');
+  return { key: 'ch1' + k + sc.calls.join('') + HL + chStr(h).slice(0, 10), bb: { legal, means },
+    p: `${sc.ctx}${aucSimple(sc.d, sc.calls, 'S', true)}${chHand(h)}C'est vous qui tranchez. Que dites-vous ?`,
+    o: opts.map(b => [nm(b), b === good ? 1 : 0, b === good ? why : means[b]]) };
+}
+T2_BATS.ch33 = { ic: '6️⃣', t: 'Petit chelem : 32 ou 33 ?', d: 'Vous tranchez : la barre des 33, à un point près', n: 8, gen: gen10(() => ch1Gen('p')) };
+T2_BATS.ch37 = { ic: '7️⃣', t: 'Grand chelem : 36 ou 37 ?', d: 'Vous tranchez : la barre des 37, à un point près', n: 8, gen: gen10(() => ch1Gen('g')) };
+T2_BATS.chmix = { ic: '🎲', t: 'Petit ou grand chelem : le mélange', d: '32, 33, 36 ou 37 : vous tranchez', n: 10, gen: gen10(() => ch1Gen()) };
+THEME_BATS.e3 = (THEME_BATS.e3 || []).concat(['ch33', 'ch37', 'chmix']); LES_T2.e3 = (LES_T2.e3 || []).concat([['t2', 'ch33'], ['t2', 'ch37'], ['t2', 'chmix']]);
+THEME_BATS.d2 = (THEME_BATS.d2 || []).concat(['ch33']);
+try { SR_TOP.push({ k: 'chelem 33 37 petit grand seuil trancher 6sa 7sa hl un point', t: 'Le chelem à un point près : 33 et 37', a: '33 à deux pour le petit chelem, 37 pour le grand. Toujours atteint → on le dit ; jamais atteint → on reste prudent ; seulement si maximum → on propose (4SA ou 5SA).', th: [['cch', 'e3']], ex: [['t2', 'ch33'], ['t2', 'ch37'], ['t2', 'chmix']] }); } catch (e) { }
+// cohérence : sur 2SA, le 4SA quantitatif vaut 12 HL (11 + 21 = 32, jamais 33)
+try { const q = SQ_4SA.find(x => /2SA – 4SA\./.test(x.p)); if (q) q.o[0][2] = q.o[0][2].replace('Il a 11-12 H.', 'Il a 12 HL : 12 + 20 = 32, 12 + 21 = 33.'); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
