@@ -7020,7 +7020,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v296';
+const APP_V = 'v297';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21730,6 +21730,16 @@ function t2Enhance(p) {
   return out + extra;
 }
 { const _r = t2Render; t2Render = function () { try { if (T2 && T2.q && !T2.q._enh) { T2.q._enh = 1; T2.q.p = t2Enhance(T2.q.p); } } catch (e) { } return _r.apply(this, arguments); }; }
+
+// v297 — variété : parmi 5 mains tirées, on garde celle dont la bonne réponse est la moins sortie dans la série
+function pmBal(gen) {
+  const T = (typeof T2 !== 'undefined' && T2) || {}; T._bal = T._bal || {}; T._balK = T._balK || new Set();
+  let best = null, bs = 1e9;
+  for (let i = 0; i < 5; i++) { const q = gen(); if (!q || !q.o) continue; const g = (q.o.find(x => x[1]) || [''])[0]; const s = (T._bal[g] || 0) * 10 + (T._balK.has(q.key) ? 100 : 0) + Math.random(); if (s < bs) { bs = s; best = q; } }
+  if (best) { const g = (best.o.find(x => x[1]) || [''])[0]; T._bal[g] = (T._bal[g] || 0) + 1; T._balK.add(best.key); }
+  return best;
+}
+{ const _g1 = pmGenOne; pmGenOne = function (src) { return pmBal(() => _g1(src)); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
