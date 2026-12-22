@@ -2437,6 +2437,9 @@ button .defx{display:none!important}
 .epi{font-size:11.5pt;margin:2mm 0!important}.epo{font-size:11.5pt;line-height:1.45;padding-left:6mm}.epo li{margin:2.2mm 0}.epx{border-collapse:collapse;margin:2mm 0 4mm;font-size:12pt}.epx td,.epx th{border:.2mm solid #888;padding:2mm 4mm;text-align:center}.epx th{text-align:left}
 .pbar:has(>i:only-child){display:block;margin:6px 0 0}
 .wrap.bibt{animation:none}
+.bibf>summary{margin-bottom:0}.bibf[open]>summary{margin-bottom:8px}
+
+.pmchip{color:inherit!important}.pmfd>summary{display:block!important}.pmfd>summary .pmn{display:inline-grid;place-items:center;width:26px;min-width:26px;height:26px;margin-right:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -7235,7 +7238,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v332';
+const APP_V = 'v333';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21605,7 +21608,7 @@ function pmHome() {
 }
 function pmStep(k) {
   const s = PM_STEPS[k];
-  show(`${topBar(`${s.ic} Étape ${k + 1} · ${s.t}`, `Tour ${pmTour()} · la fiche flash`, 'menu')}<div class="wrap"><div class="card"><h2>📋 La fiche flash</h2><p class="small">Lisez-la une fois, cachez-la, et récitez-la dans votre tête avant de commencer.</p>${s.flash()}</div><div class="acts"><button class="btn" data-pmgo="${k}">Les 8 questions ›</button><button class="btn sec" data-pmhome="1">‹ Le parcours</button></div></div>`);
+  show(`${topBar(`${s.ic} Étape ${k + 1} · ${s.t}`, `Tour ${pmTour()} · la fiche flash`, 'menu')}<div class="wrap"><div class="card"><h2>📋 La fiche flash</h2><p class="small">Lisez-la une fois, cachez-la, et récitez-la dans votre tête avant de commencer.</p>${s.flash()}</div><div class="acts"><button class="btn" data-pmgo="${k}">Les 8 questions ›</button><button class="btn sec" data-pmhome="1">‹ Le parcours mémoire</button></div></div>`);
 }
 function pmEnd() {
   const P = T2.pm, tot = T2.n, ok = T2.ok, rev = P.k === -1;
@@ -21620,7 +21623,7 @@ function pmEnd() {
     msg = `<h2>${pass ? '✅' : '🔁'} ${ok} / ${tot}</h2><p>${pass ? `Étape ${k + 1} validée pour le tour ${P.tour}.` : 'Il faut 7 bonnes réponses sur 8 : relisez la fiche flash et recommencez.'}${P.lim ? ` ⚡ ${P.fast} réponse${P.fast > 1 ? 's' : ''} juste${P.fast > 1 ? 's' : ''} en moins de ${P.lim} s.` : ''}</p>`;
   }
   const nx = pmNextStep();
-  show(`${topBar('🧠 Le parcours mémoire', rev ? 'Révision flash' : `Étape ${P.k + 1}`, 'menu')}<div class="wrap"><div class="card ${ok >= 7 ? 'win' : ''}">${msg}<div class="acts">${!rev && ok < 7 ? `<button class="btn" data-pmstep="${P.k}">Relire la fiche et recommencer</button>` : ''}${nx >= 0 && (rev || ok >= 7) ? `<button class="btn" data-pmstep="${nx}">Étape suivante : ${nx + 1} · ${PM_STEPS[nx].t} ›</button>` : ''}${nx < 0 ? '<p>🎉 Tour terminé ! Le tour suivant commence : même chemin, avec le chrono.</p>' : ''}<button class="btn sec" data-pmhome="1">‹ Le parcours</button></div></div></div>`);
+  show(`${topBar('🧠 Le parcours mémoire', rev ? 'Révision flash' : `Étape ${P.k + 1}`, 'menu')}<div class="wrap"><div class="card ${ok >= 7 ? 'win' : ''}">${msg}<div class="acts">${!rev && ok < 7 ? `<button class="btn" data-pmstep="${P.k}">Relire la fiche et recommencer</button>` : ''}${nx >= 0 && (rev || ok >= 7) ? `<button class="btn" data-pmstep="${nx}">Étape suivante : ${nx + 1} · ${PM_STEPS[nx].t} ›</button>` : ''}${nx < 0 ? '<p>🎉 Tour terminé ! Le tour suivant commence : même chemin, avec le chrono.</p>' : ''}<button class="btn sec" data-pmhome="1">‹ Le parcours mémoire</button></div></div></div>`);
 }
 { const _r = t2Render; t2Render = function (fb) { const r = _r.apply(this, arguments); try { app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); }); } catch (e) { } try { if (T2 && T2.id === 'pm' && T2.pm) { if (!T2.done) T2.pm.t0 = Date.now(); const w = app.querySelector('.wrap.t2'); if (w && !w.querySelector('.pmtime')) { const k = T2.pm._last; const d = document.createElement('p'); d.className = 'small pmtime'; d.innerHTML = `${T2.pm.lim ? `⏱️ Objectif : ${T2.pm.lim} s` : '🧠 Sans chrono : prenez le temps de réciter la règle'}${k != null && k !== T2.pm.k ? ` · 🔁 Révision : étape ${k + 1}` : ''}`; w.prepend(d); } } } catch (e) { } return r; }; }
 { const _n = t2Next; t2Next = function () { if (T2 && T2.id === 'pm' && !T2.pm) return; return _n.apply(this, arguments); }; }
@@ -21792,7 +21795,7 @@ pmStep = function (k) {
    <button class="pmhb" data-t2="pmc${k}"><b>3 · 🔍 Comprendre l'enchère</b><span>Une enchère est dite : quelle main peut-on avoir ?</span></button>
    <button class="pmhb main" data-pmgo="${k}"><b>4 · 🃏 La bonne enchère</b><span>Votre main, la séquence : 7 justes sur 8 valident l'étape</span></button>
   </div></div>
-  <div class="acts"><button class="btn sec" data-pmhome="1">‹ Le parcours</button>${nE ? `<button class="btn sec" data-t2="pmerr">📒 Mes erreurs d'enchères (${nE})</button>` : ''}</div></div>`);
+  <div class="acts"><button class="btn sec" data-pmhome="1">‹ Le parcours mémoire</button>${nE ? `<button class="btn sec" data-t2="pmerr">📒 Mes erreurs d'enchères (${nE})</button>` : ''}</div></div>`);
 };
 // la carte « Mémoriser les enchères » en tête de Réviser
 { const _rv = revHtml; revHtml = function () { let r = _rv.apply(this, arguments); try { r = r.replace(/<div class="card pmcard">[\s\S]*?<\/button><\/div><\/div>/, ''); const t = pmTour(), done = PM_STEPS.filter((_, k) => pmTours(k) >= t).length, nE = pmErrs().length;
@@ -21812,7 +21815,7 @@ function pmFiches(open) {
   const idx = PM_STEPS.map((s, k) => `<button class="pmchip" data-pmf="${k}">${k + 1}</button>`).join('');
   const body = PM_STEPS.map((s, k) => `<details class="pmfd" id="pmf${k}"${open === k || open === 'all' ? ' open' : ''}><summary><span class="pmn">${k + 1}</span> ${s.ic} ${s.t}</summary><div class="pmfb">${s.flash()}<div class="acts"><button class="btn sec" data-pmstep="${k}">S'entraîner sur cette étape ›</button></div></div></details>`).join('');
   show(`${topBar('📋 Les 14 fiches flash', 'À consulter librement, dans l\'ordre ou au hasard', 'menu')}<div class="wrap">
-  <div class="card"><p class="small">Touchez un numéro pour ouvrir sa fiche, ou ouvrez-les toutes. Astuce : lisez une fiche, cachez-la, récitez-la.</p><div class="pmchips">${idx}</div><div class="acts"><button class="btn sec" data-pmfall="1">Tout ouvrir</button><button class="btn sec" data-pmfnone="1">Tout fermer</button><button class="btn sec" data-pmhome="1">‹ Le parcours</button></div></div>
+  <div class="card"><p class="small">Touchez un numéro pour ouvrir sa fiche, ou ouvrez-les toutes. Astuce : lisez une fiche, cachez-la, récitez-la.</p><div class="pmchips">${idx}</div><div class="acts"><button class="btn sec" data-pmfall="1">Tout ouvrir</button><button class="btn sec" data-pmfnone="1">Tout fermer</button><button class="btn sec" data-pmhome="1">‹ Le parcours mémoire</button></div></div>
   ${body}</div>`);
   if (typeof open === 'number') setTimeout(() => { const d = document.getElementById('pmf' + open); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
 }
@@ -26532,32 +26535,32 @@ window.addEventListener('hashchange', etFromUrl); etFromUrl();
 { const _mn = menu; menu = function () { ETP = null; etStop(); const r = _mn.apply(this, arguments); try { if (tone() === 'adulte') { const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-etp="home"]')) { const h = '<button class="card pbtop" data-etp="home"><span class="pbic">🧳</span><span><b>Les 32 étuis, à quatre</b><small>De vraies cartes, à votre table. Le corrigé explique chaque annonce et chaque carte, sur téléphone, ordinateur ou papier.</small></span></button>'; const a = j.querySelector('[data-duo="home"],[data-parc="def"]'); a && a.closest('.jeu4') ? a.insertAdjacentHTML('afterend', h) : j.insertAdjacentHTML('afterbegin', h); } } } catch (e) { console.log('v331', e); } return r; }; }
 
 // ====================================================================
-//  v332 — LE MÉNAGE : une seule bibliothèque, 19 thèmes ; et le mode d'emploi des étuis
+//  v332-333 — LE MÉNAGE : une seule bibliothèque, 19 thèmes ; et le mode d'emploi des étuis
 // ====================================================================
 const BIB = [
   { ic: '🗣️', t: 'Les enchères', L: [
-    { id: 'ouvrir', t: 'Ouvrir', d: 'Compter ses points, choisir sa première enchère', ch: ['c4', 'c5', 'o2r', 'r2015'], b: ['pmh0', 'ouv20', 'long45', 'mino'] },
-    { id: 'repmaj', t: 'Répondre à 1♥ ou 1♠, et la suite', d: 'Le fit d\'abord, les points ensuite', ch: ['c6', 'rM1', 'rM2'], b: ['pmh1', 'pmh2', 'rep_fit', 'rep_16', 'rep_sf', 'rep12'] },
-    { id: 'repmin', t: 'Répondre à 1♣ ou 1♦, et la suite', d: 'La majeure de 4 cartes avant tout', ch: ['rm1', 'rm2'], b: ['pmh3', 'rep_min', 'rep_mM', 'rep_mM2', 'rep_mM3', 'rep_arr', 'regM'] },
-    { id: 'redem', t: 'La redemande et le capitaine', d: 'Le 2e et le 3e tour : dire sa force, puis décider', ch: ['c7'], b: ['pmh4', 'pmh5', 'saut', 'redmin', 'rep6', 'part'] },
-    { id: 'sa', t: 'Répondre à 1SA', d: 'Stayman, Texas, et compter', ch: ['d2', 'd3'], b: ['pmh6', 'msa6'] },
-    { id: 'forts', t: 'Ouvertures fortes et barrages', d: 'Les mains hors norme, dans les deux sens', ch: ['d1', 'd4', 'rf2'], b: ['pmh7', 'pmh8', 'rep2c', 'rep_2'] },
-    { id: 'interv', t: 'Intervenir et soutenir', d: 'Parler quand l\'adversaire a ouvert', ch: ['d5', 'rint', 'cue2'], b: ['pmh9', 'pmh12', 'interv', 'rep_int', 'redint'] },
-    { id: 'contre', t: 'Les contres', d: 'D\'appel, de réveil, punitif, et du répondant', ch: ['d6', 'e1', 'e2'], b: ['pmh10', 'pmh11', 'cueRep', 'xbar', 'xsp'] },
-    { id: 'chelem', t: 'Le chelem', d: 'Les points, les contrôles, le Blackwood 5 clés', ch: ['e3', 'chctl'], b: ['pmh13', 'bwq', 'bwr', 'bwd', 'bw4n', 'q4sa', 'q6sa', 'ch33', 'ch37', 'chmix', 'chctl', 'ctlm'] }] },
+    { id: 'ouvrir', fl: [0], cs: ['ouvrir'], x: [['distx', '', 'Les points de distribution']], t: 'Ouvrir', d: 'Compter ses points, choisir sa première enchère', ch: ['c4', 'c5', 'o2r', 'r2015'], b: ['pmh0', 'ouv20', 'long45', 'mino'] },
+    { id: 'repmaj', fl: [1, 2], t: 'Répondre à 1♥ ou 1♠, et la suite', d: 'Le fit d\'abord, les points ensuite', ch: ['c6', 'rM1', 'rM2'], b: ['pmh1', 'pmh2', 'rep_fit', 'rep_16', 'rep_sf', 'rep12'] },
+    { id: 'repmin', fl: [3], t: 'Répondre à 1♣ ou 1♦, et la suite', d: 'La majeure de 4 cartes avant tout', ch: ['rm1', 'rm2'], b: ['pmh3', 'rep_min', 'rep_mM', 'rep_mM2', 'rep_mM3', 'rep_arr', 'regM'] },
+    { id: 'redem', fl: [4, 5], t: 'La redemande et le capitaine', d: 'Le 2e et le 3e tour : dire sa force, puis décider', ch: ['c7'], b: ['pmh4', 'pmh5', 'saut', 'redmin', 'rep6', 'part'] },
+    { id: 'sa', fl: [6], t: 'Répondre à 1SA', d: 'Stayman, Texas, et compter', ch: ['d2', 'd3'], b: ['pmh6', 'msa6'] },
+    { id: 'forts', fl: [7, 8], cs: ['deuxt'], t: 'Ouvertures fortes et barrages', d: 'Les mains hors norme, dans les deux sens', ch: ['d1', 'd4', 'rf2'], b: ['pmh7', 'pmh8', 'rep2c', 'rep_2'] },
+    { id: 'interv', fl: [9, 12], t: 'Intervenir et soutenir', d: 'Parler quand l\'adversaire a ouvert', ch: ['d5', 'rint', 'cue2'], b: ['pmh9', 'pmh12', 'interv', 'rep_int', 'redint'] },
+    { id: 'contre', fl: [10, 11], t: 'Les contres', d: 'D\'appel, de réveil, punitif, et du répondant', ch: ['d6', 'e1', 'e2'], b: ['pmh10', 'pmh11', 'cueRep', 'xbar', 'xsp'] },
+    { id: 'chelem', fl: [13], cs: ['potentiel', 'quanti', 'qouv', 'dame', 'controle'], x: [['cch', 'hld', 'Lire : compter en HL et HLD'], ['sec', 'chelems', 'Toutes les donnes de chelem']], t: 'Le chelem', d: 'Les points, les contrôles, le Blackwood 5 clés', ch: ['e3', 'chctl'], b: ['pmh13', 'bwq', 'bwr', 'bwd', 'bw4n', 'q4sa', 'q6sa', 'ch33', 'ch37', 'chmix', 'chctl', 'ctlm'] }] },
   { ic: '🃏', t: 'Le jeu du déclarant', L: [
-    { id: 'plan', t: 'Compter et faire son plan', d: 'Gagnantes à Sans-Atout, perdantes à la couleur', ch: ['c9', 'd7'], b: ['gagn', 'perd', 'perd8', 'plan', 'alc', 'cdit', 'danger'], pb: ['sa', 'coul', 'cash'] },
-    { id: 'couper', t: 'Couper et affranchir', d: 'Purger, couper au mort, affranchir une longueur', ch: ['d8', 'd8c'], b: ['coupe'], pb: ['purge', 'coupe', 'defa', 'aff', 'croisee'] },
-    { id: 'manier', t: 'Manier une couleur, placer les honneurs', d: 'Impasses, sécurité, et ce que disent les enchères', ch: ['e7', 'e4'], b: ['man', 'secu', 'plinf', 'lire'], pb: ['impasse', 'secu'] },
+    { id: 'plan', x: [['proh', '1', 'Jouer avec le pro : le voir faire'], ['sec', 'compter', 'Compter les cartes qui tombent']], t: 'Compter et faire son plan', d: 'Gagnantes à Sans-Atout, perdantes à la couleur', ch: ['c9', 'd7'], b: ['gagn', 'perd', 'perd8', 'plan', 'alc', 'cdit', 'danger'], pb: ['sa', 'coul', 'cash'] },
+    { id: 'couper', x: [['sec', 'ecole', 'L\'école de la carte, une technique à la fois']], t: 'Couper et affranchir', d: 'Purger, couper au mort, affranchir une longueur', ch: ['d8', 'd8c'], b: ['coupe'], pb: ['purge', 'coupe', 'defa', 'aff', 'croisee'] },
+    { id: 'manier', x: [['sec', 'declarant', 'Tout le jeu du déclarant'], ['mini', 'impasse', 'Le jeu des impasses']], t: 'Manier une couleur, placer les honneurs', d: 'Impasses, sécurité, et ce que disent les enchères', ch: ['e7', 'e4'], b: ['man', 'secu', 'plinf', 'lire'], pb: ['impasse', 'secu'] },
     { id: 'coups', t: 'Les grands coups', d: 'Coup à blanc, mort inversé, élimination, squeeze', ch: ['e5', 'e6m', 'e6', 'e9'], b: ['av', 'inverse', 'elim'], pb: ['blanc', 'inverse', 'elim', 'squeeze', 'squeeze2'] }] },
   { ic: '🛡️', t: 'La défense', L: [
-    { id: 'entame', t: 'L\'entame', d: 'La première carte, contre Sans-Atout et contre une couleur', ch: ['c10', 'ent2'], b: ['ent', 'seqsa', 'entcm'], pb: ['entsa', 'entc'] },
-    { id: 'raison', t: 'Raisonner en défense', d: 'Les quatre questions, la 2e et la 3e main, les retours', ch: ['d9', 'dfm', 'e8'], b: ['dchute', 'dpts', 'dplan', 'deuxm', 'relance'], pb: ['def3'] },
+    { id: 'entame', x: [['sec', 'entames', 'Toutes les entames']], t: 'L\'entame', d: 'La première carte, contre Sans-Atout et contre une couleur', ch: ['c10', 'ent2'], b: ['ent', 'seqsa', 'entcm'], pb: ['entsa', 'entc'] },
+    { id: 'raison', x: [['sec', 'defense', 'Comprendre leurs annonces et compter']], t: 'Raisonner en défense', d: 'Les quatre questions, la 2e et la 3e main, les retours', ch: ['d9', 'dfm', 'e8'], b: ['dchute', 'dpts', 'dplan', 'deuxm', 'relance'], pb: ['def3'] },
     { id: 'signaux', t: 'Signaux et défausses', d: 'Parité, résidu, défausse italienne', ch: ['d10', 'e8i'], b: ['parite', 'pariteL', 'residu', 'residuL', 'sign'] },
     { id: 'coupdef', t: 'Couper en défense', d: 'Le singleton, la promotion, ne pas surcouper', ch: ['d10c'], b: ['coupedef', 'nosur'], pb: ['single', 'rendre', 'promo', 'nosur'] }] },
   { ic: '🎩', t: 'Les conventions et la marque', L: [
-    { id: 'conv', t: 'Les conventions', d: 'Une à la fois, et seulement si vous la jouez tous les deux', conv: 1, ch: ['chx', 'ch4c', 'chjac', 'chspl', 'chberg', 'chcsout', 'chmland', 'chroudi', 'chbico', 'chleb', 'chmulti', 'chsmolen', 'chpuppet', 'chexcl', 'chser3', 'chsatx', 'chleap', 'chrub', 'chdrury', 'chtrusc', 'chtw'], b: ['ch4c', 'chjac', 'chspl', 'chberg', 'csout', 'mland', 'roudi2', 'bicor', 'leb', 'multi2', 'smolen', 'puppet', 'excl', 'ser3', 'satx', 'leap', 'rub', 'drury', 'trusc', 'twalsh'] },
-    { id: 'marque', t: 'La marque et le tournoi', d: 'Manche, vulnérabilité, duplicate, et les toutes premières bases', ch: ['c1', 'c2', 'c3', 'c8', 'd11', 's1t', 's3t'], b: ['vulx'] }] }];
+    { id: 'conv', x: [['t2', 'champtest', 'Le test d\'entrée Champions'], ['potd', '1', 'Le problème du jour']], t: 'Les conventions', d: 'Une à la fois, et seulement si vous la jouez tous les deux', conv: 1, ch: ['chx', 'ch4c', 'chjac', 'chspl', 'chberg', 'chcsout', 'chmland', 'chroudi', 'chbico', 'chleb', 'chmulti', 'chsmolen', 'chpuppet', 'chexcl', 'chser3', 'chsatx', 'chleap', 'chrub', 'chdrury', 'chtrusc', 'chtw'], b: ['ch4c', 'chjac', 'chspl', 'chberg', 'csout', 'mland', 'roudi2', 'bicor', 'leb', 'multi2', 'smolen', 'puppet', 'excl', 'ser3', 'satx', 'leap', 'rub', 'drury', 'trusc', 'twalsh'] },
+    { id: 'marque', x: [['vulth', '1', 'Lire : les 4 vulnérabilités']], t: 'La marque et le tournoi', d: 'Manche, vulnérabilité, duplicate, et les toutes premières bases', ch: ['c1', 'c2', 'c3', 'c8', 'd11', 's1t', 's3t'], b: ['vulx'] }] }];
 const BIBL = BIB.flatMap(F => F.L.map(X => Object.assign(X, { F })));
 let BIBT = null, BIBPG = false;
 const bibFind = id => BIBL.find(X => X.id === id);
@@ -26579,7 +26582,10 @@ function bibHome() {
   BIBT = null; ACUR = null; PCUR = null; BIBPG = true;
   try { show(`${topBar('📚 La bibliothèque', 'Tout le contenu, une seule fois', 'menu')}<div class="wrap bibt">
   ${BIB.map(F => `<div class="card pp4"><div class="pp4h"><span>${F.ic}</span><div><b>${F.t}</b></div></div>${F.L.map(X => { const n = X.ch.filter(bibRead).length, s = bibBest(X); return `<button class="ppit" data-bib="${X.id}"><b>${X.t}<em class="bibd">${X.d}</em></b><small>${n} / ${X.ch.length} lu${n > 1 ? 's' : ''}${s != null ? `<br>${s}&nbsp;%` : ''}</small></button>`; }).join('')}</div>`).join('')}
+  <div class="card pp4"><div class="pp4h"><span>🧠</span><div><b>Apprendre par cœur</b></div></div>
+  ${[['data-pmfiches="1"', 'Les 14 fiches flash', 'Toutes les enchères du système, une carte par situation'], ['data-pmhome="1"', 'Le parcours mémoire', 'Les 14 fiches, étape par étape, de plus en plus vite'], ['data-t2="pmqall"', 'QCM de mémoire', '12 règles mélangées, dans les deux sens'], ['data-t2="pmvfall"', 'Vrai ou faux express', '15 règles en rafale'], ['data-t2="pmcall"', 'Comprendre l\'enchère', 'Quelle main a pu dire cela ?'], ['data-m2home="1"', 'Les séries par cœur', 'Dix enchères d\'affilée, sans faute'], ['data-casc="bid"', 'Les enchères en cascade', 'De la plus simple à la plus difficile'], ['data-casc="carte"', 'La carte en cascade', 'De la plus simple à la plus difficile']].map(([a, t, d]) => `<button class="ppit" ${a}><b>${t}<em class="bibd">${d}</em></b><small>›</small></button>`).join('')}</div>
   <div class="card pp4"><div class="pp4h"><span>🧭</span><div><b>Autrement</b></div></div>
+  <button class="ppit" data-t2="niveau"><b>Le test de niveau<em class="bibd">Pour savoir où vous en êtes</em></b><small>›</small></button>
   <button class="ppit" data-eco="home"><b>L'école à deux<em class="bibd">Douze séances avec un coach, chacun sur son écran</em></b><small>›</small></button>
   <button class="ppit" data-sec="theorie"><b>Les fiches express<em class="bibd">Les règles sur une carte, pour réviser vite</em></b><small>›</small></button>
   <button class="ppit" data-sec="examens"><b>Les examens<em class="bibd">Pour vérifier un étage complet</em></b><small>›</small></button>
@@ -26589,11 +26595,13 @@ function bibPage(id) {
   const X = bibFind(id); if (!X) return bibHome(); BIBT = X; ACUR = null; PCUR = null; BIBPG = true;
   const row = (at, t, k, ok) => `<button class="ppit" data-bibgo="${at}"><span>${ok ? '✓' : '○'}</span><b>${t}</b><small>${k || ''}</small></button>`;
   const bats = X.b.filter(b => T2_BATS[b]), pbs = (X.pb || []).filter(p => PB_T.some(t => t.id === p)), s = bibBest(X), nr = X.ch.find(c => !bibRead(c)), pool = bibPool(X);
-  const seen = new Set(), more = []; X.ch.forEach(c => (LES_T2[c] || []).forEach(x => { const k = x.join(':'); if (x[0] !== 'case' || seen.has(k)) return; seen.add(k); const C = CASES.find(z => z.id === x[1]); if (C) more.push(`<button class="ppit" data-case="${x[1]}"><span>🃏</span><b>${C.title}</b><small>Pas à pas</small></button>`); }));
+  const seen = new Set(), more = []; (X.cs || []).map(c => [['case', c]]).concat(X.ch.map(c => LES_T2[c] || [])).forEach(Q => Q.forEach(x => { const k = x.join(':'); if (x[0] !== 'case' || seen.has(k)) return; seen.add(k); const C = CASES.find(z => z.id === x[1]); if (C) more.push(`<button class="ppit" data-case="${x[1]}"><span>🃏</span><b>${C.title}</b><small>Pas à pas</small></button>`); }));
+  (X.x || []).forEach(([a, v, t]) => more.push(`<button class="ppit" data-${a}="${v}"><span>➕</span><b>${t}</b><small></small></button>`));
   const PL = new Set(PALL.filter(L => L.l.some(c => X.ch.includes(c))));
   try { show(`${topBar(`${X.F.ic} ${X.t}`, X.d, 'bib')}<div class="wrap parc bibt">
   <div class="card phero"><p class="pfil">${s == null ? (X.conv ? 'Le mélange ne porte que sur les conventions déjà lues. Lisez-en une, puis entraînez-vous.' : 'Dix questions tirées de tout le thème, mélangées, sans doublon.') : `Votre meilleur score : <b>${s}&nbsp;%</b>.`}</p>${pool.length ? `<button class="btn big pgo" data-t2="th_${X.id}">▶ S'entraîner : 10 questions</button>` : `<button class="btn big pgo" data-bibgo="l:${X.ch[1] || X.ch[0]}">▶ Lire une première leçon</button>`}${nr && pool.length ? `<div class="acts"><button class="btn sec small" data-bibgo="l:${nr}">📖 D'abord lire : ${itName(['l', nr])}</button></div>` : ''}</div>
   <div class="card pp4"><div class="pp4h"><span>📖</span><div><b>Comprendre</b><small>${X.conv ? 'Chaque leçon contient sa propre batterie' : 'Les leçons, dans l\'ordre'}</small></div></div>${X.ch.map(c => row('l:' + c, itName(['l', c]), '', bibRead(c))).join('')}</div>
+  ${(X.fl || []).map(k => `<details class="card pp4 bibx bibf"><summary><b>📋 La fiche flash</b><span class="small">${X.fl.length > 1 ? PM_STEPS[k].t : 'L\'essentiel sur une carte'}</span></summary>${PM_STEPS[k].flash()}<div class="acts"><button class="btn sec small" data-pmstep="${k}">La mémoriser ›</button></div></details>`).join('')}
   ${pbs.length ? `<div class="card pp4"><div class="pp4h"><span>🃏</span><div><b>Jouer</b><small>De vraies donnes, chaque carte évaluée</small></div></div>${pbs.map(p => row('pb:' + p, PB_T.find(t => t.id === p).t, '', itOk(['pb', p]))).join('')}</div>` : ''}
   <details class="card pp4 bibx"><summary><b>🎯 Travailler un seul point</b><span class="small">${bats.length + more.length} exercices séparés</span></summary>${bats.map(b => row('t2:' + b, (/^pmh/.test(b) ? 'En situation, à la boîte à enchères' + (bats.filter(z => /^pmh/.test(z)).length > 1 ? ' : ' + T2_BATS[b].t.replace(/^.*· /, '') : '') : T2_BATS[b].t), (ST.t2 || {})[b] != null ? `${ST.t2[b]}&nbsp;%` : '', itOk(['t2', b]))).join('')}${more.join('')}</details>
   ${PL.size ? `<p class="small">🧭 Dans le parcours : ${[...PL].map(L => `<a href="#" data-parc="les" data-v="${L.k}">${L.k} ${L.t}</a>`).join(' · ')}</p>` : ''}
@@ -26615,7 +26623,7 @@ document.addEventListener('click', e => { const t = e.target.closest('.top [data
   const n = BIBL.reduce((a, X) => a + X.ch.filter(bibRead).length, 0), N = BIBL.reduce((a, X) => a + X.ch.length, 0);
   const T = d => `<button class="card pbtop" data-bib="home"><span class="pbic">📚</span><span><b>La bibliothèque</b><small>${d}</small></span></button>`;
   les.insertAdjacentHTML('beforebegin', T(`Tout le contenu en ${BIBL.length} thèmes : la leçon, l'entraînement et les donnes au même endroit. ${n} leçon${n > 1 ? 's' : ''} lue${n > 1 ? 's' : ''} sur ${N}.`)); les.remove();
-  const cs = rv && rv.querySelector('.cibbox > summary .small'); if (cs) cs.textContent = 'Le réflexe chronométré, le panel d\'experts, les examens, un thème de la bibliothèque'; const cib = rv && rv.querySelector('.cibbox .plibin'); if (cib) { cib.querySelectorAll('.tabold,[data-revcat]').forEach(x => { const p = x.parentElement; x.remove(); if (p && p !== cib && !p.textContent.trim()) p.remove(); }); [...cib.children].forEach(x => { if (/^H[1-4]$/.test(x.tagName) && !(x.nextElementSibling && !/^H[1-4]$/.test(x.nextElementSibling.tagName))) x.remove(); }); cib.insertAdjacentHTML('beforeend', T('Pour choisir un thème et travailler seulement celui-là.')); }
+  const cs = rv && rv.querySelector('.cibbox > summary .small'); if (cs) cs.textContent = 'Le réflexe chronométré, le panel d\'experts, les examens, un thème de la bibliothèque'; const box0 = rv && rv.querySelector('.cibbox'); if (box0) box0.insertAdjacentHTML('beforebegin', '<button class="card pbtop" data-pmfiches="1"><span class="pbic">📋</span><span><b>Les 14 fiches flash</b><small>Toutes les enchères du système, une carte par situation : à relire quand vous voulez.</small></span></button>'); const cib = rv && rv.querySelector('.cibbox .plibin'); if (cib) { cib.querySelectorAll('.tabold,[data-revcat]').forEach(x => { const p = x.parentElement; x.remove(); if (p && p !== cib && !p.textContent.trim()) p.remove(); }); [...cib.children].forEach(x => { if (/^H[1-4]$/.test(x.tagName) && !(x.nextElementSibling && !/^H[1-4]$/.test(x.nextElementSibling.tagName))) x.remove(); }); cib.insertAdjacentHTML('beforeend', T('Pour choisir un thème et travailler seulement celui-là.')); }
 } catch (e) { console.log('v332', e); } return r; }; }
 // ---------- les questions posées deux fois ----------
 { const cut = (id, re) => { const c = cFind(id)[1], D = c && Object.getOwnPropertyDescriptor(c, 'qs'); if (D && D.get) { Object.defineProperty(c, 'qs', { get() { return D.get.call(this).filter(q => !re.some(r => r.test(String(q[0])))); }, set: D.set, enumerable: D.enumerable, configurable: true }); return; } if (c && c.qs) for (let i = c.qs.length - 1; i >= 0; i--) if (re.some(r => r.test(String(c.qs[i][0]).replace(/<[^>]+>/g, '').replace(/\s/g, ' ')))) c.qs.splice(i, 1); };
