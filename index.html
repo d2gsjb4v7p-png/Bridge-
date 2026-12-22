@@ -7238,7 +7238,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v333';
+const APP_V = 'v334';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -26658,6 +26658,21 @@ const etPAide = () => { const d = ETUIS[0], o = etDeal(d).slice(0, 5); return `<
   <h2>Exemple : le début de l'étui 1</h2><table class="epx"><tr><th>La lettre lue</th>${o.map(x => `<td><b>${x}</b></td>`).join('')}</tr><tr><th>La carte du dessus va à</th>${o.map(x => `<td>${ET_NM[x]}</td>`).join('')}</tr></table>
   <p class="epi">Les espaces entre les lettres servent seulement à garder le fil. Pour ne pas vous perdre, cochez chaque ligne terminée : une ligne compte 13 cartes.</p><p class="epi"><b>Si le compte n'est pas bon</b> (12 ou 14 cartes dans une pile), une carte est partie sur la mauvaise pile : recommencez l'étui, c'est plus rapide que de chercher.</p></div>`; };
 { const _d = ET_PR.dist; ET_PR.dist = () => etPAide() + _d(); }
+
+// ====================================================================
+//  v334 — LA RECHERCHE CONNAÎT AUSSI LES RUBRIQUES (« où est passé… ? »)
+// ====================================================================
+const RUBR = [
+  ['data-pmfiches="1"', '📋', 'Les 14 fiches flash', 'fiche flash memoire resume carte'], ['data-pmhome="1"', '🧠', 'Le parcours mémoire', 'memoire memoriser coeur etape'], ['data-t2="pmqall"', '🧠', 'QCM de mémoire', 'qcm memoire questionnaire'], ['data-t2="pmvfall"', '✔️', 'Vrai ou faux express', 'vrai faux'], ['data-m2home="1"', '⏱️', 'Les séries par cœur', 'serie coeur'],
+  ['data-casc="bid"', '🪜', 'Les enchères en cascade', 'cascade encheres'], ['data-casc="carte"', '🪜', 'La carte en cascade', 'cascade carte jeu'], ['data-t2="reflex"', '⚡', 'Le réflexe', 'reflexe chrono chronometre rapide'], ['data-pnlgo="1"', '🧐', 'Le panel d\'experts', 'panel expert jugement'], ['data-t2="jour"', '🔁', 'Mes 10 minutes', 'aujourd revision jour minutes serie'], ['data-t2="rev"', '📒', 'Mes erreurs à revoir', 'erreur faute carnet'],
+  ['data-potd="1"', '🧩', 'Le problème du jour', 'probleme jour'], ['data-proh="1"', '🎓', 'Jouer avec le pro', 'pro professionnel voir faire'], ['data-sec="ecole"', '♥', 'L\'école de la carte', 'ecole carte technique'], ['data-t2="niveau"', '📏', 'Le test de niveau', 'test niveau'], ['data-t2="champtest"', '🏅', 'Le test d\'entrée Champions', 'test champion'], ['data-sec="examens"', '📋', 'Les examens', 'examen'],
+  ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours de Miss Whitcombe', 'whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les fiches express', 'fiche theorie express regle'],
+  ['data-etp="home"', '🧳', 'Les 32 étuis, à quatre', 'etui etuis valise quatre donne qr'], ['data-duo="home"', '👥', 'Jouer à deux', 'deux duo valerie partenaire ecran'], ['data-pbh="1"', '🃏', 'Jouer une donne', 'jouer donne'], ['data-plan="home"', '🧭', 'Planifiez avant la première carte', 'plan planifier'], ['data-sec="tournoi"', '🏆', 'Le tournoi duplicate', 'tournoi duplicate imp pourcentage'], ['data-rd="real"', '📝', 'Mes donnes réelles', 'donne reelle club funbridge entrer'],
+  ['data-dqh="1"', '🕵️', 'Les donnes-enquêtes', 'enquete donne'], ['data-minib="1"', '🂡', 'Le mini-bridge', 'mini bridge minibridge'], ['data-rk="1"', '🎩', 'Le rikiki', 'rikiki jeu cartes'], ['data-cg="whist"', '🤝', 'Le whist', 'whist'], ['data-live="home"', '📽️', 'Le direct, sur projecteur', 'direct projecteur classe enseigner'], ['data-sec="systeme"', '⚙️', 'Mon système', 'systeme convention reglage activer'], ['data-sec="progres"', '📈', 'Ma progression et ma sauvegarde', 'progression sauvegarde code bilan score']];
+function rubFind(q) { const W = SRN(q).split(/\s+/).filter(w => w.length >= 3 && !SR_STOP.has(w)).map(w => w.replace(/s$/, '')); if (!W.length) return [];
+  return RUBR.map(r => { const K = SRN(r[2] + ' ' + r[3]).split(/\s+/).map(x => x.replace(/s$/, '')), T = SRN(r[2]).split(/\s+/).map(x => x.replace(/s$/, '')); const n = W.filter(w => K.some(k => k === w || (w.length >= 4 && k.startsWith(w)))).length, m = W.filter(w => T.some(k => k === w || (w.length >= 4 && k.startsWith(w)))).length; return { r, s: n / W.length + m / T.length * .5 }; }).filter(x => x.s >= .5).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.r); }
+{ const _sr = srResults; srResults = function (q) { let h = _sr.apply(this, arguments); try { if (!progAdv()) return h; const L = rubFind(q); if (!L.length) return h;
+  if (/rien trouvé mot pour mot|Rien trouvé pour/.test(h)) h = ''; h = h.replace(/^<div class="card srfix">[\s\S]*?<\/div>/, ''); const c = `<div class="card rubr"><h3>🚪 Aller à</h3><div class="srbs">${L.map(r => `<button class="btn sec t2b" ${r[0]}>${r[1]} ${r[2]}</button>`).join('')}</div></div>`; return c + h; } catch (e) { return h; } }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
