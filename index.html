@@ -7238,7 +7238,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v334';
+const APP_V = 'v336';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -17098,13 +17098,12 @@ function r20Steps(h) {
   L.push(`<b>Avec 10 ou 11 H, on vérifie la règle des 20, étape par étape :</b>`);
   L.push(`<b>①</b> Vos points d'honneur : <b>${I.v} H</b>.`);
   L.push(`<b>②</b> Vos deux couleurs les plus longues : ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${la + lb} cartes</b>.`);
-  L.push(`<b>③</b> Le total : ${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir… si les trois conditions de l\'étape ④ sont remplies.' : 'Moins de 20 : <b>on passe</b>, inutile d\'aller plus loin.'}`);
+  L.push(`<b>③</b> Le total : ${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir… si les deux garde-fous de l\'étape ④ sont au vert.' : 'Moins de 20 : <b>on passe</b>, inutile d\'aller plus loin.'}`);
   if (I.sum >= 20) {
-    const c1 = I.qt >= 2, c2 = I.inLong >= need, c3 = !I.flat;
-    L.push(`<b>④</b> Les trois conditions :`);
+    const c1 = I.qt >= 2, c2 = I.inLong >= need;
+    L.push(`<b>④</b> Les deux garde-fous :`);
     L.push(`${c1 ? '✅' : '❌'} au moins <b>2 levées de défense</b> : ${qtS.length ? qtS.join(' + ') : 'aucun As ni Roi'} → <b>${fr(I.qt)}</b>${c1 ? '' : ' : pas assez'}.`);
     L.push(`${c2 ? '✅' : '❌'} les honneurs <b>dans les deux longues couleurs</b> : ${I.inLong} H sur ${I.v} (il en faut au moins ${need})${c2 ? '' : ' : les honneurs sont ailleurs'}.`);
-    L.push(`${c3 ? '✅' : '❌'} <b>pas une main plate</b> (4-3-3-3)${c3 ? '' : ' : c\'est une main plate'}.`);
   }
   return { I, L };
 }
@@ -17112,13 +17111,13 @@ function r20Why(h, bid) {
   const I = r20Info(h);
   if (I.v >= 12) return `${I.v} H : 12 et plus, on ouvre.`;
   const { L } = r20Steps(h);
-  L.push(bid && bid !== 'P' ? `<b>Conclusion</b> : tout est vert → on ouvre <b>${B(bid)}</b>, comme avec 12 H : la couleur la plus longue.` : `<b>Conclusion</b> : ${I.sum < 20 ? 'total sous 20' : 'une condition manque'} → <b>passe</b>.`);
+  L.push(bid && bid !== 'P' ? `<b>Conclusion</b> : tout est vert → on ouvre <b>${B(bid)}</b>, comme avec 12 H : la couleur la plus longue.` : `<b>Conclusion</b> : ${I.sum < 20 ? 'total sous 20' : 'un garde-fou manque'} → <b>passe</b>.`);
   return `<div style="text-align:left">${L.join('<br>')}</div>`;
 }
 function r20Short(h, good, b) {
   const I = r20Info(h);
-  if (good === 'P') return I.sum < 20 ? `Non : ${I.v} H + les cartes de vos deux longues font ${I.sum}, moins de 20 → passe.` : `Non : le total fait bien ${I.sum}, mais une des trois conditions manque (voir le détail) → passe.`;
-  if (b === 'P') return `Non : le total fait ${I.sum} (20 ou plus) et les trois conditions sont remplies → on ouvre ${B(good)}.`;
+  if (good === 'P') return I.sum < 20 ? `Non : ${I.v} H + les cartes de vos deux longues font ${I.sum}, moins de 20 → passe.` : `Non : le total fait bien ${I.sum}, mais un des deux garde-fous manque (voir le détail) → passe.`;
+  if (b === 'P') return `Non : le total fait ${I.sum} (20 ou plus) et les deux garde-fous sont au vert → on ouvre ${B(good)}.`;
   return `Non : on ouvre ${B(good)}, la couleur la plus longue.`;
 }
 // le moteur : l'ouverture légère (sauf pour les enfants, qui restent à 12 H)
@@ -17142,7 +17141,7 @@ function r20Short(h, good, b) {
 
 // ---------------------------------------------------------------- l'entraînement : j'ouvre ou je passe ?
 function genOuv20() {
-  const T = pick(['ok', 'ok', 'ok', 'ok', 'sum', 'flat', 'qt', 'out', 'r15', 'r15']);
+  const T = pick(['ok', 'ok', 'ok', 'ok', 'sum', 'sum', 'qt', 'out', 'r15', 'r15']);
   if (T === 'r15') {
     const wantOpen = Math.random() < .5;
     const h = chGen({ hcp: [10, 11] }, h => { const t = hcp(h) + n(h, 'S'); return (wantOpen ? t >= 15 : t < 15) && !SU.some(s => n(h, s) >= 6); }); if (!h) return genOuv20();
@@ -17156,7 +17155,6 @@ function genOuv20() {
     const x = genHand({ hcp: [10, 11] }); if (!x) continue; const I = r20Info(x);
     if (T === 'ok' && I.ok && !(openingOf(x).bid || '').match(/^[234]/)) h = x;
     else if (T === 'sum' && I.sum < 20 && I.sum >= 18 && (openingOf(x) || {}).bid === 'P') h = x;
-    else if (T === 'flat' && I.flat && (openingOf(x) || {}).bid === 'P') h = x;
     else if (T === 'qt' && I.sum >= 20 && !I.flat && I.qt < 2 && (openingOf(x) || {}).bid === 'P') h = x;
     else if (T === 'out' && I.sum >= 20 && !I.flat && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6) && (openingOf(x) || {}).bid === 'P') h = x;
   }
@@ -17182,26 +17180,26 @@ const thPatch = (c, k, fn) => { const d = Object.getOwnPropertyDescriptor(c, k);
 <ol><li>Comptez vos <b>points d'honneur</b> (As 4, Roi 3, Dame 2, Valet 1).</li>
 <li>Comptez les <b>cartes de vos deux couleurs les plus longues</b>.</li>
 <li><b>Additionnez</b>. Moins de 20 : vous passez. 20 ou plus : passez à l'étape 4.</li>
-<li>Vérifiez les <b>trois conditions</b> du tableau ci-dessous. Toutes vertes : vous ouvrez au palier 1, comme avec 12 H. Une seule rouge : vous passez.</li></ol>
-<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅ ; main non plate ✅. → <b>1♦</b>.</div>
+<li>Vérifiez les <b>deux garde-fous</b> du tableau ci-dessous. Tous les deux verts : vous ouvrez au palier 1, comme avec 12 H. Un seul rouge : vous passez.</li></ol>
+<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅. → <b>1♦</b>.</div>
 <p><b>Compter les levées de défense</b> : As-Roi dans la même couleur = 2 ; As-Dame = 1,5 ; un As seul = 1 ; Roi-Dame = 1 ; un Roi accompagné = ½.</p>
 <div class="ex">♠ A R 10 8 4 ♥ D V 9 6 3 ♦ 7 ♣ 5 2 : 10 + 5 + 5 = <b>20</b> → 1♠. &nbsp; ♠ R D 10 8 6 4 ♥ A 9 3 ♦ V 7 ♣ 8 5 : 10 + 6 + 3 = 19 → pas d'ouverture au palier 1 (mais 2♠ faible).</div>
-<p><b>Les trois garde-fous</b> des bons joueurs :</p>
-${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b>', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent'], ['<b>Jamais une main plate</b> (4-3-3-3)', 'sans longue couleur, 11 H ne font pas 7 levées']])}
+<p><b>Les deux garde-fous</b> des bons joueurs :</p>
+${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b>', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent']])}<p class="small"><b>Le raccourci :</b> avec 11 H, il faut 9 cartes dans les deux longues (au moins 5-4). Avec 10 H, il en faut 10 (5-5 ou 6-4). Une main plate n'atteint donc jamais 20 : inutile de vérifier la forme en plus.</p>
 <h3>Les points de longueur (L)</h3>
 <p class="small"><b>Pour information seulement</b> : beaucoup de cours comptent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), et ouvrent à 12 ou 13 points « HL ». Avec 11 H et 6 cartes, cela fait 13 HL : on ouvre. C'est la même idée que la règle des 20 : <b>une longue couleur fait des levées</b>, même sans gros honneurs. Retenez-la pour comprendre un partenaire formé ainsi ; nous, nous utilisons la règle des 20, et les corrections ne parlent que d'elle.</p>
 <h3>En 3e et en 4e position</h3>
 <p><b>En 3e position</b> (le partenaire a passé), on peut ouvrir un peu plus léger, pour gêner et indiquer une entame. <b>En 4e position</b> (trois passes), on applique la <b>règle de 15</b> : H + nombre de piques ≥ 15 → on ouvre ; sinon, on passe et la donne est annulée. Celui qui a les piques gagne la bataille du partiel.</p>
-${KEEP('12 H : j\'ouvre. 10-11 H : règle des 20 (H + mes deux plus longues ≥ 20), avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. En 4e position : H + piques ≥ 15.')}`;
+${KEEP('12 H : j\'ouvre. 10-11 H : règle des 20 (H + mes deux plus longues ≥ 20), avec 2 levées de défense, et les honneurs dans les longues. En 4e position : H + piques ≥ 15.')}`;
     thPatch(ch, 'th', h => /<div class="keep/.test(h) ? h.replace(/<div class="keep/, m => sec + m) : h + sec);
-    const Q = [['♠ A R 9 7 5 ♥ R V 8 6 4 ♦ 6 ♣ 4 3 (11 H). Vous êtes donneur :', ['1♠ : 11 + 5 + 5 = 21', 'Passe : moins de 12 H', '2♠'], 0, 'Règle des 20, deux levées de défense, honneurs dans les longues.'], ['♠ D 6 4 ♥ R 8 3 ♦ D V 5 ♣ R 9 4 2 (11 H) :', ['Passe', '1♣'], 0, 'Main plate : jamais d\'ouverture légère.'], ['4e position, ♠ A 9 7 4 ♥ R 6 ♦ D 9 8 4 ♣ R 7 3 (12 H) :', ['1♦ : 12 + 4 = 16', 'Passe'], 0, 'Règle de 15 : on ouvre, et comme d\'habitude 1♦ (pas de majeure 5e).']]; thPatch(ch, 'qs', q => (q || []).concat(Q));
+    const Q = [['♠ A R 9 7 5 ♥ R V 8 6 4 ♦ 6 ♣ 4 3 (11 H). Vous êtes donneur :', ['1♠ : 11 + 5 + 5 = 21', 'Passe : moins de 12 H', '2♠'], 0, 'Règle des 20, deux levées de défense, honneurs dans les longues.'], ['♠ D 6 4 ♥ R 8 3 ♦ D V 5 ♣ R 9 4 2 (11 H) :', ['Passe', '1♣'], 0, '11 + 4 + 3 = 18 : moins de 20, on passe. Une main plate n\'atteint jamais 20.'], ['4e position, ♠ A 9 7 4 ♥ R 6 ♦ D 9 8 4 ♣ R 7 3 (12 H) :', ['1♦ : 12 + 4 = 16', 'Passe'], 0, 'Règle de 15 : on ouvre, et comme d\'habitude 1♦ (pas de majeure 5e).']]; thPatch(ch, 'qs', q => (q || []).concat(Q));
   } }
 { const c5 = COURS.flatMap(L => L.ch).find(c => c.id === 'c5'); if (c5 && !/règle des 20/.test(c5.th)) thPatch(c5, 'th', h => h.replace(/<div class="keep/, m => `<p class="small">Plus tard (saison 2) : avec 10 ou 11 H et une belle distribution, on peut aussi ouvrir, grâce à la <b>règle des 20</b>.</p>` + m)); }
 // la page des points de distribution : les points de longueur et l'ouverture
 { const _d = distOpen; distOpen = function () { _d.apply(this, arguments); const o = document.getElementById('distx'); if (!o) return; const h3 = [...o.querySelectorAll('h3')].find(x => /^4\. Les trois questions/.test(x.textContent)); if (h3 && !o.querySelector('.dxL')) h3.insertAdjacentHTML('beforebegin', colorize(`<div class="dxL"><h3>Et les points de longueur (L) ?</h3><p>Certains cours ajoutent <b>+1 par carte au-delà de la 4e</b> dans une couleur (6 cartes : +2), dès l'ouverture : ce sont les points « HL ». Nous n'ajoutons pas de L dans le compte : la longueur s'exprime autrement — par la <b>règle des 20</b> (ouvrir avec 10-11 H, saison 2), par le <b>palier du barrage</b> (longueur − 4), par les <b>levées de jeu</b> de l'unicolore fort, et par les <b>atouts en surplus</b> du soutien.</p></div>`)); }; }
 // la recherche
 if (typeof SR_TOP !== 'undefined') {
-  SR_TOP.push({ k: 'regle des 20 vingt ouvrir onze 11 dix 10 points leger', t: 'La règle des 20', a: 'Avec 10 ou 11 H : points d\'honneur + cartes des deux plus longues couleurs ≥ 20 → on ouvre au palier 1. Garde-fous : 2 levées de défense, honneurs dans les longues, jamais une main plate.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
+  SR_TOP.push({ k: 'regle des 20 vingt ouvrir onze 11 dix 10 points leger', t: 'La règle des 20', a: 'Avec 10 ou 11 H : points d\'honneur + cartes des deux plus longues couleurs ≥ 20 → on ouvre au palier 1. Garde-fous : 2 levées de défense, honneurs dans les longues.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
   SR_TOP.push({ k: 'points longueur hl l cinquieme carte', t: 'Les points de longueur (HL)', a: '+1 par carte au-delà de la 4e dans une couleur. Certains cours ouvrent à 12-13 HL ; nous utilisons la règle des 20, qui exprime la même idée.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
   SR_TOP.push({ k: 'regle de 15 quinze quatrieme position piques', t: 'La règle de 15 (4e position)', a: 'Après trois passes, avec 10 ou 11 H : H + nombre de piques ≥ 15 → on ouvre, sinon on passe. Avec 12 H, on ouvre toujours.', th: [['cch', 'd4']], ex: [['t2', 'ouv20']] });
 }
@@ -18758,7 +18756,7 @@ LES_T2.d3 = [['case', 'texmin']];
 //  v216 — L'ATELIER « RÈGLE DES 20 / RÈGLE DE 15 »
 //  Une main, et toutes les étapes du calcul, une question à la fois :
 //  les points, les deux longues, le total (condition 1), les levées de défense (2), les honneurs dans les longues (3),
-//  la main plate (4), puis la décision. En 4e position : la règle de 15.
+//  puis la décision. En 4e position : la règle de 15.
 //  Une erreur à une étape → l'explication détaillée de cette étape. Une main est réussie si tout est juste du premier coup.
 //  8 mains réussies d'affilée : l'atelier est validé. Jamais deux fois la même main dans une série.
 // ====================================================================
@@ -18770,14 +18768,13 @@ function r20QtSuit(c) { const A = c.includes(14), K = c.includes(13), Q = c.incl
 function r20HcpTxt(h) { const parts = []; SU.forEach(s => h[s].filter(r => r >= 11).forEach(r => parts.push(`${R20_HN[r]} ${SYM[s]} = ${R20_HV[r]}`))); return parts.length ? parts.join(' · ') : 'aucun honneur'; }
 function r20Gen() {
   const mode = Math.random() < .25 ? 'r15' : 'r20';
-  const T = pick(['ok', 'ok', 'ok', 'sum', 'sum', 'flat', 'qt', 'out']);
+  const T = pick(['ok', 'ok', 'ok', 'sum', 'sum', 'qt', 'out']);
   for (let t = 0; t < 6000; t++) {
     if (mode === 'r15') { const h = genHand({ hcp: [10, 11] }); if (!h || SU.some(s => n(h, s) >= 6)) continue; return { mode, h }; }
     const h = genHand({ hcp: [10, 11] }); if (!h) continue; const I = r20Info(h);
     if (SU.some(s => n(h, s) >= 6) && T !== 'sum') continue; // les mains à 6 cartes vont plutôt au barrage
     if (T === 'ok' && I.ok) return { mode, h };
     if (T === 'sum' && I.sum < 20 && I.sum >= 17) return { mode, h };
-    if (T === 'flat' && I.flat) return { mode, h };
     if (T === 'qt' && I.sum >= 20 && !I.flat && I.qt < 2) return { mode, h };
     if (T === 'out' && I.sum >= 20 && !I.flat && I.qt >= 2 && I.inLong < Math.ceil(I.v * .6)) return { mode, h };
   }
@@ -18811,13 +18808,10 @@ function r20wSteps(X) {
   const inA = h[a].filter(r => r >= 11).reduce((x, r) => x + R20_HV[r], 0), inB = h[b].filter(r => r >= 11).reduce((x, r) => x + R20_HV[r], 0);
   S.push({ t: 'Condition 3 · Les honneurs bien placés', q: `Combien de vos ${v} H sont dans vos <b>deux couleurs les plus longues</b> (${NOMS[a]} et ${NOMS[b]}) ?`, kind: 'num', max: 20, a: I.inLong,
     ex: `On compte seulement les honneurs des deux longues : ${NOMS[a]} ${inA} H + ${NOMS[b]} ${inB} H = <b>${I.inLong}</b>. Il en faut au moins <b>${need}</b> (avec 10 H : 6 ; avec 11 H : 7, soit environ les deux tiers). ${I.inLong >= need ? '<b>Condition 3 remplie</b>.' : '<b>Condition 3 manquée</b> : vos honneurs sont dans les couleurs courtes. Une longue couleur sans honneurs ne s\'affranchit pas, et une Dame ou un Valet isolés ne font pas de levée.'}${SU.filter(s => n(h, s) === lb).length > (la === lb ? 2 : 1) ? ` (Deux couleurs à égalité de longueur : on prend celle qui a le plus d'honneurs.)` : ''}` });
-  const dist = SU.map(s => n(h, s)).sort((x, y) => y - x).join('-');
-  S.push({ t: 'Condition 4 · La forme', q: 'La main est-elle <b>plate</b> (4-3-3-3) ?', kind: 'mc', a: I.flat ? 'Oui, 4-3-3-3' : 'Non', opts: ['Oui, 4-3-3-3', 'Non'],
-    ex: `Rangez les longueurs de la plus grande à la plus petite : <b>${dist}</b>. ${I.flat ? 'C\'est 4-3-3-3, la seule main vraiment plate : <b>condition 4 manquée</b>. Sans couleur longue, 10 ou 11 H ne font pas plus de levées que leurs points.' : 'Ce n\'est pas 4-3-3-3 : <b>condition 4 remplie</b>. (4-4-3-2 ou 5-3-3-2 ne sont pas « plates » pour cette règle.)'}` });
   const good = I.ok ? r20Open(h) : 'P', lg = SU.slice().sort((x, y) => n(h, y) - n(h, x) || SU.indexOf(x) - SU.indexOf(y))[0];
-  const c = [I.sum >= 20, I.qt >= 2, I.inLong >= need, !I.flat];
+  const c = [I.sum >= 20, I.qt >= 2, I.inLong >= need];
   S.push({ t: 'La décision', q: 'Vous êtes le premier à pouvoir ouvrir. <b>Que dites-vous ?</b>', kind: 'mc', a: good, opts: [...new Set([good, 'P', '1' + lg, '1' + b])].slice(0, 3),
-    ex: `Le bilan des quatre conditions :<br>${['le total fait 20 ou plus', '2 levées de défense ou plus', 'les honneurs dans les deux longues', 'pas une main plate'].map((x, i) => `${c[i] ? '✅' : '❌'} ${x}`).join('<br>')}<br>${I.ok ? `Toutes remplies : on ouvre comme avec 12 H, <b>dans la couleur la plus longue</b> → <b>${B(good)}</b>.` : `Une seule condition manquée suffit : <b>passe</b>.`}` });
+    ex: `Le bilan des trois conditions :<br>${['le total fait 20 ou plus', '2 levées de défense ou plus', 'les honneurs dans les deux longues'].map((x, i) => `${c[i] ? '✅' : '❌'} ${x}`).join('<br>')}<br>${I.ok ? `Toutes remplies : on ouvre comme avec 12 H, <b>dans la couleur la plus longue</b> → <b>${B(good)}</b>.` : `Une seule condition manquée suffit : <b>passe</b>.`}` });
   return S;
 }
 function r20wStart() { R20W = { k: 0, best: 0, sigs: new Set(), X: null }; r20wNew(); }
@@ -18864,10 +18858,10 @@ document.addEventListener('click', e => {
 // dans la leçon « Les deux faibles et les barrages » (et dans « Les ouvertures » pour la saison 1, en avant-goût) : bien en vue
 { const _cc = coursChap; coursChap = function (id) { const r = _cc.apply(this, arguments);
   try { const [, c] = cFind(id); const cid = (c && c.kidOf) || id; if (cid === 'd4' && tone() !== 'enfant' && !app.querySelector('.r20card')) { const at = app.querySelector('.pcta') || app.querySelector('.wrap > .card'); const best = (ST.r20w && ST.r20w.best) || 0;
-    const html = `<div class="card r20card"><h3>⚖️ ${PTU() ? 'L\'atelier' : 'L\'atelier'} : la règle des 20 et la règle de 15</h3><p class="small">Une main à la fois, et chaque étape du calcul : les points, les deux longues, le total, les levées de défense, les honneurs bien placés, la forme, puis la décision. En 4e position : la règle de 15. Une erreur → l'explication détaillée de l'étape. 8 mains sans faute d'affilée : c'est acquis.${best ? ` Votre meilleure série : ${best} / 8.` : ''}${ST.r20w && ST.r20w.done ? ' ✅ Acquis.' : ''}</p><div class="acts"><button class="btn" data-r20go="1">▶ Commencer l'atelier</button></div></div>`;
+    const html = `<div class="card r20card"><h3>⚖️ ${PTU() ? 'L\'atelier' : 'L\'atelier'} : la règle des 20 et la règle de 15</h3><p class="small">Une main à la fois, et chaque étape du calcul : les points, les deux longues, le total, les levées de défense, les honneurs bien placés, puis la décision. En 4e position : la règle de 15. Une erreur → l'explication détaillée de l'étape. 8 mains sans faute d'affilée : c'est acquis.${best ? ` Votre meilleure série : ${best} / 8.` : ''}${ST.r20w && ST.r20w.done ? ' ✅ Acquis.' : ''}</p><div class="acts"><button class="btn" data-r20go="1">▶ Commencer l'atelier</button></div></div>`;
     if (at) at.insertAdjacentHTML('afterend', html); } } catch (e) { console.log('r20', e); }
   return r; }; }
-try { SR_TOP.push({ k: 'regle des 20 regle de 15 atelier ouvrir 10 11 points levees de defense main plate', t: 'L\'atelier de la règle des 20', a: 'Chaque étape du calcul, une question à la fois, sur 8 mains.', th: [['cch', 'd4']], ex: [] }); } catch (e) { }
+try { SR_TOP.push({ k: 'regle des 20 regle de 15 atelier ouvrir 10 11 points levees de defense', t: 'L\'atelier de la règle des 20', a: 'Chaque étape du calcul, une question à la fois, sur 8 mains.', th: [['cch', 'd4']], ex: [] }); } catch (e) { }
 // ====================================================================
 //  v217 — LES ENCHÈRES RACONTÉES DEVIENNENT UN TABLEAU
 //  « Vous ouvrez 1♠, Ouest intervient 2♦, votre partenaire dit 2♠, Est passe. » → le tableau Nord / Est / Sud / Ouest.
@@ -19815,12 +19809,12 @@ const N2_R2015 = { id: 'r2015', ic: '⚖️', t: 'La règle des 20 et la règle 
 <ol><li>Comptez vos <b>points d'honneur</b> (As 4, Roi 3, Dame 2, Valet 1).</li>
 <li>Comptez les <b>cartes de vos deux couleurs les plus longues</b>.</li>
 <li><b>Additionnez</b>. Moins de 20 : vous passez. 20 ou plus : passez à l'étape 4.</li>
-<li>Vérifiez les <b>trois conditions</b> du tableau ci-dessous. Toutes vertes : vous ouvrez au palier 1, comme avec 12 H. Une seule rouge : vous passez.</li></ol>
-<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅ ; main non plate ✅. → <b>1♦</b>.</div>
+<li>Vérifiez les <b>deux garde-fous</b> du tableau ci-dessous. Tous les deux verts : vous ouvrez au palier 1, comme avec 12 H. Un seul rouge : vous passez.</li></ol>
+<div class="ex"><b>Exemple complet</b> : ♠ R 10 9 6 · ♥ A 7 5 3 · ♦ A 10 9 8 4 · ♣ —<br>① 3 + 4 + 4 = <b>11 H</b>. ② Les deux plus longues : 5 carreaux + 4 piques (ou cœurs) = <b>9 cartes</b>. ③ 11 + 9 = <b>20</b> : on continue. ④ Levées de défense : ♥ A (1) + ♦ A (1) + ♠ R x (½) = 2,5 ✅ ; honneurs dans les longues ✅. → <b>1♦</b>.</div>
 <p><b>Compter les levées de défense</b> : As-Roi dans la même couleur = 2 ; As-Dame = 1,5 ; un As seul = 1 ; Roi-Dame = 1 ; un Roi accompagné = ½.</p>
 <div class="ex">♠ A R 10 8 4 ♥ D V 9 6 3 ♦ 7 ♣ 5 2 : 10 + 5 + 5 = <b>20</b> → 1♠. &nbsp; ♠ R D 10 8 6 4 ♥ A 9 3 ♦ V 7 ♣ 8 5 : 10 + 6 + 3 = 19 → pas d'ouverture au palier 1 (mais 2♠ faible).</div>
-<p><b>Les trois garde-fous</b> des bons joueurs :</p>
-${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b> : au moins 6 de vos 10 H, ou 7 de vos 11 H', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent'], ['<b>Jamais une main plate</b> (4-3-3-3)', 'sans longue couleur, 11 H ne font pas 7 levées']])}
+<p><b>Les deux garde-fous</b> des bons joueurs :</p>
+${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou As + Roi, As-Dame…)', 'votre partenaire comptera sur votre ouverture pour contrer les adversaires'], ['<b>Les honneurs dans les longues couleurs</b> : au moins 6 de vos 10 H, ou 7 de vos 11 H', 'une Dame ou un Valet isolés ne font pas de levées ; des honneurs dans une longue couleur l\'affranchissent']])}<p class="small"><b>Le raccourci :</b> avec 11 H, il faut 9 cartes dans les deux longues (au moins 5-4). Avec 10 H, il en faut 10 (5-5 ou 6-4). Une main plate n'atteint donc jamais 20 : inutile de vérifier la forme en plus.</p>
 
 <h3>La règle de 15 : en 4e position</h3>
 <p>Les trois autres ont passé. Si vous passez aussi, <b>la donne est annulée</b> : personne ne marque. Vous n'ouvrez donc que si votre camp peut gagner la bataille.</p>
@@ -19828,7 +19822,7 @@ ${TBL(['Garde-fou', 'Pourquoi'], [['<b>Deux levées de défense</b> (As-Roi, ou 
 <p><b>La règle</b> : points d'honneur + <b>nombre de piques</b>. <b>15 ou plus</b> : vous ouvrez, avec l'ouverture habituelle (majeure 5e, 1♦, 1♣). <b>Moins de 15</b> : vous passez, et la donne est annulée.</p>
 <p><b>Pourquoi les piques ?</b> C'est la couleur la plus chère. Avec les piques, votre camp peut toujours surenchérir au même palier ; sans eux, les adversaires reprendront le contrat en pique.</p>
 ${TBL(['Votre main (4e position)', 'H + piques', 'Vous dites'], [['11 H, 3 piques', '14', 'Passe : la donne est annulée'], ['11 H, 4 piques', '15', 'vous ouvrez'], ['10 H, 5 piques', '15', 'vous ouvrez'], ['12 H, 2 piques', '—', 'vous ouvrez : 12 H, la règle ne s\'applique pas']])}
-${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, avec 2 levées de défense, les honneurs dans les longues, jamais une main plate. 4e position avec 10-11 H : H + piques ≥ 15, sinon passe. 12 H : on ouvre, toujours.')}`,
+${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, avec 2 levées de défense, et les honneurs dans les longues. 4e position avec 10-11 H : H + piques ≥ 15, sinon passe. 12 H : on ouvre, toujours.')}`,
   qs: [['Avec combien de points d\'honneur applique-t-on la règle des 20 ?', ['10 ou 11 H', '8 à 11 H', '12 H et plus'], 0, 'Avec 12 H, on ouvre toujours ; sous 10 H, jamais au palier 1.'],
     ['Règle des 20 : on additionne les H et…', ['Les cartes de ses deux couleurs les plus longues', 'Les cartes de sa couleur la plus longue', 'Le nombre de piques'], 0, 'Les deux plus longues.'],
     ['En 4e position, la règle de 15 additionne les H et…', ['Le nombre de piques', 'Les cartes des deux plus longues', 'Le nombre d\'As'], 0, 'Les piques gagnent la bataille du partiel.'],
@@ -20241,7 +20235,7 @@ function rlAnswer(h, lvl, vul) {
   if (k === '2Cu' || k === '2Cm') alt['1' + o.s] = `${BC('1' + o.s)} décrit la couleur, mais pas la force : le partenaire passera avec 5 points, et une manche sera perdue. Ce sont les levées qui décident : 2♣.`;
   if (k === '2N') alt['2C'] = `2♣ commence à 22 H. Avec ${v} H régulier : 2SA.`;
   if (k === '2C' && regular(h)) alt['2N'] = `2SA, c'est 20 à 21 H. Avec ${v} H, 2♣ puis 2SA.`;
-  if (o.r20) alt.P = `!Avec ${v} H, passer est le réflexe… mais la règle des 20 est remplie : ${r20Info(h).sum}, avec les trois garde-fous. On ouvre.`;
+  if (o.r20) alt.P = `!Avec ${v} H, passer est le réflexe… mais la règle des 20 est remplie : ${r20Info(h).sum}, avec les deux garde-fous. On ouvre.`;
   if (bid === 'P' && v >= 10 && v <= 11 && lvl >= 2 && !/^B/.test(k)) { const lo = SU.slice().sort((a, b) => n(h, b) - n(h, a) || SU.indexOf(a) - SU.indexOf(b))[0]; alt['1' + lo] = r20Short(h, 'P', '1' + lo); }
   delete alt[bid];
   return { bid, why, alt };
@@ -20419,15 +20413,14 @@ function gdSteps(h) {
   const S = [];
   S.push({ t: '① Les points d\'honneur', q: tu ? 'Combien de points d\'honneur as-tu ?' : 'Combien de points d\'honneur avez-vous ?', kind: 'num', max: 20, v: I.v, ex: `${rlBrk(h)}. ${I.v === 10 || I.v === 11 ? '10 ou 11 H : c\'est exactement la zone de la règle des 20. On continue.' : ''}` });
   S.push({ t: '② Les deux couleurs les plus longues', q: tu ? 'Combien de cartes ont, à elles deux, tes deux couleurs les plus longues ?' : 'Combien de cartes ont, à elles deux, vos deux couleurs les plus longues ?', kind: 'num', max: 13, v: la + lb, ex: `Vos deux plus longues : ${la} ${NOMS[a]} + ${lb} ${NOMS[b]} = <b>${la + lb} cartes</b>.${tie}` });
-  S.push({ t: '③ Le total', q: tu ? `Additionne : ${I.v} H + ${la + lb} cartes = ?` : `Additionnez : ${I.v} H + ${la + lb} cartes = ?`, kind: 'num', max: 30, v: I.sum, ex: `${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir. Reste à vérifier les trois garde-fous.' : 'Moins de 20 : <b>on passe</b>. Inutile d\'aller plus loin : les garde-fous ne servent que si le total atteint 20.'}` });
+  S.push({ t: '③ Le total', q: tu ? `Additionne : ${I.v} H + ${la + lb} cartes = ?` : `Additionnez : ${I.v} H + ${la + lb} cartes = ?`, kind: 'num', max: 30, v: I.sum, ex: `${I.v} + ${la + lb} = <b>${I.sum}</b>. ${I.sum >= 20 ? '20 ou plus : la main <b>peut</b> s\'ouvrir. Reste à vérifier les deux garde-fous.' : 'Moins de 20 : <b>on passe</b>. Inutile d\'aller plus loin : les garde-fous ne servent que si le total atteint 20.'}` });
   if (I.sum >= 20) {
     S.push({ t: '④ Garde-fou n° 1 : les levées de défense', q: tu ? 'Combien de levées de défense as-tu ? (As-Roi 2 · As-Dame 1½ · As 1 · Roi-Dame 1 · Roi accompagné ½)' : 'Combien de levées de défense avez-vous ? (As-Roi 2 · As-Dame 1½ · As 1 · Roi-Dame 1 · Roi accompagné ½)', kind: 'mc', opts: QL, v: qi, ex: `${qtS.length ? qtS.join(' + ') : 'Aucun As, aucun Roi'} → <b>${fr(I.qt)}</b>. ${I.qt >= 2 ? 'Au moins 2 : ✅. Le partenaire pourra compter sur vous en défense.' : 'Moins de 2 : ❌. Le garde-fou n\'est pas rempli : on passera.'}` });
     S.push({ t: '⑤ Garde-fou n° 2 : les honneurs dans les longues', q: tu ? `Combien de tes ${I.v} H sont dans tes deux longues (${NOMS[a]} et ${NOMS[b]}) ?` : `Combien de vos ${I.v} H sont dans vos deux longues (${NOMS[a]} et ${NOMS[b]}) ?`, kind: 'num', max: 11, v: I.inLong, ex: `${[...hon(a), ...hon(b)].join(' + ') || 'aucun honneur'} = <b>${I.inLong} H</b>. Il en faut au moins <b>${need}</b> (6 sur 10, 7 sur 11). ${I.inLong >= need ? '✅ Les honneurs sont là où se font les levées.' : '❌ Les honneurs sont ailleurs : les longues ne s\'affranchiront pas.'}` });
-    S.push({ t: '⑥ Garde-fou n° 3 : la main plate', q: tu ? 'Ta main est-elle plate (4-3-3-3) ?' : 'Votre main est-elle plate (4-3-3-3) ?', kind: 'mc', opts: ['Oui', 'Non'], v: 1, ex: `Répartition ${SU.map(s => n(h, s)).join('-')} : <b>non</b>, elle n'est pas plate ✅. (Avec un total de 20, elle ne peut d'ailleurs jamais l'être : une 4-3-3-3 donne au plus 11 + 7 = 18.)` });
   }
   const o = openingOf(h), good = o ? o.bid : 'P';
   const fin = I.ok ? `Tout est vert : on ouvre <b>${BC(good)}</b>, exactement comme avec 12 H (ici : ${good === '1S' || good === '1H' ? 'la majeure 5e' : good === '1D' ? '4 carreaux ou plus, sans majeure 5e' : 'ni majeure 5e ni 4 carreaux'}).` : I.sum < 20 ? `Total sous 20 : <b>passe</b>.` : `Un garde-fou est rouge : <b>passe</b>.`;
-  S.push({ t: '⑦ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: good, ex: fin });
+  S.push({ t: I.sum >= 20 ? '⑥ La conclusion' : '④ La conclusion', q: tu ? 'Que dis-tu ?' : 'Que dites-vous ?', kind: 'bid', v: good, ex: fin });
   return S;
 }
 function gdStart() {
@@ -20459,7 +20452,7 @@ function gdNext() {
   if (GD.i < GD.hands.length - 1) { GD.i++; GD.si = 0; GD.steps = gdSteps(GD.hands[GD.i]); return gdRender(); }
   const tu = PTU(); PS2().gd20 = 1; save();
   show(`${topBar('🪜 La règle des 20, pas à pas', tu ? 'Terminé' : 'Terminé', 'cchap')}<div class="wrap pser"><div class="card"><h2>${GD.good} / ${GD.tot} ${tu ? 'étapes justes' : 'étapes justes'}</h2>
-  <p>${tu ? 'Tu as déroulé la règle des 20 sur 5 mains, étape par étape.' : 'Vous avez déroulé la règle des 20 sur 5 mains, étape par étape.'} Le réflexe à garder : <b>H → deux longues → total → trois garde-fous → l'ouverture habituelle</b>.</p>
+  <p>${tu ? 'Tu as déroulé la règle des 20 sur 5 mains, étape par étape.' : 'Vous avez déroulé la règle des 20 sur 5 mains, étape par étape.'} Le réflexe à garder : <b>H → deux longues → total → deux garde-fous → l'ouverture habituelle</b>.</p>
   <button class="btn" data-gdgo="ser">🎯 ${tu ? 'La série de 10' : 'La série de 10'}</button> <button class="btn sec" data-gdgo="again">🪜 ${tu ? 'Encore 5 mains pas à pas' : 'Encore 5 mains pas à pas'}</button> <button class="btn sec" data-gdgo="back">📖 ${tu ? 'Retour à la leçon' : 'Retour à la leçon'}</button></div></div>`);
 }
 app.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gdn],[data-gda],[data-gdb],[data-gdnext],[data-gdgo]'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation();
@@ -20470,7 +20463,7 @@ app.addEventListener('click', e => { const b = e.target.closest && e.target.clos
 { const _s = pSeries; pSeries = function (mode, id) { if (id === 'r2015' && mode === 'les' && tone() !== 'enfant' && !PS2().gd20) return gdStart(); return _s.apply(this, arguments); }; }
 // un bouton dans la leçon, pour y revenir quand on veut
 { const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'r2015' && tone() !== 'enfant' && !app.querySelector('[data-gdgo="again"]')) { const t = app.querySelector('.cours .card, .wrap .card'); if (t) t.insertAdjacentHTML('afterend', `<div class="card"><p><b>🪜 ${PTU() ? 'La règle des 20, pas à pas' : 'La règle des 20, pas à pas'}</b> · 5 mains, une étape à la fois : ${PTU() ? 'tu réponds' : 'vous répondez'}, on corrige, puis l'étape suivante.${PS2().gd20 ? '' : ` ${PTU() ? 'C\'est le préambule de la série de 10.' : 'C\'est le préambule de la série de 10.'}`}</p><button class="btn" data-gdgo="again">🪜 ${PS2().gd20 ? 'Recommencer le pas à pas' : 'Commencer le pas à pas'}</button></div>`); } } catch (e) { } return r; }; }
-try { SR_TOP.push({ k: 'regle des 20 pas a pas etape guide vingt', t: 'La règle des 20, pas à pas', a: '5 mains, une étape à la fois : les H, les deux longues, le total, les trois garde-fous, l\'ouverture.', th: [['cch', 'r2015']], ex: [] }); } catch (e) { }
+try { SR_TOP.push({ k: 'regle des 20 pas a pas etape guide vingt', t: 'La règle des 20, pas à pas', a: '5 mains, une étape à la fois : les H, les deux longues, le total, les deux garde-fous, l\'ouverture.', th: [['cch', 'r2015']], ex: [] }); } catch (e) { }
 
 // ====================================================================
 //  v256 — « Les ouvertures » ne parle que d'ouvrir. Les réponses (relais, 2SA, barrage du partenaire)
@@ -20578,7 +20571,7 @@ try { SR_TOP.push({ k: '2 trefles deux trefles 4 cas quatre cas pas a pas ouvert
 
 // v258 — le pas à pas bien visible : juste avant la série, et comme une étape du chemin du sous-chapitre
 { const GDX = { d1: { flag: 'gd2c', go: 'again2c', t: 'Les 4 cas du 2♣, pas à pas', d: 'Une donne pour chaque cas où l\'on ouvre 2♣, une étape à la fois. Des donnes nouvelles à chaque fois.' },
-               r2015: { flag: 'gd20', go: 'again', t: 'La règle des 20, pas à pas', d: '5 mains, une étape à la fois : les H, les deux longues, le total, les trois garde-fous, l\'ouverture.' } };
+               r2015: { flag: 'gd20', go: 'again', t: 'La règle des 20, pas à pas', d: '5 mains, une étape à la fois : les H, les deux longues, le total, les deux garde-fous, l\'ouverture.' } };
   const place = id => { try {
     const X = GDX[id]; if (!X || tone() === 'enfant') return; const done = !!PS2()[X.flag], tu = PTU();
     app.querySelectorAll('[data-gdgo="again2c"],[data-gdgo="again"]').forEach(b => { const c = b.closest('.card'); if (c && !c.classList.contains('gdacc')) c.remove(); });
@@ -25359,16 +25352,16 @@ function missS1(N) { return [
     say: `Avec douze points d'honneur ou plus, on ouvre. Toujours. Ensuite, on suit un chemin, dans l'ordre, comme on descend le Nil : on ne saute pas d'écluse. Première question : ai-je cinq cartes à cœur ou à pique ? Alors j'ouvre d'un cœur ou d'un pique. Avec cinq cartes dans les deux, d'un pique, la plus chère. Et même avec quinze à dix-sept points réguliers, la majeure cinquième passe d'abord, sauf si elle n'a aucun honneur. Deuxième question : quinze à dix-sept points et une main régulière ? Un sans-atout. Troisième question : quatre carreaux ou plus, et pas plus de trèfles ? Un carreau. Et tout le reste ? Un trèfle. Le fameux faux trèfle, qui peut n'avoir que deux cartes. [[en:Rather cheeky, isn't it?]]` },
   { t: 'Les pièges à éviter', html: `<ul class="csul"><li>Pour ouvrir, on ne compte <b>que les points d'honneur</b> : ni les courtes, ni la longueur.</li><li>Une main <b>régulière</b> : ni chicane, ni singleton, au plus un doubleton.</li><li><b>1♦ promet 4 carreaux.</b> Sans 4 carreaux, c'est 1♣.</li></ul><div class="ex"><b>Votre main</b> : ♠ A D 7 3 · ♥ R V 8 4 · ♦ D 5 2 · ♣ 8 6<br>12 H, pas de majeure 5e, pas 15-17, trois carreaux : <b>1♣</b>.</div>`,
     say: `Trois pièges, mes chers. Un : pour décider d'ouvrir, on ne compte que les honneurs. Ni les courtes, ni la longueur : aucun fit n'est encore connu. Deux : une main régulière, c'est ni chicane, ni singleton, et au plus un doubleton. Trois : un carreau promet quatre carreaux. Regardez cette main : As-Dame quatrièmes à pique, Roi-Valet quatrièmes à cœur, Dame troisième à carreau, deux petits trèfles. Douze points, pas de majeure cinquième, pas quinze à dix-sept, seulement trois carreaux : un trèfle. [[en:Elementary, my dears.]]` },
-  { t: 'La règle des 20', html: `<p>Avec <b>10 ou 11 H</b>, quand vous êtes le premier à pouvoir ouvrir (donneur, ou après un ou deux passes) :</p><ol class="csul"><li>Comptez vos points d'honneur.</li><li>Comptez les cartes de vos <b>deux couleurs les plus longues</b>.</li><li>Additionnez. Moins de 20 : passe. <b>20 ou plus</b> : étape 4.</li><li>Vérifiez les trois garde-fous.</li></ol>`,
+  { t: 'La règle des 20', html: `<p>Avec <b>10 ou 11 H</b>, quand vous êtes le premier à pouvoir ouvrir (donneur, ou après un ou deux passes) :</p><ol class="csul"><li>Comptez vos points d'honneur.</li><li>Comptez les cartes de vos <b>deux couleurs les plus longues</b>.</li><li>Additionnez. Moins de 20 : passe. <b>20 ou plus</b> : étape 4.</li><li>Vérifiez les deux garde-fous.</li></ol>`,
     say: `Et maintenant, les mains limites. Avec dix ou onze points, une main qui a de longues couleurs fait autant de levées qu'une main de douze. La règle des vingt sert à le vérifier, quand vous êtes le premier à pouvoir ouvrir : donneur, ou après un ou deux passes. On additionne ses points d'honneur et le nombre de cartes de ses deux couleurs les plus longues. Vingt ou plus ? On peut ouvrir… à condition de passer la douane. [[en:Customs, darling. Nobody escapes customs.]]` },
-  { t: 'Les trois garde-fous', html: `<table class="cstab"><tr><th>Garde-fou</th><th>Pourquoi</th></tr><tr><td>Deux levées de défense (As-Roi, ou As + Roi, As-Dame…)</td><td>le partenaire comptera sur votre ouverture pour contrer</td></tr><tr><td>Les honneurs dans les longues : au moins 6 de vos 10 H, ou 7 de vos 11 H</td><td>une Dame isolée ne fait pas de levée</td></tr><tr><td>Jamais une main plate (4-3-3-3)</td><td>sans longue couleur, 11 H ne font pas 7 levées</td></tr></table>`,
-    say: `La douane, ce sont trois garde-fous. Premièrement : deux levées de défense, par exemple un As et un Roi, ou As-Dame. Votre partenaire comptera sur votre ouverture pour contrer les adversaires. Deuxièmement : les honneurs doivent être dans les longues couleurs, au moins six de vos dix points, ou sept de vos onze. Une Dame toute seule ne fait pas de levée. Troisièmement : jamais une main plate, quatre-trois-trois-trois. Une seule condition rouge, et vous passez. [[en:No exceptions. Not even for the captain.]]` },
+  { t: 'Les deux garde-fous', html: `<table class="cstab"><tr><th>Garde-fou</th><th>Pourquoi</th></tr><tr><td>Deux levées de défense (As-Roi, ou As + Roi, As-Dame…)</td><td>le partenaire comptera sur votre ouverture pour contrer</td></tr><tr><td>Les honneurs dans les longues : au moins 6 de vos 10 H, ou 7 de vos 11 H</td><td>une Dame isolée ne fait pas de levée</td></tr></table><p><b>Le raccourci :</b> avec 11 H, il faut 9 cartes dans les deux longues (au moins 5-4) ; avec 10 H, il en faut 10 (5-5 ou 6-4).</p>`,
+    say: `La douane, ce sont deux garde-fous. Premièrement : deux levées de défense, par exemple un As et un Roi, ou As-Dame. Votre partenaire comptera sur votre ouverture pour contrer les adversaires. Deuxièmement : les honneurs doivent être dans les longues couleurs, au moins six de vos dix points, ou sept de vos onze. Une Dame toute seule ne fait pas de levée. Un seul garde-fou au rouge, et vous passez. Et voici un raccourci pour la table : avec onze points, il faut neuf cartes dans vos deux longues, donc au moins cinq et quatre. Avec dix points, il en faut dix : cinq et cinq, ou six et quatre. Sinon, inutile de compter : on passe. [[en:No exceptions. Not even for the captain.]]` },
   { t: 'Deux exemples', html: `<div class="ex">♠ A R 10 8 4 · ♥ D V 9 6 3 · ♦ 7 · ♣ 5 2<br>10 + 5 + 5 = <b>20</b>, deux levées de défense, les honneurs dans les longues : <b>1♠</b>.</div><div class="ex">♠ R D 10 8 6 4 · ♥ A 9 3 · ♦ V 7 · ♣ 8 5<br>10 + 6 + 3 = <b>19</b> : pas d'ouverture au palier 1… mais <b>2♠ faible</b>.</div>`,
-    say: `Un exemple. As, Roi, dix, huit, quatre à pique ; Dame, Valet, neuf, six, trois à cœur ; un singleton carreau, deux petits trèfles. Dix points, plus cinq, plus cinq : vingt. Deux levées de défense, les honneurs dans les longues, pas plate : on ouvre d'un pique. Second exemple : Roi-Dame sixièmes à pique, As troisième à cœur, Valet second à carreau, deux petits trèfles. Dix, plus six, plus trois : dix-neuf. Pas d'ouverture au palier de un… mais un deux pique faible, avec six belles cartes. [[en:Every hand has its own little ticket.]]` },
+    say: `Un exemple. As, Roi, dix, huit, quatre à pique ; Dame, Valet, neuf, six, trois à cœur ; un singleton carreau, deux petits trèfles. Dix points, plus cinq, plus cinq : vingt. Deux levées de défense, les honneurs dans les longues : on ouvre d'un pique. Second exemple : Roi-Dame sixièmes à pique, As troisième à cœur, Valet second à carreau, deux petits trèfles. Dix, plus six, plus trois : dix-neuf. Pas d'ouverture au palier de un… mais un deux pique faible, avec six belles cartes. [[en:Every hand has its own little ticket.]]` },
   { t: 'La règle de 15, en 4e position', html: `<p>Les trois autres ont passé. Avec <b>10 ou 11 H</b> : <b>H + nombre de piques ≥ 15</b>, on ouvre ; sinon, on passe et la donne est annulée.</p><table class="cstab"><tr><th>Votre main</th><th>H + piques</th><th>Vous dites</th></tr><tr><td>11 H, 3 piques</td><td>14</td><td>Passe</td></tr><tr><td>11 H, 4 piques</td><td>15</td><td>vous ouvrez</td></tr><tr><td>10 H, 5 piques</td><td>15</td><td>vous ouvrez</td></tr><tr><td>12 H, 2 piques</td><td>—</td><td>vous ouvrez : 12 H</td></tr></table>`,
     say: `Dernière règle, et ma préférée. Les trois autres ont passé. Si vous passez aussi, la donne est annulée et personne ne marque. Avec dix ou onze points en quatrième position, on additionne ses points d'honneur et son nombre de piques. Quinze ou plus : vous ouvrez, normalement. Moins de quinze : vous passez, et l'on redistribue. Pourquoi les piques ? Parce que c'est la couleur la plus chère : votre camp pourra toujours surenchérir au même palier. Onze points et trois piques ? Quatorze : on passe. Dix points et cinq piques ? Quinze : on ouvre. Et avec douze points ? On ouvre, toujours. [[en:Spades rule the waves, as we say in England.]]` },
-  { t: 'À retenir', html: `<div class="keep"><b>À retenir</b><br>12 H : on ouvre, toujours. Majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.<br>10-11 H : la règle des 20 et ses trois garde-fous.<br>4e position avec 10-11 H : H + piques ≥ 15.</div>`,
-    say: `Récapitulons, avant le thé. Douze points : on ouvre, toujours, en suivant le chemin : majeure cinquième, un sans-atout, un carreau, un trèfle. Dix ou onze points, en première, deuxième ou troisième position : la règle des vingt et ses trois garde-fous. En quatrième position : la règle de quinze, avec les piques. [[en:Splendid.]] Et maintenant, vérifions que tout cela est bien rangé dans vos têtes : quelques questions.` }]; }
+  { t: 'À retenir', html: `<div class="keep"><b>À retenir</b><br>12 H : on ouvre, toujours. Majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.<br>10-11 H : la règle des 20 et ses deux garde-fous.<br>4e position avec 10-11 H : H + piques ≥ 15.</div>`,
+    say: `Récapitulons, avant le thé. Douze points : on ouvre, toujours, en suivant le chemin : majeure cinquième, un sans-atout, un carreau, un trèfle. Dix ou onze points, en première, deuxième ou troisième position : la règle des vingt et ses deux garde-fous. En quatrième position : la règle de quinze, avec les piques. [[en:Splendid.]] Et maintenant, vérifions que tout cela est bien rangé dans vos têtes : quelques questions.` }]; }
 function missAuto(c, N, first) {
   const th = c.th || '', parts = th.split(/<h3[^>]*>/), out = [];
   const intro = parts.shift(); const txt = h => h.replace(/<div class="keep[\s\S]*$/, '');
@@ -25594,7 +25587,7 @@ const hd = s => `<div class="ex">${s}</div>`;
 const PROG = [
  { id: 'P1', ic: '🧭', t: 'Ouvrir, et compter ses levées', enc: 'Ouvrir au palier de 1 : le chemin, la règle des 20, la règle de 15', carte: 'Compter ses levées avant de jouer, et les encaisser dans le bon ordre', lien: 'Deux comptes, une même discipline',
    rev: ['pmh0', 'pmh6', 'pmh1'], ex: ['pmh0', 'ouv20', 'mino'], card: { k: 'plan', id: 'cash', t: 'Compter et encaisser' },
-   keep: ['12 H : on ouvre, toujours. Le chemin : majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.', '10-11 H : la règle des 20 (H + les deux plus longues) et ses trois garde-fous. En 4e position : H + piques ≥ 15.', 'Avant la première carte : compter. À Sans-Atout les gagnantes, à la couleur les perdantes.', 'On encaisse en commençant par les honneurs de la main la plus courte.'],
+   keep: ['12 H : on ouvre, toujours. Le chemin : majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.', '10-11 H : la règle des 20 (H + les deux plus longues) et ses deux garde-fous. En 4e position : H + piques ≥ 15.', 'Avant la première carte : compter. À Sans-Atout les gagnantes, à la couleur les perdantes.', 'On encaisse en commençant par les honneurs de la main la plus courte.'],
    deals: [
     { h: ['9.KQT983.J987.A6', 'J3.4.AK6542.J985', 'AKQT85.J765.T.T4', '7642.A2.Q3.KQ732'], d: 'S', c: '2SS', dd: 10, n: 'Sud a 10 H : la règle des 20 lui permet-elle d\'ouvrir ? Puis, au jeu, comptez vos perdantes avant de toucher une carte.' },
     { h: ['K63.JT74.AJ6.J64', 'JT85.KQ8.Q85.K72', 'A7.3.KT9742.A853', 'Q942.A9652.3.QT9'], d: 'S', c: '2DS', dd: 10, n: 'Encore 11 H chez Sud, avec une belle longue. Au jeu : comptez vos perdantes, puis encaissez.' },
@@ -25606,12 +25599,12 @@ const PROG = [
       `[[en:Good evening, ${N.a}. Good evening, ${N.b}.]] Bienvenue à bord. Ce soir, nous commençons par une question que personne ne pose jamais : pourquoi ouvre-t-on avec douze points ? Un jeu contient quarante points d'honneur. Votre part équitable, c'est dix. Avec douze, vous avez plus que votre part : vous ouvrez. Et votre partenaire en déduit deux choses : vous ferez des levées, et vous avez de quoi défendre. [[en:Simple, isn't it?]] Tout le reste n'est que le chemin pour choisir la bonne ouverture.`),
      sl('Le chemin de l\'ouverture', `<table class="cstab"><tr><th>Dans cet ordre</th><th>J'ouvre</th></tr><tr><td>1. Cinq cartes à ♥ ou à ♠</td><td>1♥ ou 1♠ (5-5 : 1♠, la plus chère)</td></tr><tr><td>2. 15 à 17 H, main régulière</td><td>1SA</td></tr><tr><td>3. Quatre carreaux ou plus</td><td>1♦</td></tr><tr><td>4. Tout le reste</td><td>1♣</td></tr></table><p class="small">Pourquoi la majeure d'abord ? Parce qu'une manche en majeure ne demande que 10 levées, contre 11 en mineure. Une exception : 15 à 17 H régulier avec une majeure 5e sans honneur, on ouvre 1SA.</p>`,
       `Le chemin, maintenant. On se pose quatre questions, toujours dans le même ordre, comme on passe les écluses du Nil. Un : ai-je cinq cartes à cœur ou à pique ? Alors j'ouvre d'un cœur ou d'un pique, et avec les deux, d'un pique, la plus chère. Pourquoi la majeure d'abord ? Parce que la manche en majeure demande dix levées, une de moins qu'en mineure, pour le même score. Deux : quinze à dix-sept points et une main régulière ? Un sans-atout. Trois : quatre carreaux ou plus ? Un carreau. Quatre : tout le reste, un trèfle. [[en:Four locks. Never skip one.]]`),
-     sl('La règle des 20', `<p>Avec <b>10 ou 11 H</b>, une main avec deux longues fait autant de levées qu'une main de 12 H. On vérifie :</p><p><b>H + cartes des deux couleurs les plus longues ≥ 20</b>, puis trois garde-fous :</p><ul class="csul"><li>deux levées de défense (un As et un Roi, ou As-Dame) ;</li><li>les honneurs dans les longues ;</li><li>jamais une main plate (4-3-3-3).</li></ul>${hd('♠ R V 9 7 4 · ♥ A D 8 6 3 · ♦ 7 · ♣ 8 2<br>10 + 5 + 5 = <b>20</b>, garde-fous au vert : <b>1♠</b>.')}`,
-      `Et avec dix ou onze points ? Une main qui a deux longues couleurs fait autant de levées qu'une main de douze points toute plate. C'est le pourquoi de la règle des vingt : on additionne ses points d'honneur et le nombre de cartes de ses deux plus longues couleurs. Vingt ou plus, on peut ouvrir, à condition de passer trois garde-fous. Deux levées de défense, un As et un Roi par exemple. Les honneurs dans les longues. Et jamais une main plate, quatre-trois-trois-trois. Regardez l'exemple : Roi-Valet cinquièmes à pique, As-Dame cinquièmes à cœur. Dix, plus cinq, plus cinq : vingt. Tout est au vert : un pique. [[en:Customs cleared.]]`),
+     sl('La règle des 20', `<p>Avec <b>10 ou 11 H</b>, une main avec deux longues fait autant de levées qu'une main de 12 H. On vérifie :</p><p><b>H + cartes des deux couleurs les plus longues ≥ 20</b>, puis deux garde-fous :</p><ul class="csul"><li>deux levées de défense (un As et un Roi, ou As-Dame) ;</li><li>les honneurs dans les longues.</li></ul>${hd('♠ R V 9 7 4 · ♥ A D 8 6 3 · ♦ 7 · ♣ 8 2<br>10 + 5 + 5 = <b>20</b>, garde-fous au vert : <b>1♠</b>.')}`,
+      `Et avec dix ou onze points ? Une main qui a deux longues couleurs fait autant de levées qu'une main de douze points toute plate. C'est le pourquoi de la règle des vingt : on additionne ses points d'honneur et le nombre de cartes de ses deux plus longues couleurs. Vingt ou plus, on peut ouvrir, à condition de passer deux garde-fous. Deux levées de défense, un As et un Roi par exemple. Et les honneurs dans les longues. Regardez l'exemple : Roi-Valet cinquièmes à pique, As-Dame cinquièmes à cœur. Dix, plus cinq, plus cinq : vingt. Tout est au vert : un pique. [[en:Customs cleared.]]`),
      sl('La règle de 15, en 4e position', `<p>Les trois autres ont passé. Si vous passez aussi, la donne est annulée.</p><p>Avec 10 ou 11 H : <b>H + nombre de piques ≥ 15</b>, vous ouvrez ; sinon, passe.</p><p class="small">Pourquoi les piques ? Parce que la couleur la plus chère permet à votre camp de surenchérir au même palier que les adversaires.</p>`,
       `Dernière règle. En quatrième position, les trois autres ont passé : si vous passez aussi, personne ne marque. Avec dix ou onze points, on additionne ses points et son nombre de piques. Quinze ou plus, on ouvre. Pourquoi les piques ? Parce que si les adversaires se réveillent, la couleur la plus chère vous permet de surenchérir au même palier. [[en:Spades rule the waves.]]`),
      fl('À vous : donneur, 11 H', hd('Vous êtes donneur.<br>♠ 8 4 · ♥ A D 9 7 5 · ♦ R D 6 4 · ♣ 10 3'), 'Vous êtes donneur, avec As-Dame cinquièmes à cœur, Roi-Dame quatrièmes à carreau, deux petits piques et deux petits trèfles. Que dites-vous ?',
-      '<b>1♥.</b> 11 + 5 + 4 = <b>20</b>. Deux levées de défense (♥ A et ♦ R D), tous vos honneurs dans les longues, pas plate : on ouvre, de la majeure 5e.', 'Un cœur. Onze, plus cinq, plus quatre : vingt. Deux levées de défense, les honneurs dans les longues, pas plate. On ouvre, et de la majeure cinquième.'),
+      '<b>1♥.</b> 11 + 5 + 4 = <b>20</b>. Deux levées de défense (♥ A et ♦ R D), tous vos honneurs dans les longues : on ouvre, de la majeure 5e.', 'Un cœur. Onze, plus cinq, plus quatre : vingt. Deux levées de défense, les honneurs dans les longues. On ouvre, et de la majeure cinquième.'),
      fl('À vous : en 4e position', hd('Passe, passe, passe. À vous.<br>♠ 9 4 · ♥ A D 9 7 5 · ♦ R 8 6 · ♣ D 10 3'), 'Les trois autres ont passé. Vous avez onze points, deux piques. Que dites-vous ?',
       '<b>Passe.</b> 11 H + 2 piques = <b>13</b>, moins de 15. Les adversaires ont la majorité en pique : on laisse la donne s\'annuler.', 'Passe. Onze plus deux piques : treize. Moins de quinze : on laisse la donne s\'annuler. [[en:No shame in that.]]')],
     carte: N => [
