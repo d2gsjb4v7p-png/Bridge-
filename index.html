@@ -2373,7 +2373,7 @@ html.liveproj .lv.lvplay{font-size:20px}html.liveproj .lv.lvplay .acts,html.live
 .vxp{display:flex;flex-direction:column;gap:10px}.vxhead{display:flex;align-items:center;gap:10px}.vxhead>div{flex:1;display:flex;flex-direction:column}.vxav{font-size:30px;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f6e7c1,#d8b25a);box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}.vxav.big{font-size:38px;width:60px;height:60px}
 .vxseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vxb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(128,128,128,.3);background:transparent;color:inherit;cursor:pointer;text-align:center}.vxb.on{border-color:var(--gold,#d8b25a);background:rgba(216,178,90,.16);box-shadow:0 0 0 2px rgba(216,178,90,.35)}.vxb .vxf{font-size:24px}.vxb small{opacity:.75;font-size:11px;line-height:1.2}
 .vxsel{display:flex;flex-direction:column;gap:4px;font-size:13px}.vxsel select{padding:8px;border-radius:10px;font-size:15px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4)}.vxsel option{color:#111}.vxrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.chip.on{background:var(--gold,#d8b25a);color:#1b1b1b}
-.phero{background:linear-gradient(135deg,rgba(216,178,90,.18),rgba(20,110,80,.10));border:1.5px solid rgba(216,178,90,.5)}.phtop{display:flex;gap:12px;align-items:center;margin-bottom:10px}.phtop>div{flex:1}.pht{font-size:19px}.pbar{height:8px;border-radius:6px;background:rgba(128,128,128,.22);overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#1f8a5b,#d8b25a);border-radius:6px;transition:width .6s}.pbar.sm{display:block;height:5px;margin-top:6px}
+.phero{background:linear-gradient(135deg,rgba(216,178,90,.18),rgba(20,110,80,.10));border:1.5px solid rgba(216,178,90,.5)}.phtop{display:flex;gap:12px;align-items:center;margin-bottom:10px}.phtop>div{flex:1}.pht{font-size:19px}.prgb{height:8px;border-radius:6px;background:rgba(128,128,128,.22);overflow:hidden;margin-top:6px}.prgb i{display:block;height:100%;background:linear-gradient(90deg,#1f8a5b,#d8b25a);border-radius:6px;transition:width .6s}.prgb.sm{display:block;height:5px;margin-top:6px}
 .btn.big{font-size:17px;padding:14px 18px;width:100%}.pgo{animation:pgo 2.4s ease-in-out infinite}@keyframes pgo{0%,100%{box-shadow:0 0 0 0 rgba(216,178,90,.0)}50%{box-shadow:0 0 0 6px rgba(216,178,90,.25)}}.vxd{margin-top:10px}.vxd summary{cursor:pointer;font-weight:600;padding:4px 0}
 .plib>summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.plib>summary::after{content:'▾';position:absolute;right:18px;top:16px;opacity:.6}.plib{position:relative}.plib[open]>summary::after{content:'▴'}.plibin{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .rxbar{position:relative;height:26px;border-radius:13px;background:rgba(128,128,128,.18);overflow:hidden;margin-bottom:10px}.rxbar i{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#1f8a5b,#8cc63f);animation:rxb linear forwards}.rxbar.late i{background:#c0392b}.rxbar span{position:relative;display:block;text-align:center;font-weight:700;line-height:26px;font-size:14px}@keyframes rxb{from{width:100%}to{width:0}}
@@ -2435,11 +2435,21 @@ button .defx{display:none!important}
 .etbk{display:grid;place-items:center;width:64px;height:88px;border-radius:9px;background:repeating-linear-gradient(45deg,#7c1f2d 0 6px,#96303f 6px 12px);border:3px solid #fffdf8;font-size:30px}.etbk.pk{box-shadow:3px 3px 0 #e9e2d2,6px 6px 0 #cfc6b2,9px 9px 0 #e9e2d2}.etbk.big{width:120px;height:96px;background:#fffdf8;font-size:56px}
 .etpm{width:230px;margin:0;gap:7px}.etpm b{height:44px;font-size:15px;border-color:rgba(255,255,255,.5);opacity:.85}.etbox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:300px}.etbox b{background:#fffdf8;color:#15211c;border-radius:9px;padding:10px 2px;text-align:center;font-size:14px}.etbox i{display:block;font:700 22px/1.2 var(--f-disp,serif);font-style:normal;color:#0e5a43}
 .epi{font-size:11.5pt;margin:2mm 0!important}.epo{font-size:11.5pt;line-height:1.45;padding-left:6mm}.epo li{margin:2.2mm 0}.epx{border-collapse:collapse;margin:2mm 0 4mm;font-size:12pt}.epx td,.epx th{border:.2mm solid #888;padding:2mm 4mm;text-align:center}.epx th{text-align:left}
-.pbar:has(>i:only-child){display:block;margin:6px 0 0}
+.prgb:has(>i:only-child){display:block;margin:6px 0 0}
 .wrap.bibt{animation:none}
 .bibf>summary{margin-bottom:0}.bibf[open]>summary{margin-bottom:8px}
 
 .pmchip{color:inherit!important}.pmfd>summary{display:block!important}.pmfd>summary .pmn{display:inline-grid;place-items:center;width:26px;min-width:26px;height:26px;margin-right:6px;vertical-align:middle}
+
+.eco .dans .btn{width:auto!important;height:auto!important;font-size:15px!important;padding:9px 16px!important;white-space:nowrap}
+.ofl{list-style:none;margin:0;padding:0}.ofl li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.ofl li:last-child{border:0}.ofl small{display:block;opacity:.75;margin-top:2px}
+.solo .tvbtn{display:none!important}.solo .wrap.eco{max-width:1240px;display:flex;flex-direction:column;gap:12px;padding-top:12px;padding-bottom:12px}.solo .eco>.card{margin:0}.solo .eco>.card:has(.lvprev){order:1;padding:14px 26px}.solo .eco>.lvctl{order:2;position:sticky;bottom:8px;z-index:6;padding:10px 18px;box-shadow:0 4px 22px rgba(0,0,0,.18)}.solo .eco>.csaskbox{order:0}.solo .eco>details,.solo .eco>.vxbox,.solo .eco>.card:not(.lvctl):not(.csaskbox):not(:has(.lvprev)){order:3}
+.solo .lvctl .crsbar{margin:6px 0 0}.solo #crssub{display:none}.solo .lvprev{border:0!important;padding:0!important}.solo .lvctl .dans{display:inline-flex;margin:4px 26px 4px 0;vertical-align:middle}.solo .lvctl .dans b{min-width:0}
+
+.solo .wrap.eco.pb{display:grid;grid-template-columns:minmax(0,1fr) 500px;align-items:start}.solo .eco.pb>.card:has(.lvprev){grid-column:1;grid-row:1;padding:14px 18px}.solo .eco.pb>.lvctl{grid-column:2;grid-row:1;top:70px;bottom:auto}.solo .eco.pb>*:not(.lvctl):not(:has(.lvprev)){grid-column:1/-1}.solo .eco.pb .lvprev .lvgrid{display:block}.solo .eco.pb .lvprev .lvgrid>:nth-child(2){display:none}.solo .eco.pb .dans{display:flex}
+.eco #crsq{width:100%;box-sizing:border-box;padding:10px 12px;margin:8px 0;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}.solo .csaskbox .acts{margin-top:4px}
+.wrap.tv2{display:grid!important;grid-template-columns:minmax(0,440px) minmax(0,640px);justify-content:center;gap:14px;max-width:1180px;columns:auto}.tv2 .tvl,.tv2 .tvr{min-width:0}.tv2 .tvl .card{position:static!important;margin:0 0 10px;padding:10px 14px}.tv2 .tvr .card{margin:0 0 10px;padding:12px 14px}.tv2 .bb .bid{padding-top:7px;padding-bottom:7px;min-height:38px}.duo2:has(.tv2) .tvbtn{display:none!important}
+@media (min-width:1000px) and (max-height:710px){.tv2 .tvl .card{padding:6px 12px;margin-bottom:7px}.tv2 .hand{zoom:.87}.solo .eco.pb .bid{padding-top:5px;padding-bottom:5px;min-height:34px}}
 </style>
 </head>
 <body>
@@ -7238,7 +7248,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v336';
+const APP_V = 'v337';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -25309,7 +25319,7 @@ ECOLE.length = 0;
 ECOLE.push(
   { id: 's1', ic: '🏛️', t: 'Les ouvertures, la règle des 20 et la règle de 15', ch: ['o2r', 'r2015'], duel: ['ouv20', 'pmq0', 'mino', 'regM'], panel: ['p03'], table: { k: 'duo', th: 'r20' },
     mot: 'Bienvenue à bord. Ce soir, au Caire, on reprend les fondations : le chemin de l\'ouverture, puis les mains limites, avec la règle des 20 et la règle de 15.',
-    keep: ['12 H : on ouvre, toujours. Le chemin : majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.', '10-11 H (1re, 2e ou 3e position) : H + les deux plus longues ≥ 20, avec deux levées de défense, les honneurs dans les longues, jamais plate.', '4e position avec 10-11 H : H + piques ≥ 15, sinon passe.'] },
+    keep: ['12 H : on ouvre, toujours. Le chemin : majeure 5e, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux), sinon 1♣.', '10-11 H (1re, 2e ou 3e position) : H + les deux plus longues ≥ 20, avec deux levées de défense et les honneurs dans les longues.', '4e position avec 10-11 H : H + piques ≥ 15, sinon passe.'] },
   { id: 's2', ic: '🔑', t: 'La marque et 1SA, la porte d\'entrée', ch: ['c8', 'd2'], duel: ['pmq6', 'rep6', 'msa6'], panel: ['p04', 'p13', 'p19'], table: { k: 'duo', th: 'sa' },
     mot: 'À Gizeh, on compte : la marque, la manche, et ce qu\'on fait quand le partenaire ouvre de 1SA. Le Stayman et le Texas n\'auront plus de secret.',
     keep: ['Les manches : 3SA, 4♥, 4♠, 5♣, 5♦.', '2♣ Stayman : je cherche une majeure 4e. 2♦/2♥ : Texas, 5 cartes dans la majeure au-dessus.', '10 H et plus en face de 1SA : la manche ; 16-17 : 4SA quantitatif.'] },
@@ -26005,7 +26015,7 @@ function progNext(X) { const r = progR(X.id);
 const progDone = X => { const r = progR(X.id); return PSTEPS.filter(p => p[5].every(k => r[k])).length; };
 { const _ps = progSess; progSess = function (id) { const r0 = _ps.apply(this, arguments); try { const X = PCUR; if (!X) return r0; const r = progR(X.id), nx = progNext(X), n = progDone(X), w = app.querySelector('.wrap');
   const min = r.t0 && !r.bilan ? Math.round((Date.now() - r.t0) / 60000) : null;
-  if (w) w.insertAdjacentHTML('afterbegin', `<div class="card phero"><div class="phtop"><span class="vxav big">👒</span><div><div class="label">Séance ${progN(X)} · ${n} / 7 étapes${min != null && min >= 1 && min < 300 ? ` · commencée il y a ${min} min` : ''}</div><div class="pbar"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div>
+  if (w) w.insertAdjacentHTML('afterbegin', `<div class="card phero"><div class="phtop"><span class="vxav big">👒</span><div><div class="label">Séance ${progN(X)} · ${n} / 7 étapes${min != null && min >= 1 && min < 300 ? ` · commencée il y a ${min} min` : ''}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div>
    ${nx ? `<button class="btn big pgo" data-prog="go">▶ ${n ? 'Continuer' : 'Commencer'} : ${nx[2]}</button>` : '<p><b>🎓 Séance terminée.</b> Bravo à vous deux.</p>'}
    <details class="vxd"><summary>🎙️ La voix de ${MISS}</summary>${voxPanel()}</details></div>`); } catch (e) { } return r0; }; }
 { const _pa = progAct; progAct = function (a, v) { if (PCUR && a !== 'home' && a !== 'sess') { const r = progR(PCUR.id); if (!r.t0) { r.t0 = Date.now(); save(); } }
@@ -26013,7 +26023,7 @@ const progDone = X => { const r = progR(X.id); return PSTEPS.filter(p => p[5].ev
   return _pa.apply(this, arguments); }; }
 // l'accueil du Programme : la voix en vue, la progression sur chaque séance
 { const _ph = progHome; progHome = function () { const r = _ph.apply(this, arguments); try { const hero = app.querySelector('.ecohero'); if (hero) hero.insertAdjacentHTML('afterend', `<div class="card">${voxPanel()}</div>`);
-  app.querySelectorAll('.menu [data-prog="sess"]').forEach(b => { const X = PROG.find(x => x.id === b.dataset.v); if (!X) return; const n = progDone(X); if (n) b.querySelector('.tt').insertAdjacentHTML('beforeend', `<span class="pbar sm"><i style="width:${Math.round(100 * n / 7)}%"></i></span>`); });
+  app.querySelectorAll('.menu [data-prog="sess"]').forEach(b => { const X = PROG.find(x => x.id === b.dataset.v); if (!X) return; const n = progDone(X); if (n) b.querySelector('.tt').insertAdjacentHTML('beforeend', `<span class="prgb sm"><i style="width:${Math.round(100 * n / 7)}%"></i></span>`); });
   const p = [...app.querySelectorAll('.card p.small')].find(x => /10 minutes par jour/.test(x.textContent)); if (p) p.insertAdjacentHTML('afterend', '<div class="acts"><button class="btn sec small" data-t2="reflex">⚡ Le réflexe : 10 enchères chronométrées</button></div>'); } catch (e) { } return r; }; }
 { const _pb = progBilan; progBilan = function () { const r = _pb.apply(this, arguments); try { const a = [...app.querySelectorAll('.card .acts')].find(x => x.querySelector('[data-t2]')); if (a) a.insertAdjacentHTML('afterbegin', '<button class="btn small" data-t2="reflex">⚡ Le réflexe (3 minutes)</button>'); } catch (e) { } return r; }; }
 
@@ -26114,7 +26124,7 @@ revBadge = function () { try { return tone() === 'enfant' ? (errDue().length ? 1
   if (progAdv()) {
     const X = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[PROG.length - 1], n = progDone(X), nx = progNext(X);
     const b = box('lesbox', '📖 Les leçons, une par une', 'Tous les chapitres à lire à votre rythme, les fiches de théorie et l\'école à deux'); [...c.children].filter(x => !x.classList.contains('quip')).forEach(x => b.querySelector('.plibin').appendChild(x)); if (eco) b.querySelector('.plibin').appendChild(eco);
-    c.insertAdjacentHTML('afterbegin', `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">👒</span><div><b class="pht">Le Programme</b><div class="small">Séance ${progN(X)} sur ${PROG.length} · ${X.t}</div><div class="pbar"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div><p class="small">🗣️ ${X.enc}<br>🃏 ${X.carte}</p><button class="btn big pgo" data-prog="sess" data-v="${X.id}">▶ ${nx ? (n ? 'Continuer' : 'Commencer') + ' la séance ' + progN(X) : 'Revoir la séance ' + progN(X)}</button><div class="acts"><button class="btn sec small" data-prog="home">Toutes les séances</button></div></div>`);
+    c.insertAdjacentHTML('afterbegin', `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">👒</span><div><b class="pht">Le Programme</b><div class="small">Séance ${progN(X)} sur ${PROG.length} · ${X.t}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div><p class="small">🗣️ ${X.enc}<br>🃏 ${X.carte}</p><button class="btn big pgo" data-prog="sess" data-v="${X.id}">▶ ${nx ? (n ? 'Continuer' : 'Commencer') + ' la séance ' + progN(X) : 'Revoir la séance ' + progN(X)}</button><div class="acts"><button class="btn sec small" data-prog="home">Toutes les séances</button></div></div>`);
     const q = c.querySelector('.quip'); c.querySelector('.ptab0').insertAdjacentElement('afterend', b); if (q) c.appendChild(q);
   } else c.insertAdjacentHTML('beforeend', '<p class="small progsoon">Vous savez déjà jouer ? <a href="#" data-prog="home">Le Programme</a> propose des séances complètes de 2 heures.</p>');
   // 2. Aujourd'hui : un bouton, et le reste rangé
@@ -26313,7 +26323,7 @@ function parcBar(top) { try { const X = ACUR; if (!X || app.querySelector('.parc
 function parcLes(k) {
   const X = pFind(k); if (!X) return menu(); ACUR = X; PCUR = null; const i = PALL.indexOf(X), I = pItems(X), nx = parcNext(X), S = X.m && PROG.find(p => p.id === X.m), n = xN(X);
   show(`${topBar(`${X.F.ic} ${X.t}`, `Étage ${X.k[0]} · ${X.F.t} · leçon ${X.k}`, 'menu')}<div class="wrap parc">
-   <div class="card phero"><p class="pfil">🔗 ${X.f}</p><div class="pbar"><i style="width:${n * 25}%"></i></div>${nx ? `<button class="btn big pgo" data-parc="next">▶ ${n ? 'Continuer' : 'Commencer'} : ${itName(nx[1])}</button>` : '<p><b>🏅 Leçon acquise.</b> Elle reviendra dans « Aujourd\'hui », de plus en plus espacée.</p>'}</div>
+   <div class="card phero"><p class="pfil">🔗 ${X.f}</p><div class="prgb"><i style="width:${n * 25}%"></i></div>${nx ? `<button class="btn big pgo" data-parc="next">▶ ${n ? 'Continuer' : 'Commencer'} : ${itName(nx[1])}</button>` : '<p><b>🏅 Leçon acquise.</b> Elle reviendra dans « Aujourd\'hui », de plus en plus espacée.</p>'}</div>
    ${PPART4.map(([p, ic, t, d]) => `<div class="card pp4 ${partOk(X, p) ? 'done' : ''}"><div class="pp4h"><span>${partOk(X, p) ? '✅' : ic}</span><div><b>${t}</b><small>${d}</small></div></div>${I[p].map((it, j) => `<button class="ppit" data-parc="it" data-v="${p}:${j}"><span>${itOk(it) ? '✓' : '○'}</span><b>${itName(it)}</b><small>${kN(it)}</small></button>`).join('')}</div>`).join('')}
    ${X.F.conv ? '<p class="small pconv">Une convention ne sert que si votre partenaire la joue aussi. Activez-la dans <a href="#" data-parc="sys">Mon système</a> : les robots la joueront avec vous.</p>' : ''}
    ${S ? `<button class="card pbtop" data-prog="sess" data-v="${S.id}"><span class="pbic">👒</span><span><b>La suivre à deux, sur la TV</b><small>La séance ${progN(S)} de ${MISS} traite ce thème : 2 heures, avec 4 donnes préparées.</small></span></button>` : ''}
@@ -26334,7 +26344,7 @@ function UNITS() { return PROG.map(X => ({ id: X.id, lab: `👒 séance ${progN(
 { const _mn = menu; menu = function () { ACUR = null; const r = _mn.apply(this, arguments); try {
   if (!progAdv()) return r; const c = app.querySelector('[data-tabv="chemin"]'), h = c && c.querySelector('.ptab0'); if (!h || c.querySelector('.pfl')) return r;
   const X = parcCur(), n = xN(X), tot = PALL.filter(xDone).length, P = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[0];
-  h.outerHTML = `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">🧭</span><div><b class="pht">${X.k} · ${X.t}</b><div class="small">${X.F.ic} Étage ${X.k[0]} : ${X.F.t} · ${tot} leçon${tot > 1 ? 's' : ''} sur ${PALL.length}</div><div class="pbar"><i style="width:${n * 25}%"></i></div></div></div><p class="small">Comprendre · Enchérir · Jouer · Défendre : chaque leçon mêle les quatre.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ ${n ? 'Continuer' : 'Commencer'} la leçon ${X.k}</button></div>`;
+  h.outerHTML = `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">🧭</span><div><b class="pht">${X.k} · ${X.t}</b><div class="small">${X.F.ic} Étage ${X.k[0]} : ${X.F.t} · ${tot} leçon${tot > 1 ? 's' : ''} sur ${PALL.length}</div><div class="prgb"><i style="width:${n * 25}%"></i></div></div></div><p class="small">Comprendre · Enchérir · Jouer · Défendre : chaque leçon mêle les quatre.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ ${n ? 'Continuer' : 'Commencer'} la leçon ${X.k}</button></div>`;
   const fl = PARC.map((F, i) => { const k = F.L.filter(xDone).length; return `<details class="card pfl" ${F === X.F ? 'open' : ''}><summary><span class="pfic">${F.ic}</span><span><b>${i + 1}. ${F.t}</b><small>${F.s}</small></span><em>${k} / ${F.L.length}</em></summary>${F.L.map(Y => `<button class="ppit ${Y === X ? 'cur' : ''}" data-parc="les" data-v="${Y.k}"><span>${xDone(Y) ? '✅' : xN(Y) ? '◐' : '○'}</span><b>${Y.t}</b><small>${Y.k}${Y.m ? ' · 👒' : ''}</small></button>`).join('')}</details>`; }).join('');
   const miss = `<button class="card pbtop" data-prog="home"><span class="pbic">👒</span><span><b>À deux, avec ${MISS}</b><small>Des séances de 2 heures sur la TV. Prochaine : séance ${progN(P)}, ${P.t}.</small></span></button>`;
   c.querySelector('.ptab0').insertAdjacentHTML('afterend', fl + miss);
@@ -26639,7 +26649,7 @@ const ET_AIDE = [
   ['Ouvrez le corrigé', () => `<div class="etfan">${etQr(1)}</div>`, 'Scannez l\'étiquette avec l\'appareil photo du téléphone. Le corrigé de cette donne s\'ouvre. Entrez votre contrat et vos levées si vous voulez une note.', 'Lisez ensuite, dans l\'ordre : le contrat et le score, les enchères une à une, puis le jeu carte par carte. Vos cartes sont encore devant vous : étalez-les et suivez.'],
   ['Remettez les cartes', () => `<div class="etbox"><b>Nord<i>13</i></b><b>Est<i>13</i></b><b>Sud<i>13</i></b><b>Ouest<i>13</i></b></div>`, 'Chacun reprend ses 13 cartes et les remet dans <b>sa</b> case. Puis on passe à l\'étui suivant.', 'Quelques semaines plus tard, changez de place d\'un quart de tour et rejouez les mêmes étuis : il n\'y a rien à préparer de nouveau.']];
 function etAide() { ETP = null; const [t, im, a, b] = ET_AIDE[ETG], last = ETG === ET_AIDE.length - 1;
-  show(`${topBar('❓ Le mode d\'emploi', `Étape ${ETG + 1} sur ${ET_AIDE.length}`, 'etuis')}<div class="wrap etw"><div class="card etaide"><div class="pbar"><i style="width:${Math.round(100 * (ETG + 1) / ET_AIDE.length)}%"></i></div><h2>${ETG + 1}. ${t}</h2><div class="etim">${im()}</div><p>${a}</p><p class="small">${b}</p></div>
+  show(`${topBar('❓ Le mode d\'emploi', `Étape ${ETG + 1} sur ${ET_AIDE.length}`, 'etuis')}<div class="wrap etw"><div class="card etaide"><div class="prgb"><i style="width:${Math.round(100 * (ETG + 1) / ET_AIDE.length)}%"></i></div><h2>${ETG + 1}. ${t}</h2><div class="etim">${im()}</div><p>${a}</p><p class="small">${b}</p></div>
   ${ETG === 3 ? '<button class="card pbtop" data-etp="prep"><span class="pbic">🔊</span><span><b>Lancer la dictée de l\'étui 1</b><small>Ou utilisez les feuilles de distribution : elles donnent la même liste, en lettres.</small></span></button>' : ''}
   <div class="acts etnav"><button class="btn sec" data-etg="-1"${ETG ? '' : ' disabled'}>‹ Avant</button><button class="btn" data-etg="${last ? 'fin' : '1'}">${last ? 'Terminé' : 'Étape suivante ›'}</button></div></div>`); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-etg]'); if (!t || t.disabled) return; e.stopImmediatePropagation(); e.preventDefault(); const v = t.dataset.etg; if (v === 'open') ETG = 0; else if (v === 'fin') { etSt().aide = 1; save(); return etHome(); } else ETG = Math.max(0, Math.min(ET_AIDE.length - 1, ETG + +v)); etAide(); }, true);
@@ -26666,6 +26676,78 @@ function rubFind(q) { const W = SRN(q).split(/\s+/).filter(w => w.length >= 3 &&
   return RUBR.map(r => { const K = SRN(r[2] + ' ' + r[3]).split(/\s+/).map(x => x.replace(/s$/, '')), T = SRN(r[2]).split(/\s+/).map(x => x.replace(/s$/, '')); const n = W.filter(w => K.some(k => k === w || (w.length >= 4 && k.startsWith(w)))).length, m = W.filter(w => T.some(k => k === w || (w.length >= 4 && k.startsWith(w)))).length; return { r, s: n / W.length + m / T.length * .5 }; }).filter(x => x.s >= .5).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.r); }
 { const _sr = srResults; srResults = function (q) { let h = _sr.apply(this, arguments); try { if (!progAdv()) return h; const L = rubFind(q); if (!L.length) return h;
   if (/rien trouvé mot pour mot|Rien trouvé pour/.test(h)) h = ''; h = h.replace(/^<div class="card srfix">[\s\S]*?<\/div>/, ''); const c = `<div class="card rubr"><h3>🚪 Aller à</h3><div class="srbs">${L.map(r => `<button class="btn sec t2b" ${r[0]}>${r[1]} ${r[2]}</button>`).join('')}</div></div>`; return c + h; } catch (e) { return h; } }; }
+
+// ====================================================================
+//  v337 — LE COURS SUR UN SEUL PORTABLE, ET SANS INTERNET
+// ====================================================================
+// ---------- la voix sans réseau : seulement les voix installées ; à défaut, les sous-titres au bon rythme ----------
+const voxLocal = v => v && v.localService !== false && !/(Online|Google)/i.test(v.name);
+let VOX_BAD = false; // une voix « en ligne » vient d'échouer
+const voxNet = () => navigator.onLine !== false && !VOX_BAD;
+{ const _vv = voxVoices; voxVoices = function () { const L = _vv.apply(this, arguments); return voxNet() ? L : L.filter(voxLocal); }; }
+window.addEventListener('online', () => { VOX_BAD = false; try { vxRefresh(); } catch (e) { } });
+window.addEventListener('offline', () => { try { vxRefresh(); } catch (e) { } });
+voxGo = function () {
+  const o = voxO(), tok = ++VOX.tok;
+  if (VOX.i >= VOX.q.length) { VOX.playing = false; VOX.sub = ''; if (VOX.onSent) VOX.onSent(''); const d = VOX.done; VOX.done = null; if (d) d(); return; }
+  const it = VOX.q[VOX.i], next = () => { if (tok !== VOX.tok) return; VOX.i++; voxGo(); }; VOX.sub = it.t; VOX.playing = true; if (VOX.onSent) VOX.onSent(it.t);
+  const read = () => setTimeout(next, Math.max(1400, it.t.length * 55 / (o.rate || 1)));
+  const v = o.mode === 'off' || !window.speechSynthesis ? null : it.en ? (voxPick('en') || voxPick('fr')) : (o.mode === 'gb' ? (voxPick('en') || voxPick('fr')) : (voxPick('fr') || voxPick('en')));
+  if (!v) return read();
+  const enV = /^en/i.test(v.lang), u = new SpeechSynthesisUtterance(it.en ? it.t : voxFr(it.t, enV)); u.voice = v; u.lang = v.lang;
+  const tt = String(it.t).trim(), isQ = /\?\s*$/.test(tt), isX = /!\s*$/.test(tt);
+  u.rate = (o.rate || 0.95) * (it.en ? 1 : (enV ? 0.92 : 1)) * (isX ? 1.04 : 1); u.pitch = Math.min(1.4, (o.pitch || 1.04) + (isQ ? 0.08 : isX ? 0.06 : 0) - (/^(Récapitulons|À retenir|Le lien|Trois réflexes)/.test(tt) ? 0.04 : 0));
+  let started = false, over = false;
+  const fail = () => { if (over || tok !== VOX.tok) return; over = true; try { speechSynthesis.cancel(); } catch (e) { } if (!voxLocal(v) && !VOX_BAD) { VOX_BAD = true; try { vxRefresh(); } catch (e) { } voxGo(); return; } read(); };
+  u.onstart = () => { started = true; };
+  u.onend = () => { if (over || tok !== VOX.tok) return; over = true; setTimeout(next, /[.!?…]$/.test(tt) ? 220 : 90); };
+  u.onerror = e => { if (e && /^(canceled|interrupted)$/.test(e.error || '')) return; fail(); };
+  try { speechSynthesis.speak(u); } catch (e) { fail(); return; }
+  setTimeout(() => { if (!started) fail(); }, 3500);
+};
+// ---------- un seul écran : le tableau en grand, les commandes en bas ----------
+const soloOn = () => !tvLive() && window.innerWidth >= 1000 && window.innerHeight >= 520;
+function soloFit() {
+  const on = soloOn() && !!app.querySelector('.eco .lvprev'); document.body.classList.toggle('solo', on);
+  if (!on) return; const w = app.querySelector('.eco'), box = w.querySelector('.lvprev'), L = box && box.firstElementChild, ctl = w.querySelector('.lvctl'); if (!L) return;
+  const pb = !!w.querySelector('.pbbbox'), busy = pb || !!w.querySelector('.csaskbox'); w.classList.toggle('busy', busy); w.classList.toggle('pb', pb);
+  const top = (app.querySelector('.top') || { offsetHeight: 60 }).offsetHeight, av = window.innerHeight - top - (pb ? 0 : ctl.offsetHeight) - 78; let lo = .7, hi = busy ? 1.15 : 1.9;
+  for (let i = 0; i < 9; i++) { const z = (lo + hi) / 2; L.style.zoom = z; if (L.getBoundingClientRect().height <= av && L.scrollWidth <= L.clientWidth + 2) lo = z; else hi = z; } L.style.zoom = lo;
+}
+function soloDress() { try {
+  if (!tvLive()) app.querySelectorAll('.lvst').forEach(x => { const a = x.querySelector('[data-crs="tv"],[data-duel="tv"],[data-prog="tv"]'); if (!a || x.dataset.solo) return; x.dataset.solo = 1; x.childNodes.forEach(nd => { if (nd.nodeType === 3 && /^\s*TV\s*$/.test(nd.textContent)) nd.textContent = '💻 Un seul écran suffit. '; }); a.textContent = 'Ajouter un écran externe'; });
+  if (!tvLive()) app.querySelectorAll('.eco .label').forEach(l => { if (l.textContent.trim() === 'Sur la TV') l.textContent = 'Le tableau'; });
+  if (!tvLive()) { const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let nd; while ((nd = w.nextNode())) if (/(sur|vers) la TV\b|sur le portable\b/.test(nd.nodeValue)) nd.nodeValue = nd.nodeValue.replace(/, sur la TV\b/g, '').replace(/sur la TV\b/g, 'à l\'écran').replace(/vers la TV\b/g, 'à l\'écran').replace(/, sur le portable\b/g, ''); }
+  soloFit(); } catch (e) { console.log('v337', e); } }
+{ const _c = crsPaint; crsPaint = function () { const r = _c.apply(this, arguments); soloDress(); return r; }; }
+{ const _c = duelSync; duelSync = function () { const r = _c.apply(this, arguments); soloDress(); return r; }; }
+{ const _c = progSess; progSess = function () { const r = _c.apply(this, arguments); soloDress(); return r; }; }
+new MutationObserver(() => { if (document.body.classList.contains('solo') && !app.querySelector('.eco .lvprev')) document.body.classList.remove('solo'); }).observe(app, { childList: true });
+window.addEventListener('resize', () => { if (app.querySelector('.eco .lvprev')) soloFit(); });
+document.addEventListener('keydown', e => { if (!CRS || !app.querySelector('.crs .lvprev') || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA|BUTTON/.test((document.activeElement || {}).tagName || '')) return; const k = e.key;
+  if (k === 'ArrowRight') { e.preventDefault(); const b = app.querySelector('[data-crs="reveal"],[data-crs="next"]'); if (b) b.click(); } else if (k === 'ArrowLeft') { e.preventDefault(); const b = app.querySelector('[data-crs="prev"]'); if (b && !b.disabled) b.click(); } else if (k === ' ') { e.preventDefault(); crsAct('pp'); } });
+// ---------- prêt pour partir sans internet ? ----------
+let OFL = null;
+async function oflCheck() {
+  const R = { file: location.protocol === 'file:', cache: false }; try { if (!R.file && window.caches) { const u = location.href.replace(/[#?].*$/, ''); R.cache = !!(navigator.serviceWorker && navigator.serviceWorker.controller) && !!(await caches.match(u, { ignoreSearch: true }) || await caches.match(u + 'index.html') || await caches.match('./')); } } catch (e) { }
+  const L = VOX.list.filter(voxLocal); R.gb = L.find(v => /en[-_]GB/i.test(v.lang)); R.en = R.gb || L.find(v => /^en/i.test(v.lang)); R.fr = L.find(v => /^fr/i.test(v.lang)); return R;
+}
+async function oflPage() {
+  const R = OFL = await oflCheck(), ok = R.file || R.cache, li = (g, t, d) => `<li><span>${g ? '✅' : '⚠️'}</span><div><b>${t}</b><small>${d}</small></div></li>`;
+  show(`${topBar('🎒 Partir sans internet', 'Ce portable est-il prêt ?', 'prog')}<div class="wrap eco"><div class="card"><ul class="ofl">
+   ${li(ok, R.file ? 'L\'application est enregistrée sur ce portable' : ok ? 'Ce navigateur a gardé une copie de l\'application' : 'L\'application n\'est pas encore sur ce portable', R.file ? 'Vous l\'avez ouverte depuis un fichier : internet n\'est pas nécessaire.' : 'Le plus sûr reste d\'enregistrer le fichier, avec le bouton ci-dessous.')}
+   ${li(!!R.gb, R.gb ? 'Une voix anglaise est installée' : 'Aucune voix anglaise installée', R.gb ? escA(R.gb.name) : 'Sans internet, Miss Whitcombe prendra la voix française, ou parlera en sous-titres.')}
+   ${li(!!R.fr, R.fr ? 'Une voix française est installée' : 'Aucune voix française installée', R.fr ? escA(R.fr.name) : 'Sans internet, elle prendra la voix anglaise, ou parlera en sous-titres.')}
+   ${li(window.innerWidth >= 1000, window.innerWidth >= 1000 ? 'L\'écran est assez grand' : 'La fenêtre est étroite', window.innerWidth >= 1000 ? 'Le cours tient sur ce seul écran.' : 'Agrandissez la fenêtre du navigateur.')}</ul>
+   <div class="acts">${R.file ? '' : '<button class="btn" data-ofl="save">💾 Enregistrer l\'application sur ce portable</button>'}<button class="btn sec" data-ofl="page">↻ Revérifier</button></div><p class="small" id="oflmsg"></p></div>
+   <div class="card"><h3>Le vrai test</h3><p>Coupez le Wi-Fi, fermez le navigateur, rouvrez l'application, puis touchez « Écouter ».</p>${voxPanel()}</div></div>`);
+}
+async function oflSave() { const m = document.getElementById('oflmsg'); try { const r = await fetch(location.href.replace(/#.*$/, ''), { cache: 'no-store' }); if (!r.ok) throw 0; const b = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([b], { type: 'text/html' })); a.download = 'Bridge.html'; document.body.appendChild(a); a.click(); a.remove(); m.textContent = '✅ « Bridge.html » est dans vos Téléchargements. Mettez-le sur le Bureau et ouvrez-le d\'un double-clic.'; } catch (e) { m.textContent = 'L\'enregistrement n\'a pas marché. Vérifiez la connexion, puis réessayez.'; } }
+document.addEventListener('click', e => { const t = e.target.closest('[data-ofl]'); if (!t) return; e.stopPropagation(); e.preventDefault(); return t.dataset.ofl === 'save' ? oflSave() : oflPage(); }, true);
+{ const _ph = progHome; progHome = function () { const r = _ph.apply(this, arguments); try { const m = app.querySelector('.wrap .menu'); if (m && !app.querySelector('[data-ofl]')) m.insertAdjacentHTML('afterend', '<button class="card pbtop" data-ofl="page"><span class="pbic">🎒</span><span><b>Partir sans internet</b><small>Vérifier que le cours marchera sur ce portable, même sans connexion.</small></span></button>'); } catch (e) { } return r; }; }
+try { RUBR.push(['data-ofl="page"', '🎒', 'Partir sans internet', 'hors ligne connexion internet portable vacances voyage avion']); } catch (e) { }
+// les donnes cartes ouvertes : sur un portable, les deux mains à gauche, les enchères à droite, tout sous les yeux
+{ const _r = duoRender; duoRender = function () { const r = _r.apply(this, arguments); try { const w = app.querySelector('.wrap.tvduo'); if (w && window.innerWidth >= 1000) { const h = [...w.children].filter(x => x.classList.contains('tvh')), o = [...w.children].filter(x => !h.includes(x)), L = document.createElement('div'), R = document.createElement('div'); L.className = 'tvl'; R.className = 'tvr'; h.forEach(x => L.appendChild(x)); o.forEach(x => R.appendChild(x)); w.append(L, R); w.classList.add('tv2'); document.body.classList.add('duo2'); } else document.body.classList.remove('duo2'); } catch (e) { } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
