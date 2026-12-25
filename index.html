@@ -2450,6 +2450,8 @@ button .defx{display:none!important}
 .eco #crsq{width:100%;box-sizing:border-box;padding:10px 12px;margin:8px 0;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}.solo .csaskbox .acts{margin-top:4px}
 .wrap.tv2{display:grid!important;grid-template-columns:minmax(0,440px) minmax(0,640px);justify-content:center;gap:14px;max-width:1180px;columns:auto}.tv2 .tvl,.tv2 .tvr{min-width:0}.tv2 .tvl .card{position:static!important;margin:0 0 10px;padding:10px 14px}.tv2 .tvr .card{margin:0 0 10px;padding:12px 14px}.tv2 .bb .bid{padding-top:7px;padding-bottom:7px;min-height:38px}.duo2:has(.tv2) .tvbtn{display:none!important}
 @media (min-width:1000px) and (max-height:710px){.tv2 .tvl .card{padding:6px 12px;margin-bottom:7px}.tv2 .hand{zoom:.87}.solo .eco.pb .bid{padding-top:5px;padding-bottom:5px;min-height:34px}}
+
+.vxseg.vx2{grid-template-columns:1fr 1fr!important}.vxprof b{line-height:1.2}.vxprof small{display:block;margin-top:3px}.vxmute{margin-top:9px}.celmot{font-style:italic;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -7248,7 +7250,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v337';
+const APP_V = 'v338';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -25256,7 +25258,8 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-eco]
 //  un cours parlé pas à pas sur la TV, interruptible (✋), puis le duel et les donnes de la leçon
 //  (sur la TV à deux, cartes ouvertes, ou chacun son écran).
 // ====================================================================
-const MISS = 'Miss Whitcombe';
+const profId = () => { const o = voxO(); return o.prof || (o.mode === 'fr' ? 'cel' : 'whit'); };
+const MISS = { toString: () => profId() === 'cel' ? 'Mademoiselle Célestine' : 'Miss Whitcombe' }, PROF_IC = { toString: () => profId() === 'cel' ? '🦚' : '👒' };
 // ---------- la voix ----------
 const VOX = { list: [], q: [], i: 0, tok: 0, playing: false, done: null, sub: '' };
 function voxVoices() { try { VOX.list = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { VOX.list = []; } return VOX.list; }
@@ -25289,7 +25292,7 @@ function voxPlan(say) {
   const out = []; segs.forEach(g => { (g.t.match(/[^.!?…]+[.!?…]*/g) || []).forEach(x => { const t = x.trim(); if (t.replace(/[\s.,!?…:;]/g, '')) out.push({ en: g.en, t }); }); });
   return out;
 }
-const voxClean = say => String(say || '').replace(/\[\[en:([^\]]+)\]\]/g, '$1');
+const voxClean = say => profTx(say || '').replace(/\[\[(?:en|cel):([^\]]+)\]\]/g, '$1');
 function voxStop() { VOX.tok++; VOX.playing = false; try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
 function voxSay(say, done, onSent) {
   voxStop(); VOX.q = voxPlan(say); VOX.i = 0; VOX.done = done || null; VOX.onSent = onSent || null; voxGo();
@@ -25304,7 +25307,7 @@ function voxGo() {
   const u = new SpeechSynthesisUtterance(it.en ? it.t : voxFr(it.t, enV));
   if (v) { u.voice = v; u.lang = v.lang; } else u.lang = it.en ? 'en-GB' : 'fr-FR';
   const tt = String(it.t).trim(), isQ = /\?\s*$/.test(tt), isX = /!\s*$/.test(tt);
-  u.rate = (o.rate || 0.95) * (it.en ? 1 : (enV ? 0.92 : 1)) * (isX ? 1.04 : 1); u.pitch = Math.min(1.4, (o.pitch || 1.04) + (isQ ? 0.08 : isX ? 0.06 : 0) - (/^(Récapitulons|À retenir|Le lien|Trois réflexes)/.test(tt) ? 0.04 : 0));
+  u.rate = (o.rate || 0.95) * (it.en ? 1 : (enV ? 0.92 : 1)) * (isX ? 1.04 : 1) * (it.x ? 0.95 : 1); u.pitch = Math.min(1.4, (o.pitch || 1.04) + (isQ ? 0.08 : isX ? 0.06 : 0) + (it.x ? 0.12 : profId() === 'cel' ? 0.04 : 0) - (/^(Récapitulons|À retenir|Le lien|Trois réflexes)/.test(tt) ? 0.04 : 0));
   let started = false; u.onstart = () => { started = true; };
   u.onend = u.onerror = () => { if (tok !== VOX.tok) return; setTimeout(() => { if (tok !== VOX.tok) return; VOX.i++; voxGo(); }, /[.!?…]$/.test(tt) ? 220 : 90); };
   try { speechSynthesis.speak(u); } catch (e) { VOX.i++; voxGo(); return; }
@@ -25356,7 +25359,7 @@ ECOLE.push(
 // le cours parlé de la première escale, écrit pour Miss Whitcombe
 const H_ = s => `<div class="cshand">${s}</div>`;
 function missS1(N) { return [
-  { t: 'Bienvenue à bord', html: `<div class="cswelcome"><div class="csav">👒</div><h2>Le Vapeur Caroline · escale 1 : Le Caire</h2><p>${MISS}, professeure de bridge, et ses deux élèves : <b>${escA(N.a)}</b> et <b>${escA(N.b)}</b>.</p><p>Ce soir : <b>le chemin de l'ouverture</b>, <b>la règle des 20</b> et <b>la règle de 15</b>.</p></div>`,
+  { t: 'Bienvenue à bord', html: `<div class="cswelcome"><div class="csav">${PROF_IC}</div><h2>Le Vapeur Caroline · escale 1 : Le Caire</h2><p>${MISS}, professeure de bridge, et ses deux élèves : <b>${escA(N.a)}</b> et <b>${escA(N.b)}</b>.</p><p>Ce soir : <b>le chemin de l'ouverture</b>, <b>la règle des 20</b> et <b>la règle de 15</b>.</p></div>`,
     say: `[[en:Good evening, ${N.a}. Good evening, ${N.b}.]] Bienvenue à bord du Vapeur Caroline. Je suis ${MISS}, et pendant douze escales, du Caire jusqu'à Abou Simbel, je serai votre professeur de bridge. Vous savez déjà jouer : je ne vais pas vous expliquer ce qu'est un atout. [[en:Heavens, no.]] Mais une bonne maison commence par de bonnes fondations. Ce soir, nous reprenons les ouvertures, puis les mains limites. Une question ? Levez la main, la petite main sur l'écran : je m'arrête aussitôt. [[en:I promise.]] Thé ou café ? Peu importe. Commençons.` },
   { t: 'Le chemin de l\'ouverture', html: `<table class="cstab"><tr><th>Ma main</th><th>J'ouvre</th></tr><tr><td>moins de 12 H</td><td>Passe (sauf un barrage)</td></tr><tr><td>5 cartes à ♥ ou ♠, 12 H et plus</td><td>1♥ ou 1♠ (5-5 : 1♠), même à 15-17 régulier</td></tr><tr><td>15 à 17 H, régulière (ou majeure 5e sans honneur)</td><td>1SA</td></tr><tr><td>4 carreaux ou plus (pas plus de trèfles)</td><td>1♦</td></tr><tr><td>tout le reste</td><td>1♣ (vrai ou faux trèfle)</td></tr></table>`,
     say: `Avec douze points d'honneur ou plus, on ouvre. Toujours. Ensuite, on suit un chemin, dans l'ordre, comme on descend le Nil : on ne saute pas d'écluse. Première question : ai-je cinq cartes à cœur ou à pique ? Alors j'ouvre d'un cœur ou d'un pique. Avec cinq cartes dans les deux, d'un pique, la plus chère. Et même avec quinze à dix-sept points réguliers, la majeure cinquième passe d'abord, sauf si elle n'a aucun honneur. Deuxième question : quinze à dix-sept points et une main régulière ? Un sans-atout. Troisième question : quatre carreaux ou plus, et pas plus de trèfles ? Un carreau. Et tout le reste ? Un trèfle. Le fameux faux trèfle, qui peut n'avoir que deux cartes. [[en:Rather cheeky, isn't it?]]` },
@@ -25384,11 +25387,11 @@ function missAuto(c, N, first) {
 function missSteps(X) {
   const N = ecoNames(), i = ECOLE.indexOf(X), esc = ESCALES[i] || 'Le Nil'; let st = [];
   if (X.id === 's1') st = missS1(N);
-  else { st.push({ t: `Escale ${i + 1} : ${esc}`, html: `<div class="cswelcome"><div class="csav">👒</div><h2>Le Vapeur Caroline · escale ${i + 1} : ${esc}</h2><p>${X.mot}</p></div>`, say: `[[en:${pick(['Good evening, my dears.', 'Welcome back on board.', 'Ah, there you are. Splendid.'])}]] ${X.mot} [[en:Shall we?]]` });
+  else { st.push({ t: `Escale ${i + 1} : ${esc}`, html: `<div class="cswelcome"><div class="csav">${PROF_IC}</div><h2>Le Vapeur Caroline · escale ${i + 1} : ${esc}</h2><p>${X.mot}</p></div>`, say: `[[en:${pick(['Good evening, my dears.', 'Welcome back on board.', 'Ah, there you are. Splendid.'])}]] ${X.mot} [[en:Shall we?]]` });
     X.ch.forEach((id, k) => { const c = cFind(id)[1]; if (c) st = st.concat(missAuto(c, N, k === 0)); }); }
   const qs = []; X.ch.forEach(id => { const c = cFind(id)[1]; (c && c.qs || []).forEach(q => qs.push(q)); });
   qs.slice(0, 8).forEach((q, k) => { const order = shuffle(q[1].map((t, j) => j)); st.push({ t: `La question ${k + 1}`, quiz: { q: q[0], o: order.map(j => q[1][j]), ok: order.indexOf(q[2]), why: q[3] } }); });
-  st.push({ t: 'Fin du cours', html: `<div class="cswelcome"><div class="csav">👒</div><h2>Fin du cours</h2><p>Place au duel, puis aux donnes de la leçon.</p></div>`, say: `[[en:Jolly good!]] Le cours est terminé. Place au duel, puis aux donnes. Que le meilleur gagne… [[en:and the loser makes the tea.]]` });
+  st.push({ t: 'Fin du cours', html: `<div class="cswelcome"><div class="csav">${PROF_IC}</div><h2>Fin du cours</h2><p>Place au duel, puis aux donnes de la leçon.</p></div>`, say: `[[en:Jolly good!]] Le cours est terminé. Place au duel, puis aux donnes. Que le meilleur gagne… [[en:and the loser makes the tea.]]` });
   return st;
 }
 // ---------- le lecteur du cours ----------
@@ -25405,7 +25408,7 @@ function crsSlide(S, big) {
 }
 function crsSend() { if (!CRS) return; const S = CRS.st[CRS.i], i = ECOLE.indexOf(CRS.X);
   LIVE.S = { cours: { esc: `Escale ${i + 1} · ${ESCALES[i]} · ${MISS}`, t: S.t, html: crsSlide(S, true), n: `${CRS.i + 1} / ${CRS.st.length}`, sub: voxClean(CRS.sub || ''), ask: CRS.ask } }; try { liveSend(); } catch (e) { } }
-{ const _ls2 = liveScreen; liveScreen = function (S) { if (S && S.cours) { const C = S.cours; return `<div class="lv cours"><div class="cshead"><span class="csav sm">👒</span><span class="lvcat">${C.esc}</span><span class="csn">${C.n}</span></div><h2 class="cst">${C.t}</h2><div class="cslide">${C.html}</div>${C.ask ? '<div class="csask">✋ Une question ! Miss Whitcombe vous écoute.</div>' : ''}${C.sub ? `<div class="csub">${C.sub}</div>` : ''}</div>`; }
+{ const _ls2 = liveScreen; liveScreen = function (S) { if (S && S.cours) { const C = S.cours; return `<div class="lv cours"><div class="cshead"><span class="csav sm">${PROF_IC}</span><span class="lvcat">${C.esc}</span><span class="csn">${C.n}</span></div><h2 class="cst">${C.t}</h2><div class="cslide">${C.html}</div>${C.ask ? '<div class="csask">✋ Une question ! ' + MISS + ' vous écoute.</div>' : ''}${C.sub ? `<div class="csub">${C.sub}</div>` : ''}</div>`; }
   if (S && S.html) return `<div class="lv lvduo">${S.html}</div>`; return _ls2.apply(this, arguments); }; }
 function crsShow(speak) { crsSend(); if (speak) crsSay(); crsPaint(); }
 function crsPaint() {
@@ -25415,7 +25418,7 @@ function crsPaint() {
      <div class="acts"><button class="btn sec small" data-crs="rep">🔁 Répéter ce passage</button><button class="btn sec small" data-crs="slow">🐢 Plus lentement</button>${(S.html || '').includes('class="ex"') ? '<button class="btn sec small" data-crs="ex">💡 Relire l\'exemple</button>' : ''}</div>
      <input class="duoin" id="crsq" placeholder="Tapez votre question, par exemple : la règle de 15" value="${escA(C.q || '')}"><div class="acts"><button class="btn small" data-crs="find">🔎 Demander à ${MISS}</button><button class="btn sec small" data-crs="keepq">📝 Garder la question pour plus tard</button></div>
      <div id="crsres">${C.res || ''}</div><div class="acts"><button class="btn" data-crs="resume">▶ Reprendre le cours</button></div></div>` : '';
-  show(`${topBar(`👒 Le cours de ${MISS}`, `Escale ${i + 1} · ${ESCALES[i]} · ${C.X.t}`, 'ecole')}<div class="wrap eco crs">
+  show(`${topBar(`${PROF_IC} Le cours de ${MISS}`, `Escale ${i + 1} · ${ESCALES[i]} · ${C.X.t}`, 'ecole')}<div class="wrap eco crs">
    <div class="card lvctl"><div class="lvst">TV ${on ? '<span class="ok">● ouverte</span>' : '<a href="#" data-crs="tv">○ ouvrir l\'écran de la TV</a>'} · étape <b>${C.i + 1}</b> / ${C.st.length} · ${S.t}</div>
     <div class="crsbar"><button class="btn sec" data-crs="prev" ${C.i ? '' : 'disabled'}>⏮</button><button class="btn" data-crs="pp">${playing ? '⏸ Pause' : '▶ Écouter'}</button>${S.quiz && !C.rev ? '<button class="btn" data-crs="reveal">Révéler la réponse</button>' : `<button class="btn sec" data-crs="next">${C.i + 1 >= C.st.length ? 'Terminer ›' : '⏭ Suivant'}</button>`}<button class="btn crshand" data-crs="ask">✋ Une question</button></div>
     <p class="small" id="crssub">${C.sub ? '🎙️ ' + voxClean(C.sub) : ''}</p></div>
@@ -25487,8 +25490,8 @@ ecoSess = function (id) {
   const chs = X.ch.map(c => { const f = cFind(c)[1]; return f ? `<button class="btn sec small" data-eco="lecon" data-v="${c}">📖 ${f.t}</button>` : ''; }).join('');
   const tb = X.table.k === 'plan' ? `<button class="btn small" data-eco="table">🧭 Planifiez : ${(PB_T.find(t => t.id === X.table.id) || {}).t || ''}</button>` : `<button class="btn small" data-eco="tv">📺 Sur la TV, à deux (cartes ouvertes)</button><button class="btn sec small" data-eco="table">🖥️ Chacun son écran</button>`;
   show(`${topBar(`${X.ic} Escale ${i + 1} · ${ESCALES[i]}`, X.t, 'ecole')}<div class="wrap eco">
-   <div class="card ecomot"><div class="label">👒 ${MISS}</div><p>${X.mot}</p></div>
-   <div class="card">${step('lecon', '1', `Le cours de ${MISS}`, 'Elle donne le cours à voix haute, sur la TV, étape par étape. Levez la main ✋ à tout moment pour poser une question. Puis elle vous interroge.', `<div class="acts"><button class="btn small" data-eco="crs">👒 Commencer le cours</button></div><details class="small"><summary>Les leçons complètes</summary><div class="acts">${chs}</div></details>`)}
+   <div class="card ecomot"><div class="label">${PROF_IC} ${MISS}</div><p>${X.mot}</p></div>
+   <div class="card">${step('lecon', '1', `Le cours de ${MISS}`, 'Elle donne le cours à voix haute, sur la TV, étape par étape. Levez la main ✋ à tout moment pour poser une question. Puis elle vous interroge.', `<div class="acts"><button class="btn small" data-eco="crs">${PROF_IC} Commencer le cours</button></div><details class="small"><summary>Les leçons complètes</summary><div class="acts">${chs}</div></details>`)}
    ${step('duel', '2', 'Le duel', 'Huit questions sur la TV, dont une du panel d\'experts. Vous répondez tous les deux, le portable compte les points.', '<div class="acts"><button class="btn small" data-eco="duel">⚔️ Lancer le duel</button></div>')}
    ${step('table', '3', 'Les donnes de la leçon', X.table.k === 'plan' ? 'Chacun son tour : comptez, choisissez le plan, puis jouez la donne. L\'autre commente.' : 'Des donnes choisies pour illustrer la leçon. Sur la TV à deux, cartes ouvertes : vous discutez chaque enchère. Ou chacun son écran (le portable et le petit écran courbé), cartes cachées, comme au club.', `<div class="acts">${tb}</div>`)}
    ${step('bilan', '4', 'Le bilan et les devoirs', 'Ce qu\'il faut retenir, vos questions gardées, et ce que chacun révise.', '<div class="acts"><button class="btn small" data-eco="bilan">🏅 Le bilan</button></div>')}</div>
@@ -25499,7 +25502,7 @@ ecoSess = function (id) {
   if (a === 'tv') { const r = ecoST().s[ECS.id] = ecoST().s[ECS.id] || {}; r.table = 1; save(); return ecoTV(); }
   return _ea.apply(this, arguments); }; }
 { const _eb = ecoBilan; ecoBilan = function () { _eb.apply(this, arguments); try { const E = ecoST(), qs = (E.qs || []).filter(q => q.s === ECS.id); if (qs.length) { const w = app.querySelector('.wrap.eco'); const c = w && w.querySelectorAll('.card')[1]; if (c) c.insertAdjacentHTML('afterend', `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(pendant « ${q.t} »)</span></li>`).join('')}</ul><p class="small">À poser à Nathalie, ou à Claude dans la conversation.</p></div>`); } } catch (e) { } }; }
-{ const _eh = ecoHome; ecoHome = function () { voxStop(); _eh.apply(this, arguments); try { const h = app.querySelector('.ecohero'); if (h) { h.querySelector('h2').innerHTML = `👒 ${MISS} vous attend à bord, ${escA(ecoNames().a)} et ${escA(ecoNames().b)}.`; const p = h.querySelector('p'); if (p) p.innerHTML = `Douze escales sur le Nil à bord du Vapeur Caroline, du Caire à Abou Simbel, de « je sais jouer » jusqu'au squeeze. À chaque escale : <b>le cours de ${MISS}</b>, donné à voix haute sur la TV (levez la main pour l'interrompre), <b>le duel</b>, <b>les donnes de la leçon</b>, puis <b>le bilan</b>.`; }
+{ const _eh = ecoHome; ecoHome = function () { voxStop(); _eh.apply(this, arguments); try { const h = app.querySelector('.ecohero'); if (h) { h.querySelector('h2').innerHTML = `${PROF_IC} ${MISS} vous attend à bord, ${escA(ecoNames().a)} et ${escA(ecoNames().b)}.`; const p = h.querySelector('p'); if (p) p.innerHTML = `Douze escales sur le Nil à bord du Vapeur Caroline, du Caire à Abou Simbel, de « je sais jouer » jusqu'au squeeze. À chaque escale : <b>le cours de ${MISS}</b>, donné à voix haute sur la TV (levez la main pour l'interrompre), <b>le duel</b>, <b>les donnes de la leçon</b>, puis <b>le bilan</b>.`; }
   app.querySelectorAll('.eco .menu .tile').forEach((t, k) => { const b = t.querySelector('.tt b'); if (b && ECOLE[k]) b.textContent = `${k + 1}. ${ESCALES[k]} · ${ECOLE[k].t}`; }); } catch (e) { } }; }
 
 // ---------- v323 : Miss Whitcombe, prononciation aidée et exclamations britanniques ----------
@@ -25532,7 +25535,7 @@ function voxLex(s) { return String(s).replace(/\p{L}+/gu, voxLexW); }
 // Le duel : Miss Whitcombe annonce le verdict à voix haute
 { const _da = duelAct; duelAct = function (a, v) {
   const D = DUEL, was = D && D.rev; const r = _da.apply(this, arguments);
-  try { if (a === 'rev' && D && D.rev && !was) { const q = D.qs[D.i], okA = q.o[D.a] && q.o[D.a].sc >= 10, okB = q.o[D.b] && q.o[D.b].sc >= 10, ex = okA && okB ? pick(MISS_YES) : pick(MISS_OOPS); D.say = `${ex} ${D.say}`; duelSync(); voxSay(`[[en:${ex}]] ${D.say.slice(ex.length + 1)}`); } } catch (e) { }
+  try { if (a === 'rev' && D && D.rev && !was) { const q = D.qs[D.i], okA = q.o[D.a] && q.o[D.a].sc >= 10, okB = q.o[D.b] && q.o[D.b].sc >= 10, ex = okA && okB ? profYes() : profOops(); D.say = `${ex} ${D.say}${okA && okB ? '' : profTail()}`; duelSync(); voxSay(`${profTk(ex)} ${D.say.slice(ex.length + 1)}`); } } catch (e) { }
   return r; }; }
 { const _de = duelEnd; duelEnd = function () { _de.apply(this, arguments); try { voxSay(`[[en:${pick(['And the winner is…', 'Well, well, well.', 'Ladies and gentlemen…'])}]] ${(LIVE.S && LIVE.S.say) || ''}`); } catch (e) { } }; }
 
@@ -25541,8 +25544,8 @@ const missDuoOn = () => DUO.mode === 'tv' || (DUO.miss && ECS && DUO.D && ECS.ta
 { const _du = duoAct; duoAct = function (seat, a, v) {
   const D = DUO.D, n = D && D.log ? D.log.length : 0; const r = _du.apply(this, arguments);
   try { if (a === 'bid' && D && D.log && D.log.length > n && missDuoOn()) { const L = D.log[D.log.length - 1], who = escA(duoName(L.s, D));
-    if (!L.ok) voxSay(`[[en:${pick(MISS_OOPS)}]] ${who}, l'enchère attendue était ${BC(L.sys)}.`);
-    else if (Math.random() < 0.3) voxSay(`[[en:${pick(MISS_YES)}]]`); } } catch (e) { }
+    if (!L.ok) voxSay(`${profTk(profOops())} ${who}, l'enchère attendue était ${BC(L.sys)}.${profTail()}`);
+    else if (Math.random() < 0.3) voxSay(profTk(profYes())); } } catch (e) { }
   return r; }; }
 { const _ea = ecoAct; ecoAct = function (a, v) { if (a === 'table') DUO.miss = true; if (a === 'tv') DUO.miss = false; return _ea.apply(this, arguments); }; }
 { const _eh = ecoHome; ecoHome = function () { DUO.miss = false; return _eh.apply(this, arguments); }; }
@@ -25821,7 +25824,7 @@ const PSTEPS = [
   ['enc', '🗣️', 'Les enchères', '20 min', X => X.enc, ['enc', 'exenc']],
   ['carte', '🃏', 'Le jeu de la carte', '20 min', X => X.carte, ['carte', 'excarte']],
   ['lien', '🔗', 'Le lien', '15 min', X => X.lien, ['lien']],
-  ['pause', '☕', 'La pause', '10 min', X => `${MISS} insiste pour le thé.`, ['pause']],
+  ['pause', '☕', 'La pause', '10 min', X => profId() === 'cel' ? `${MISS} exige un café, un spéculoos et cinq minutes de potins.` : `${MISS} insiste pour le thé.`, ['pause']],
   ['donnes', '🂡', 'Les 4 donnes de la leçon', '35 min', X => 'Préparées pour la séance et vérifiées par le solveur. Les enchères ensemble sur la TV, cartes ouvertes, puis l\'un joue, l\'autre commente. On alterne.', ['d0', 'd1', 'd2', 'd3']],
   ['bilan', '🏅', 'Le bilan', '5 min', X => 'Ce qu\'il faut retenir, vos questions gardées, et les 10 minutes par jour d\'ici la prochaine séance.', ['bilan']]];
 function progHome() {
@@ -25842,9 +25845,9 @@ function progSess(id) {
   const r = progR(id), N = ecoNames(), i = PROG.indexOf(X), on = LIVE.win && !LIVE.win.closed;
   const btns = {
     rev: `<button class="btn small" data-prog="duel" data-v="rev">⚔️ Lancer le réveil</button>`,
-    enc: `<button class="btn small" data-prog="crs" data-v="enc">👒 Le cours (10 min)</button><button class="btn sec small" data-prog="duel" data-v="exenc">⚔️ À vous : les enchères (10 min)</button>`,
-    carte: `<button class="btn small" data-prog="crs" data-v="carte">👒 Le cours (10 min)</button><button class="btn sec small" data-prog="excarte">${X.card.k === 'plan' ? '🧭' : '🛡️'} À vous : ${X.card.t} (10 min)</button>`,
-    lien: `<button class="btn small" data-prog="crs" data-v="lien">👒 Le cours</button>`,
+    enc: `<button class="btn small" data-prog="crs" data-v="enc">${PROF_IC} Le cours (10 min)</button><button class="btn sec small" data-prog="duel" data-v="exenc">⚔️ À vous : les enchères (10 min)</button>`,
+    carte: `<button class="btn small" data-prog="crs" data-v="carte">${PROF_IC} Le cours (10 min)</button><button class="btn sec small" data-prog="excarte">${X.card.k === 'plan' ? '🧭' : '🛡️'} À vous : ${X.card.t} (10 min)</button>`,
+    lien: `<button class="btn small" data-prog="crs" data-v="lien">${PROF_IC} Le cours</button>`,
     pause: r.pause ? '' : `<button class="btn sec small" data-prog="pause">☕ C'est fait</button>`,
     donnes: `<div class="pdeals">${X.deals.map((d, k) => `<button class="btn ${r['d' + k] ? 'sec ' : ''}small" data-prog="deal" data-v="${k}">${r['d' + k] ? '✓' : '🂡'} Donne ${k + 1}${'EO'.includes(d.c[2]) ? ' · en défense' : ''}</button>`).join('')}</div>`,
     bilan: `<button class="btn small" data-prog="bilan">🏅 Le bilan</button>` };
@@ -25858,7 +25861,7 @@ const PART_T = { enc: '🗣️ Les enchères', carte: '🃏 Le jeu de la carte',
 const PART_END = { enc: ['À vous !', 'Place aux enchères : chacun choisit la sienne dans la boîte, sur le portable.', '[[en:Your turn now.]] Place aux exercices : chacun choisit son enchère, sans regarder la voisine. [[en:No cheating, please.]]'], carte: ['À vous !', 'Place au jeu : comptez, choisissez le plan, puis jouez.', '[[en:Off you go.]] À vous de jouer. Comptez d\'abord, jouez ensuite.'], lien: ['La pause', 'Thé, café, et ensuite les quatre donnes de la leçon.', '[[en:Tea time, my dears.]] Une petite pause, puis les quatre donnes de la leçon.'] };
 function progCrs(part) { const X = PCUR; crsStart({ prog: true, id: X.id, part, ic: X.ic, t: X[part], PX: X }); }
 { const _ms = missSteps; missSteps = function (X) { if (!X || !X.prog) return _ms.apply(this, arguments);
-  const N = ecoNames(), E = PART_END[X.part]; return X.PX.S[X.part](N).concat([{ t: E[0], html: `<div class="cswelcome"><div class="csav">👒</div><h2>${E[0]}</h2><p>${E[1]}</p></div>`, say: E[2] }]); }; }
+  const N = ecoNames(), E = PART_END[X.part]; return X.PX.S[X.part](N).concat([{ t: E[0], html: `<div class="cswelcome"><div class="csav">${PROF_IC}</div><h2>${E[0]}</h2><p>${E[1]}</p></div>`, say: E[2] }]); }; }
 { const _cs = crsSlide; crsSlide = function (S) { if (S && S.flash) { const F = S.flash; return `<div class="csflash">${colorize(F.html)}<div class="csqq">❓ Votre réponse ?</div>${CRS && CRS.rev ? `<div class="csans">${colorize(F.ans)}</div>` : '<p class="lvhint">Chacun répond à voix haute… puis « Révéler ».</p>'}</div>`; } return _cs.apply(this, arguments); }; }
 { const _sy = crsSay; crsSay = function (s) { const S = CRS && CRS.st[CRS.i]; if (!s && S && S.flash) s = CRS.rev ? `${pick(['[[en:Let us see.]]', '[[en:And the answer is…]]', '[[en:Drum roll, please.]]'])} ${S.flash.say || S.flash.ans}` : `${S.flash.q} [[en:Take your time.]]`; return _sy.call(this, s); }; }
 { const _cp = crsPaint; crsPaint = function () { const r = _cp.apply(this, arguments); try { const C = CRS, S = C.st[C.i];
@@ -25916,7 +25919,7 @@ function progBilan() {
   const dv = [...new Set(X.ex)].map(id => T2_BATS[id] ? `<button class="btn sec small" data-t2="${id}">${T2_BATS[id].ic || '📝'} ${T2_BATS[id].t}</button>` : '').join('');
   show(`${topBar(`${X.ic} Séance ${i + 1} · Le bilan`, `${escA(N.a)} et ${escA(N.b)}`, 'prog')}<div class="wrap eco">
    <div class="card win"><h2>🏅 Séance ${i + 1} terminée</h2><p>🗣️ ${X.enc}<br>🃏 ${X.carte}</p></div>
-   <div class="card"><div class="label">👒 Ce qu'il faut retenir</div><ul class="notes">${X.keep.map(k => `<li>${k}</li>`).join('')}</ul></div>
+   <div class="card"><div class="label">${PROF_IC} Ce qu'il faut retenir</div><ul class="notes">${X.keep.map(k => `<li>${k}</li>`).join('')}</ul></div>
    ${qs.length ? `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(${escA(q.t || '')})</span></li>`).join('')}</ul><p class="small">À poser à Nathalie, ou à Claude.</p></div>` : ''}
    <div class="card"><div class="label">📅 D'ici la prochaine séance : 10 minutes par jour</div><p class="small">Chacun sur son téléphone : <b>« Aujourd'hui »</b> d'abord (ce que vous avez raté revient au bon moment), puis une de ces batteries. Peu, mais chaque jour : c'est ainsi que l'enchère devient un réflexe.</p><div class="acts">${dv}</div></div>
    <div class="acts">${next ? `<button class="btn" data-prog="sess" data-v="${next.id}">Séance ${i + 2} : ${next.t} ›</button>` : '<p><b>Les six premières séances sont faites. La suite s\'écrit avec vous.</b></p>'}<button class="btn sec" data-prog="home">Le Programme</button></div></div>`);
@@ -25961,7 +25964,7 @@ function voxPanel() {
   const o = voxO(), L = voxVoices(), v = voxCur(), kind = o.mode === 'gb' ? 'en' : 'fr';
   const opts = o.mode === 'off' ? [] : L.filter(x => (kind === 'en' ? /^en/i : /^fr/i).test(x.lang)).sort((a, b) => (VOX_NAT.test(b.name) - VOX_NAT.test(a.name)) || a.name.localeCompare(b.name));
   const nat = L.some(x => VOX_NAT.test(x.name)), ton = o.ton || 'nat';
-  return `<div class="vxp"><div class="vxhead"><span class="vxav">👒</span><div><b>La voix de ${MISS}</b><span class="small">${o.mode === 'off' ? 'Muette : elle parle en sous-titres.' : v ? escA(v.name) : 'Aucune voix sur cet appareil : sous-titres seulement.'}</span></div><button class="btn small" data-vx="test">🔊 Écouter</button></div>
+  return `<div class="vxp"><div class="vxhead"><span class="vxav">${PROF_IC}</span><div><b>La voix de ${MISS}</b><span class="small">${o.mode === 'off' ? 'Muette : elle parle en sous-titres.' : v ? escA(v.name) : 'Aucune voix sur cet appareil : sous-titres seulement.'}</span></div><button class="btn small" data-vx="test">🔊 Écouter</button></div>
    <div class="vxseg">${[['gb', '🇬🇧', 'Avec l\'accent', 'une Anglaise qui parle français'], ['fr', '🇫🇷', 'Sans accent', 'une voix française'], ['off', '🔇', 'Muette', 'les sous-titres seulement']].map(([k, f, t, d]) => `<button class="vxb ${o.mode === k ? 'on' : ''}" data-vx="mode" data-v="${k}"><span class="vxf">${f}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
    ${opts.length > 1 ? `<label class="vxsel">La voix exacte <select data-vxsel>${opts.map(x => `<option value="${escA(x.name)}" ${v && x.name === v.name ? 'selected' : ''}>${escA(x.name.replace(/^Microsoft |^Google /, ''))}${VOX_NAT.test(x.name) ? ' ✨' : ''}</option>`).join('')}</select></label>` : ''}
    ${o.mode === 'off' ? '' : `<div class="vxrow"><span class="small">Le ton</span>${Object.entries(VOX_TON).map(([k, [p, t]]) => `<button class="chip ${ton === k ? 'on' : ''}" data-vx="ton" data-v="${k}">${t}</button>`).join('')}<span class="small">Le débit</span><button class="chip" data-vx="rate" data-v="-">🐢</button><button class="chip" data-vx="rate" data-v="+">🐇</button></div>`}
@@ -26015,7 +26018,7 @@ function progNext(X) { const r = progR(X.id);
 const progDone = X => { const r = progR(X.id); return PSTEPS.filter(p => p[5].every(k => r[k])).length; };
 { const _ps = progSess; progSess = function (id) { const r0 = _ps.apply(this, arguments); try { const X = PCUR; if (!X) return r0; const r = progR(X.id), nx = progNext(X), n = progDone(X), w = app.querySelector('.wrap');
   const min = r.t0 && !r.bilan ? Math.round((Date.now() - r.t0) / 60000) : null;
-  if (w) w.insertAdjacentHTML('afterbegin', `<div class="card phero"><div class="phtop"><span class="vxav big">👒</span><div><div class="label">Séance ${progN(X)} · ${n} / 7 étapes${min != null && min >= 1 && min < 300 ? ` · commencée il y a ${min} min` : ''}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div>
+  if (w) w.insertAdjacentHTML('afterbegin', `<div class="card phero"><div class="phtop"><span class="vxav big">${PROF_IC}</span><div><div class="label">Séance ${progN(X)} · ${n} / 7 étapes${min != null && min >= 1 && min < 300 ? ` · commencée il y a ${min} min` : ''}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div>
    ${nx ? `<button class="btn big pgo" data-prog="go">▶ ${n ? 'Continuer' : 'Commencer'} : ${nx[2]}</button>` : '<p><b>🎓 Séance terminée.</b> Bravo à vous deux.</p>'}
    <details class="vxd"><summary>🎙️ La voix de ${MISS}</summary>${voxPanel()}</details></div>`); } catch (e) { } return r0; }; }
 { const _pa = progAct; progAct = function (a, v) { if (PCUR && a !== 'home' && a !== 'sess') { const r = progR(PCUR.id); if (!r.t0) { r.t0 = Date.now(); save(); } }
@@ -26124,7 +26127,7 @@ revBadge = function () { try { return tone() === 'enfant' ? (errDue().length ? 1
   if (progAdv()) {
     const X = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[PROG.length - 1], n = progDone(X), nx = progNext(X);
     const b = box('lesbox', '📖 Les leçons, une par une', 'Tous les chapitres à lire à votre rythme, les fiches de théorie et l\'école à deux'); [...c.children].filter(x => !x.classList.contains('quip')).forEach(x => b.querySelector('.plibin').appendChild(x)); if (eco) b.querySelector('.plibin').appendChild(eco);
-    c.insertAdjacentHTML('afterbegin', `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">👒</span><div><b class="pht">Le Programme</b><div class="small">Séance ${progN(X)} sur ${PROG.length} · ${X.t}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div><p class="small">🗣️ ${X.enc}<br>🃏 ${X.carte}</p><button class="btn big pgo" data-prog="sess" data-v="${X.id}">▶ ${nx ? (n ? 'Continuer' : 'Commencer') + ' la séance ' + progN(X) : 'Revoir la séance ' + progN(X)}</button><div class="acts"><button class="btn sec small" data-prog="home">Toutes les séances</button></div></div>`);
+    c.insertAdjacentHTML('afterbegin', `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">${PROF_IC}</span><div><b class="pht">Le Programme</b><div class="small">Séance ${progN(X)} sur ${PROG.length} · ${X.t}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div><p class="small">🗣️ ${X.enc}<br>🃏 ${X.carte}</p><button class="btn big pgo" data-prog="sess" data-v="${X.id}">▶ ${nx ? (n ? 'Continuer' : 'Commencer') + ' la séance ' + progN(X) : 'Revoir la séance ' + progN(X)}</button><div class="acts"><button class="btn sec small" data-prog="home">Toutes les séances</button></div></div>`);
     const q = c.querySelector('.quip'); c.querySelector('.ptab0').insertAdjacentElement('afterend', b); if (q) c.appendChild(q);
   } else c.insertAdjacentHTML('beforeend', '<p class="small progsoon">Vous savez déjà jouer ? <a href="#" data-prog="home">Le Programme</a> propose des séances complètes de 2 heures.</p>');
   // 2. Aujourd'hui : un bouton, et le reste rangé
@@ -26326,7 +26329,7 @@ function parcLes(k) {
    <div class="card phero"><p class="pfil">🔗 ${X.f}</p><div class="prgb"><i style="width:${n * 25}%"></i></div>${nx ? `<button class="btn big pgo" data-parc="next">▶ ${n ? 'Continuer' : 'Commencer'} : ${itName(nx[1])}</button>` : '<p><b>🏅 Leçon acquise.</b> Elle reviendra dans « Aujourd\'hui », de plus en plus espacée.</p>'}</div>
    ${PPART4.map(([p, ic, t, d]) => `<div class="card pp4 ${partOk(X, p) ? 'done' : ''}"><div class="pp4h"><span>${partOk(X, p) ? '✅' : ic}</span><div><b>${t}</b><small>${d}</small></div></div>${I[p].map((it, j) => `<button class="ppit" data-parc="it" data-v="${p}:${j}"><span>${itOk(it) ? '✓' : '○'}</span><b>${itName(it)}</b><small>${kN(it)}</small></button>`).join('')}</div>`).join('')}
    ${X.F.conv ? '<p class="small pconv">Une convention ne sert que si votre partenaire la joue aussi. Activez-la dans <a href="#" data-parc="sys">Mon système</a> : les robots la joueront avec vous.</p>' : ''}
-   ${S ? `<button class="card pbtop" data-prog="sess" data-v="${S.id}"><span class="pbic">👒</span><span><b>La suivre à deux, sur la TV</b><small>La séance ${progN(S)} de ${MISS} traite ce thème : 2 heures, avec 4 donnes préparées.</small></span></button>` : ''}
+   ${S ? `<button class="card pbtop" data-prog="sess" data-v="${S.id}"><span class="pbic">${PROF_IC}</span><span><b>La suivre à deux, sur la TV</b><small>La séance ${progN(S)} de ${MISS} traite ce thème : 2 heures, avec 4 donnes préparées.</small></span></button>` : ''}
    <div class="acts">${i ? `<button class="btn sec" data-parc="les" data-v="${PALL[i - 1].k}">‹ ${PALL[i - 1].k}</button>` : ''}<button class="btn sec" data-parc="home">Le parcours</button>${PALL[i + 1] ? `<button class="btn sec" data-parc="les" data-v="${PALL[i + 1].k}">${PALL[i + 1].k} ${PALL[i + 1].t} ›</button>` : ''}</div></div>`);
 }
 function parcDone() { const X = ACUR; if (!X) return menu(); const nx = PALL[PALL.indexOf(X) + 1]; if (nx) { parcST().cur = nx.k; save(); }
@@ -26337,7 +26340,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-parc
   if (!ACUR) return menu(); if (a === 'next') { const n = parcNext(ACUR); return n ? parcGo(n[1]) : parcDone(); } if (a === 'it') { const [p, j] = v.split(':'); return parcGo(pItems(ACUR)[p][+j]); } }, true);
 
 // ---------- « Aujourd'hui » connaît aussi le parcours ----------
-function UNITS() { return PROG.map(X => ({ id: X.id, lab: `👒 séance ${progN(X)}`, ex: X.ex, cq: () => pCardQ(X.id), card: X.card, seen: progSeen(X) }))
+function UNITS() { return PROG.map(X => ({ id: X.id, lab: `${PROF_IC} séance ${progN(X)}`, ex: X.ex, cq: () => pCardQ(X.id), card: X.card, seen: progSeen(X) }))
   .concat(PALL.map(X => ({ id: 'A' + X.k, lab: `🧭 ${X.k} ${X.t}`, ex: X.e, cq: () => { const L = X.c.concat(X.d).filter(i => i[0] === 't2'); if (!L.length) return X.m ? pCardQ(X.m) : null; const id = pick(L)[1], b = T2_BATS[id]; let q = null; try { q = b.bank ? pick(b.bank) : b.gen(); } catch (e) { } return q ? { p: q.p, o: q.o, src: id } : null; }, card: (() => { const i = X.c.concat(X.d).find(i => i[0] !== 't2' && i[0] !== 'mini'); return i ? { k: i[0], id: i[1], t: PB_T.find(x => x.id === i[1]).t } : null; })(), seen: !!parcST().seen[X.k] && !(X.m && progSeen(PROG.find(p => p.id === X.m))) }))); }
 
 // ---------- l'onglet Parcours ----------
@@ -26345,8 +26348,8 @@ function UNITS() { return PROG.map(X => ({ id: X.id, lab: `👒 séance ${progN(
   if (!progAdv()) return r; const c = app.querySelector('[data-tabv="chemin"]'), h = c && c.querySelector('.ptab0'); if (!h || c.querySelector('.pfl')) return r;
   const X = parcCur(), n = xN(X), tot = PALL.filter(xDone).length, P = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[0];
   h.outerHTML = `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">🧭</span><div><b class="pht">${X.k} · ${X.t}</b><div class="small">${X.F.ic} Étage ${X.k[0]} : ${X.F.t} · ${tot} leçon${tot > 1 ? 's' : ''} sur ${PALL.length}</div><div class="prgb"><i style="width:${n * 25}%"></i></div></div></div><p class="small">Comprendre · Enchérir · Jouer · Défendre : chaque leçon mêle les quatre.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ ${n ? 'Continuer' : 'Commencer'} la leçon ${X.k}</button></div>`;
-  const fl = PARC.map((F, i) => { const k = F.L.filter(xDone).length; return `<details class="card pfl" ${F === X.F ? 'open' : ''}><summary><span class="pfic">${F.ic}</span><span><b>${i + 1}. ${F.t}</b><small>${F.s}</small></span><em>${k} / ${F.L.length}</em></summary>${F.L.map(Y => `<button class="ppit ${Y === X ? 'cur' : ''}" data-parc="les" data-v="${Y.k}"><span>${xDone(Y) ? '✅' : xN(Y) ? '◐' : '○'}</span><b>${Y.t}</b><small>${Y.k}${Y.m ? ' · 👒' : ''}</small></button>`).join('')}</details>`; }).join('');
-  const miss = `<button class="card pbtop" data-prog="home"><span class="pbic">👒</span><span><b>À deux, avec ${MISS}</b><small>Des séances de 2 heures sur la TV. Prochaine : séance ${progN(P)}, ${P.t}.</small></span></button>`;
+  const fl = PARC.map((F, i) => { const k = F.L.filter(xDone).length; return `<details class="card pfl" ${F === X.F ? 'open' : ''}><summary><span class="pfic">${F.ic}</span><span><b>${i + 1}. ${F.t}</b><small>${F.s}</small></span><em>${k} / ${F.L.length}</em></summary>${F.L.map(Y => `<button class="ppit ${Y === X ? 'cur' : ''}" data-parc="les" data-v="${Y.k}"><span>${xDone(Y) ? '✅' : xN(Y) ? '◐' : '○'}</span><b>${Y.t}</b><small>${Y.k}${Y.m ? ' · ' + PROF_IC : ''}</small></button>`).join('')}</details>`; }).join('');
+  const miss = `<button class="card pbtop" data-prog="home"><span class="pbic">${PROF_IC}</span><span><b>À deux, avec ${MISS}</b><small>Des séances de 2 heures sur la TV. Prochaine : séance ${progN(P)}, ${P.t}.</small></span></button>`;
   c.querySelector('.ptab0').insertAdjacentHTML('afterend', fl + miss);
 } catch (e) { console.log('v330', e); } return r; }; }
 { const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try { const j = app.querySelector('.jeu4'); if (j && progAdv() && !j.querySelector('[data-parc="def"]')) { const a = j.querySelector('[data-pbh]'); a.insertAdjacentHTML('afterend', '<button class="card pbtop" data-parc="def"><span class="pbic">🛡️</span><span><b>Défendre une donne</b><small>Vous êtes en défense, une donne tirée au hasard : entame, 3e main ou coupe. Le professeur évalue chaque carte.</small></span></button>'); } } catch (e) { } return r; }; }
@@ -26669,7 +26672,7 @@ const RUBR = [
   ['data-pmfiches="1"', '📋', 'Les 14 fiches flash', 'fiche flash memoire resume carte'], ['data-pmhome="1"', '🧠', 'Le parcours mémoire', 'memoire memoriser coeur etape'], ['data-t2="pmqall"', '🧠', 'QCM de mémoire', 'qcm memoire questionnaire'], ['data-t2="pmvfall"', '✔️', 'Vrai ou faux express', 'vrai faux'], ['data-m2home="1"', '⏱️', 'Les séries par cœur', 'serie coeur'],
   ['data-casc="bid"', '🪜', 'Les enchères en cascade', 'cascade encheres'], ['data-casc="carte"', '🪜', 'La carte en cascade', 'cascade carte jeu'], ['data-t2="reflex"', '⚡', 'Le réflexe', 'reflexe chrono chronometre rapide'], ['data-pnlgo="1"', '🧐', 'Le panel d\'experts', 'panel expert jugement'], ['data-t2="jour"', '🔁', 'Mes 10 minutes', 'aujourd revision jour minutes serie'], ['data-t2="rev"', '📒', 'Mes erreurs à revoir', 'erreur faute carnet'],
   ['data-potd="1"', '🧩', 'Le problème du jour', 'probleme jour'], ['data-proh="1"', '🎓', 'Jouer avec le pro', 'pro professionnel voir faire'], ['data-sec="ecole"', '♥', 'L\'école de la carte', 'ecole carte technique'], ['data-t2="niveau"', '📏', 'Le test de niveau', 'test niveau'], ['data-t2="champtest"', '🏅', 'Le test d\'entrée Champions', 'test champion'], ['data-sec="examens"', '📋', 'Les examens', 'examen'],
-  ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours de Miss Whitcombe', 'whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les fiches express', 'fiche theorie express regle'],
+  ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours à deux, avec Miss Whitcombe ou Mademoiselle Célestine', 'professeur celestine clermont tornade voix accent whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les fiches express', 'fiche theorie express regle'],
   ['data-etp="home"', '🧳', 'Les 32 étuis, à quatre', 'etui etuis valise quatre donne qr'], ['data-duo="home"', '👥', 'Jouer à deux', 'deux duo valerie partenaire ecran'], ['data-pbh="1"', '🃏', 'Jouer une donne', 'jouer donne'], ['data-plan="home"', '🧭', 'Planifiez avant la première carte', 'plan planifier'], ['data-sec="tournoi"', '🏆', 'Le tournoi duplicate', 'tournoi duplicate imp pourcentage'], ['data-rd="real"', '📝', 'Mes donnes réelles', 'donne reelle club funbridge entrer'],
   ['data-dqh="1"', '🕵️', 'Les donnes-enquêtes', 'enquete donne'], ['data-minib="1"', '🂡', 'Le mini-bridge', 'mini bridge minibridge'], ['data-rk="1"', '🎩', 'Le rikiki', 'rikiki jeu cartes'], ['data-cg="whist"', '🤝', 'Le whist', 'whist'], ['data-live="home"', '📽️', 'Le direct, sur projecteur', 'direct projecteur classe enseigner'], ['data-sec="systeme"', '⚙️', 'Mon système', 'systeme convention reglage activer'], ['data-sec="progres"', '📈', 'Ma progression et ma sauvegarde', 'progression sauvegarde code bilan score']];
 function rubFind(q) { const W = SRN(q).split(/\s+/).filter(w => w.length >= 3 && !SR_STOP.has(w)).map(w => w.replace(/s$/, '')); if (!W.length) return [];
@@ -26696,7 +26699,7 @@ voxGo = function () {
   if (!v) return read();
   const enV = /^en/i.test(v.lang), u = new SpeechSynthesisUtterance(it.en ? it.t : voxFr(it.t, enV)); u.voice = v; u.lang = v.lang;
   const tt = String(it.t).trim(), isQ = /\?\s*$/.test(tt), isX = /!\s*$/.test(tt);
-  u.rate = (o.rate || 0.95) * (it.en ? 1 : (enV ? 0.92 : 1)) * (isX ? 1.04 : 1); u.pitch = Math.min(1.4, (o.pitch || 1.04) + (isQ ? 0.08 : isX ? 0.06 : 0) - (/^(Récapitulons|À retenir|Le lien|Trois réflexes)/.test(tt) ? 0.04 : 0));
+  u.rate = (o.rate || 0.95) * (it.en ? 1 : (enV ? 0.92 : 1)) * (isX ? 1.04 : 1) * (it.x ? 0.95 : 1); u.pitch = Math.min(1.4, (o.pitch || 1.04) + (isQ ? 0.08 : isX ? 0.06 : 0) + (it.x ? 0.12 : profId() === 'cel' ? 0.04 : 0) - (/^(Récapitulons|À retenir|Le lien|Trois réflexes)/.test(tt) ? 0.04 : 0));
   let started = false, over = false;
   const fail = () => { if (over || tok !== VOX.tok) return; over = true; try { speechSynthesis.cancel(); } catch (e) { } if (!voxLocal(v) && !VOX_BAD) { VOX_BAD = true; try { vxRefresh(); } catch (e) { } voxGo(); return; } read(); };
   u.onstart = () => { started = true; };
@@ -26730,14 +26733,14 @@ document.addEventListener('keydown', e => { if (!CRS || !app.querySelector('.crs
 let OFL = null;
 async function oflCheck() {
   const R = { file: location.protocol === 'file:', cache: false }; try { if (!R.file && window.caches) { const u = location.href.replace(/[#?].*$/, ''); R.cache = !!(navigator.serviceWorker && navigator.serviceWorker.controller) && !!(await caches.match(u, { ignoreSearch: true }) || await caches.match(u + 'index.html') || await caches.match('./')); } } catch (e) { }
-  const L = VOX.list.filter(voxLocal); R.gb = L.find(v => /en[-_]GB/i.test(v.lang)); R.en = R.gb || L.find(v => /^en/i.test(v.lang)); R.fr = L.find(v => /^fr/i.test(v.lang)); return R;
+  const L = VOX.list.filter(voxLocal); R.gb = L.find(v => /en[-_]GB/i.test(v.lang)); R.en = R.gb || L.find(v => /^en/i.test(v.lang)); R.fr = L.find(v => /^fr/i.test(v.lang) && /(Julie|Audrey|Am[ée]lie)/i.test(v.name)) || L.find(v => /^fr/i.test(v.lang)); return R;
 }
 async function oflPage() {
   const R = OFL = await oflCheck(), ok = R.file || R.cache, li = (g, t, d) => `<li><span>${g ? '✅' : '⚠️'}</span><div><b>${t}</b><small>${d}</small></div></li>`;
   show(`${topBar('🎒 Partir sans internet', 'Ce portable est-il prêt ?', 'prog')}<div class="wrap eco"><div class="card"><ul class="ofl">
-   ${li(ok, R.file ? 'L\'application est enregistrée sur ce portable' : ok ? 'Ce navigateur a gardé une copie de l\'application' : 'L\'application n\'est pas encore sur ce portable', R.file ? 'Vous l\'avez ouverte depuis un fichier : internet n\'est pas nécessaire.' : 'Le plus sûr reste d\'enregistrer le fichier, avec le bouton ci-dessous.')}
-   ${li(!!R.gb, R.gb ? 'Une voix anglaise est installée' : 'Aucune voix anglaise installée', R.gb ? escA(R.gb.name) : 'Sans internet, Miss Whitcombe prendra la voix française, ou parlera en sous-titres.')}
-   ${li(!!R.fr, R.fr ? 'Une voix française est installée' : 'Aucune voix française installée', R.fr ? escA(R.fr.name) : 'Sans internet, elle prendra la voix anglaise, ou parlera en sous-titres.')}
+   ${li(ok, R.file ? 'L\'application est enregistrée sur ce portable' : ok ? 'Ce navigateur a gardé une copie de l\'application' : 'L\'application n\'est pas encore sur ce portable', R.file ? `Vous l\'avez ouverte depuis un fichier (version ${APP_V}) : internet n\'est pas nécessaire, mais cette copie ne se met pas à jour toute seule.` : ok ? `Version ${APP_V}. Avec internet, la dernière version s\'ouvre toute seule ; sans internet, c\'est la dernière copie gardée.` : 'Rechargez la page une fois, puis revérifiez. Ou enregistrez le fichier, avec le bouton ci-dessous.')}
+   ${li(!!R.gb, R.gb ? 'Une voix anglaise est installée' : 'Aucune voix anglaise installée', R.gb ? 'Pour Miss Whitcombe : ' + escA(R.gb.name) : 'Sans internet, Miss Whitcombe prendra la voix française, ou parlera en sous-titres.')}
+   ${li(!!R.fr, R.fr ? 'Une voix française est installée' : 'Aucune voix française installée', R.fr ? 'Pour Mademoiselle Célestine : ' + escA(R.fr.name) : 'Sans internet, Mademoiselle Célestine prendra la voix anglaise, ou parlera en sous-titres.')}
    ${li(window.innerWidth >= 1000, window.innerWidth >= 1000 ? 'L\'écran est assez grand' : 'La fenêtre est étroite', window.innerWidth >= 1000 ? 'Le cours tient sur ce seul écran.' : 'Agrandissez la fenêtre du navigateur.')}</ul>
    <div class="acts">${R.file ? '' : '<button class="btn" data-ofl="save">💾 Enregistrer l\'application sur ce portable</button>'}<button class="btn sec" data-ofl="page">↻ Revérifier</button></div><p class="small" id="oflmsg"></p></div>
    <div class="card"><h3>Le vrai test</h3><p>Coupez le Wi-Fi, fermez le navigateur, rouvrez l'application, puis touchez « Écouter ».</p>${voxPanel()}</div></div>`);
@@ -26748,6 +26751,83 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-ofl]
 try { RUBR.push(['data-ofl="page"', '🎒', 'Partir sans internet', 'hors ligne connexion internet portable vacances voyage avion']); } catch (e) { }
 // les donnes cartes ouvertes : sur un portable, les deux mains à gauche, les enchères à droite, tout sous les yeux
 { const _r = duoRender; duoRender = function () { const r = _r.apply(this, arguments); try { const w = app.querySelector('.wrap.tvduo'); if (w && window.innerWidth >= 1000) { const h = [...w.children].filter(x => x.classList.contains('tvh')), o = [...w.children].filter(x => !h.includes(x)), L = document.createElement('div'), R = document.createElement('div'); L.className = 'tvl'; R.className = 'tvr'; h.forEach(x => L.appendChild(x)); o.forEach(x => R.appendChild(x)); w.append(L, R); w.classList.add('tv2'); document.body.classList.add('duo2'); } else document.body.classList.remove('duo2'); } catch (e) { } return r; }; }
+
+// ====================================================================
+//  v338 — DEUX PROFESSEURS : Miss Whitcombe (accent anglais) ou Mademoiselle Célestine (accent français).
+//  Même cours, mêmes exercices ; chacune a sa voix, ses exclamations et ses apartés.
+// ====================================================================
+const CEL_FULL = 'Mademoiselle Célestine de Clermont-Tornade';
+const celNb = s => String(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const CEL_OOPS = ['Saperlipopette !', 'Saperlotte !', 'Sapristi !', 'Sac à papier !', 'Scrogneugneu !', 'Palsambleu !', 'Ventrebleu !', 'Morbleu !', 'Corbleu !', 'Jarnicoton !', 'Vertuchou !', 'Vertubleu !', 'Fichtre !', 'Diantre !', 'Bigre de bigre !', 'Fouchtra !', 'Crénom de nom !', 'Cornegidouille !', 'Par ma barbe ! Enfin, par celle de mon oncle Gontran.', 'Nom d\'une pipe en bois !', 'Nom d\'un petit bonhomme !', 'Nom d\'un chien à perruque !', 'Nom d\'un haricot vert !',
+  'Potferdek !', 'Oufti !', 'Nondidju !', 'Nom d\'une couque de Dinant !', 'Nom d\'une gaufre de Liège !', 'Nom d\'un chicon braisé !', 'Par la moustache du Doudou de Mons !', 'Par tous les Gilles de Binche !', 'Sacré nom d\'une boulette sauce lapin !', 'Non, peut-être !', 'Peuchère !', 'Boudiou !', 'Fan de chichourle !', 'Macarel !', 'Miladiou !', 'Ma Doué benniget !', 'Vingt dieux, la belle église !', 'Vindiou de vindiou !', 'Cré vain diou !', 'Bonne mère !', 'Mazette, quel désastre !',
+  'Ah, la boulette ! Et sans sauce.', 'Quelle calembredaine !', 'Billevesées !', 'Fariboles et coquecigrues !', 'Quel charivari !', 'Nous voilà dans de beaux draps, et ils ne sont même pas repassés !', 'Mes sels ! Qu\'on m\'apporte mes sels !', 'Anselme, mes sels… et le porto !', 'Je défaille. Non, je me retiens.', 'Mon corset vient de lâcher !', 'Ciel, mon carreau !', 'Même mon caniche aurait passé.', 'Feu ma tante Philomène vient de se retourner dans son caveau.', 'On a guillotiné des Clermont-Tornade pour moins que cela !', 'C\'est d\'un commun !', 'Triple buse de bénitier !', 'Espèce de cornichon en gelée !', 'Grand dadais de compétition !', 'Oh, le joli naufrage !', 'Que le grand cric me croque !', 'Turlututu, chapeau pointu !', 'Nom d\'un tutu à ressorts !'];
+const CEL_YES = ['Mazette !', 'Fichtre, quel talent !', 'Bigre, c\'est brillant !', 'Foi de Clermont-Tornade, c\'est du grand art !', 'Exquis !', 'Délicieux !', 'Divin !', 'Succulent !', 'C\'est épatant !', 'C\'est chouette comme tout !', 'Quelle merveille !', 'Bravo, bravissimo !', 'Vous m\'en voyez toute chose !', 'J\'en perds mon face-à-main !', 'J\'en frétille de la voilette !', 'Oh ! J\'en ai le chignon qui frise !', 'Anselme, le champagne ! Le bon, pas celui des cousins.', 'Voilà qui mérite une praline. Allez, deux.', 'C\'est plus beau que Versailles un jour sans touristes !', 'Quelle classe ! On vous croirait né dans un carrosse.', 'Même la baronne en a posé sa tasse.', 'C\'est du nanan !', 'C\'est aux petits oignons !', 'Aux petits oignons, et servi sur argenterie !', 'Ça, c\'est envoyé !', 'Oufti, quel panache !', 'Potferdek, que c\'est bien joué !', 'Voilà du bridge, une fois !', 'Peuchère, que c\'est beau !', 'Boudiou, la belle enchère !', 'Vingt dieux, la belle église !', 'Fouchtra, c\'est du solide !', 'Mille compliments, et je suis avare.', 'Je vous adopte. Vous aurez la petite chambre du donjon.', 'Je vous lègue mon argenterie. Enfin, une cuillère.', 'Du velours, mes trésors, du velours !', 'Du caviar ! À la louche !', 'Quelle élégance ! Quelle cambrure dans l\'enchère !', 'Époustouflant de la tête aux pantoufles !', 'Mirobolant !', 'Mirifique !', 'Abracadabrantesque, et pourtant juste !', 'Superlificoquentieux ! Oui, le mot existe : je viens de l\'inventer.', 'Mon cœur de jeune fille a fait un bond. Il n\'est plus tout jeune, prudence.', 'On applaudit, avec les gants s\'il vous plaît !', 'Napoléon n\'aurait pas fait mieux. Il trichait, d\'ailleurs.', 'Le grand Manitou du tapis vert, c\'est vous !', 'C\'est le pompon, et il est en soie !', 'Cristi, que c\'est fin !', 'Sublime ! Forcément sublime !', 'Voilà un esprit bien coiffé !'];
+const CEL_TAIL = ['Allons, on se redresse, le menton haut.', 'Je n\'ai rien vu. Anselme non plus.', 'Cela restera entre nous, et la moitié de Namur.', 'Mon arrière-grand-père a perdu un moulin comme cela.', 'Ce n\'est rien : on a vu pire à la cour.', 'On respire, on se repoudre, on recommence.', 'Ma grand-mère disait : l\'erreur est humaine, mais elle est surtout mal élevée.', 'Je vous pardonne. Demain.', 'Un petit remontant, et il n\'y paraîtra plus.', 'Ne le dites pas à la baronne, elle le répéterait.'];
+// Les apartés : pour chaque trait d'esprit anglais, celui de Mademoiselle Célestine
+const CEL_AP = {
+  'Heavens, no.': 'Dieu m\'en préserve.', 'I promise.': 'Parole de Clermont-Tornade.', 'Rather cheeky, isn\'t it?': 'Le petit effronté !', 'Elementary, my dears.': 'Simple comme un nœud papillon.',
+  'Customs, darling. Nobody escapes customs.': 'La douane, mes trésors. Même ma tante Philomène y a laissé son jambon.', 'No exceptions. Not even for the captain.': 'Aucune exception. Pas même pour un vicomte.', 'Every hand has its own little ticket.': 'À chaque main son petit carton d\'invitation.',
+  'Spades rule the waves, as we say in England.': 'Le pique est de sang bleu, les autres sont de la famille éloignée.', 'Spades rule the waves.': 'Le pique passe toujours le premier à table.', 'Splendid.': 'Exquis.', 'Splendid!': 'Exquis !', 'Now then.': 'Reprenons, je vous prie.', 'Do write this down.': 'Notez, notez, et d\'une belle écriture.',
+  'Shall we?': 'Votre bras, je vous prie ?', 'Jolly good!': 'Voilà qui est troussé !', 'and the loser makes the tea.': 'et que le perdant cire mes bottines.', 'Well done if you found it.': 'Mes compliments à qui l\'a trouvée.', 'Quite right.': 'Tout juste, Auguste.', 'There we are.': 'Et voilà le travail.', 'Take your time.': 'Prenez votre temps : la noblesse n\'est jamais pressée.',
+  'Yes? A question?': 'Plaît-il ? Une question ?', 'The example, once more.': 'L\'exemple, en rappel, comme à l\'Opéra.', 'Oh dear.': 'Saperlipopette.', 'Good evening, my dears.': ['Bonsoir, mes trésors.', 'Bonsoir, mes petits chatons emperlés.', 'Bonsoir, mes agneaux.'], 'Good evening.': 'Bonsoir la compagnie.',
+  'Simple, isn\'t it?': 'Même mon cousin Gontran l\'a compris. En trois ans.', 'Four locks. Never skip one.': 'Quatre serrures. On ne passe pas par la fenêtre, on n\'est pas chez les Atrides.', 'Customs cleared.': 'La douane salue et ouvre la barrière.', 'No shame in that.': 'Aucune honte à cela. On a sa dignité.', 'Hands on your knees, please.': 'Les mains sur les genoux, comme chez Monseigneur.',
+  'Three, and not a crumb more.': 'Trois, et pas une miette de spéculoos de plus.', 'Traffic jam on the Nile.': 'Un bouchon, comme sur le ring de Bruxelles !', 'Like the Queen\'s corgis.': 'Comme Anselme, le jour de l\'argenterie.', 'Splendid. Tea time.': 'Exquis. À la praline !', 'Welcome back on board.': 'Vous revoilà ! J\'ai failli m\'inquiéter.', 'Captain on the bridge.': 'Un seul maître à bord, et bien coiffé.',
+  'Rather clever, the Texans.': 'Pas sots, ces cow-boys.', 'Even a weak hand can be useful.': 'Même un cousin sans le sou peut servir à table.', 'Think, my dears, think.': 'Cogitez, mes trésors, cogitez.', 'Patience is a virtue, especially at bridge.': 'Patience : j\'attends bien un mari depuis la Belle Époque.', 'Elementary, my dear Watson.': 'Clair comme de l\'eau de Spa.', 'Never fight a battle you have already lost.': 'On ne charge pas à cheval quand le cheval est parti.',
+  'Ah, there you are. Splendid.': 'Ah, vous voilà ! Et peignés, en plus.', 'Love changes everything.': 'L\'amour, toujours l\'amour. Et un petit doubleton.', 'Teamwork, darling.': 'Un couple uni, c\'est deux têtes et un seul contrat.', 'Nothing at all can be worth a great deal.': 'Rien du tout, et pourtant cela vaut une fortune. Comme mon titre.', 'The short hand does the work.': 'C\'est la petite main qui trime, comme toujours.', 'First things first.': 'Chaque chose en son temps, et les gants avant le chapeau.',
+  'Ruff first, ask questions later.': 'On coupe d\'abord, on papote ensuite.', 'The auction writes the plan.': 'Les enchères cancanent, et nous, on écoute.', 'Jolly good. Tea?': 'Voilà. Une petite goutte ?', 'Leave no stone unturned.': 'On regarde même sous le tapis. Surtout sous le tapis.', 'No trumps, no ruffs, no extra points.': 'Pas d\'atout, pas de coupe, pas de points. Et pas de dessert.', 'Give a little, take a lot.': 'On donne un petit pain, on reprend la boulangerie.',
+  'Never empty the larder before the siege.': 'On ne vide pas le garde-manger avant l\'arrivée des cousins.', 'Plan early, sleep well.': 'Qui prévoit tôt digère mieux.', 'Traffic lights, darling. Even in Cairo.': 'Feu rouge, on s\'arrête. Même en calèche.', 'Don\'t hide your light under a bushel.': 'Quand on a de la fortune, on sort au moins les boucles d\'oreilles.', 'Take the money and run.': 'On ramasse les écus, et l\'on file par l\'office.', 'Strike while the iron is hot.': 'On mange la gaufre tant qu\'elle est chaude.',
+  'Listen to the auction. It whispers the plan.': 'Écoutez aux portes : à la table, c\'est permis.', 'Ladies and gentlemen, the big hands.': 'Sortez les gants blancs : voici les grosses mains.', 'Rather rude, and terribly effective.': 'C\'est grossier, c\'est mal élevé… et j\'adore.', 'Slow is strong. As with tea.': 'Lentement, c\'est plus fort. Comme le café d\'Anselme.', 'A royal hand.': 'Une main à faire pâlir un Habsbourg.', 'A leap in the dark.': 'Un saut dans le noir, et en crinoline.', 'Never, ever, under an ace.': 'Jamais, au grand jamais, sous un As. C\'est une question d\'éducation.',
+  'Marriage is mostly about leads.': 'J\'ai vu des mariages finir pour une entame.', 'Well played. Splendid.': 'Bien joué. J\'en ai la voilette humide.', 'Your turn now.': 'À vous, mes trésors.', 'No cheating, please.': 'Et l\'on ne lorgne pas, fripouilles !', 'Off you go.': 'Hue, cocotte !', 'Tea time, my dears.': 'Entracte, et petits fours !', 'Let us see.': 'Voyons cela, à travers mon face-à-main.', 'And the answer is…': 'Et la réponse est, tenez-vous bien…', 'Drum roll, please.': 'Roulement de tambour, Anselme !',
+  'And the winner is…': 'Et la palme revient à…', 'Well, well, well.': 'Tiens, tiens, tiens.', 'Ladies and gentlemen…': 'Oyez, oyez, braves gens…', 'Excellent question.': 'Oh, la belle question !', 'Good question, my dear.': 'Question distinguée, mon trésor.', 'Ah, I was hoping someone would ask.': 'Ah ! J\'espérais tant qu\'on me le demande.' };
+const celTk = s => `[[cel:${celNb(s)}]]`;
+function profTx(say) { let s = String(say == null ? '' : say); if (profId() !== 'cel') return s;
+  return s.replace(/\[\[en:([^\]]+)\]\]/g, (m, x) => { x = x.replace(/\\'/g, '\''); const g = x.match(/^Good evening, (.+?)\. Good evening, (.+?)\.$/); if (g) return celTk(`Mes hommages, ${g[2]}. Bonsoir, ${g[1]}, tenez-vous droit.`); const c = CEL_AP[x]; return c ? celTk(Array.isArray(c) ? pick(c) : c) : ''; })
+    .replace(/Je suis Mademoiselle Célestine(?!\s+de)/g, `Je suis ${CEL_FULL}, oui, tornade comme le vent`).replace('Récapitulons, avant le thé.', 'Récapitulons, avant l\'apéritif.'); }
+// une exclamation ou un compliment, sans se répéter
+const PROF_LAST = [];
+function profDraw(L) { const F = L.filter(x => !PROF_LAST.includes(x)), x = pick(F.length ? F : L); PROF_LAST.push(x); if (PROF_LAST.length > 24) PROF_LAST.shift(); return x; }
+const profOops = () => profId() === 'cel' ? celNb(profDraw(CEL_OOPS)) : profDraw(MISS_OOPS);
+const profYes = () => profId() === 'cel' ? celNb(profDraw(CEL_YES)) : profDraw(MISS_YES);
+const profTk = x => `[[${profId() === 'cel' ? 'cel' : 'en'}:${x}]]`;
+const profTail = () => profId() === 'cel' && Math.random() < .5 ? ' ' + celNb(profDraw(CEL_TAIL)) : '';
+voxPlan = function (say) {
+  const segs = [], re = /\[\[(en|cel):([^\]]+)\]\]/g; let last = 0, m; say = profTx(say);
+  while ((m = re.exec(say))) { if (m.index > last) segs.push({ en: false, t: say.slice(last, m.index) }); segs.push({ en: m[1] === 'en', x: m[1] === 'cel', t: m[2] }); last = re.lastIndex; }
+  if (last < say.length) segs.push({ en: false, t: say.slice(last) });
+  const out = []; segs.forEach(g => { (g.t.match(/[^.!?…]+[.!?…]*/g) || []).forEach(x => { const t = x.trim(); if (t.replace(/[\s.,!?…:;»«]/g, '')) out.push({ en: g.en, x: !!g.x, t }); }); });
+  return out;
+};
+// ---------- la meilleure voix pour chacune : les voix d'Edge d'abord, puis celles de l'ordinateur ----------
+const VOX_ORD = { en: ['Sonia', 'Libby', 'Serena', 'Kate', 'Martha', 'Stephanie', 'Hazel', 'Susan', 'Google UK English Female', 'Fiona'], fr: ['Vivienne', 'Denise', 'Charline', 'Ariane', 'Brigitte', 'Coralie', 'Audrey', 'Aur[ée]lie', 'Am[ée]lie', 'Marie', 'Julie', 'Hortense', 'C[ée]line', 'Virginie', 'Google fran'] };
+voxPick = function (kind) { const L = voxVoices(), o = voxO(), want = kind === 'en' ? o.gbName : o.frName; if (want) { const v = L.find(x => x.name === want); if (v) return v; }
+  const C = L.filter(v => (kind === 'en' ? /^en[-_]GB/i : /^fr/i).test(v.lang)); for (const n of VOX_ORD[kind]) { const M = C.filter(v => new RegExp(n, 'i').test(v.name)); if (M.length) return M.find(v => /Premium/i.test(v.name)) || M.find(v => /Enhanced|Natural|am[ée]lior/i.test(v.name)) || M[0]; }
+  return C.find(v => !/(Eloise|Maisie|Male)\b/i.test(v.name)) || C[0] || (kind === 'en' ? L.find(v => /^en/i.test(v.lang)) || null : null); };
+// ---------- choisir son professeur ----------
+function profSet(id) { const a = String(MISS), ia = String(PROF_IC), o = voxO(); o.prof = id; o.mode = id === 'cel' ? 'fr' : 'gb'; save(); const b = String(MISS), ib = String(PROF_IC); voxStop(); if (a === b) return; const sw = s => typeof s === 'string' ? s.split(CEL_FULL).join(a).split(a).join(b).split(ia).join(ib) : s;
+  if (CRS && CRS.st) { CRS.st.forEach(S => { S.html = sw(S.html); S.say = sw(S.say); }); CRS.sub = ''; }
+  const pn = [...app.querySelectorAll('.vxp')], w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (!pn.some(p => p.contains(n)) && (n.nodeValue.includes(a) || n.nodeValue.includes(ia))) n.nodeValue = sw(n.nodeValue);
+  try { if (CRS && tvLive() && app.querySelector('.crs')) crsSend(); } catch (e) { } }
+voxPanel = function () {
+  const o = voxO(), id = profId(), L = voxVoices(), v = voxCur(), kind = id === 'cel' ? 'fr' : 'en', off = o.mode === 'off';
+  const opts = off ? [] : L.filter(x => (kind === 'en' ? /^en/i : /^fr/i).test(x.lang)).sort((a, b) => (VOX_NAT.test(b.name) - VOX_NAT.test(a.name)) || a.name.localeCompare(b.name));
+  const nat = L.some(x => VOX_NAT.test(x.name)), ton = o.ton || 'nat', best = off ? null : (() => { const s = [o.gbName, o.frName]; o.gbName = o.frName = null; const b = voxPick(kind); [o.gbName, o.frName] = s; return b; })();
+  const card = (k, ic, t, d) => `<button class="vxb vxprof ${id === k ? 'on' : ''}" data-vx="prof" data-v="${k}"><span class="vxf">${ic}</span><b>${t}</b><small>${d}</small></button>`;
+  return `<div class="vxp"><div class="vxhead"><span class="vxav">${PROF_IC}</span><div><b>Au tableau : ${MISS}</b><span class="small">${off ? 'Muette : elle parle en sous-titres.' : v ? escA(v.name) : 'Aucune voix sur cet appareil : sous-titres seulement.'}</span></div><button class="btn small" data-vx="test">🔊 Écouter</button></div>
+   <div class="vxseg vx2">${card('whit', '👒', 'Miss Whitcombe', 'accent anglais, « By Jove! » et tasse de thé')}${card('cel', '🦚', 'Mlle Célestine de Clermont-Tornade', 'accent français, « Saperlipopette ! » et petits fours')}</div>
+   <button class="chip vxmute ${off ? 'on' : ''}" data-vx="mute">${off ? '🔊 Rendre la voix' : '🔇 Sans la voix, avec les sous-titres'}</button>
+   ${opts.length > 1 ? `<label class="vxsel">La voix exacte <select data-vxsel>${opts.map(x => `<option value="${escA(x.name)}" ${v && x.name === v.name ? 'selected' : ''}>${escA(x.name.replace(/^Microsoft |^Google /, ''))}${best && x.name === best.name ? ' · conseillée' : VOX_NAT.test(x.name) ? ' ✨' : ''}</option>`).join('')}</select></label>` : ''}
+   ${off ? '' : `<div class="vxrow"><span class="small">Le ton</span>${Object.entries(VOX_TON).map(([k, [p, t]]) => `<button class="chip ${ton === k ? 'on' : ''}" data-vx="ton" data-v="${k}">${t}</button>`).join('')}<span class="small">Le débit</span><button class="chip" data-vx="rate" data-v="-">🐢</button><button class="chip" data-vx="rate" data-v="+">🐇</button></div>`}
+   ${!off && !nat ? `<p class="small">✨ Pour une voix plus vivante sur Windows : ouvrez l'application dans <b>Edge</b>, avec internet. ${id === 'cel' ? '« Vivienne »' : '« Sonia »'} y est la plus naturelle.</p>` : ''}</div>`;
+};
+vxTest = function () { const N = ecoNames(); voxStop(); if (profId() === 'cel') return voxSay(`[[cel:${celNb(pick(['Mes hommages, mes trésors !', 'Bonsoir, mes agneaux !']))}]] Je suis Mademoiselle Célestine. Douze points, et l'on ouvre : c'est ainsi, chez nous, depuis les croisades. Et si ${N.a} se trompe ? ${profTk(profOops())} Et si ${N.b} trouve ? ${profTk(profYes())}`);
+  voxSay(`[[en:Good evening, my dears.]] Bonsoir ${N.a}, bonsoir ${N.b}. Ce soir, nous parlons d'ouvertures : douze points, et l'on ouvre. Une question ? [[en:Splendid!]]`); };
+document.addEventListener('click', e => { const t = e.target.closest('[data-vx="prof"],[data-vx="mute"]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); const o = voxO();
+  if (t.dataset.vx === 'prof') { profSet(t.dataset.v); vxRefresh(); return vxTest(); }
+  const id = profId(); o.prof = id; o.mode = o.mode === 'off' ? (id === 'cel' ? 'fr' : 'gb') : 'off'; save(); voxStop(); vxRefresh(); if (o.mode !== 'off') vxTest(); }, true);
+// à l'école à deux aussi, on choisit son professeur
+{ const _eh = ecoHome; ecoHome = function () { const r = _eh.apply(this, arguments); try { const h = app.querySelector('.ecohero'); if (h && !app.querySelector('.vxp')) h.insertAdjacentHTML('afterend', `<div class="card">${voxPanel()}</div>`); } catch (e) { } return r; }; }
+// le mot de la fin
+{ const _pb = progBilan; progBilan = function () { const r = _pb.apply(this, arguments); try { if (profId() === 'cel') { const c = app.querySelector('.wrap .card'); if (c) c.insertAdjacentHTML('beforeend', `<p class="celmot">🦚 « ${celNb(pick(['Deux heures de bridge, et pas un duel à l\'épée : la famille progresse.', 'Je vous trouve en beauté, et presque en règle.', 'Rentrez vos piques, sortez les petits fours : la séance est levée !', 'Mon arrière-grand-père disait : qui compte ses levées ne compte pas ses créanciers.', 'Vous avez été divins. Enfin, vous surtout. Je ne dirai pas qui.']))}\u00a0»</p>`); } } catch (e) { } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>

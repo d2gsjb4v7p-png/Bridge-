@@ -1,14 +1,20 @@
-// Entraîneur de bridge : fonctionnement hors réseau, mises à jour immédiates
-const CACHE = 'bridge-nathalie-2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// Entraîneur de bridge — toujours la dernière version avec internet, la dernière copie gardée sans internet.
+const CACHE = 'bridge-app-v1';
+const key = u => { const x = new URL(u); x.search = ''; x.hash = ''; if (x.pathname.endsWith('/index.html')) x.pathname = x.pathname.slice(0, -10); return x.href; };
+async function net(url) {
+  const r = await fetch(url, { cache: 'no-cache', credentials: 'same-origin' });
+  if (r.ok) { try { await (await caches.open(CACHE)).put(key(url), r.clone()); } catch (e) { } }
+  return r;
+}
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all(['./', 'manifest.webmanifest'].map(f => net(new URL(f, self.registration.scope).href).catch(() => { })))); });
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  if (e.request.mode === 'navigate') {
-    // la page : toujours la version du site (sans copie du navigateur), sinon la copie gardée pour le hors-ligne
-    e.respondWith(fetch(e.request.url, { cache: 'no-store' }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); return r; }).catch(() => caches.match('./index.html')));
-    return;
-  }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  const q = e.request; if (q.method !== 'GET' || new URL(q.url).origin !== self.location.origin || q.headers.has('range')) return;
+  const N = net(q.url); e.waitUntil(N.catch(() => { }));
+  e.respondWith((async () => {
+    const old = await (await caches.open(CACHE)).match(key(q.url)); if (!old) return N;
+    // réseau trop lent : la copie gardée s'ouvre, et la nouvelle version servira à la prochaine ouverture
+    const slow = new Promise(r => setTimeout(() => r(old), 8000));
+    return Promise.race([N.then(r => r.ok ? r : old, () => old), slow]);
+  })());
 });
