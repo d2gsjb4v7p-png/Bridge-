@@ -2452,6 +2452,19 @@ button .defx{display:none!important}
 @media (min-width:1000px) and (max-height:710px){.tv2 .tvl .card{padding:6px 12px;margin-bottom:7px}.tv2 .hand{zoom:.87}.solo .eco.pb .bid{padding-top:5px;padding-bottom:5px;min-height:34px}}
 
 .vxseg.vx2{grid-template-columns:1fr 1fr!important}.vxprof b{line-height:1.2}.vxprof small{display:block;margin-top:3px}.vxmute{margin-top:9px}.celmot{font-style:italic;margin:12px 0 0}
+
+.bilr{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.bilr b{flex:1;font-weight:600}.bilr small{opacity:.75;white-space:nowrap}.bilr.vn b{font-weight:400}
+.bilnsp{display:block;width:100%;margin-top:12px}.bilc{border-top:1px solid var(--line);padding:14px 0}.bilck span{font-size:20px}.bilck.on{background:color-mix(in srgb,var(--gold,#c9982f) 14%,transparent)}.bil .prgb{margin-bottom:12px}.ppit.bilk{opacity:.6}
+.wrap.bil .card.phero{margin:0 0 14px}.wrap.bil .phero p b{font:inherit;font-weight:700}
+
+.galon{width:44px;height:auto;flex:none}.galon.big{width:104px;display:block;margin:0 auto 8px}.marcard{display:flex;align-items:center;gap:14px;text-align:left}.marcard b{display:block;font-size:19px}.marcard small{display:block;opacity:.85}.quai .galon{filter:grayscale(1);opacity:.55}.marhero{text-align:center}.marhero h2::after{margin-left:auto;margin-right:auto}
+.marb{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:10px 0}.marb .prgb{grid-column:1/-1}.marl{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.marl:last-child{border:0}.marl .galon{width:30px}.marl b{flex:1}.marl small{text-align:right;opacity:.8}.marl.off .galon{opacity:.4}.marl.off b{font-weight:400}.marl.cur{background:color-mix(in srgb,var(--gold,#c9982f) 16%,transparent);border-radius:10px;padding-left:8px;padding-right:8px}.mysl{margin:8px 0}
+[data-tabv="chemin"]>.card+.ptab0{margin-top:0}
+
+.dayl{margin:12px 0 14px}.days{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;font:inherit;color:inherit;cursor:pointer}.days:last-child{border:0}.days>span:first-child{font-size:22px;width:28px;text-align:center;flex:none}.days b{display:block;font-weight:600}.days small{display:block;opacity:.8}.days.ok{opacity:.6}.days.cur b{font-weight:800}
+.wrap .phero.dayc{margin-top:0}.causeb{display:flex;flex-wrap:wrap;gap:8px}.cause{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.causem{margin:0}
+.slowm{margin:0 0 10px;text-align:center}.wrap.hold button{pointer-events:none;opacity:.45;transition:opacity .3s}
+body.hastabs:not(.tv) .tvbtn{bottom:84px}
 </style>
 </head>
 <body>
@@ -7250,7 +7263,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v338';
+const APP_V = 'v341';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -9118,7 +9131,7 @@ function lessonPage(id) {
 //  ACCUEIL ET MENU
 // ====================================================================
 const LOGO = `<svg class="logo" viewBox="0 0 80 48" aria-hidden="true"><g transform="rotate(-27 40 50)"><rect x="30" y="6" width="20" height="30" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/><text x="40" y="26" font-size="13" text-anchor="middle" fill="var(--ink)">&#9824;</text></g><g transform="rotate(-9 40 50)"><rect x="30" y="6" width="20" height="30" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/><text x="40" y="26" font-size="13" text-anchor="middle" fill="var(--red)">&#9829;</text></g><g transform="rotate(9 40 50)"><rect x="30" y="6" width="20" height="30" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/><text x="40" y="26" font-size="13" text-anchor="middle" fill="var(--red)">&#9830;</text></g><g transform="rotate(27 40 50)"><rect x="30" y="6" width="20" height="30" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/><text x="40" y="26" font-size="13" text-anchor="middle" fill="var(--ink)">&#9827;</text></g></svg>`;
-const LEGAL = `<p class="legal">© 2026 <b>Arnaud de Beukelaer</b>, auteur de ce site · Tous droits réservés.<br>Cette application ne peut être communiquée à des tiers sans l'accord de l'auteur.<br>Contact : <a href="mailto:arnaud.de.beukelaer@gmail.com">arnaud.de.beukelaer@gmail.com</a><br><span class="ver">Version du 22 novembre 2026 (${APP_V})</span></p>`;
+const LEGAL = `<p class="legal">© 2026 <b>Arnaud de Beukelaer</b>, auteur de ce site · Tous droits réservés.<br>Cette application ne peut être communiquée à des tiers sans l'accord de l'auteur.<br>Contact : <a href="mailto:arnaud.de.beukelaer@gmail.com">arnaud.de.beukelaer@gmail.com</a><br><span class="ver">Version du 25 décembre 2026 (${APP_V})</span></p>`;
 function welcome() {
   CUR = null; X = null; const p = ST.prof;
   const SUITS4 = '<span class="d4"><i>♠</i><i class="r">♥</i><i class="r">♦</i><i>♣</i></span>';
@@ -15531,7 +15544,7 @@ function openStep(P, kid) { const o = ST.opt && ST.opt.t2open; if (o != null && 
 t2Path = function () {
   const conf = ST.prof === 'confirme', nv = ST.nivDone;
   return `<div class="card t2path"><h2>🪜 Le parcours d'entraînement, dans l'ordre</h2><p class="small">Huit étapes, dans l'ordre du cours : on joue d'abord (compter, le plan du déclarant, l'entame, la défense), puis on enchérit (les enchères, les enchères disputées, le chelem), et enfin tout ensemble. À chaque réponse : <b>juste</b>, on vous dit pourquoi ; <b>faux</b>, pourquoi ce choix ne va pas, ce qu'il fallait faire, et pourquoi.</p>
-  ${conf ? `<div class="nivc${nv ? ' done' : ''}"><b>🎓 Test de niveau</b><span class="small">${nv ? 'Fait. Les étapes réussies sont validées ; vous pouvez le refaire.' : '16 questions, deux par étape : on valide ce que vous savez déjà, et on vous dit par où commencer.'}</span><div class="acts"><button class="btn${nv ? ' sec' : ''}" data-t2="niveau">${nv ? 'Refaire le test' : 'Passer le test de niveau'}</button></div></div>` : ''}
+  ${conf ? `<div class="nivc${nv ? ' done' : ''}"><b>🎓 Test de niveau</b><span class="small">${nv ? 'Fait. Les étapes acquises sont validées ; vous pouvez le refaire.' : 'Quatre volets courts : on valide ce que vous savez déjà, et on vous dit par où commencer.'}</span><div class="acts"><button class="btn${nv ? ' sec' : ''}" data-t2="niveau">${nv ? 'Refaire le test' : 'Passer le test de niveau'}</button></div></div>` : ''}
   ${medalRow(T2_PATH, false)}${t2ErrCard()}${stepsHtml(T2_PATH, false, openStep(T2_PATH, false))}</div>`;
 };
 kidPath = function () { const g = kAge() === 'grand'; const P = KID_PATH.filter(s => g || !s.grand); return `<div class="card t2path kpath"><h2>🪜 ${g ? 'Ton parcours d\'entraînement' : 'Mes petits défis'}</h2><p class="small">${g ? 'Dans l\'ordre, de la plus facile à la plus difficile. Chaque réponse est expliquée !' : 'Un défi à la fois. Si tu te trompes, on t\'explique pourquoi !'}</p>${medalRow(P, true)}${g ? t2ErrCard() : ''}${stepsHtml(P, true, openStep(P, true))}</div>`; };
@@ -16728,7 +16741,7 @@ if (typeof SR_TOP !== 'undefined') {
 //  · LA 2e MAIN PETITE · LES CUE-BIDS DE CONTRÔLE (style italien)
 // ====================================================================
 // ---------- les quatre catégories ----------
-const CAT4 = ['Je suis débutant', 'Je sais jouer au bridge', 'Je suis un joueur confirmé', 'Je veux devenir un joueur professionnel'];
+const CAT4 = ['Les fondations', 'Les automatismes', 'Le jugement', 'Les conventions de compétition'];
 COURS.forEach((L, i) => { if (CAT4[i]) { L.t = CAT4[i]; delete L.lab; } });
 if (typeof ADULT_COURS !== 'undefined' && ADULT_COURS) ADULT_COURS.forEach((L, i) => { if (CAT4[i]) { L.t = CAT4[i]; delete L.lab; } });
 [1, 2, 3, 4].forEach(k => { if (!TIERS[k]) return; const g = Object.getOwnPropertyDescriptor(TIERS[k], 0), prev = g && g.get; const lab = `Saison ${k} · ${CAT4[k - 1]}`;
@@ -17504,7 +17517,7 @@ function pTap(q, lab) {
 //  jouer, ce sont les donnes, les jeux et les tournois ; Moi, c'est la progression et les réglages.
 // ====================================================================
 let TAB = 'chemin';
-const TABS = () => { const tu = PTU(), ad = tone() === 'adulte' && ST.prof !== 'enseignant', pg = ad && ST.prof !== 'adulte'; return [['chemin', '🧭', pg ? 'Parcours' : tu ? 'Mon chemin' : 'Le chemin'], ['reviser', '🔁', ad ? 'Aujourd\'hui' : 'Réviser'], ['jouer', '🃏', 'Jouer'], ['moi', '👤', 'Moi']]; };
+const TABS = () => { const tu = PTU(), ad = tone() === 'adulte' && ST.prof !== 'enseignant', pg = ad && ST.prof !== 'adulte'; const L_ = [['chemin', '🧭', pg ? 'Parcours' : tu ? 'Mon chemin' : 'Le chemin'], ['reviser', '🔁', ad ? 'Aujourd\'hui' : 'Réviser'], ['jouer', '🃏', 'Jouer'], ['moi', '👤', 'Moi']]; if (ad) { const r = L_.splice(1, 1)[0]; r[1] = '☀️'; L_.unshift(r); } return L_; };
 const tabBar = () => `<nav class="tabbar" aria-label="Navigation">${TABS().map(([k, ic, t]) => `<button class="${k === TAB ? 'on' : ''}" data-tab="${k}"${k === TAB ? ' aria-current="page"' : ''}><span>${ic}</span><b>${t}</b>${k === 'reviser' && revBadge() ? `<i>${revBadge()}</i>` : ''}</button>`).join('')}</nav>`;
 function revBadge() { try { const P = PS(); const due = (typeof errDue === 'function' ? errDue().length : 0); return (pRevPool().length && P.day !== pToday() ? 1 : 0) + (due ? 1 : 0) || ''; } catch (e) { return ''; } }
 const TAB_SEL = {
@@ -19844,7 +19857,7 @@ ${KEEP('10-11 H (1re, 2e ou 3e position) : H + mes deux plus longues ≥ 20, ave
   const put = (Ls) => { const L2 = Ls.find(L => L.ch.some(c => c.id === 'o2r')); if (!L2 || L2.ch.includes(N2_R2015)) return; L2.ch.splice(L2.ch.findIndex(c => c.id === 'o2r') + 1, 0, N2_R2015); };
   put(AC); if (COURS !== AC) put(COURS); try { CH_THEME.bid.push('r2015'); } catch (e) { } }
 const RC_N = 16, RC_PASS = 14;
-const ST_LV = ['', 'Débutant', 'Je sais jouer', 'Confirmé', 'Joueur professionnel'];
+const ST_LV = ['', 'Les fondations', 'Les automatismes', 'Le jugement', 'La compétition'];
 const PARTS = [
   { id: 'P1', ic: '🗣️', t: 'Les enchères', s: 'Enchères', d: 'Ouvrir, répondre, redemander, les conventions, la compétition et le chelem.', ch: [
     { id: 'E1', lv: 1, ic: '🔢', t: 'Compter ses points et ouvrir', subs: ['c4', 'c5'] },
@@ -25828,7 +25841,7 @@ const PSTEPS = [
   ['donnes', '🂡', 'Les 4 donnes de la leçon', '35 min', X => 'Préparées pour la séance et vérifiées par le solveur. Les enchères ensemble sur la TV, cartes ouvertes, puis l\'un joue, l\'autre commente. On alterne.', ['d0', 'd1', 'd2', 'd3']],
   ['bilan', '🏅', 'Le bilan', '5 min', X => 'Ce qu\'il faut retenir, vos questions gardées, et les 10 minutes par jour d\'ici la prochaine séance.', ['bilan']]];
 function progHome() {
-  PCUR = null; const S = progST(), N = ecoNames(), next = PROG.find(x => !progR(x.id).bilan) || PROG[PROG.length - 1];
+  PCUR = null; const S = progST(), N = ecoNames(), next = PROG.find(progTodo) || PROG[PROG.length - 1];
   show(`${topBar('📘 Le Programme', `${escA(N.a)} et ${escA(N.b)} · avec ${MISS}`, 'menu')}<div class="wrap eco">
    <div class="card ecohero"><h2>Le Programme</h2><p>Des séances de <b>2 heures</b>, comme un cours au club, <b>moitié enchères, moitié jeu de la carte</b>. ${MISS} donne la théorie par petits blocs, vous l'essayez aussitôt, puis vous jouez <b>4 donnes préparées</b> pour la leçon.</p>
    <button class="btn" data-prog="sess" data-v="${next.id}">▶ ${S.s[next.id] ? 'Reprendre' : 'Commencer'} : séance ${progN(next)}, ${next.t}</button></div>
@@ -25836,7 +25849,7 @@ function progHome() {
    <p class="small">Entre deux séances : <b>10 minutes par jour</b> dans « Aujourd'hui », chacun sur son téléphone. C'est là que naissent les automatismes : un peu chaque jour vaut mieux que beaucoup une fois par semaine.</p></div>
    <details class="card"><summary><b>🖥️ Installer la salle de classe</b></summary><p>Le portable et la <b>TV de 98 pouces</b> en écran étendu (Windows + P, « Étendre »). Le portable pilote, la TV montre le tableau, les enchères et le jeu. Dans la séance, « 📺 Ouvrir l'écran de la TV » une seule fois suffit.</p><p class="small">Pour la voix de ${MISS} sur Windows, ouvrez l'application dans Edge : ses voix « Natural » sont les plus vivantes.</p></details>
    <div class="card"><div class="label">Les élèves</div><label class="duolab">Élève 1<input class="duoin" id="prn1" maxlength="20" value="${escA(duoO().n1 || '')}" placeholder="Prénom"></label><label class="duolab">Élève 2<input class="duoin" id="prn2" maxlength="20" value="${escA(duoO().n2 || '')}" placeholder="Prénom"></label></div>
-   <div class="menu">${PROG.map((x, i) => { const r = progR(x.id), n = PSTEPS.filter(p => p[5].every(k => r[k])).length; return `<button class="tile" data-prog="sess" data-v="${x.id}"><span class="tn s${i % 4}">${r.bilan ? '✅' : x.ic}</span><span class="tt"><b>${i + 1}. ${x.t}</b><span class="small">${r.bilan ? 'Terminée' : n ? `En cours : ${n} / 7 étapes` : `🗣️ ${x.enc.split(' : ')[0]} · 🃏 ${x.carte.split(' : ')[0].split(',')[0]}`}</span></span><span class="chev">›</span></button>`; }).join('')}</div>
+   <div class="menu">${PROG.map((x, i) => { const r = progR(x.id), n = PSTEPS.filter(p => p[5].every(k => r[k])).length; return `<button class="tile" data-prog="sess" data-v="${x.id}"><span class="tn s${i % 4}">${r.bilan ? '✅' : x.ic}</span><span class="tt"><b>${i + 1}. ${x.t}</b><span class="small">${r.bilan ? 'Terminée' : progKnown(x) ? 'Déjà su, d\'après votre test' : n ? `En cours : ${n} / 7 étapes` : `🗣️ ${x.enc.split(' : ')[0]} · 🃏 ${x.carte.split(' : ')[0].split(',')[0]}`}</span></span><span class="chev">›</span></button>`; }).join('')}</div>
    <p class="small" style="text-align:center">Les séances suivantes s'écriront au fil de votre progression. L'école à deux et ses douze escales restent ouvertes : <a href="#" data-eco="home">les escales</a>.</p></div>`);
   ['prn1', 'prn2'].forEach((id, i) => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => { duoO()[i ? 'n2' : 'n1'] = el.value; save(); }); });
 }
@@ -25942,7 +25955,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-prog
   return progAct(d.prog, d.v); }, true);
 { const _es = ecoSess; ecoSess = function (id) { if (/^P\d/.test(id || '')) return progSess(id); return _es.apply(this, arguments); }; }
 { const _ea = ecoAct; ecoAct = function (a, v) { if (a === 'sess' && /^P\d/.test(v || '')) return progSess(v); return _ea.apply(this, arguments); }; }
-{ const _mnP = menu; menu = function () { const r = _mnP.apply(this, arguments); try { if (tone() === 'adulte') { const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-prog="home"]')) { const S = progST(), nx = PROG.find(x => !progR(x.id).bilan); j.insertAdjacentHTML('afterbegin', `<button class="card pbtop ecotile ptile" data-prog="home"><span class="pbic">📘</span><span><b>Le Programme${nx ? ` · séance ${progN(nx)}` : ''}</b><small>Des séances de 2 heures avec ${MISS} : moitié enchères, moitié jeu de la carte, et 4 donnes préparées pour chaque leçon.</small></span></button>`); } } } catch (e) { } return r; }; }
+{ const _mnP = menu; menu = function () { const r = _mnP.apply(this, arguments); try { if (tone() === 'adulte') { const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-prog="home"]')) { const S = progST(), nx = PROG.find(progTodo); j.insertAdjacentHTML('afterbegin', `<button class="card pbtop ecotile ptile" data-prog="home"><span class="pbic">📘</span><span><b>Le Programme${nx ? ` · séance ${progN(nx)}` : ''}</b><small>Des séances de 2 heures avec ${MISS} : moitié enchères, moitié jeu de la carte, et 4 donnes préparées pour chaque leçon.</small></span></button>`); } } } catch (e) { } return r; }; }
 
 // ====================================================================
 //  v328 — la voix de Miss Whitcombe (choix, intonation), le réflexe chronométré,
@@ -26073,8 +26086,8 @@ function jourBuild() {
   try { srDue().slice(0, 3).forEach(c => { const B = lesBats(c.id); for (let t = 0; t < 5 && B.length; t++) { const id = pick(B), b = T2_BATS[id]; let q = null; try { q = b.bank ? pick(b.bank) : b.gen(); } catch (e) { } if (add(q, { k: 'les', les: c.id, src: id, t: c.t })) break; } }); } catch (e) { }
   if (progAdv()) {
     const due = progDueL(), seenS = UNITS().filter(X => X.seen), base = due.length ? due : seenS.length ? seenS.slice(-3) : [];
-    const S = base.length ? base : [UNITS()[0]], first = !base.length;
-    for (let k = 0; L.length < JOUR_N && k < 80; k++) { const X = S[k % S.length], card = Math.floor(k / S.length) % 3 === 2, ex = first ? progRevL(PROG[0]) : X.ex; const id = pick(ex); const q = card ? X.cq() : bid(id); add(q, { k: 'sess', sess: first ? null : X.id, n: X.lab, src: card ? q && q.src : id, card }); }
+    const S = base.length ? base : (bilDone() ? (PALL.every(xDone) ? shuffle(PALL.slice()).slice(0, 8) : PALL.slice(PALL.indexOf(parcCur())).filter(x => !xDone(x)).slice(0, 3)).map(x => UNITS().find(u => u.id === 'A' + x.k)) : []).concat(bilDone() ? [] : [UNITS()[0]]), first = !base.length;
+    for (let k = 0; L.length < JOUR_N && k < 140; k++) { const X = S[k % S.length], card = Math.floor(k / S.length) % 3 === 2, ex = first ? (bilDone() ? X.ex : progRevL(PROG[0])) : X.ex; const id = pick(ex); const q = card ? X.cq() : bid(id); const sr = card ? q && q.src : id; if (bilDone() && q && ((k < 50 && bilKnown(['t2', sr])) || (k < 110 && L.filter(x => x._j.src === sr).length >= 3))) continue; add(q, { k: 'sess', sess: first ? null : X.id, n: X.lab, src: card ? q && q.src : id, card }); }
   } else { let pool = []; try { pool = pRevPool(); } catch (e) { }
     for (let k = 0; pool.length && L.length < JOUR_N && k < 60; k++) { const c = pick(pool), B = lesBats(c.id); if (!B.length) continue; const id = pick(B), b = T2_BATS[id]; let q = null; try { q = b.bank ? pick(b.bank) : b.gen(); } catch (e) { } add(q, { k: 'les', les: null, src: id, t: c.t }); } }
   return shuffle(L);
@@ -26125,7 +26138,7 @@ revBadge = function () { try { return tone() === 'enfant' ? (errDue().length ? 1
   const tile = j.querySelector('.ptile'); if (tile) tile.remove(); const eco = j.querySelector('[data-eco="home"]');
   // 1. Le cours : Le Programme d'abord, les leçons ensuite
   if (progAdv()) {
-    const X = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[PROG.length - 1], n = progDone(X), nx = progNext(X);
+    const X = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(progTodo) || PROG[PROG.length - 1], n = progDone(X), nx = progNext(X);
     const b = box('lesbox', '📖 Les leçons, une par une', 'Tous les chapitres à lire à votre rythme, les fiches de théorie et l\'école à deux'); [...c.children].filter(x => !x.classList.contains('quip')).forEach(x => b.querySelector('.plibin').appendChild(x)); if (eco) b.querySelector('.plibin').appendChild(eco);
     c.insertAdjacentHTML('afterbegin', `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">${PROF_IC}</span><div><b class="pht">Le Programme</b><div class="small">Séance ${progN(X)} sur ${PROG.length} · ${X.t}</div><div class="prgb"><i style="width:${Math.round(100 * n / 7)}%"></i></div></div></div><p class="small">🗣️ ${X.enc}<br>🃏 ${X.carte}</p><button class="btn big pgo" data-prog="sess" data-v="${X.id}">▶ ${nx ? (n ? 'Continuer' : 'Commencer') + ' la séance ' + progN(X) : 'Revoir la séance ' + progN(X)}</button><div class="acts"><button class="btn sec small" data-prog="home">Toutes les séances</button></div></div>`);
     const q = c.querySelector('.quip'); c.querySelector('.ptab0').insertAdjacentElement('afterend', b); if (q) c.appendChild(q);
@@ -26346,7 +26359,7 @@ function UNITS() { return PROG.map(X => ({ id: X.id, lab: `${PROF_IC} séance ${
 // ---------- l'onglet Parcours ----------
 { const _mn = menu; menu = function () { ACUR = null; const r = _mn.apply(this, arguments); try {
   if (!progAdv()) return r; const c = app.querySelector('[data-tabv="chemin"]'), h = c && c.querySelector('.ptab0'); if (!h || c.querySelector('.pfl')) return r;
-  const X = parcCur(), n = xN(X), tot = PALL.filter(xDone).length, P = PROG.find(x => x.id === (progST().cur || '') && !progR(x.id).bilan) || PROG.find(x => !progR(x.id).bilan) || PROG[0];
+  const X = parcCur(), n = xN(X), tot = PALL.filter(xDone).length, P = PROG.find(x => x.id === (progST().cur || '') && progTodo(x)) || PROG.find(progTodo) || PROG[0];
   h.outerHTML = `<div class="card phero ptab0"><div class="phtop"><span class="vxav big">🧭</span><div><b class="pht">${X.k} · ${X.t}</b><div class="small">${X.F.ic} Étage ${X.k[0]} : ${X.F.t} · ${tot} leçon${tot > 1 ? 's' : ''} sur ${PALL.length}</div><div class="prgb"><i style="width:${n * 25}%"></i></div></div></div><p class="small">Comprendre · Enchérir · Jouer · Défendre : chaque leçon mêle les quatre.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ ${n ? 'Continuer' : 'Commencer'} la leçon ${X.k}</button></div>`;
   const fl = PARC.map((F, i) => { const k = F.L.filter(xDone).length; return `<details class="card pfl" ${F === X.F ? 'open' : ''}><summary><span class="pfic">${F.ic}</span><span><b>${i + 1}. ${F.t}</b><small>${F.s}</small></span><em>${k} / ${F.L.length}</em></summary>${F.L.map(Y => `<button class="ppit ${Y === X ? 'cur' : ''}" data-parc="les" data-v="${Y.k}"><span>${xDone(Y) ? '✅' : xN(Y) ? '◐' : '○'}</span><b>${Y.t}</b><small>${Y.k}${Y.m ? ' · ' + PROF_IC : ''}</small></button>`).join('')}</details>`; }).join('');
   const miss = `<button class="card pbtop" data-prog="home"><span class="pbic">${PROF_IC}</span><span><b>À deux, avec ${MISS}</b><small>Des séances de 2 heures sur la TV. Prochaine : séance ${progN(P)}, ${P.t}.</small></span></button>`;
@@ -26592,6 +26605,8 @@ function bibHome() {
   ${[['data-pmfiches="1"', 'Les 14 fiches flash', 'Toutes les enchères du système, une carte par situation'], ['data-pmhome="1"', 'Le parcours mémoire', 'Les 14 fiches, étape par étape, de plus en plus vite'], ['data-t2="pmqall"', 'QCM de mémoire', '12 règles mélangées, dans les deux sens'], ['data-t2="pmvfall"', 'Vrai ou faux express', '15 règles en rafale'], ['data-t2="pmcall"', 'Comprendre l\'enchère', 'Quelle main a pu dire cela ?'], ['data-m2home="1"', 'Les séries par cœur', 'Dix enchères d\'affilée, sans faute'], ['data-casc="bid"', 'Les enchères en cascade', 'De la plus simple à la plus difficile'], ['data-casc="carte"', 'La carte en cascade', 'De la plus simple à la plus difficile']].map(([a, t, d]) => `<button class="ppit" ${a}><b>${t}<em class="bibd">${d}</em></b><small>›</small></button>`).join('')}</div>
   <div class="card pp4"><div class="pp4h"><span>🧭</span><div><b>Autrement</b></div></div>
   <button class="ppit" data-t2="niveau"><b>Le test de niveau<em class="bibd">Pour savoir où vous en êtes</em></b><small>›</small></button>
+  <button class="ppit" data-t2="champtest"><b>Le test d'entrée Champions<em class="bibd">Pour savoir si les conventions de compétition sont pour vous</em></b><small>›</small></button>
+  <button class="ppit" data-cch="chx"><b>La carte des conventions<em class="bibd">Le parcours Champions, des plus jouées aux options</em></b><small>›</small></button>
   <button class="ppit" data-eco="home"><b>L'école à deux<em class="bibd">Douze séances avec un coach, chacun sur son écran</em></b><small>›</small></button>
   <button class="ppit" data-sec="theorie"><b>Les fiches express<em class="bibd">Les règles sur une carte, pour réviser vite</em></b><small>›</small></button>
   <button class="ppit" data-sec="examens"><b>Les examens<em class="bibd">Pour vérifier un étage complet</em></b><small>›</small></button>
@@ -26671,7 +26686,7 @@ const etPAide = () => { const d = ETUIS[0], o = etDeal(d).slice(0, 5); return `<
 const RUBR = [
   ['data-pmfiches="1"', '📋', 'Les 14 fiches flash', 'fiche flash memoire resume carte'], ['data-pmhome="1"', '🧠', 'Le parcours mémoire', 'memoire memoriser coeur etape'], ['data-t2="pmqall"', '🧠', 'QCM de mémoire', 'qcm memoire questionnaire'], ['data-t2="pmvfall"', '✔️', 'Vrai ou faux express', 'vrai faux'], ['data-m2home="1"', '⏱️', 'Les séries par cœur', 'serie coeur'],
   ['data-casc="bid"', '🪜', 'Les enchères en cascade', 'cascade encheres'], ['data-casc="carte"', '🪜', 'La carte en cascade', 'cascade carte jeu'], ['data-t2="reflex"', '⚡', 'Le réflexe', 'reflexe chrono chronometre rapide'], ['data-pnlgo="1"', '🧐', 'Le panel d\'experts', 'panel expert jugement'], ['data-t2="jour"', '🔁', 'Mes 10 minutes', 'aujourd revision jour minutes serie'], ['data-t2="rev"', '📒', 'Mes erreurs à revoir', 'erreur faute carnet'],
-  ['data-potd="1"', '🧩', 'Le problème du jour', 'probleme jour'], ['data-proh="1"', '🎓', 'Jouer avec le pro', 'pro professionnel voir faire'], ['data-sec="ecole"', '♥', 'L\'école de la carte', 'ecole carte technique'], ['data-t2="niveau"', '📏', 'Le test de niveau', 'test niveau'], ['data-t2="champtest"', '🏅', 'Le test d\'entrée Champions', 'test champion'], ['data-sec="examens"', '📋', 'Les examens', 'examen'],
+  ['data-potd="1"', '🧩', 'Le problème du jour', 'probleme jour'], ['data-proh="1"', '🎓', 'Jouer avec le pro', 'pro professionnel voir faire'], ['data-sec="ecole"', '♥', 'L\'école de la carte', 'ecole carte technique'], ['data-t2="niveau"', '📏', 'Le test de niveau', 'test niveau evaluer acquis commencer ou debuter bilan competences placement'], ['data-t2="champtest"', '🏅', 'Le test d\'entrée Champions', 'test champion'], ['data-sec="examens"', '📋', 'Les examens', 'examen'],
   ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours à deux, avec Miss Whitcombe ou Mademoiselle Célestine', 'professeur celestine clermont tornade voix accent whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les fiches express', 'fiche theorie express regle'],
   ['data-etp="home"', '🧳', 'Les 32 étuis, à quatre', 'etui etuis valise quatre donne qr'], ['data-duo="home"', '👥', 'Jouer à deux', 'deux duo valerie partenaire ecran'], ['data-pbh="1"', '🃏', 'Jouer une donne', 'jouer donne'], ['data-plan="home"', '🧭', 'Planifiez avant la première carte', 'plan planifier'], ['data-sec="tournoi"', '🏆', 'Le tournoi duplicate', 'tournoi duplicate imp pourcentage'], ['data-rd="real"', '📝', 'Mes donnes réelles', 'donne reelle club funbridge entrer'],
   ['data-dqh="1"', '🕵️', 'Les donnes-enquêtes', 'enquete donne'], ['data-minib="1"', '🂡', 'Le mini-bridge', 'mini bridge minibridge'], ['data-rk="1"', '🎩', 'Le rikiki', 'rikiki jeu cartes'], ['data-cg="whist"', '🤝', 'Le whist', 'whist'], ['data-live="home"', '📽️', 'Le direct, sur projecteur', 'direct projecteur classe enseigner'], ['data-sec="systeme"', '⚙️', 'Mon système', 'systeme convention reglage activer'], ['data-sec="progres"', '📈', 'Ma progression et ma sauvegarde', 'progression sauvegarde code bilan score']];
@@ -26828,6 +26843,355 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-vx="
 { const _eh = ecoHome; ecoHome = function () { const r = _eh.apply(this, arguments); try { const h = app.querySelector('.ecohero'); if (h && !app.querySelector('.vxp')) h.insertAdjacentHTML('afterend', `<div class="card">${voxPanel()}</div>`); } catch (e) { } return r; }; }
 // le mot de la fin
 { const _pb = progBilan; progBilan = function () { const r = _pb.apply(this, arguments); try { if (profId() === 'cel') { const c = app.querySelector('.wrap .card'); if (c) c.insertAdjacentHTML('beforeend', `<p class="celmot">🦚 « ${celNb(pick(['Deux heures de bridge, et pas un duel à l\'épée : la famille progresse.', 'Je vous trouve en beauté, et presque en règle.', 'Rentrez vos piques, sortez les petits fours : la séance est levée !', 'Mon arrière-grand-père disait : qui compte ses levées ne compte pas ses créanciers.', 'Vous avez été divins. Enfin, vous surtout. Je ne dirai pas qui.']))}\u00a0»</p>`); } } catch (e) { } return r; }; }
+
+// ====================================================================
+//  v339 — LE TEST DE NIVEAU : ce qui est acquis, ce qui est à consolider, ce qui est à apprendre.
+//  Quatre volets courts et adaptatifs. Deux réussites pour valider un point ; une troisième question départage.
+//  Le résultat règle le parcours exercice par exercice : ce qui est su n'est plus proposé.
+// ====================================================================
+const BIL = [
+ { id: 'E', ic: '🗣️', t: 'Les enchères', L: [
+  ['e1', 'Ouvrir au palier de 1', ['pmh0'], ['t2:pmh0', 't2:long45', 'l:o2r']], ['e2', 'La règle des 20', ['ouv20'], ['t2:ouv20', 'l:r2015']], ['e3', 'Répondre à 1SA : Stayman et Texas', ['pmh6'], ['t2:pmh6', 'l:d2']],
+  ['e4', 'Le fit en majeure', ['pmh1', 'rep_fit', 'rep_16'], ['t2:pmh1', 't2:rep_fit', 't2:rep_16', 'l:rM1']], ['e5', 'Répondre sans fit', ['pmh2', 'pmh3'], ['t2:pmh2', 't2:pmh3', 'l:rm1']], ['e6', 'La redemande de l\'ouvreur', ['pmh4', 'saut'], ['t2:pmh4', 't2:saut', 'l:rm2', 'l:rM2']],
+  ['e7', 'Les redemandes délicates', ['regM', 'redmin'], ['t2:regM', 't2:redmin']], ['e8', 'Le répondant décide', ['pmh5'], ['t2:pmh5', 'l:rM2']], ['e9', 'Mains fortes et barrages', ['pmh7', 'pmh8'], ['t2:pmh7', 't2:pmh8', 'l:d1', 'l:d4', 'l:rf2']],
+  ['e10', 'Intervenir', ['pmh9', 'interv'], ['t2:pmh9', 't2:interv', 'l:d5']], ['e11', 'Le contre d\'appel et ses réponses', ['pmh10', 'pmh11'], ['t2:pmh10', 't2:pmh11', 'l:d6', 'l:rint']]] },
+ { id: 'C', ic: '🃏', t: 'Le jeu du déclarant', L: [
+  ['c1', 'Compter ses levées', ['gagn', 'perd'], ['t2:gagn', 't2:perd', 'plan:cash', 'l:c9', 'l:d7']], ['c2', 'Le plan à Sans-Atout', ['alc', 'plan:sa'], ['t2:alc', 'plan:sa', 'pb:sa', 'l:c9']], ['c3', 'Le plan à la couleur', ['cdit', 'plan:coupe', 'plan:purge'], ['t2:cdit', 'plan:coupe', 'plan:purge', 'pb:coul', 'l:d7']],
+  ['c4', 'L\'impasse et la défausse', ['plan:impasse', 'plan:defa'], ['plan:impasse', 'plan:defa']], ['c5', 'Le coup à blanc et l\'adversaire dangereux', ['plan:blanc', 'danger'], ['plan:blanc', 't2:danger', 'l:e5']], ['c6', 'Affranchir par la coupe, coupe croisée', ['plan:aff', 'plan:croisee'], ['plan:aff', 'plan:croisee', 'l:d8', 'l:d8c']],
+  ['c7', 'Les maniements de couleur', ['man', 'plan:secu'], ['t2:man', 'plan:secu', 'l:e7']], ['c8', 'Placer les honneurs', ['lire', 'plinf'], ['t2:lire', 't2:plinf', 'l:e4']], ['c9', 'Mort inversé, élimination', ['plan:inverse', 'plan:elim'], ['plan:inverse', 'plan:elim', 'l:e6m']], ['c10', 'Le squeeze', ['plan:squeeze'], ['pb:squeeze', 'plan:squeeze', 'l:e6', 'l:e9']]] },
+ { id: 'D', ic: '🛡️', t: 'La défense', L: [
+  ['d1', 'Compter en défense', ['dchute', 'dpts'], ['t2:dchute', 't2:dpts', 'l:dfm']], ['d2', 'L\'entame à Sans-Atout', ['seqsa', 'ent'], ['t2:seqsa', 't2:ent', 'pb:entsa', 'l:ent2']], ['d3', 'L\'entame contre une couleur', ['entcm'], ['t2:entcm', 'pb:entc', 'pb:single', 'l:ent2']],
+  ['d4', 'La 2e et la 3e main', ['mini:defense', 'deuxm'], ['t2:deuxm', 'pb:def3', 'l:d9']], ['d5', 'La parité', ['parite', 'pariteL'], ['t2:parite', 't2:pariteL', 'l:d10']], ['d6', 'Attaquer ou attendre, relancer', ['dplan', 'relance'], ['t2:dplan', 't2:relance', 'l:e8']],
+  ['d7', 'La défausse italienne', ['mini:italLire', 'mini:italFaire'], ['mini:italLire', 'mini:italFaire', 't2:sign', 'l:e8i']], ['d8', 'La parité du résidu', ['residu'], ['t2:residu']], ['d9', 'La coupe et la promotion', ['coupedef', 'nosur'], ['t2:coupedef', 'pb:rendre', 'pb:promo', 'pb:nosur', 'l:d10c']]] },
+ { id: 'V', ic: '🧰', t: 'Les conventions', conv: 1, L: [
+  ['v1', 'Le cue-bid', ['pmh12', 'cueRep'], ['t2:pmh12', 't2:cueRep', 'l:cue2']], ['v2', 'Le Blackwood 5 clés', ['bwr', 'bwd'], ['t2:bwr', 't2:bwd', 'l:e3']], ['v3', 'Les contrôles', ['chctl', 'ctlm'], ['t2:chctl', 't2:ctlm', 'l:chctl']], ['v4', 'Décider du chelem', ['pmh13', 'q4sa', 'chmix'], ['t2:pmh13', 't2:q4sa', 't2:chmix', 'l:e3']],
+  ['v5', 'La 4e couleur forcing', ['ch4c'], ['t2:ch4c', 'l:ch4c']], ['v6', 'Contre leurs barrages', ['xbar'], ['t2:xbar', 'l:e1']], ['v7', 'Le contre du répondant (Spoutnik)', ['redint', 'xsp'], ['t2:xsp', 't2:redint', 'l:e2']], ['v8', 'Le splinter', ['chspl'], ['t2:chspl', 'l:chspl']],
+  ['v9', 'Le Roudi', ['roudi2'], ['t2:roudi2', 'l:chroudi']], ['v10', 'Michaels et 2SA bicolore', ['bicor'], ['t2:bicor', 'l:chbico']], ['v11', 'Le Multi-Landy', ['mland'], ['t2:mland', 'l:chmland']], ['v12', 'Le contre de soutien', ['csout'], ['t2:csout', 'l:chcsout']],
+  ['v13', 'Le Drury', ['drury'], ['t2:drury', 'l:chdrury']], ['v14', 'Le 2SA Truscott', ['trusc'], ['t2:trusc', 'l:chtrusc']], ['v15', 'Le Lebensohl', ['leb'], ['t2:leb', 'l:chleb']], ['v16', 'Le Puppet Stayman', ['puppet'], ['t2:puppet', 'l:chpuppet']]] }];
+BIL.forEach(D => { D.L = D.L.map(([id, t, src, ok]) => ({ id, t, src, ok, D })); });
+const BIL_ALL = BIL.flatMap(D => D.L), BIL_BY = {}; BIL_ALL.forEach(S => S.ok.forEach(k => (BIL_BY[k] = BIL_BY[k] || []).push(S)));
+const BIL_IC = { a: '✅', c: '🟡', n: '○' }, BIL_TX = { a: 'acquis', c: 'à consolider', n: 'à apprendre' };
+const bilST = () => { ST.bil = ST.bil || { sk: {}, dom: {}, run: null, sel: null }; return ST.bil; };
+// su au test : l'exercice n'est plus proposé (la leçon à lire tombe aussi quand il ne reste qu'à consolider)
+const bilKnown = it => { const L = BIL_BY[it.join(':')]; if (!L) return false; const K = bilST().sk; return L.every(S => K[S.id] === 'a' || (it[0] === 'l' && K[S.id] === 'c')); };
+{ const _io = itOk; itOk = function (it) { try { if (bilKnown(it)) return true; } catch (e) { } return _io.apply(this, arguments); }; }
+const progKnown = X => bilDone() && X.ex.every(id => !BIL_BY['t2:' + id] || itOk(['t2', id])) && X.ex.some(id => BIL_BY['t2:' + id]) && itOk([X.card.k, X.card.id]);
+const progTodo = X => !progR(X.id).bilan && !progKnown(X);
+const bilDone = () => Object.keys(bilST().dom).length > 0;
+// ---------- une question ----------
+let BQ = null, BPRE = null;
+async function bilMake(src) {
+  const [k, id] = src.includes(':') ? src.split(':') : ['t2', src];
+  if (k === 'plan') { const Z = await planGen(id); if (!Z) return null; const need = Z.level + 6;
+    return { p: `<div class="sit">Contrat : <b>${cTxt({ level: Z.level, st: Z.st, decl: 'S' })}</b> par Sud (vous). Il faut <b>${need} levées</b>.<br>Entame d'Ouest : <b>${cardTxt(Z.lead[0], Z.lead[1])}</b></div><div class="label">Le mort · Nord</div>${cardsHand(Z.H.N)}<div class="label" style="margin-top:8px">Votre main · Sud</div>${cardsHand(Z.H.S)}<p><b>Quel est votre plan ?</b></p>`, o: Z.opts.map(o => ({ t: o.t, ok: o.ok, why: o.ok ? Z.P.why : '' })), good: Z.P.why }; }
+  if (k === 'mini') { const q = MINI[id].gen(); if (!q || q.kind !== 'mcq') return null; return { p: (q.hand ? handBlock(q.hand) : '') + (q.html || '') + q.prompt, o: shuffle(q.opts.map((t, i) => ({ t, ok: i === q.a, why: q.expl }))) }; }
+  const q = progQ(id); if (!q) return null; try { q.p = t2Enhance(q.p); } catch (e) { } return q;
+}
+async function bilDraw(S, n, seen) { for (let k = 0; k < 14; k++) { const src = S.src[(n + (k >> 2)) % S.src.length]; let q = null; try { q = await bilMake(src); } catch (e) { } if (q && q.o.some(o => o.ok)) { const key = plainQ(q.p) + (String(q.p).match(/data-hand="[^"]+"/) || ''); if (!seen.includes(key) || k > 10) { q.key = key; q.src = src; return q; } } } return null; }
+// ---------- le déroulement ----------
+const bilRun = () => bilST().run;
+const bilD = id => BIL.find(D => D.id === id);
+const bilList = R => { const D = bilD(R.d); return D.conv ? D.L.filter(S => (bilST().sel || []).includes(S.id)) : D.L; };
+function bilStart(d) { ACUR = null; PCUR = null; const D = bilD(d), B = bilST(); if (B.run && B.run.d === d) return bilNext(); if (D.conv && !BSEL) { BSEL = new Set(B.sel || []); return bilConv(); } BSEL = null; B.run = { d, i: 0, r: [], res: {}, seen: [], rev: [], n: 0 }; save(); bilNext(); }
+let BSEL = null, BTOK = 0;
+function bilConv() { const D = bilD('V');
+  show(`${topBar('🎓 Les conventions', 'Que jouez-vous ?', 'bil')}<div class="wrap bil"><div class="card"><h2>Cochez celles que vous jouez</h2><p>Nous ne testerons que celles-là. Les autres resteront à découvrir dans le parcours : ce n'est pas une faute de ne pas les jouer.</p>${D.L.map(S => `<button class="ppit bilck ${BSEL.has(S.id) ? 'on' : ''}" data-bil="ck" data-v="${S.id}" aria-pressed="${BSEL.has(S.id)}"><span>${BSEL.has(S.id) ? '☑' : '☐'}</span><b>${S.t}</b></button>`).join('')}<div class="acts"><button class="btn" data-bil="ckgo">${BSEL.size ? `Tester ${BSEL.size > 1 ? `ces ${BSEL.size} conventions` : 'cette convention'} ›` : 'Je n\'en joue aucune ›'}</button></div></div></div>`); }
+async function bilNext() {
+  const R = bilRun(); if (!R) return bilHome(); const L = bilList(R), S = L[R.i]; if (!S) return bilEnd(); const tok = ++BTOK; BQ = null;
+  if (!BPRE || BPRE.id !== S.id || BPRE.n !== R.r.length) BPRE = { id: S.id, n: R.r.length, p: bilDraw(S, R.r.length, R.seen) };
+  let done = false; setTimeout(() => { if (!done && tok === BTOK) show(`${topBar(`🎓 ${bilD(R.d).t}`, 'On distribue…', 'bil')}<div class="wrap bil"><div class="card"><p>On prépare la question suivante…</p></div></div>`); }, 250);
+  const q = await BPRE.p; done = true; BPRE = null; if (tok !== BTOK) return; if (!q) { R.i++; R.r = []; save(); return bilNext(); }
+  BQ = q; CONF.hes = false; bilPaint(); }
+function bilPaint() {
+  const R = bilRun(), q = BQ, L = bilList(R), D = bilD(R.d), pct = Math.round(100 * R.i / L.length);
+  show(`${topBar(`🎓 ${D.t}`, `Point ${R.i + 1} sur ${L.length} · question ${R.n + 1}`, 'bil')}<div class="wrap bil t2"><div class="prgb"><i style="width:${pct}%"></i></div><div class="card"><div class="t2p">${colorize(q.p)}</div>${confBar()}
+   ${q.bb ? `<p class="small bbhint">Votre enchère :</p>${bidGrid(q.bb.legal, 'data-bilbid')}` : `<div class="t2o">${q.o.map((o, i) => `<button class="btn sec" data-bil="a" data-v="${i}">${colorize(o.t)}</button>`).join('')}</div>`}
+   <button class="btn sec bilnsp" data-bil="nsp">🤷 Je ne sais pas</button></div><p class="small" style="text-align:center">Pas de correction pendant le test : tout sera expliqué à la fin.</p></div>`);
+  app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); });
+}
+// deux réussites : acquis · une réussite sur deux : une troisième question départage · « Je ne sais pas » d'emblée : à apprendre
+function bilVerdict(r) { const ok = r.filter(x => x > 0).length, sure = r.filter(x => x === 2).length, ko = r.length - ok;
+  if (r[0] === -1) return 'n'; if (r.length < 2) return null; if (r.length === 2) return ok === 2 ? (sure ? 'a' : 'c') : ok === 0 ? 'n' : null; return ok >= 2 ? 'c' : 'n'; }
+function bilAnswer(code, i) {
+  const R = bilRun(), q = BQ; if (!R || !q) return; BQ = null; const S = bilList(R)[R.i]; let o = code === 'nsp' ? null : i != null ? q.o[i] : q.o.find(x => optBid(x.t) === code), t = code === 'nsp' ? 'Je ne sais pas' : i != null ? q.o[i].t : B(code); const ok = !!(o && o.ok), g = q.o.find(x => x.ok);
+  R.r.push(code === 'nsp' ? -1 : ok ? (CONF.hes ? 1 : 2) : 0); R.n++; R.seen.push(q.key);
+  if (!ok) R.rev.push({ s: S.id, p: q.p, t, g: g.t, w: (o && !o.ok && o.why) || '', y: g.why || q.good || '', o: q.bb || q.o.every(x => x.why) ? q.o.map(x => [x.t, x.ok ? 1 : 0, x.why]) : null, src: q.src, nsp: code === 'nsp' ? 1 : 0 });
+  const v = bilVerdict(R.r); if (v) { R.res[S.id] = v; R.r = []; R.i++; const D = bilD(R.d), L = bilList(R); if (!D.conv && R.i >= 3 && L.slice(R.i - 3, R.i).every(x => R.res[x.id] === 'n')) R.i = L.length; }
+  save(); bilNext(); }
+function bilEnd() {
+  const B = bilST(), R = B.run, D = bilD(R.d); D.L.forEach(S => { B.sk[S.id] = R.res[S.id] || 'n'; }); B.dom[D.id] = Date.now(); B.run = null; B.last = { d: D.id, rev: R.rev.slice(0, 40), n: R.n, res: R.res };
+  // une erreur sur un point presque acquis part dans le carnet ; ce qui n'est pas encore appris attendra sa leçon
+  try { R.rev.forEach(x => { if (R.res[x.s] === 'c' && !x.nsp && x.o && !x.src.includes(':')) errAddQ({ p: x.p, o: x.o.map(y => ({ t: y[0], ok: !!y[1], why: y[2] })) }, x.src); }); } catch (e) { }
+  // les étapes de l'ancien entraînement suivent le même résultat
+  const K = B.sk, all = (...a) => a.every(k => K[k] === 'a'); ST.niv = {}; [['c1'], ['c2', 'c3', 'c4'], ['d2', 'd3'], ['d4', 'd5', 'd7'], ['e1', 'e3', 'e4', 'e5', 'e6', 'e8', 'e9'], ['e10', 'e11'], ['v2', 'v4'], ['c8']].forEach((a, k) => { if (all(...a)) ST.niv[k] = 1; }); ST.nivDone = 1;
+  const f = PALL.find(X => !xDone(X)); if (f) parcST().cur = f.k; const p = PROG.find(progTodo); if (p) progST().cur = p.id; save(); bilRes(D.id); }
+const bilCount = d => { const c = { a: 0, c: 0, n: 0 }; bilD(d).L.forEach(S => { c[bilST().sk[S.id] || 'n']++; }); return c; };
+const bilRow = S => { const v = bilST().sk[S.id] || 'n'; return `<div class="bilr v${v}"><span>${BIL_IC[v]}</span><b>${S.t}</b><small>${BIL_TX[v]}</small></div>`; };
+function bilStartAt() {
+  const K = bilST().sk, dm = bilST().dom, deb = dm.E && dm.C && K.e1 === 'n' && K.c1 === 'n', up = !progAdv() && ((dm.E && K.e1 === 'a' && K.e4 !== 'n') || (dm.C && K.c1 === 'a' && K.c2 === 'a'));
+  if (!progAdv()) return `<div class="card phero"><div class="label">Votre point de départ</div>${up ? '<p><b>Vous savez déjà jouer.</b> Le grand parcours vous conviendra mieux : il ne proposera que ce qui vous manque.</p><button class="btn big pgo" data-bil="prof" data-v="confirme">▶ Passer à ce parcours</button>' : '<p><b>Vous êtes au bon endroit.</b> Continuez votre chemin de débutant, dans l\'ordre : il commence par ce qui vous manque.</p><button class="btn big pgo" data-parc="home">▶ Mon chemin</button>'}</div>`;
+  if (PALL.every(xDone)) return '<div class="card phero"><div class="label">Votre point de départ</div><p><b>Les 40 leçons sont acquises : bravo !</b> Le parcours n\'a plus rien à vous apprendre. Place au jugement et à la pratique : le panel d\'experts, dans « Aujourd\'hui », et les 32 étuis, dans « Jouer ».</p><button class="btn big pgo" data-pnlgo="1">▶ Le panel d\'experts</button></div>';
+  const X = parcCur(), ok = PALL.filter(xDone).length, I = pItems(X), todo = PPART4.filter(p => p[0] !== 'l' && !partOk(X, p[0])).map(p => p[2].toLowerCase()), hid = [...new Set(PALL.flatMap(Y => ['l', 'e', 'c', 'd'].flatMap(p => pItems(Y)[p])).map(i => i.join(':')))].filter(k => bilKnown(k.split(':'))).length;
+  return `<div class="card phero"><div class="label">Votre point de départ</div><b class="pht">${X.k} · ${X.t}</b><p>${todo.length && todo.length < 3 ? `Dans cette leçon, il vous reste seulement à ${todo.join(' et à ')}.` : 'Cette leçon est à voir en entier.'}</p><p class="small"><b>${ok}</b> leçon${ok > 1 ? 's' : ''} sur ${PALL.length} déjà acquise${ok > 1 ? 's' : ''}, et <b>${hid}</b> lecture${hid > 1 ? 's' : ''} ou exercice${hid > 1 ? 's' : ''} que l'application ne vous redemandera pas.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ Commencer ici</button></div>${deb ? `<div class="card"><p>Les toutes premières bases manquent encore. Le chemin des débutants les explique depuis le début, pas à pas.</p><button class="btn sec" data-bil="prof" data-v="adulte">Passer au chemin débutant</button></div>` : ''}`;
+}
+function bilRes(d) {
+  ACUR = null; const B = bilST(), D = bilD(d), c = bilCount(d), l = B.last && B.last.d === d ? B.last : null, nx = BIL.find(x => !B.dom[x.id]);
+  show(`${topBar(`🎓 ${D.t}`, 'Le résultat', 'bil')}<div class="wrap bil"><div class="card"><h2>${D.ic} ${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre</h2>${D.L.map(bilRow).join('')}<p class="small">✅ Deux réussites : on n'y revient plus. 🟡 Presque : les exercices, sans la leçon. ○ Pas encore : la leçon, puis les exercices.</p></div>
+   ${nx ? `<div class="card"><p><b>Pour un point de départ précis</b>, faites aussi « ${nx.t} », maintenant ou un autre jour.</p><button class="btn" data-bil="go" data-v="${nx.id}">${nx.ic} ${nx.t} ›</button></div>` : ''}${bilStartAt()}
+   ${l && l.rev.length ? `<details class="card"><summary><b>📖 Les corrections (${l.rev.length})</b></summary>${l.rev.map(x => `<div class="bilc"><div class="label">${BIL_ALL.find(S => S.id === x.s).t}</div><div class="t2p">${colorize(x.p)}</div><p>${x.nsp ? 'Vous ne saviez pas.' : `Votre réponse : <b>${colorize(x.t)}</b>.`} Il fallait : <b>${colorize(x.g)}</b>.</p>${x.w && x.w !== x.y ? `<p class="small">${colorize(x.w)}</p>` : ''}<p>${colorize(x.y)}</p></div>`).join('')}</details>` : ''}
+   <div class="acts"><button class="btn sec" data-bil="home">Tous les volets</button></div></div>`);
+  app.querySelectorAll('[data-hand]').forEach(x => { if (!x.firstChild) x.innerHTML = drawHand(H7(x.dataset.hand)); });
+}
+function bilHome() {
+  BTOK++; BQ = null; BSEL = null; ACUR = null; PCUR = null; const B = bilST(), any = bilDone();
+  show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre volets courts, à faire d'affilée ou un par jour. Le test <b>s'adapte</b> : il s'arrête dès qu'un domaine devient trop difficile, et deux bonnes réponses suffisent à valider un point.</p><p class="small">Pas sûr ? Touchez « J'hésite » ou « Je ne sais pas ». Une réponse au hasard vous ferait sauter une leçon utile.</p></div>
+   ${BIL.map(D => { const on = B.run && B.run.d === D.id, dn = B.dom[D.id], c = bilCount(D.id); return `<div class="card pp4 ${dn ? 'done' : ''}"><div class="pp4h"><span>${D.ic}</span><div><b>${D.t}</b><small>${on ? `En cours : ${B.run.n} question${B.run.n > 1 ? 's' : ''} faite${B.run.n > 1 ? 's' : ''}` : dn ? `${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre` : D.conv ? 'Seulement celles que vous jouez' : `${D.L.length} points, du plus simple au plus difficile`}</small></div></div><div class="acts"><button class="btn ${dn && !on ? 'sec' : ''}" data-bil="go" data-v="${D.id}">${on ? '▶ Reprendre' : dn ? 'Refaire' : '▶ Commencer'}</button>${dn ? `<button class="btn sec" data-bil="res" data-v="${D.id}">Le résultat</button>` : ''}</div></div>`; }).join('')}
+   ${any ? bilStartAt() + '<div class="acts"><button class="btn sec" data-bil="copy">📋 Copier le bilan pour mon professeur</button><button class="btn sec" data-bil="zero">Effacer le test</button></div><p class="small" id="bilmsg"></p>' : ''}</div>`); }
+const bilText = () => `Bridge : mon test de niveau du ${new Date().toLocaleDateString('fr-BE')}\n\n` + BIL.filter(D => bilST().dom[D.id]).map(D => `${D.t}\n` + ['a', 'c', 'n'].map(v => { const L = D.L.filter(S => (bilST().sk[S.id] || 'n') === v); return L.length ? `${BIL_IC[v]} ${BIL_TX[v][0].toUpperCase() + BIL_TX[v].slice(1)} : ${L.map(S => S.t).join(' ; ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
+let BZ = 0;
+document.addEventListener('click', e => { const t = e.target.closest('[data-bil],[data-bilbid]'); if (!t || t.disabled) return; e.stopPropagation(); e.preventDefault(); if (t.dataset.bilbid) return bilAnswer(t.dataset.bilbid); const a = t.dataset.bil, v = t.dataset.v;
+  if (a === 'home') return bilHome(); if (a === 'go') return bilStart(v); if (a === 'res') return bilRes(v); if (a === 'a') return bilAnswer('a', +v); if (a === 'nsp') return bilAnswer('nsp');
+  if (a === 'ck') { BSEL.has(v) ? BSEL.delete(v) : BSEL.add(v); const y = window.scrollY; bilConv(); window.scrollTo(0, y); return; } if (a === 'ckgo') { bilST().sel = [...BSEL]; save(); return bilStart('V'); }
+  if (a === 'prof') { ST.prof = v; save(); TAB = 'chemin'; return menu(); }
+  if (a === 'copy') { const m = document.getElementById('bilmsg'), T = bilText(); const no = () => { m.innerHTML = `<textarea class="duoin" rows="12" style="width:100%">${escA(T)}</textarea>`; }; try { navigator.clipboard.writeText(T).then(() => { m.textContent = '✅ Copié : collez-le dans un message.'; }, no); } catch (x) { no(); } return; }
+  if (a === 'zero') { if (!BZ) { BZ = 1; t.textContent = 'Toucher encore pour effacer'; setTimeout(() => { BZ = 0; }, 4000); return; } BZ = 0; ST.bil = null; ST.niv = {}; ST.nivDone = 0; save(); return bilHome(); } }, true);
+document.addEventListener('click', e => { const t = e.target.closest('.top [data-nav="bil"]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); bilHome(); }, true);
+{ const _s = t2Start; t2Start = function (id) { return id === 'niveau' ? bilHome() : _s.apply(this, arguments); }; }
+T2_BATS.niveau.d = 'Quatre volets adaptatifs : ce qui est su, ce qui reste à apprendre';
+// ---------- les portes d'entrée ----------
+{ const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try { if (tone() !== 'adulte') return r; const c = app.querySelector('[data-tabv="chemin"]'); if (!c || c.querySelector('[data-bil]')) return r; const B = bilST(), n = Object.keys(B.dom).length, adv = progAdv();
+  const h = `<button class="card pbtop" data-bil="home"><span class="pbic">🎓</span><span><b>${n ? 'Mon test de niveau' : adv ? 'Commencer au bon endroit' : 'Vous savez déjà jouer un peu ?'}</b><small>${B.run ? 'Un volet est en cours : reprenez où vous étiez.' : n === 4 ? 'Terminé : le parcours ne propose que ce qui vous manque.' : n ? `${n} volet${n > 1 ? 's' : ''} sur 4 : complétez-le pour un parcours plus précis.` : 'Le test de niveau repère ce que vous savez : le parcours ne vous le redemandera pas.'}</small></span></button>`;
+  const a = c.querySelector('.ptab0'); if (adv && a) a.insertAdjacentHTML(n === 4 ? 'afterend' : 'beforebegin', h); else c.insertAdjacentHTML('beforeend', h); } catch (e) { console.log('v339', e); } return r; }; }
+// dans la leçon : ce qui a été validé par le test est signalé
+{ const _pl = parcLes; parcLes = function () { const r = _pl.apply(this, arguments); try { if (ACUR) { const I = pItems(ACUR); app.querySelectorAll('.ppit[data-parc="it"]').forEach(b => { const [p, j] = b.dataset.v.split(':'); if (bilKnown(I[p][+j])) { b.classList.add('bilk'); b.querySelector('small').textContent = 'su au test'; } }); } } catch (e) { } return r; }; }
+
+// ====================================================================
+//  v340 — LE CLASSEMENT DU VAPEUR : treize grades mesurés, qui évoluent avec les acquis.
+//  Sources : le test de niveau, les exercices réussis, la confirmation trois semaines plus tard, les donnes mystère.
+//  Un mois sans bridge : le grade passe « à quai », et une remise à flot le vérifie.
+// ====================================================================
+const MJ = 864e5, MCONF = 21 * MJ;
+// p : points acquis · m : minimum dans chaque domaine de base · k : points confirmés · d : donnes mystère réussies
+const GRADES = [['Mousse', 0, 0, 0, 0], ['Matelot', 4, 0, 0, 0], ['Quartier-maître', 9, 0, 0, 0], ['Timonier', 14, 1, 0, 0], ['Maître d\'équipage', 19, 3, 0, 0],
+ ['Enseigne', 23, 4, 5, 2], ['Lieutenant', 27, 5, 10, 5], ['Second', 30, 6, 16, 10], ['Commandant', 33, 7, 22, 18],
+ ['Commodore', 36, 8, 28, 30], ['Contre-amiral', 39, 8, 33, 45], ['Vice-amiral', 42, 9, 38, 65], ['Amiral', 44, 9, 42, 100]].map(([t, p, m, k, d], i) => ({ t, p, m, k, d, i }));
+const marST = () => { if (!ST.mar) ST.mar = { d: {}, c: {}, fr: {}, lost: {}, t: {}, les: {}, leg: null, g: null, best: 0, act: Date.now(), my: { n: 0, ok: 0 } }; return ST.mar; };
+const marOn = () => tone() === 'adulte' && ST.prof !== 'enseignant';
+const marB = src => src.includes(':') ? src : 't2:' + src;
+// quand ce point a-t-il été acquis pour la dernière fois ? (test, exercices réussis à 80 %, ou leçon validée du chemin débutant)
+function marEv(S) { const M = marST(), B = bilST(), dt = B.dom[S.D.id] || 0, v = B.sk[S.id], T = S.src.map(x => M.t[marB(x)]);
+  const e = Math.max(v === 'a' ? dt : 0, T.every(x => x && x.s >= 80) ? Math.max(...T.map(x => x.d)) : 0, M.les[S.id] || 0, (M.leg || {})[S.id] || 0); return e > Math.max(v && v !== 'a' ? dt : 0, M.lost[S.id] || 0) ? e : 0; }
+function marSync() {
+  const M = marST(), now = Date.now(), B = bilST();
+  if (!M.leg) { M.leg = {}; BIL_ALL.forEach(S => { if (!B.dom[S.D.id] && S.src.every(x => !x.includes(':') && ((ST.t2 || {})[x] || 0) >= 80)) M.leg[S.id] = now; }); }
+  BIL_ALL.forEach(S => { const L = S.ok.filter(k => k.startsWith('l:')).map(k => k.slice(2)); if (!M.les[S.id] && L.length && L.every(id => { try { return pLesOk(id); } catch (e) { return false; } })) M.les[S.id] = now;
+    const e = marEv(S); if (e) { if (!M.d[S.id]) M.d[S.id] = e; } else { delete M.d[S.id]; delete M.c[S.id]; delete M.fr[S.id]; } });
+  return M; }
+function marCount() { const M = marSync(), by = {}; BIL.forEach(D => { by[D.id] = D.L.filter(S => M.d[S.id]).length; }); return { p: Object.keys(M.d).length, by, m: Math.min(by.E, by.C, by.D), k: Object.keys(M.c).length, d: M.my.ok }; }
+const marRaw = c => { let g = 0; for (const G of GRADES) { if (c.p >= G.p && c.m >= G.m && c.k >= G.k && c.d >= G.d) g = G.i; else break; } return g; };
+// l'absence : un mois, à quai ; ensuite un grade par mois, trois au plus, et jamais sous Maître d'équipage
+function marState() { const c = marCount(), M = marST(), raw = marRaw(c), gap = Math.floor((Date.now() - M.act) / (30 * MJ)); if (raw >= 5 && gap >= 1) { M.quai = { down: Math.max((M.quai || {}).down || 0, Math.min(3, gap - 1)) }; } if (raw < 5) delete M.quai;
+  const g = M.quai ? Math.max(4, raw - M.quai.down) : raw; if (g > M.best) M.best = g; return { c, raw, g, quai: !!M.quai, down: raw - g, M }; }
+const marAct = () => { if (!marOn()) return; const M = marST(); if ((Date.now() - M.act) >= 30 * MJ) marState(); M.act = Date.now(); };
+// une réussite trois semaines après l'acquisition confirme le point ; une erreur le met « à rafraîchir », deux de suite le font perdre
+function marOk(id) { const M = marST(); delete M.fr[id]; if (M.d[id] && !M.c[id] && Date.now() - M.d[id] >= MCONF) M.c[id] = Date.now(); }
+function marLose(id) { const M = marST(), S = BIL_ALL.find(x => x.id === id); M.lost[id] = Date.now(); delete M.d[id]; delete M.c[id]; delete M.fr[id]; if (bilST().sk[id] === 'a') bilST().sk[id] = 'c'; ST.t2 = ST.t2 || {}; S.src.forEach(x => { if (!x.includes(':') && ST.t2[x] >= 70) ST.t2[x] = 60; }); }
+function marKo(id, soft) { const M = marST(); if (!M.d[id]) return; if (M.fr[id] && !soft) marLose(id); else M.fr[id] = Date.now(); }
+const marRes = (src, pct) => { const M = marST(); M.t[src] = { d: Date.now(), s: pct }; if (pct >= 80) BIL_ALL.forEach(S => { if (S.src.some(x => marB(x) === src)) marOk(S.id); }); };
+// ---------- les capteurs : ce que l'élève réussit ailleurs compte ----------
+{ const _e = t2End; t2End = function () { const T = T2, id = T && T.id, tot = T ? (T.order ? Math.min(T.n, T.order.length) : T.n) : 0, ok = T ? T.ok : 0; const r = _e.apply(this, arguments);
+  try { if (id === 'flot') marFlotEnd(); else if (id && tot >= 5 && !/^(rev|jour|reflex|niveau|th_)/.test(id)) { marRes('t2:' + id, Math.round(100 * ok / tot)); save(); } } catch (e) { console.log('v340', e); } return r; }; }
+{ const _a = t2Answer; t2Answer = function (i) { const T = T2, was = T && T.done, it = T && T.order ? T.order[T.i] : null, sk = it && ((it._j && it._j.k === 'conf' && it._j.sk) || it._flot), o = T && T.q && T.q.o[i]; const r = _a.apply(this, arguments);
+  try { if (T && !was) { marAct(); if (sk) { if (T.id === 'flot') MFLOT.push([sk, !!(o && o.ok)]); else if (o && o.ok) marOk(sk); else marKo(sk); } save(); } } catch (e) { console.log('v340', e); } return r; }; }
+{ const _e = planEnd; planEnd = function (v) { const Z = PLN, r = _e.apply(this, arguments); try { marAct(); if (Z && Z.opts && Z.opts[Z.pick]) marRes('plan:' + Z.P.id, Z.opts[Z.pick].ok && v >= Z.level + 6 ? 100 : 0); save(); } catch (e) { } return r; }; }
+{ const _e = pbEnd; pbEnd = function () { try { marAct(); } catch (e) { } return _e.apply(this, arguments); }; }
+{ const _e = miniEnd; miniEnd = function () { const k = MS && MS.type, p = MS ? Math.round(100 * MS.ok / MS.n) : 0, r = _e.apply(this, arguments); try { marAct(); if (k) marRes('mini:' + k, p >= 75 ? 100 : p); save(); } catch (e) { } return r; }; }
+{ const _a = pSerAnswer; pSerAnswer = function () { try { marAct(); } catch (e) { } return _a.apply(this, arguments); }; }
+{ const _a = bilAnswer; bilAnswer = function () { try { marAct(); } catch (e) { } return _a.apply(this, arguments); }; }
+{ const _e = bilEnd; bilEnd = function () { const d = bilST().run && bilST().run.d, r = _e.apply(this, arguments); try { if (d) { bilD(d).L.forEach(S => { if (bilST().sk[S.id] === 'a') marOk(S.id); }); marState(); save(); } } catch (e) { } return r; }; }
+// ---------- une question sur un point précis (pour confirmer, rafraîchir ou remettre à flot) ----------
+const MAR_ALT = { c4: ['cdit'], c6: ['coupe'], c9: ['inverse', 'elim'], c10: ['av'] };
+function marQ(S, tag) { const L = shuffle(S.src.filter(x => !x.startsWith('plan:')).concat(MAR_ALT[S.id] || [])); for (const src of L) { for (let k = 0; k < 4; k++) { let q = null; try { if (src.startsWith('mini:')) { const m = MINI[src.slice(5)].gen(); if (m && m.kind === 'mcq') q = { p: (m.hand ? handBlock(m.hand) : '') + (m.html || '') + m.prompt, o: m.opts.map((t, i) => [t, i === m.a ? 1 : 0, m.expl]) }; } else { const x = progQ(src); if (x && x.o.some(o => o.ok)) q = { p: x.p, o: x.o.map(o => [o.t, o.ok ? 1 : 0, o.why]) }; } } catch (e) { } if (q) return Object.assign(q, tag, { src }); } } return null; }
+const marDue = () => { const M = marSync(), now = Date.now(); return Object.keys(M.fr).filter(id => M.d[id]).concat(Object.keys(M.d).filter(id => !M.c[id] && !M.fr[id] && now - M.d[id] >= MCONF).sort((a, b) => M.d[a] - M.d[b])).map(id => BIL_ALL.find(S => S.id === id)); };
+jourTag.conf = '⚓ Un point à confirmer';
+{ const _j = jourBuild; jourBuild = function () { const L = _j.apply(this, arguments); try { if (marOn()) { const C = []; marDue().slice(0, 4).forEach(S => { const q = marQ(S, {}); if (q) { q._j = { k: 'conf', sk: S.id, src: MINI[(q.src || '').slice(5)] ? null : q.src, t: S.t }; C.push(q); } }); if (C.length) { const keep = L.filter(q => q._j && q._j.k !== 'sess'), sess = L.filter(q => !q._j || q._j.k === 'sess'); return shuffle(keep.concat(C, sess.slice(0, Math.max(0, JOUR_N - keep.length - C.length)))); } } } catch (e) { console.log('v340', e); } return L; }; }
+// ---------- la remise à flot ----------
+let MFLOT = [];
+T2_BATS.flot = { ic: '🛟', t: 'La remise à flot', d: 'Dix questions sur vos points les plus fragiles', n: 10, bank: [] };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'flot') { const M = marSync(), L = BIL_ALL.filter(S => M.d[S.id]).sort((a, b) => (!!M.fr[b.id] - !!M.fr[a.id]) || (!!M.c[a.id] - !!M.c[b.id]) || (M.d[a.id] - M.d[b.id]) || 0), bank = []; for (const S of L) { if (bank.length >= 10) break; const q = marQ(S, { _flot: S.id }); if (q) bank.push(q); } if (!bank.length) return toast('Rien à remettre à flot : passez d\'abord le test de niveau.'); MFLOT = []; ACUR = null; PCUR = null; T2_BATS.flot.bank = bank; T2_BATS.flot.n = bank.length; } return _s.apply(this, arguments); }; }
+function marFlotEnd() { const M = marST(), bad = MFLOT.filter(x => !x[1]).map(x => x[0]); MFLOT.forEach(([id, ok]) => { if (ok) marOk(id); else marLose(id); }); delete M.quai; const s = marState(); M.g = s.g; save(); try { delete ST.t2.flot; } catch (e) { }
+  show(`${topBar('🛟 La remise à flot', 'Le résultat', 'mar')}<div class="wrap mar"><div class="card rxsum"><div class="rxbig">${MFLOT.length - bad.length} / ${MFLOT.length}</div><p><b>${bad.length ? 'De retour à bord.' : 'Rien d\'oublié : chapeau.'}</b></p>${marBadge(s.g, true)}<p>Vous êtes <b>${GRADES[s.g].t}</b>.</p></div>${bad.length ? `<div class="card"><div class="label">À consolider</div><ul class="notes">${bad.map(id => `<li>${BIL_ALL.find(S => S.id === id).t}</li>`).join('')}</ul><p class="small">Ces points reviennent dans votre parcours, sans la leçon si vous ne la voulez pas.</p></div>` : ''}<div class="acts"><button class="btn" data-mar="home">⚓ Mon grade</button><button class="btn sec" data-nav="menu">L'accueil</button></div></div>`); }
+// ---------- l'insigne et la page du grade ----------
+function marBadge(g, big) { const n = g < 5 ? g : g < 9 ? g - 4 : g - 8, k = g < 5 ? 'eq' : g < 9 ? 'of' : 'am', bars = k === 'am' ? Array.from({ length: n }, (_, i) => `<path d="M${40 + (i - (n - 1) / 2) * 13} 53l1.7 3.6 3.9.5-2.9 2.7.8 3.9-3.5-1.9-3.5 1.9.8-3.9-2.9-2.7 3.9-.5z" fill="#f0cf78"/>`).join('') + '<rect x="16" y="69" width="48" height="6" rx="1" fill="#f0cf78"/>' : Array.from({ length: n }, (_, i) => `<rect x="${(k === 'of' ? 16 : 24) + (i > 2 ? 5 : 0)}" y="${49 + i * 5.6}" width="${(k === 'of' ? 48 : 32) - (i > 2 ? 10 : 0)}" height="${k === 'of' ? 3.6 : 2.8}" rx="1" fill="${k === 'of' ? '#f0cf78' : '#e9e4d6'}"/>`).join('');
+  return `<svg class="galon ${big ? 'big' : ''}" viewBox="0 0 80 84" role="img" aria-label="Insigne : ${GRADES[g].t}"><path d="M8 4h64v62L40 82 8 66z" fill="#14304f" stroke="#d8b25a" stroke-width="2.5"/><g fill="none" stroke="#f0cf78" stroke-width="3.2" stroke-linecap="round"><circle cx="40" cy="14.5" r="3.6"/><path d="M40 18.5v23M32.5 24.5h15M28 34c1 6 6 8.500 12 8.500s11-2.500 12-8.500"/></g>${bars}</svg>`; }
+function marNeed(s) { const G = GRADES[s.raw + 1]; if (!G) return []; const c = s.c, out = [], nm = { E: 'aux enchères', C: 'au jeu du déclarant', D: 'en défense' };
+  if (c.p < G.p) out.push([`${G.p - c.p} point${G.p - c.p > 1 ? 's' : ''} de plus`, c.p, G.p, 'Points acquis']); ['E', 'C', 'D'].forEach(d => { if (c.by[d] < G.m) out.push([`${G.m - c.by[d]} point${G.m - c.by[d] > 1 ? 's' : ''} ${nm[d]}`, c.by[d], G.m, `Minimum ${nm[d]}`]); });
+  if (c.k < G.k) out.push([`${G.k - c.k} point${G.k - c.k > 1 ? 's' : ''} à confirmer`, c.k, G.k, 'Points confirmés']); if (c.d < G.d) out.push([`${G.d - c.d} donne${G.d - c.d > 1 ? 's' : ''} mystère`, c.d, G.d, 'Donnes mystère réussies']); return out; }
+const marNext = s => { const n = marNeed(s); return n.length ? `${GRADES[s.raw + 1].t} : encore ${n.slice(0, 2).map(x => x[0]).join(' et ')}.` : 'Le sommet du classement.'; };
+function marCard(cls) { const s = marState(), G = GRADES[s.g], any = s.c.p || bilDone(); return `<button class="card pbtop marcard ${s.quai ? 'quai' : ''} ${cls || ''}" data-mar="home">${marBadge(s.g)}<span><b>${G.t}</b><small>${s.quai ? '⚓ À quai : une remise à flot de 10 questions vous attend.' : !any ? 'Votre grade se mesure : passez le test de niveau pour connaître le vôtre.' : marNext(s)}${s.M.best > s.g ? ` Ancien ${GRADES[s.M.best].t}.` : ''}</small></span></button>`; }
+function marHome() {
+  ACUR = null; PCUR = null; const s = marState(), G = GRADES[s.g], N = GRADES[s.raw + 1], need = marNeed(s), fr = Object.keys(s.M.fr).length, wait = Object.keys(s.M.d).filter(id => !s.M.c[id]).map(id => s.M.d[id] + MCONF - Date.now()).filter(x => x > 0).sort((a, b) => a - b)[0]; save();
+  const bar = (l, a, b) => `<div class="marb"><span>${l}</span><b>${a}\u00a0/\u00a0${b}</b><div class="prgb"><i style="width:${Math.min(100, Math.round(100 * a / b))}%"></i></div></div>`;
+  show(`${topBar('⚓ Mon grade', 'Le classement du Vapeur', 'menu')}<div class="wrap mar">
+   <div class="card marhero ${s.quai ? 'quai' : ''}">${marBadge(s.g, true)}<h2>${G.t}</h2>${s.M.best > s.g ? `<p class="small">Ancien ${GRADES[s.M.best].t}</p>` : ''}<p>${s.c.p} point${s.c.p > 1 ? 's' : ''} acquis sur 46, dont ${s.c.k} confirmé${s.c.k > 1 ? 's' : ''} · ${s.c.d} donne${s.c.d > 1 ? 's' : ''} mystère réussie${s.c.d > 1 ? 's' : ''}</p></div>
+   ${s.quai ? `<div class="card"><h3>⚓ Votre grade est à quai</h3><p>Plus d'un mois sans bridge dans l'application${s.down ? ` : vous êtes redescendu de ${s.down} grade${s.down > 1 ? 's' : ''}` : ''}. Dix questions sur vos points les plus fragiles, et vous repartez : ce qui est su compte de nouveau aussitôt.</p><button class="btn" data-t2="flot">🛟 La remise à flot</button></div>` : ''}
+   ${N ? `<div class="card"><div class="label">Pour devenir ${N.t}</div>${need.map(x => bar(x[3], x[1], x[2])).join('')}<div class="acts">${need.some(x => /mystère/.test(x[0])) ? '<button class="btn small" data-mys="go">🎭 Une donne mystère</button>' : ''}${need.some(x => /confirmer/.test(x[0])) ? '<button class="btn small" data-t2="jour">🔁 Mes 10 minutes</button>' : ''}${need.some(x => /point/.test(x[0]) && !/confirmer/.test(x[0])) ? `<button class="btn small ${bilDone() ? 'sec' : ''}" ${bilDone() ? 'data-parc="home">🧭 Mon parcours' : 'data-bil="home">🎓 Le test de niveau'}</button>` : ''}</div>${need.some(x => /confirmer/.test(x[0])) && wait ? `<p class="small">Prochaine confirmation possible dans ${Math.ceil(wait / MJ)} jour${Math.ceil(wait / MJ) > 1 ? 's' : ''}.</p>` : ''}</div>` : '<div class="card"><p><b>Amiral : il n\'y a rien au-dessus.</b> Reste à y rester.</p></div>'}
+   ${fr ? `<div class="card"><p>🟡 <b>${fr} point${fr > 1 ? 's' : ''} à rafraîchir</b> : ${fr > 1 ? 'ils reviennent' : 'il revient'} dans « Mes 10 minutes ».</p></div>` : ''}
+   <div class="card"><div class="label">Les treize grades</div>${GRADES.slice().reverse().map(g => `<div class="marl ${g.i === s.g ? 'cur' : g.i > s.g ? 'off' : ''}">${marBadge(g.i)}<b>${g.t}</b><small>${g.i ? `${g.p} points${g.m ? `, ${g.m} par domaine` : ''}${g.k ? `<br>${g.k} confirmés, ${g.d} donnes mystère` : ''}` : 'à l\'embarquement'}</small></div>`).join('')}</div>
+   <details class="card"><summary><b>Comment ça marche ?</b></summary><ul class="notes"><li><b>Acquis :</b> réussi au test de niveau, ou dans tous les exercices de ce point, à 80\u00a0% au moins.</li><li><b>Par domaine :</b> enchères, jeu du déclarant et défense comptent chacun. On ne devient pas Commandant en ne sachant qu'enchérir.</li><li><b>Confirmé :</b> encore réussi trois semaines plus tard, dans « Mes 10 minutes », une donne mystère ou le test refait.</li><li><b>Une erreur</b> met le point « à rafraîchir ». Deux de suite, et il redevient à consolider.</li><li><b>À quai :</b> à partir d'Enseigne, un mois sans bridge grise le grade ; ensuite, un grade de moins par mois, trois au plus. Les cinq premiers grades ne descendent jamais pour cause d'absence.</li></ul><p class="small">Ce classement est propre à l'application. Il mesure ce que vous savez, pas vos résultats en tournoi : il n'a rien à voir avec le classement d'une fédération.</p></details>
+   <div class="acts"><button class="btn sec" data-bil="home">🎓 Le test de niveau</button></div></div>`);
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-mar],[data-nav="mar"]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); marHome(); }, true);
+// ====================================================================
+//  LA DONNE MYSTÈRE : enchères, plan, jeu ou défense, sans que rien n'annonce le thème
+// ====================================================================
+let MY = null;
+const MYS = ['N', 'E', 'S', 'O'];
+async function mysGen() {
+  await ddsReady(); const def = Math.random() < .5; let last = null;
+  for (let k = 0; k < 90; k++) { if (k % 3 === 0) await new Promise(r => setTimeout(r, 0)); const H0 = duoHands(), H = def ? { E: H0.S, O: H0.N, S: H0.O, N: H0.E } : H0, dl = pick(MYS), ev = duoRun(H, dl), c = ev && contractOf(ev); if (!c || c.dbl || c.level > 6 || (pairOf(c.decl) === 'NS') === def) continue; if (!def && !ev.some(x => x.s === 'S' && x.b !== 'P')) continue; if (c.level < 2 && k < 40) continue;
+    let d = null; try { const s = ddsSolve(gNew(H, c.st === 'N' ? null : c.st, c.decl)); d = s ? 13 - s.best : null; } catch (e) { } if (d == null) continue; const need = c.level + 6, g = { H, dl, ideal: ev, c, dd: d }; if (def ? d >= need - 2 && d <= need : d >= need && d <= need + 1) return g; if (!def && d >= need) last = last || g; }
+  return last; }
+function mysStart() { MY = null; ACUR = null; PCUR = null; show(`${topBar('🎭 La donne mystère', 'On distribue…', 'mys')}<div class="wrap"><div class="card"><p>On bat les cartes…</p></div></div>`); const tk = MYT = {}; mysGen().then(g => { if (tk !== MYT) return; if (!g) return menu(); MY = Object.assign(g, { ev: [], log: [], st: 'bid', cnt: null }); mysBid(); }).catch(() => menu()); }
+let MYT = null;
+const mysAuc = (ev, dl, q) => aucSimple(dl === 'O' ? 'W' : dl, ev.map(x => x.b), 'S', q);
+function mysBid() { while (!auctionOver(MY.ev)) { const s = MY.ev.length ? nextSeat(MY.ev[MY.ev.length - 1].s) : MY.dl; if (s === 'S') break; MY.ev.push(duoRobot(s, MY.H, MY.ev, MY.dl)); } if (auctionOver(MY.ev)) return mysDeal();
+  show(`${topBar('🎭 La donne mystère', 'Les enchères', 'mys')}<div class="wrap mys t2"><div class="card">${colorize(mysAuc(MY.ev, MY.dl, true))}<div class="label">Votre main · Sud · ${hcp(MY.H.S)} H</div>${drawHand(MY.H.S)}<p class="small bbhint">Votre enchère :</p>${bidGrid(legalCalls(MY.ev, 'S'), 'data-mysbid')}</div></div>`); }
+// à quel point du test correspond cette enchère ?
+function mysSk(sys, ev) { const h = MY.H.S, b = sys.bid, v = hcp(h); switch (sys.ctx) { case 'ouvrir': return b !== 'P' && (+b[0] > 1 || b[0] === '2') ? 'e9' : v === 10 || v === 11 ? 'e2' : v >= 12 ? 'e1' : null; case 'sa1': case 'stayman': case 'texas': return 'e3'; case 'soutien': return 'e4'; case 'sansfit': case 'mineure': return 'e5'; case 'troisieme': return 'e6'; case 'capitaine': return 'e8'; case 'fortes': case 'barrage': return 'e9'; case 'intervenir': return b === 'P' ? null : 'e10'; case 'contre': case 'repcontre': return 'e11'; case 'cuebid': return 'v1'; case 'chelem': return 'v4'; case 'spoutnik': return 'v7'; } return null; }
+function mysCall(b) { if (!MY || MY.st !== 'bid' || !legalCalls(MY.ev, 'S').includes(b)) return; const A = { hands: MY.H, ev: MY.ev, dealer: MY.dl }, sys = robotDecide('S', A), ok = sys.bid === b || !!(sys.accept && sys.accept.includes(b)); MY.log.push({ b, sys: sys.bid, why: sys.why || '', ok, sk: MY.log.some(x => !x.ok) ? null : mysSk(sys, MY.ev) }); const mean = ok ? sys.mean : userMean(A, 'S', b).mean; MY.ev.push({ s: 'S', b, mean: mean || null, why: sys.why || '', ctx: sys.ctx || '' }); marAct(); save(); mysBid(); }
+function mysDeal() { const c = contractOf(MY.ev), bad = MY.log.filter(x => !x.ok), same = c && c.st === MY.c.st && c.level === MY.c.level && pairOf(c.decl) === pairOf(MY.c.decl) && !c.dbl; MY.mine = c; if (same) MY.c = Object.assign({}, c); MY.st = 'mid';
+  const C = MY.c, decl = pairOf(C.decl) === 'NS'; MY.mode = decl ? 'decl' : 'def'; if (decl && C.decl === 'N') MY.HP = rot180(MY.H); else MY.HP = MY.H; if (same && decl) { try { const s = ddsSolve(gNew(MY.HP, C.st === 'N' ? null : C.st, 'S')); if (s) MY.dd = 13 - s.best; } catch (e) { } }
+  if (decl) { const tr = C.st === 'N' ? null : C.st, G = gNew(MY.HP, tr, 'S'); MY.lead = gBot(G, 'O'); const dc = MY.HP.S, dm = MY.HP.N; if (!tr) { MY.per = SU.map(s => [s, duoSure(dc, dm, s)]); } else { const a = dc[tr].length >= dm[tr].length ? dc : dm, b = a === dc ? dm : dc; MY.per = SU.map(s => [s, duoCover(a, b, s)]); } MY.n = MY.per.reduce((a, x) => a + x[1], 0); } else MY.n = 8 - C.level;
+  mysMid(bad, same); }
+function mysMid(bad, same) { const C = MY.c, decl = MY.mode === 'decl', need = C.level + 6, nt = C.st === 'N';
+  show(`${topBar('🎭 La donne mystère', 'Avant la première carte', 'mys')}<div class="wrap mys"><div class="card"><div class="label">Les enchères</div>${colorize(mysAuc(MY.ev, MY.dl, false))}${MY.log.map(x => `<p class="mysl">${x.ok ? '✅' : '❌'} <b>${colorize(B(x.b))}</b>${x.ok ? '' : ` : il fallait <b>${colorize(B(x.sys))}</b>`}<br><span class="small">${colorize(x.why)}</span></p>`).join('')}</div>
+   <div class="card"><div class="label">Le contrat</div><div class="big2">${colorize(cTxt(C))}</div><p>${decl ? `Vous jouez en Sud, il faut <b>${need} levées</b>.` : `${C.decl === 'E' ? 'Est' : 'Ouest'} joue. Vous défendez en Sud${C.decl === 'E' ? ', et c\'est vous qui entamez' : ' ; votre partenaire entame'}.`}</p>${same ? '' : `<p class="small">Votre séquence menait à ${MY.mine ? `<b>${colorize(cTxt(MY.mine))}</b> par ${SEATNAME[MY.mine.decl]}` : 'un passe général'}. On joue le contrat du système.</p>`}
+   ${decl ? `<p>Entame d'Ouest : <b>${colorize(cardTxt(MY.lead[0], MY.lead[1]))}</b></p><div class="label">Le mort · Nord</div>${drawHand(MY.HP.N)}` : ''}<div class="label" style="margin-top:8px">Votre main · Sud</div>${drawHand(MY.HP.S)}${decl && C.decl === 'N' ? '<p class="small">Nord devait jouer : on a tourné la table, vous prenez sa place.</p>' : ''}</div>
+   <div class="card"><p><b>${decl ? (nt ? 'Combien de levées sûres avez-vous ?' : 'Combien de perdantes avez-vous, dans la main la plus longue à l\'atout ?') : 'Combien de levées vous faut-il pour le faire chuter ?'}</b></p>${MY.cnt == null ? keypad('data-myscnt', decl ? 13 : 7) : `<p>${MY.cnt === MY.n ? '✅' : '❌'} <b>${MY.n}</b>${MY.cnt === MY.n ? '' : ` (vous avez dit ${MY.cnt})`}. ${decl ? `Couleur par couleur : ${colorize(MY.per.filter(x => x[1]).map(x => `${SYM[x[0]]} ${x[1]}`).join(', ') || 'aucune')}. ${nt ? `Il en faut ${need}.` : `Vous pouvez en perdre ${13 - need}.`}` : `8 moins le palier : 8 − ${C.level}.`}</p><button class="btn big" data-mys="play">▶ Jouer la donne</button>`}</div></div>`); }
+function mysPlay() { const C = MY.c; MY.st = 'play'; playStart({ H: MY.HP, tr: C.st === 'N' ? null : C.st, level: C.level, decl: MY.mode === 'decl' ? 'S' : C.decl, dd: MY.dd, mode: MY.mode, teach: false, back: 'mys', title: '🎭 La donne mystère', note: MY.mode === 'decl' ? 'Quel est votre plan ?' : 'Regardez le mort, puis choisissez votre défense.', lead: MY.lead ? MY.lead[0] + MY.lead[1] : null, onEnd: (v, pg) => mysEnd(v, pg) }); }
+function mysEnd(v, pg) {
+  if (!MY || MY.st !== 'play') return; MY.st = 'end'; const M = marST(), C = MY.c, need = C.level + 6, decl = MY.mode === 'decl', bad = MY.log.filter(x => !x.ok), good = decl ? v >= Math.min(need, MY.dd) : v < need || v <= MY.dd, ok = good && bad.length <= 1; M.my.n++; if (ok) M.my.ok++; marAct();
+  // ce qui a tenu, ce qui a lâché
+  const T = {}; MY.log.forEach(x => { if (x.sk) T[x.sk] = T[x.sk] === false ? false : x.ok; }); T[decl ? 'c1' : 'd1'] = MY.cnt === MY.n;
+  const line = decl ? (v >= need ? `Contrat réussi : ${v} levées pour ${need}.` : `Chute de ${need - v} : ${v} levées pour ${need}.`) : (v < need ? `Vous avez fait chuter le contrat de ${need - v}.` : `Le déclarant a fait ses ${v} levées${MY.dd >= need ? ' : il n\'y avait rien à faire' : ' : il y avait mieux'}.`);
+  show(`${topBar('🎭 La donne mystère', 'Le résultat', 'mys')}<div class="wrap mys"><div class="card ${ok ? 'win' : ''}"><h2>${ok ? '🎭 Donne réussie' : 'Pas cette fois'}</h2><p>${line} Avec le meilleur jeu des deux côtés : ${MY.dd} levées pour le déclarant.</p><p class="small">${ok ? `C'est votre ${M.my.ok}${M.my.ok > 1 ? 'e' : 're'} donne mystère réussie.` : good ? 'Le jeu était bon, mais plus d\'une enchère s\'écartait du système.' : bad.length > 1 ? 'Des enchères et du jeu à reprendre.' : 'Les enchères allaient ; c\'est le jeu qui a coûté.'}</p></div><div class="card" id="myspt"><p class="small">Le professeur analyse chaque carte…</p></div><div class="card bil40"><h2>🎓 Carte par carte</h2><div id="mysbil"><p class="small">…</p></div></div><div class="acts"><button class="btn" data-mys="go">🎭 Une autre</button><button class="btn sec" data-mar="home">⚓ Mon grade</button><button class="btn sec" data-nav="menu">L'accueil</button></div></div>`);
+  const fin = out => { const mine = decl ? ['N', 'S'] : ['S'], er = out ? out.filter(x => x.note && mine.includes(x.p)) : [], cat = {}; if (out) { const pos = {}; out.forEach(x => { x.pos = pos[x.k] = (pos[x.k] || 0) + 1; }); er.forEach(x => { const k = decl ? (C.st === 'N' ? 'c2' : 'c3') : x.k === 0 && x.pos === 1 ? (C.st === 'N' ? 'd2' : 'd3') : x.pos === 2 || x.pos === 3 ? 'd4' : 'd6'; cat[k] = (cat[k] || 0) + x.note.lost; }); if (!good) Object.keys(cat).forEach(k => { T[k] = false; }); else if (decl && !er.length) T[C.st === 'N' ? 'c2' : 'c3'] = true; else if (!decl && !er.length && C.decl === 'E') T[C.st === 'N' ? 'd2' : 'd3'] = true; }
+    Object.entries(T).forEach(([k, x]) => { if (x) marOk(k); else marKo(k, true); }); const s = marState(); save();
+    const p = document.getElementById('myspt'), nm = k => BIL_ALL.find(S => S.id === k).t, h = Object.keys(T).filter(k => T[k]), l = Object.keys(T).filter(k => !T[k]); if (p) p.innerHTML = `<div class="label">Le thème, maintenant que c'est fini</div>${h.map(k => `<div class="bilr va"><span>✅</span><b>${nm(k)}</b><small>a tenu</small></div>`).join('')}${l.map(k => `<div class="bilr vc"><span>🟡</span><b>${nm(k)}</b><small>à revoir</small></div>`).join('')}<p class="small">${l.length ? 'Ce qui était acquis et n\'a pas tenu reviendra dans « Mes 10 minutes ».' : 'Rien à revoir sur cette donne.'}</p>`;
+    const el = document.getElementById('mysbil'); if (el) { if (!out) el.innerHTML = '<p class="small">L\'analyse n\'a pas abouti sur cet appareil.</p>'; else { out.forEach(x => { x.mine = mine.includes(x.p); }); el.innerHTML = colorize(bilanHtml(out, { tr: C.st === 'N' ? null : C.st, mode: MY.mode, made: decl ? v >= need : v < need, ns: decl ? v : 13 - v, need: decl ? need : 14 - need, dd: decl ? MY.dd : 13 - MY.dd, counted: true })); } } marPromo(s); };
+  const play = { rot: false, mode: MY.mode, tricks: realTricks(pg.G).map(x => x.cards.map(([q, cc]) => q + cc[0] + cc[1]).join(' ') + '>' + x.win) };
+  ddsReady().then(() => profAnalyse(play, pg.G.H, { st: C.st, decl: pg.decl, level: C.level }, fin)).catch(() => fin(null));
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-mys],[data-mysbid],[data-myscnt],[data-nav="mys"]'); if (!t || t.disabled) return; e.stopImmediatePropagation(); e.preventDefault(); const d = t.dataset; if (d.nav) { MYT = null; TAB = 'jouer'; return menu(); } if (d.mysbid) return mysCall(d.mysbid); if (d.myscnt != null && d.myscnt !== '') { if (MY && MY.cnt == null) { MY.cnt = +d.myscnt; const c = MY.mine, y = window.scrollY; mysMid([], !!(c && c.st === MY.c.st && c.level === MY.c.level && pairOf(c.decl) === pairOf(MY.c.decl))); window.scrollTo(0, y); } return; } if (d.mys === 'go') return mysStart(); if (d.mys === 'play') return MY && mysPlay(); }, true);
+// ---------- les promotions ----------
+function marPromo(s) { const M = marST(); if (M.g == null) { M.g = s.g; return; } if (s.g > M.g) celebrate(`⚓ ${GRADES[s.g].t} !`, 'Vous montez en grade à bord du Vapeur.'); M.g = s.g; }
+// ---------- le choix subjectif disparaît : une seule question, factuelle ----------
+const marMig = () => { if (ST.prof === 'expert' || ST.prof === 'champion') { ST.prof = 'confirme'; save(); } };
+try { delete PROFILES.expert; delete PROFILES.champion; PROFILES.adulte.t = 'Je n\'ai jamais joué'; PROFILES.confirme.t = 'J\'ai déjà joué au bridge'; } catch (e) { }
+{ const _nv = nivPage; nivPage = function (w) { if (w !== 'adulte') return _nv.apply(this, arguments);
+  show(`<div class="agepage"><div class="ageh"><div class="agesuits"><b>♠</b><b class="r">♥</b><b class="r">♦</b><b>♣</b></div><h1>Avez-vous déjà joué au bridge ?</h1><p>C'est la seule question. Votre niveau, lui, sera mesuré, et votre grade montera avec vos acquis.</p></div><section class="agedoor adult"><div class="agebtns"><button class="btn" data-marniv="confirme">♠ Oui, un peu ou beaucoup</button><button class="btn" data-marniv="adulte">🌱 Non, jamais</button></div></section><p class="small" style="text-align:center"><button class="btn small sec" data-agegate="1">‹ Changer de personnage</button></p></div>`); }; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-marniv]'); if (!t) return; e.stopPropagation(); e.preventDefault(); ST.prof = t.dataset.marniv; AGE_OK = true; TAB = 'chemin'; save(); return ST.prof === 'confirme' && !bilDone() ? bilHome() : home(); }, true);
+// ---------- à l'accueil et dans « Moi » ----------
+{ const _mn = menu; menu = function () { marMig(); const r = _mn.apply(this, arguments); try { if (!marOn()) return r; const s = marState(); save();
+  const c = app.querySelector('[data-tabv="chemin"]'); if (c && !c.querySelector('.marcard')) c.insertAdjacentHTML('afterbegin', marCard());
+  const m = app.querySelector('[data-tabv="moi"] .moicard'); if (m) m.outerHTML = marCard('moi'); app.querySelectorAll('[data-tabv="moi"] [data-agegate]').forEach(b => { b.textContent = '🔄 Changer de personnage'; }); app.querySelectorAll('[data-tabv="chemin"] .chfoot [data-agegate]').forEach(b => { b.textContent = 'Changer de personnage'; });
+  const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-mys]')) j.insertAdjacentHTML('afterbegin', `<button class="card pbtop" data-mys="go"><span class="pbic">🎭</span><span><b>La donne mystère</b><small>Une donne complète, sans thème annoncé : enchères, compte, jeu ou défense. Comme à la table. ${s.M.my.n ? `${s.M.my.ok} réussie${s.M.my.ok > 1 ? 's' : ''} sur ${s.M.my.n}.` : ''}</small></span></button>`);
+  if (!progAdv() && s.c.by.E >= 5 && s.c.by.C >= 2 && c && !c.querySelector('.marup')) c.querySelector('.marcard').insertAdjacentHTML('afterend', '<div class="card marup"><p><b>Les bases sont là.</b> Vous pouvez passer au grand parcours : il ne vous proposera que ce qui vous manque.</p><button class="btn" data-bil="prof" data-v="confirme">Passer au grand parcours ›</button></div>');
+  marPromo(s); } catch (e) { console.log('v340', e); } return r; }; }
+try { RUBR.push(['data-mar="home"', '⚓', 'Mon grade : le classement du Vapeur', 'grade classement niveau rang amiral commandant mousse progression quai debutant confirme champion'], ['data-mys="go"', '🎭', 'La donne mystère', 'donne mystere surprise complete sans theme jouer encheres defense']); } catch (e) { }
+
+// ====================================================================
+//  v341 — UNE SEULE CHOSE À FAIRE (« Ma séance du jour ») ET LA CAUSE DE L'ERREUR
+//  L'accueil montre un bouton ; le reste est rangé derrière. Après une erreur, l'élève dit pourquoi :
+//  il ne savait pas (la leçon revient), il a mal compté (on compte demain), trop vite (on ralentit).
+// ====================================================================
+const dayOn = () => tone() === 'adulte' && ST.prof !== 'enseignant';
+const dayN = () => { let n = 0; try { if (progAdv()) { const K = new Set(); PALL.forEach(X => { const I = pItems(X); ['l', 'e', 'c', 'd'].forEach(p => I[p].forEach(i => { const k = i.join(':'); if (!K.has(k) && itOk(i)) K.add(k); })); }); n = K.size; } else { const P = PS(); n = Object.keys(P.ok || {}).length + Object.keys(P.read || {}).length; } } catch (e) { } return n; };
+const dayST = () => { const T = pToday(); if (!ST.dayS || ST.dayS.d !== T || ST.dayS.pr !== ST.prof) { ST.dayS = { d: T, pr: ST.prof, s0: dayN(), les: 0, jeu: 0 }; } return ST.dayS; };
+const lesT = id => { const c = cFind(id)[1]; return c ? c.t : ''; };
+// les étapes du jour, dans l'ordre
+function daySteps() {
+  const S = dayST(), M = marState(), B = bilST(), adv = progAdv(), out = []; let can = adv; try { can = adv || pRevPool().length || errDue().length; } catch (e) { }
+  if (M.quai) out.push({ k: 'flot', ic: '🛟', t: 'La remise à flot', d: 'Dix questions pour retrouver votre grade', ok: false });
+  if (adv && !ST.opt.nobil && (!bilDone() || B.run)) { out.push({ k: 'bil', ic: '🎓', t: 'Le test de niveau', d: B.run ? 'Un volet est commencé : reprenez où vous étiez' : 'Pour ne plus réviser ce que vous savez déjà', ok: false }); return out; }
+  const jr = jourST().day === pToday(); if (can || jr) { const e = errDue().length, c = marDue().length, li = [e ? `${e} erreur${e > 1 ? 's' : ''} à revoir` : '', c ? `${Math.min(4, c)} point${Math.min(4, c) > 1 ? 's' : ''} à confirmer` : '', (ST.cnt || 0) > 0 ? 'un peu de calcul' : ''].filter(Boolean); out.push({ k: 'rev', ic: '🔁', t: 'Mes 10 minutes', d: jr ? `${jourST().last} bonne${jourST().last > 1 ? 's' : ''} réponse${jourST().last > 1 ? 's' : ''}` : li.length ? `Dix questions, dont ${li.join(', ')}` : 'Dix questions mélangées, choisies pour vous', ok: jr }); }
+  const rl = (ST.relire || [])[0], done = S.les || dayN() >= S.s0 + 2; if (done && !S.les) S.les = 1;
+  if (S.lu && S.les) out.push({ k: 'lire', v: S.lu, ic: '📖', t: `Relu : ${lesT(S.lu)}`, d: 'La règle est revue : elle reviendra en exercice', ok: true });
+  else if (rl && !done) out.push({ k: 'lire', v: rl, ic: '📖', t: `À relire : ${lesT(rl)}`, d: 'Vous ne saviez pas : la leçon, avant tout nouvel exercice', ok: false });
+  else if (adv) { const X = parcCur(), all = PALL.every(xDone), n = !all && parcNext(X), p = n && PPART4.find(y => y[0] === n[0]); out.push(all ? { k: 'pnl', ic: '⚖️', t: 'Le panel d\'experts', d: 'Le parcours est terminé : place au jugement', ok: !!done } : { k: 'les', v: X.k, ic: '🧭', t: `Leçon ${X.k} : ${X.t}`, d: done ? 'Deux étapes franchies aujourd\'hui' : `Deux étapes à faire${p ? `, d\'abord : ${p[2].toLowerCase()}` : ''}`, ok: !!done }); }
+  else { const nx = pNext(); out.push({ k: 'chm', ic: '🧭', t: nx && nx.c ? `La leçon : ${nx.c.t}` : 'La suite de mon chemin', d: done ? 'C\'est fait pour aujourd\'hui' : 'Lire la règle, puis la série', ok: !!done }); }
+  if (M.g >= 3) out.push({ k: 'mys', ic: '🎭', t: 'Une donne mystère', d: 'Tout ce que vous savez, sans thème annoncé', ok: !!S.jeu });
+  else if (adv) out.push({ k: 'jeu', ic: '🃏', t: 'Une donne à jouer', d: 'Pour appliquer un plan, carte par carte', ok: !!S.jeu });
+  return out; }
+const dayNext = () => daySteps().find(s => !s.ok);
+function dayGo(k) { const L = daySteps(), s = k ? L.find(x => x.k === k) : L.find(x => !x.ok); if (!s) { TAB = 'reviser'; return menu(); } ACUR = null; PCUR = null; TAB = 'reviser';
+  if (s.k === 'flot') return t2Start('flot'); if (s.k === 'bil') return bilST().run ? bilNext() : bilHome(); if (s.k === 'rev') return t2Start('jour'); if (s.k === 'mys') return mysStart(); if (s.k === 'pnl') { ST.dayS.les = 1; save(); return pnlOpen(); }
+  if (s.k === 'lire') { ST.relire = (ST.relire || []).filter(x => x !== s.v); ST.dayS.les = 1; ST.dayS.lu = s.v; save(); return coursChap(s.v); } if (s.k === 'les') return parcLes(s.v); if (s.k === 'jeu') { const C = jourCard(); return C.k === 'plan' ? planStart(C.id) : pbStart(C.id); }
+  if (s.k === 'chm') { TAB = 'chemin'; menu(); const b = app.querySelector('[data-pscont]') || app.querySelector('[data-tabv="chemin"] .psgo,[data-tabv="chemin"] .chemin button'); if (b) b.scrollIntoView({ block: 'center' }); } }
+function pnlOpen() { const b = document.createElement('button'); b.dataset.pnlgo = '1'; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }
+function dayHtml() {
+  const L = daySteps(), nx = L.find(s => !s.ok), n = L.filter(s => s.ok).length, P = PS(), T = pToday(), st = P.days > 0 && (P.day === T || P.day === T - 1) ? `🔥 ${P.days} jour${P.days > 1 ? 's' : ''} de suite` : '', bil = L.length && L[L.length - 1].k === 'bil';
+  return `<div class="card phero jour dayc"><div class="phtop"><span class="vxav big">${nx ? '☀️' : '✅'}</span><div><b class="pht">${nx ? 'Ma séance du jour' : 'C\'est fait pour aujourd\'hui'}</b><div class="small">${st || (nx ? 'Un seul bouton : il vous mène à la suite.' : 'À demain.')}</div></div></div>
+   <div class="dayl">${L.map(s => `<button class="days ${s.ok ? 'ok' : s === nx ? 'cur' : ''}" data-day="${s.k}"><span>${s.ok ? '✅' : s.ic}</span><span><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div>
+   <button class="btn big ${nx ? 'pgo' : 'sec'}" ${nx ? 'data-day="next"' : progAdv() ? 'data-mys="go"' : 'data-t2="jour"'}>${nx ? `▶ ${n ? 'Continuer' : 'Commencer'}` : progAdv() ? '🎭 Encore une donne ?' : '🔁 Encore une série ?'}</button>${bil ? '<p class="small"><button class="btn small sec" data-day="nobil">Plus tard : commencer sans le test</button></p>' : ''}</div>`; }
+const dayMore = () => { if (!dayOn()) return ''; const s = dayNext(); return s && s.k !== 'bil' ? `<button class="btn daymore" data-day="next">☀️ Suite de ma séance ›</button>` : ''; };
+const dayPut = sel => { try { if (app.querySelector('.daymore')) return; const a = [...app.querySelectorAll(sel || '.wrap .acts')].pop(), h = dayMore(); if (a && h) a.insertAdjacentHTML('afterbegin', h); } catch (e) { } };
+document.addEventListener('click', e => { const t = e.target.closest('[data-day]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); const v = t.dataset.day; if (v === 'nobil') { ST.opt.nobil = 1; save(); return menu(); } dayGo(v === 'next' ? null : v); }, true);
+const dayJeu = () => { if (dayOn()) { dayST().jeu = 1; save(); } };
+{ const _e = pbEnd; pbEnd = function () { const r = _e.apply(this, arguments); dayJeu(); dayPut(); return r; }; }
+{ const _e = planEnd; planEnd = function () { const r = _e.apply(this, arguments); dayJeu(); dayPut(); return r; }; }
+{ const _e = mysEnd; mysEnd = function () { const r = _e.apply(this, arguments); dayJeu(); dayPut(); return r; }; }
+{ const _e = parcDone; parcDone = function () { const r = _e.apply(this, arguments); if (dayOn()) dayPut(); return r; }; }
+{ const _e = parcLes; parcLes = function () { const r = _e.apply(this, arguments); try { if (dayOn() && progAdv()) { const s = daySteps().find(x => x.k === 'les'); if (s && s.ok && !app.querySelector('.daymore')) { const h = dayMore(); if (h) app.querySelector('.wrap').insertAdjacentHTML('beforeend', `<div class="acts">${h}</div>`); } } } catch (e) { } return r; }; }
+{ const _e = bilEnd; bilEnd = function () { const r = _e.apply(this, arguments); try { if (ST.dayS) { ST.dayS.s0 = dayN(); ST.dayS.les = 0; save(); } } catch (e) { } return r; }; }
+{ const _e = t2End; t2End = function () { const id = T2 && T2.id; const r = _e.apply(this, arguments); try { if (id === 'jour' && dayOn() && dayNext()) { const c = app.querySelector('[data-jd]'); if (c) c.closest('.card').remove(); dayPut(); } } catch (e) { } return r; }; }
+// ---------- la cause de l'erreur ----------
+const CAUSES = { sav: ['📖', 'Je ne savais pas'], cpt: ['🧮', 'J\'ai mal compté'], vit: ['🐇', 'Trop vite'] };
+const causeL = () => (ST.cause = ST.cause || []);
+const causeLes = src => { const L = BIL_BY['t2:' + src]; if (!L) return null; for (const S of L) for (const k of S.ok) if (k.startsWith('l:') && cFind(k.slice(2))[1]) return k.slice(2); return null; };
+const causeHtml = (src, les) => `<div class="cause" data-src="${escA(src || '')}" data-les="${escA(les || '')}"><p class="small"><b>D'où vient l'erreur ?</b></p><div class="causeb">${Object.entries(CAUSES).map(([k, [ic, t]]) => `<button class="chip" data-cause="${k}">${ic} ${t}</button>`).join('')}</div></div>`;
+function causePut(src, les) { if (!dayOn()) return; const c = [...app.querySelectorAll('.card.lose')].pop(); if (c && !c.querySelector('.cause')) c.insertAdjacentHTML('beforeend', causeHtml(src, les)); }
+{ const _a = t2Answer; t2Answer = function (i) { const T = T2, was = T && T.done, o = T && T.q && T.q.o[i]; const r = _a.apply(this, arguments); try { if (T && !was && o && !o.ok && !/^(reflex|pm)$/.test(T.id)) { const src = T.q._j ? T.q._j.src || (T.q._j.err && T.q._j.err.src) : T.q.src || T.id; causePut(src, causeLes(src)); } } catch (e) { console.log('v341', e); } return r; }; }
+{ const _a = pSerAnswer; pSerAnswer = function () { const S = SER, was = S && S.done; const r = _a.apply(this, arguments); try { if (S && !was && app.querySelector('.card.lose')) { const id = S.q && S.q.cid || S.id; causePut('l:' + id, cFind(id)[1] ? id : null); } } catch (e) { } return r; }; }
+function causeSet(b) { const w = b.closest('.cause'), k = b.dataset.cause, src = w.dataset.src, les = w.dataset.les; const L = causeL(); L.push({ d: pToday(), k, src }); if (L.length > 300) L.splice(0, L.length - 300); let m = '';
+  if (k === 'sav') { if (les) { ST.relire = (ST.relire || []).filter(x => x !== les).concat(les).slice(-3); m = `📖 La leçon « ${lesT(les)} » est ajoutée à votre séance du jour.`; } else m = '📖 Relisez l\'explication : cette question reviendra demain.'; }
+  if (k === 'cpt') { ST.cnt = Math.min(6, (ST.cnt || 0) + 3); ST.cntj = /^(gagn|perd|dchute|dpts|alc|cdit|man|danger)$/.test(src) ? 1 : 0; m = '🧮 Trois petits calculs s\'ajoutent à vos prochaines « 10 minutes ».'; }
+  if (k === 'vit') { ST.slowN = 5; m = '🐢 Pour les cinq prochaines questions, les réponses attendront quatre secondes : le temps de regarder.'; }
+  save(); w.innerHTML = `<p class="small causem">${CAUSES[k][0]} <b>${CAUSES[k][1]}.</b> ${m.replace(/^\S+ /, '')}</p>`; }
+// trop vite : les réponses attendent
+function slowHold() { if (!dayOn() || !(ST.slowN > 0)) return; const w = app.querySelector('.wrap'); if (!w || w.querySelector('.card.win,.card.lose') || w.classList.contains('hold')) return; ST.slowN--; save(); w.classList.add('hold'); w.insertAdjacentHTML('afterbegin', '<p class="slowm">🐢 <b>On regarde d\'abord :</b> la séquence, la main, puis la réponse.</p>'); setTimeout(() => w.classList.remove('hold'), 4000); }
+{ const _n = t2Next; t2Next = function () { const r = _n.apply(this, arguments); try { if (T2 && T2.q && !T2.done && !/^(reflex|pm)$/.test(T2.id)) slowHold(); } catch (e) { } return r; }; }
+// mal compté : de petits calculs, tout de suite réutiles
+const cptH = h => SU.reduce((a, s) => a + h[s].reduce((b, r) => b + Math.max(0, r - 10), 0), 0);
+const CPT_R = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T' };
+function cptQ() { const D = shuffle(SU.flatMap(s => Array.from({ length: 13 }, (_, i) => [s, i + 2]))).slice(0, 13), h = { S: [], H: [], D: [], C: [] }; D.forEach(([s, r]) => h[s].push(r)); SU.forEach(s => h[s].sort((a, b) => b - a)); const str = ['S', 'H', 'D', 'C'].map(s => h[s].map(r => CPT_R[r] || r).join('')).join('.'), v = cptH(h); if (v < 6 || v > 20) return cptQ();
+  const two = Math.random() < .5, ls = SU.map(s => h[s].length).sort((a, b) => b - a), g = two ? v + ls[0] + ls[1] : v, nm = { 14: 'As', 13: 'Roi', 12: 'Dame', 11: 'Valet' }, cnt = [14, 13, 12, 11].map(r => [nm[r], SU.filter(s => h[s].includes(r)).length, r - 10]).filter(x => x[1]);
+  const why = `${cnt.map(([t, n, p]) => `${n} ${t}${n > 1 && t !== 'As' ? 's' : ''} × ${p}`).join(' + ')} = <b>${v} H</b>.${two ? `<br>Les deux plus longues couleurs : ${ls[0]} + ${ls[1]} = <b>${ls[0] + ls[1]} cartes</b>.<br>Total : ${v} + ${ls[0] + ls[1]} = <b>${g}</b>.` : ''}`, opt = new Set([g]); while (opt.size < 4) { const x = g + pick([-3, -2, -1, 1, 2, 3]); if (x > 0) opt.add(x); }
+  return { p: `<div class="small">Votre main</div><div data-hand="${str}"></div>${two ? 'Vos points H, plus le nombre de cartes de vos deux plus longues couleurs : quel total ?' : 'Combien de points H avez-vous ?'}`, o: [...opt].sort((a, b) => a - b).map(x => [String(x), x === g ? 1 : 0, why]) }; }
+T2_BATS.cptpt = { ic: '🧮', t: 'Compter juste', d: 'Points H et longueur : dix mains, sans se presser', n: 10, bank: [] };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'cptpt') T2_BATS.cptpt.bank = Array.from({ length: 10 }, cptQ); return _s.apply(this, arguments); }; }
+jourTag.cpt = '🧮 Compter juste';
+{ const _j = jourBuild; jourBuild = function () { let L = _j.apply(this, arguments); try { if (dayOn() && ST.cnt > 0) { const n = Math.min(3, ST.cnt), C = []; for (let i = 0; i < n; i++) { let q = null; if (ST.cntj && i < 2) { const s = pick(['gagn', 'perd', 'dchute']), x = progQ(s); if (x) q = { p: x.p, o: x.o.map(o => [o.t, o.ok ? 1 : 0, o.why]), _j: { k: 'cpt', src: s } }; } q = q || Object.assign(cptQ(), { _j: { k: 'cpt', src: 'cptpt' } }); C.push(q); } ST.cnt -= n; save(); const keep = L.filter(q => q._j && q._j.k !== 'sess'), sess = L.filter(q => !q._j || q._j.k === 'sess'); L = shuffle(keep.concat(C, sess).slice(0, Math.max(JOUR_N, keep.length + C.length))); } } catch (e) { console.log('v341', e); } return L; }; }
+// d'où viennent mes erreurs, sur un mois
+const CAUSE_TX = { sav: ['le savoir', 'Relisez la leçon avant de refaire des exercices : s\'entraîner sur une règle oubliée ne la ramène pas.'], cpt: ['le calcul', 'Comptez à voix basse et jusqu\'au bout, avant de regarder la boîte à enchères.'], vit: ['la précipitation', 'Vous savez : vous répondez trop tôt. Trois regards d\'abord : la séquence, la longueur, les points.'] };
+function causeCard() { const T = pToday(), L = causeL().filter(x => x.d > T - 30), n = L.length; if (n < 5) return ''; const c = { sav: 0, cpt: 0, vit: 0 }; L.forEach(x => c[x.k]++); const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+  return `<details class="card plib causec"><summary><b>🔍 D'où viennent mes erreurs ?</b><span class="small">Surtout ${CAUSE_TX[top][0]} : ${c[top]} fois sur ${n} depuis un mois</span></summary><div class="plibin">${Object.keys(c).map(k => `<div class="marb"><span>${CAUSES[k][0]} ${CAUSES[k][1]}</span><b>${c[k]}</b><div class="prgb"><i style="width:${Math.round(100 * c[k] / n)}%"></i></div></div>`).join('')}<p>${CAUSE_TX[top][1]}</p>${top === 'cpt' ? '<button class="btn small" data-t2="cptpt">🧮 Compter juste : 10 mains</button>' : top === 'sav' ? '<button class="btn small" data-bib="home">📚 La bibliothèque</button>' : ''}</div></details>`; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-cause]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); causeSet(t); }, true);
+// ---------- l'accueil ----------
+let DAY_IN = false;
+{ const _mn = menu; menu = function () { if (!DAY_IN && dayOn() && ST.prof) { DAY_IN = true; if (TAB === 'chemin') TAB = 'reviser'; } const r = _mn.apply(this, arguments); try { if (!dayOn()) return r;
+  const c = app.querySelector('[data-tabv="chemin"]'), rv = app.querySelector('[data-tabv="reviser"]'); if (!c || !rv || rv.querySelector('.dayc')) return r;
+  const mc = c.querySelector('.marcard'), up = c.querySelector('.marup'), bil = c.querySelector(':scope > [data-bil="home"]'), box = rv.querySelector('.cibbox'), inn = box && box.querySelector('.plibin'), old = rv.querySelector('.jour'); if (old) old.remove();
+  rv.insertAdjacentHTML('afterbegin', dayHtml()); const h = rv.querySelector('.dayc'); if (mc) h.insertAdjacentElement('afterend', mc); if (up) (mc || h).insertAdjacentElement('afterend', up); const cc = causeCard(); if (cc) (up || mc || h).insertAdjacentHTML('afterend', cc);
+  if (box) { box.querySelector('summary').innerHTML = '<b>🎯 Autre chose aujourd\'hui</b><span class="small">Le test de niveau, les fiches flash, le réflexe chronométré, le panel, les examens, un thème précis</span>'; const fi = rv.querySelector(':scope > [data-pmfiches]'); if (fi) inn.insertAdjacentElement('afterbegin', fi); if (bil) inn.insertAdjacentElement('afterbegin', bil); inn.insertAdjacentHTML('beforeend', '<button class="card pbtop" data-t2="cptpt"><span class="pbic">🧮</span><span><b>Compter juste</b><small>Points H et longueur : dix mains, sans se presser.</small></span></button>'); }
+  // une page de résultat est finie : inutile de proposer d'y revenir
+  app.querySelectorAll('.wrap > *').forEach(x => { if (/^\s*↩/.test(x.textContent) && /(résultat|C'est fait|terminée|Votre note)/i.test(x.textContent) && x.textContent.length < 200) x.remove(); });
+  // un seul « Changer de personnage » dans Moi
+  const mo = app.querySelector('[data-tabv="moi"]'); if (mo && mo.querySelector('.moiacts [data-agegate]')) mo.querySelectorAll('.foot [data-agegate]').forEach(a => { const s = a.nextSibling; if (s && s.nodeType === 3) s.nodeValue = s.nodeValue.replace(/^\s*·\s*/, ''); a.remove(); });
+  save(); } catch (e) { console.log('v341', e); } return r; }; }
+revBadge = (f => function () { return dayOn() ? '' : f.apply(this, arguments); })(revBadge);
+try { RUBR.push(['data-tab="reviser"', '☀️', 'Ma séance du jour', 'seance jour aujourd\'hui accueil commencer continuer programme quotidien'], ['data-t2="cptpt"', '🧮', 'Compter juste', 'compter points h honneurs longueur calcul erreur mal compte']); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
