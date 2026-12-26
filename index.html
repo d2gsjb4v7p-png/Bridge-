@@ -2473,6 +2473,14 @@ body.hastabs:not(.tv) .tvbtn{bottom:84px}
 .bil.t2>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}.bil.t2>.card>.t2p{grid-column:1;grid-row:1/span 9}.bil.t2>.card>*:not(.t2p){grid-column:2}}
 .sure{border:2px solid var(--gold,#c9982f);border-radius:14px;padding:14px;margin:12px 0;display:grid;gap:9px;text-align:center}.sure p{margin:0}.surev{font:700 30px var(--f-disp,Georgia,serif);line-height:1.25;margin-bottom:4px}.sure .btn{width:100%;margin:0;justify-content:center;text-align:center}.sureback{border-style:dashed!important}.sureh{display:none!important}
 .dc.suS *{color:var(--suS)!important}.dc.suH *{color:var(--suH)!important}.dc.suD *{color:var(--suD)!important}.dc.suC *{color:#565b60!important}.pctr b span.r,.pctr b span.k{font-size:.8em!important}
+
+.btn.bilnsp{display:flex;align-items:center;gap:13px;width:100%;margin:14px 0 6px;padding:12px 16px;text-align:left;border-radius:16px;border:2px solid var(--gold,#c9982f)!important;background:color-mix(in srgb,var(--gold,#c9982f) 17%,var(--paper,#fffdf8))!important;color:var(--ink)!important;white-space:normal;height:auto}.bilnsp .ni{font-size:27px;line-height:1;flex:none}.bilnsp b{display:block;font-size:17px;line-height:1.25}.bilnsp small{display:block;font-weight:500;font-size:13.5px;line-height:1.35;margin-top:2px;opacity:.92}
+.bilor{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px;opacity:.8}.bilor::before,.bilor::after{content:"";flex:1;height:1px;background:var(--line)}
+.sure .btn small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:1px}.sure .btn{flex-direction:column;height:auto;white-space:normal;padding-top:10px;padding-bottom:10px}.surex{font-size:15px;line-height:1.45}
+.bil>p.small{text-wrap:balance}
+/* des chiffres droits et de même hauteur : un 1 qui ressemble à un 1 */
+.bb button,.bb2 button,.surev,.mc b,.dc b,.cf .ci b,.pctr b{font-family:BSuits,"Nunito Sans",-apple-system,"Segoe UI",Roboto,sans-serif!important;font-variant-numeric:lining-nums;font-weight:800}
+@media (max-width:999px){.bil .dqp .mc{min-width:27px;height:36px}.bil .dqp .mc b,.bil .dqp .mc i{font-size:15px}.bil .label{margin:6px 0 2px}.bil .mhand .mrow{padding-top:5px;padding-bottom:5px;min-height:0;margin:0}.bil .t2p p{margin:8px 0}}
 </style>
 </head>
 <body>
@@ -7271,7 +7279,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v342';
+const APP_V = 'v343';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -26913,8 +26921,8 @@ async function bilNext() {
 function bilPaint() {
   const R = bilRun(), q = BQ, L = bilList(R), D = bilD(R.d), pct = Math.round(100 * R.i / L.length);
   show(`${topBar(`🎓 ${D.t}`, `Point ${R.i + 1} sur ${L.length} · question ${R.n + 1}`, 'bil')}<div class="wrap bil t2"><div class="prgb"><i style="width:${pct}%"></i></div><div class="card"><div class="t2p">${colorize(q.p)}</div>${confBar()}
-   ${q.bb ? `<p class="small bbhint">Votre enchère :</p>${bidGrid(q.bb.legal, 'data-bilbid')}` : `<div class="t2o">${q.o.map((o, i) => `<button class="btn sec" data-bil="a" data-v="${i}">${colorize(o.t)}</button>`).join('')}</div>`}
-   <button class="btn sec bilnsp" data-bil="nsp">🤷 Je ne sais pas</button></div><p class="small" style="text-align:center">Pas de correction pendant le test : tout sera expliqué à la fin.</p></div>`);
+   <button class="btn sec bilnsp" data-bil="nsp"><span class="ni">🎯</span><span><b>Je ne sais pas</b><small>Une vraie réponse : cette leçon entrera dans votre parcours.</small></span></button><p class="bilor bbhint">ou, si vous savez</p>
+   ${q.bb ? bidGrid(q.bb.legal, 'data-bilbid') : `<div class="t2o">${q.o.map((o, i) => `<button class="btn sec" data-bil="a" data-v="${i}">${colorize(o.t)}</button>`).join('')}</div>`}</div><p class="small" style="text-align:center">Pas de correction pendant le test : tout sera expliqué à la fin.</p></div>`);
   app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); });
 }
 // deux réussites : acquis · une réussite sur deux : une troisième question départage · « Je ne sais pas » d'emblée : à apprendre
@@ -26944,7 +26952,7 @@ function bilStartAt() {
 }
 function bilRes(d) {
   ACUR = null; const B = bilST(), D = bilD(d), c = bilCount(d), l = B.last && B.last.d === d ? B.last : null, nx = BIL.find(x => !B.dom[x.id]);
-  show(`${topBar(`🎓 ${D.t}`, 'Le résultat', 'bil')}<div class="wrap bil"><div class="card"><h2>${D.ic} ${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre</h2>${D.L.map(bilRow).join('')}<p class="small">✅ Deux réussites : on n'y revient plus. 🟡 Presque : les exercices, sans la leçon. ○ Pas encore : la leçon, puis les exercices.</p></div>
+  show(`${topBar(`🎓 ${D.t}`, 'Le résultat', 'bil')}<div class="wrap bil"><div class="card"><h2>${D.ic} ${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre</h2>${D.L.map(bilRow).join('')}<p class="small">✅ Deux réussites : on n'y revient plus. 🟡 Presque : les exercices, sans la leçon. ○ Pas encore : la leçon, puis les exercices.</p>${l && l.rev.some(x => x.nsp) ? `<p>🎯 Vous avez répondu <b>« Je ne sais pas » ${l.rev.filter(x => x.nsp).length} fois</b> : autant de leçons bien ciblées.</p>` : ''}</div>
    ${nx ? `<div class="card"><p><b>Pour un point de départ précis</b>, faites aussi « ${nx.t} », maintenant ou un autre jour.</p><button class="btn" data-bil="go" data-v="${nx.id}">${nx.ic} ${nx.t} ›</button></div>` : ''}${bilStartAt()}
    ${l && l.rev.length ? `<details class="card"><summary><b>📖 Les corrections (${l.rev.length})</b></summary>${l.rev.map(x => `<div class="bilc"><div class="label">${BIL_ALL.find(S => S.id === x.s).t}</div><div class="t2p">${colorize(x.p)}</div><p>${x.nsp ? 'Vous ne saviez pas.' : `Votre réponse : <b>${colorize(x.t)}</b>.`} Il fallait : <b>${colorize(x.g)}</b>.</p>${x.w && x.w !== x.y ? `<p class="small">${colorize(x.w)}</p>` : ''}<p>${colorize(x.y)}</p></div>`).join('')}</details>` : ''}
    <div class="acts"><button class="btn sec" data-bil="home">Tous les volets</button></div></div>`);
@@ -26952,7 +26960,7 @@ function bilRes(d) {
 }
 function bilHome() {
   BTOK++; BQ = null; BSEL = null; ACUR = null; PCUR = null; const B = bilST(), any = bilDone();
-  show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre volets courts, à faire d'affilée ou un par jour. Le test <b>s'adapte</b> : il s'arrête dès qu'un domaine devient trop difficile, et deux bonnes réponses suffisent à valider un point.</p><p class="small">Pas sûr ? Touchez « J'hésite » ou « Je ne sais pas ». Une réponse au hasard vous ferait sauter une leçon utile.</p></div>
+  show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre volets courts, à faire d'affilée ou un par jour. Le test <b>s'adapte</b> : il s'arrête dès qu'un domaine devient trop difficile, et deux bonnes réponses suffisent à valider un point.</p><p>🎯 <b>« Je ne sais pas » est une vraie réponse.</b> C'est elle qui rend votre parcours juste. Une réponse au hasard, si elle tombe bien, vous ferait sauter une leçon dont vous avez besoin.</p></div>
    ${BIL.map(D => { const on = B.run && B.run.d === D.id, dn = B.dom[D.id], c = bilCount(D.id); return `<div class="card pp4 ${dn ? 'done' : ''}"><div class="pp4h"><span>${D.ic}</span><div><b>${D.t}</b><small>${on ? `En cours : ${B.run.n} question${B.run.n > 1 ? 's' : ''} faite${B.run.n > 1 ? 's' : ''}` : dn ? `${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre` : D.conv ? 'Seulement celles que vous jouez' : `${D.L.length} points, du plus simple au plus difficile`}</small></div></div><div class="acts"><button class="btn ${dn && !on ? 'sec' : ''}" data-bil="go" data-v="${D.id}">${on ? '▶ Reprendre' : dn ? 'Refaire' : '▶ Commencer'}</button>${dn ? `<button class="btn sec" data-bil="res" data-v="${D.id}">Le résultat</button>` : ''}</div></div>`; }).join('')}
    ${any ? bilStartAt() + '<div class="acts"><button class="btn sec" data-bil="copy">📋 Copier le bilan pour mon professeur</button><button class="btn sec" data-bil="zero">Effacer le test</button></div><p class="small" id="bilmsg"></p>' : ''}</div>`); }
 const bilText = () => `Bridge : mon test de niveau du ${new Date().toLocaleDateString('fr-BE')}\n\n` + BIL.filter(D => bilST().dom[D.id]).map(D => `${D.t}\n` + ['a', 'c', 'n'].map(v => { const L = D.L.filter(S => (bilST().sk[S.id] || 'n') === v); return L.length ? `${BIL_IC[v]} ${BIL_TX[v][0].toUpperCase() + BIL_TX[v].slice(1)} : ${L.map(S => S.t).join(' ; ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
@@ -27211,8 +27219,8 @@ const SURE_SEL = '.bb button, .bb2 button, .t2o button, .psopts button, .bilnsp,
 function sureOpen(el) {
   const card = el.closest('.card') || app.querySelector('.wrap'), nsp = el.classList.contains('bilnsp'), mys = !!el.dataset.mysbid, bid = !!card.querySelector('.bb, .bb2') || mys, tu = PTU();
   const hid = [...card.querySelectorAll('.bb, .bb2, .t2o, .psopts, .bbhint, .bilnsp')].filter(x => !x.hidden); if (!hid.length) return false; hid.forEach(x => { x.hidden = true; x.classList.add('sureh'); });
-  const b = (k, t, c) => `<button class="btn ${c || 'sec'}" data-sure="${k}">${t}</button>`, back = b('back', bid ? '↩ Revenir au tableau d\'enchères' : '↩ Revenir aux réponses', 'sec sureback');
-  const h = `<div class="sure" role="group" aria-label="Confirmer la réponse"><p class="small">${tu ? 'Ta réponse' : 'Votre réponse'}</p><div class="surev">${nsp ? '🤷 Je ne sais pas' : el.innerHTML}</div>${nsp || mys ? b('ok', '✔ Confirmer', ' ') : b('ok', '✔ Je suis sûr', ' ') + b('hes', '🤔 J\'hésite') + b('nsp', '🤷 Je ne sais pas')}${back}</div>`;
+  const b = (k, t, c) => `<button class="btn ${c || 'sec'}" data-sure="${k}">${t}</button>`, back = b('back', bid ? '↩\uFE0E Revenir au tableau d\'enchères' : '↩\uFE0E Revenir aux réponses', 'sec sureback');
+  const h = `<div class="sure" role="group" aria-label="Confirmer la réponse"><p class="small">${tu ? 'Ta réponse' : 'Votre réponse'}</p><div class="surev">${nsp ? '🎯 Je ne sais pas' : el.innerHTML}</div>${nsp ? '<p class="surex">C\'est la bonne réponse quand on ne sait pas. Elle place cette leçon au bon endroit de votre parcours, au lieu de vous la faire sauter par chance.</p>' : ''}${nsp ? b('ok', '✔\uFE0E Oui, je veux l\'apprendre', ' ') : mys ? b('ok', '✔\uFE0E Confirmer', ' ') : b('ok', '✔\uFE0E Je suis sûr<small>je connais la règle</small>', ' ') + b('hes', '🤔 J\'hésite<small>je crois savoir</small>') + b('nsp', '🎯 Je ne sais pas<small>j\'ai deviné</small>')}${back}</div>`;
   hid[0].insertAdjacentHTML('beforebegin', h); SURE = { el, hid, card }; const s = card.querySelector('.sure'), r = s.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 10) s.scrollIntoView({ block: 'center' }); return true; }
 function sureBack() { if (!SURE) return; const s = SURE.card.querySelector('.sure'); if (s) s.remove(); SURE.hid.forEach(x => { x.hidden = false; x.classList.remove('sureh'); }); SURE = null; }
 function sureDo(k) { const S = SURE; if (!S) return; if (k === 'back') return sureBack(); const el = S.el, bil = !!el.closest('.bil'); sureBack(); CONF.hes = k === 'hes' || k === 'nsp';
