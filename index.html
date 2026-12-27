@@ -7348,7 +7348,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v355';
+const APP_V = 'v356';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11004,10 +11004,10 @@ const TLESSONS = [
     { big: TBIG('Répondre avec le fit', 'Leçon 4'), say: 'Le partenaire a ouvert : comment lui répondre quand on a des cartes dans sa couleur ?' },
     { deal: { N: 'K5.AQJ74.Q82.K93', S: 'Q72.K863.A54.J62' }, up: 'NS', auction: { d: 'N', b: ['1H', 'P'] }, say: 'Nord ouvre <b>1♥</b> : il promet 5 cœurs. Est passe. À Sud de répondre.' },
     { hl: ['H14', 'H12', 'H11', 'H7', 'H4', 'H13', 'H8', 'H6', 'H3'], dim: 1, q: 'Combien de cœurs Nord et Sud ont-ils ensemble ?', a: '5 + 4 = <b>9 cœurs</b>. Dès 8 cartes, c\'est un <b>fit</b> !' },
-    { pts: 'S', tally: { S: 10 }, say: 'Sud compte : <b>10 points</b>, et pas de couleur courte.' },
+    { pts: 'S', tally: { S: 10 }, say: 'Sud compte : 10 H, pas de couleur courte, mais un <b>4e atout</b>.' },
     { hide: 1, big: `<div class="tsum"><h3>Avec le fit en majeure</h3>${TTAB([['6 à 10 points', '<b>2♥</b>', 'soutien simple'], ['11 à 12 points', '<b>3♥</b>', 'proposition de manche'], ['13 à 15 points', '<b>4♥</b>', 'la manche'], ['16 points et plus', '<b>2♣ ou 2♦</b>', 'puis le fit au tour suivant']])}<p>Avec le fit, on ajoute la distribution : chicane +3, singleton +2, doubleton +1, et <b>+1 par atout supplémentaire</b> (au-delà du 3e).</p></div>`, say: 'Avec le fit, Sud annonce directement sa force.' },
-    { q: 'Que répond Sud, avec 10 points ?', a: '<b>2♥</b> : soutien simple.' },
-    { bid: ['2H', 'P'], say: '1♥ – passe – <b>2♥</b>.' },
+    { q: 'Que répond Sud ?', a: '10 H + 1 pour le 4e atout = <b>11 points</b> → <b>3♥</b>, la proposition. Avec trois cœurs seulement, ce serait 2♥.' },
+    { bid: ['3H', 'P'], say: '1♥ – passe – <b>3♥</b>.' },
     { deal: { N: 'K5.AQJ74.Q82.K93', S: 'A762.K86.A54.Q62' }, up: 'NS', auction: { d: 'N', b: ['1H', 'P'] }, pts: 'S', tally: { S: 13 }, q: 'Même début, mais Sud a 13 points. Que répond-il ?', a: '<b>4♥</b> : 13 à 15 points avec le fit, on demande directement la manche.' },
     { bid: ['4H', 'P', 'P', 'P'], contract: '4♥ par Nord', say: 'Nord-Sud joueront <b>4♥</b> : il faudra gagner <b>10 plis</b> (4 + 6).' },
     { hide: 1, auction: null, big: `<div class="tsum"><h3>Sans fit sur 1♥ ou 1♠</h3>${TTAB([['<b>J\'ai l\'autre majeure</b> : on l\'essaie', ''], ['Sur 1♥, 4 piques, dès 5-6 points', '<b>1♠</b>'], ['Sur 1♠, 5 cœurs, dès 11 points', '<b>2♥</b>'], ['<b>Pas l\'autre majeure</b>, jeu régulier', ''], ['6 à 10 points', '<b>1SA</b>'], ['11 à 12 points', '<b>2SA</b> (proposition de manche)'], ['13 points et plus', '<b>3SA</b>'], ['<b>Une longue mineure</b> (6 cartes), dès 11 points', '<b>2♣ ou 2♦</b>']])}</div>`, say: 'Pas de fit ? On essaie d\'abord l\'<b>autre majeure</b>. Sinon, avec un jeu régulier, on donne ses points en <b>Sans-Atout</b>.' },
@@ -11641,7 +11641,7 @@ const C_SLIDES = {
   c_contrat: { ic: '📜', t: 'Le contrat et le mort', steps: [
     { big: TBIG('Le contrat', 'Chapitre 3'), say: 'Avant de jouer, les deux camps font des <b>enchères</b> : chacun promet un nombre de plis.' },
     { hide: 1, big: `<div class="tsum"><h3>Plis à faire = 6 + le palier</h3>${TTAB([['1♠', '7 plis'], ['2♥', '8 plis'], ['3SA', '9 plis'], ['4♥', '10 plis'], ['5♦', '11 plis'], ['6♣', '12 plis'], ['7SA', '13 plis']])}</div>`, say: 'Les 6 premiers plis sont « gratuits » : on annonce seulement ce qu\'on fera <b>en plus</b>.' },
-    { deal: { N: 'Q72.K863.A54.J62', E: 'T643.52.9763.A54', S: 'K5.AQJ74.Q82.K93', O: 'AJ98.T9.KJT.QT87' }, up: 'S', auction: { d: 'S', b: ['1H', 'P', '2H', 'P', '4H', 'P', 'P', 'P'] }, say: 'Sud ouvre 1♥, Nord soutient à 2♥, Sud conclut à 4♥. Trois « passe » de suite : les enchères sont finies.' },
+    { deal: { N: 'Q72.K863.A54.J62', E: 'T643.52.9763.A54', S: 'K5.AQJ74.Q82.K93', O: 'AJ98.T9.KJT.QT87' }, up: 'S', auction: { d: 'S', b: ['1H', 'P', '3H', 'P', '4H', 'P', 'P', 'P'] }, say: 'Sud ouvre 1♥, Nord soutient à 3♥, Sud conclut à 4♥. Trois « passe » de suite : les enchères sont finies.' },
     { q: 'Quel est le contrat, et combien de plis faut-il ?', a: '<b>4♥</b> : 4 + 6 = <b>10 plis</b> pour Nord-Sud.' },
     { contract: '4♥ par Sud', q: 'Qui est le déclarant ?', a: '<b>Sud</b> : dans le camp gagnant, c\'est lui qui a dit cœur le premier.' },
     { auction: null, up: 'SO', play: [['O', 'S14']], say: 'Le joueur à <b>gauche</b> du déclarant entame : Ouest joue l\'As de pique, face cachée pour les autres jusque-là.' },
@@ -11657,7 +11657,7 @@ const C_SLIDES = {
     { hide: 1, big: `<div class="tsum"><h3>Trois questions, dans l'ordre</h3><ol><li>Ai-je un <b>fit</b> avec la couleur du partenaire ?</li><li>Quelle est ma <b>forme</b> : régulière, couleur 6e, 2e couleur ?</li><li>Quelle est ma <b>zone</b> : 12-14, 15-17, 18 et plus ?</li></ol></div>`, say: 'Toujours les trois mêmes questions.' },
     { deal: { S: 'KJ73.A5.AQ842.94' }, up: 'S', auction: { d: 'S', b: ['1D', 'P', '1S', 'P'] }, pts: 'S', tally: { S: 14 }, say: 'Sud a ouvert 1♦, Nord a répondu 1♠. Sud a 14 points.' },
     { hl: ['S13', 'S11', 'S7', 'S3'], q: 'Première question : Sud a-t-il un fit ?', a: 'Oui : <b>4 piques</b>. Avec les 4 de Nord, cela fait 8 cartes.' },
-    { q: '14 points, c\'est le minimum (12-14). Que dit Sud ?', a: '<b>2♠</b> : le soutien au plus bas.' },
+    { q: 'Avec le fit, Sud recompte : 14 H + 1 (doubleton cœur) + 1 (doubleton trèfle) = 16. Que dit-il ?', a: '<b>3♠</b> : zone moyenne (15-17), il saute d\'un palier. Avec 12 à 14, ce serait 2♠.' },
     { deal: { S: 'K4.AQJ974.K82.93' }, up: 'S', auction: { d: 'S', b: ['1H', 'P', '1S', 'P'] }, pts: 'S', tally: { S: 13 }, say: 'Autre main : Sud ouvre 1♥, Nord dit 1♠. Pas de fit pique, mais <b>six cœurs</b>.' },
     { q: 'Que dit Sud, avec 13 points ?', a: '<b>2♥</b> : je répète ma couleur 6e, au plus bas.' },
     { deal: { S: 'K82.Q4.AJ5.KJ863' }, up: 'S', auction: { d: 'S', b: ['1C', 'P', '1H', 'P'] }, pts: 'S', tally: { S: 14 }, q: '1♣ – 1♥. Main régulière, 14 points, pas 4 cœurs. Que dit Sud ?', a: '<b>1SA</b> : régulier, minimum.' },
@@ -11845,7 +11845,8 @@ ${KEEP('Moins de 6 : passe, sauf une majeure 4e au palier de 1 (dès 5). Fit d\'
       ['À partir de combien de points répond-on ?', ['6', '10', '12'], 0, 'Moins de 6 : passe. Seule exception : une majeure 4e au palier de 1, dès 5.'],
       ['Une nouvelle couleur du répondant est :', ['Forcing : l\'ouvreur doit reparler', 'Un ordre de passer', 'Un contrat final'], 0, 'L\'ouvreur ne peut pas passer.'],
       ['Sur 1♣, vous avez 4 cœurs et 7 points :', ['1♥', '1SA', '2♣'], 0, 'La majeure 4e d\'abord.']],
-    ex: [['Nord ouvre 1♥. Que répondez-vous ?', 'Q72.K863.A54.J62', ['2♥', '3♥', '4♥', '1SA'], 0, 'Fit et 10 points : 2♥.'],
+    ex: [['Nord ouvre 1♥. Que répondez-vous ?', 'Q73.K86.A542.J62', ['2♥', '3♥', '4♥', '1SA'], 0, 'Fit de 3 cartes et 10 H, rien à ajouter : 10 points → 2♥.'],
+      ['Nord ouvre 1♥. Que répondez-vous ?', 'Q72.K863.A54.J62', ['2♥', '3♥', '4♥', '1SA'], 1, 'Fit et 10 H + 1 (le 4e atout) = 11 points → 3♥, proposition de manche.'],
       ['Nord ouvre 1♥. Que répondez-vous ?', 'A762.K86.A54.Q62', ['2♥', '3♥', '4♥', '1SA'], 2, 'Fit et 13 points : 4♥, la manche.'],
       ['Nord ouvre 1♠. Que répondez-vous ?', 'K4.QJ83.Q962.J54', ['2♠', '2♥', '1SA', 'Passe'], 2, 'Pas de fit (2 piques), 4 cœurs seulement et 9 points : 1SA.'],
       ['Nord ouvre 1♦. Que répondez-vous ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', '2♦', 'Passe'], 0, '7 points et 4 piques : la majeure d\'abord, 1♠.'],
@@ -11872,8 +11873,9 @@ ${KEEP('Fit d\'abord, forme ensuite, zone enfin. Minimum : au plus bas. 15-17 : 
       ['1♣ – 1♥ – ? Main régulière, 13 points, 2 cœurs :', ['1SA', '2SA', '2♥'], 0, 'Régulière, minimum : 1SA.'],
       ['Couleur de 6 cartes, minimum :', ['Je la répète au plus bas', 'Je saute', 'Je passe'], 0, 'La forme d\'abord, au palier le plus bas.']],
     ex: [['1♥ – 1♠ – ? Que dites-vous ?', 'K4.AQJ974.K82.93', ['2♥', '3♥', '1SA', '2♠'], 0, 'Six cœurs, 13 points : je répète au plus bas.'],
-      ['1♦ – 1♠ – ? Que dites-vous ?', 'KJ73.A5.AQ842.94', ['2♠', '3♠', '4♠', '1SA'], 0, 'Fit, 14 points : 2♠.'],
-      ['1♦ – 1♠ – ? Que dites-vous ?', 'KJ73.A5.AQ842.K4', ['2♠', '3♠', '4♠', '1SA'], 1, 'Fit, 17 points : je saute à 3♠.'],
+      ['1♦ – 1♠ – ? Que dites-vous ?', 'KJ73.A52.KJ42.94', ['2♠', '3♠', '4♠', '1SA'], 0, 'Fit. Je recompte : 12 H + 1 (doubleton trèfle) = 13 points, le minimum : 2♠.'],
+      ['1♦ – 1♠ – ? Que dites-vous ?', 'KJ73.A5.AQ842.94', ['2♠', '3♠', '4♠', '1SA'], 1, 'Fit. Je recompte : 14 H + 2 doubletons = 16 points, zone moyenne : je saute à 3♠.'],
+      ['1♦ – 1♠ – ? Que dites-vous ?', 'KJ73.A5.AQ842.K4', ['2♠', '3♠', '4♠', '1SA'], 2, 'Fit. Je recompte : 17 H + 2 doubletons = 19 points, zone forte : la manche, 4♠.'],
       ['1♣ – 1♥ – ? Que dites-vous ?', 'K82.Q4.AJ5.KJ863', ['1SA', '2♣', '2♥', '2SA'], 0, 'Régulière, 14 points, pas 4 cœurs : 1SA.']] },
   { id: 'c8', ic: '🧾', t: 'La manche et la marque', d: 'Combien vaut un contrat', slides: 'c_marque', th: `
 <p>À la fin de chaque donne, on calcule les points. On compte en <b>trois étapes</b>.</p>
@@ -14564,7 +14566,7 @@ ${KTB(['Mes points (avec le bonus)', 'Je dis'], [['6 à 10', '2 dans sa couleur 
 <h3>Question 3 · Combien de points ?</h3>
 <p>Rien à montrer ? Je donne mes points en Sans-Atout :</p>
 ${KTB(['Mes points', 'Je dis'], [['6 à 10', '1SA'], ['11 à 12, main bien ronde', '2SA'], ['13 et plus, main bien ronde', '3SA']])}
-<div class="ex">${cH('Q72.K863.A54.J62', 'Ta main')}Ton partenaire ouvre 1♥. Quatre cœurs : le fit ! 10 points : <b>2♥</b>.</div>
+<div class="ex">${cH('Q73.K86.A542.J62', 'Ta main')}Ton partenaire ouvre 1♥. Trois cœurs, et il en a 5 : le fit ! 10 points : <b>2♥</b>.</div>
 ${KMOTS([['Répondant', 'le partenaire de celui qui a ouvert'], ['Fit', 'on dit « fite » : 8 cartes ou plus à deux dans la même couleur'], ['Soutenir', 'redire la couleur de son partenaire, parce qu\'on a le fit'], ['Palier', 'le chiffre de l\'enchère : palier 1, palier 2…'], ['Manche', 'un gros contrat qui rapporte beaucoup de points : 4♥, 4♠ ou 3SA']])}
 ${KEEP('Moins de 6 : passe (sauf une majeure de 4 cartes au palier 1 : dès 5). Le fit d\'abord, une majeure ensuite, les points enfin.')}`,
 c7: `
@@ -14575,7 +14577,7 @@ c7: `
 <p>Main bien ronde : je dis <b>Sans-Atout</b>. Une couleur de 6 cartes : je la <b>répète</b>. Une deuxième couleur de 4 cartes : je la <b>dis</b>.</p>
 <h3>Question 3 · Ma main est-elle petite, moyenne ou grande ?</h3>
 ${KTB(['Mes points', 'Ma main est…', 'Je dis'], [['12 à 14', 'petite', 'le plus bas possible'], ['15 à 17', 'moyenne', 'je saute un palier'], ['18 et plus', 'grande', 'la manche !']])}
-<div class="ex">${cH('KJ73.A5.AQ842.94', 'Ta main')}Tu as ouvert 1♦, ton partenaire dit 1♠. Tu as 4 piques : le fit ! 14 points, petite main : <b>2♠</b>. Avec 17 points, tu sauterais : 3♠.</div>
+<div class="ex">${cH('KJ73.A52.KJ42.94', 'Ta main')}Tu as ouvert 1♦, ton partenaire dit 1♠. Tu as 4 piques : le fit ! 12 points, petite main : <b>2♠</b>. Avec 17 points, tu sauterais : 3♠.</div>
 <div class="ex">${cH('AKQT.7.KQJ8.QJ96', 'Ta main')}Même enchères, mais tu as 18 points et un seul cœur : c'est une grande main ! Trop forte pour 3♠, pas assez ronde pour 2SA : tu dis directement <b>4♠</b>, la manche.</div>
 <h3>Le capitaine décide</h3>
 <p>Le répondant connaît maintenant la main de l'ouvreur. Il devient le <b>capitaine</b> : il additionne les points de l'équipe. Avec <b>25 points à deux</b>, on joue la manche !</p>
@@ -14696,14 +14698,14 @@ const K_QS3 = {
 };
 const K_EX3 = {
   c5: [['Tu es le donneur. Que dis-tu ?', 'AQ974.K3.A82.J54', ['1♠', '1SA', '1♦', 'Passe'], 0, '14 points, cinq piques : 1♠.'], ['Tu es le donneur. Que dis-tu ?', 'KQ5.AJ4.QT73.K82', ['1SA', '1♦', '1♣', 'Passe'], 0, '15 points, bien rond : 1SA.'], ['Tu es le donneur. Que dis-tu ?', 'A82.KJ4.AQ73.952', ['1♦', '1♣', '1SA', 'Passe'], 0, '14 points, quatre carreaux : 1♦.'], ['Tu es le donneur. Que dis-tu ?', 'Q82.KJ4.Q73.9852', ['Passe', '1♣', '1♦'], 0, '8 points : moins de 12, passe.']],
-  c6: [['Ton partenaire ouvre 1♥. Que dis-tu ?', 'Q72.K863.A54.J62', ['2♥', '4♥', '1SA', 'Passe'], 0, 'Fit et 10 points : 2♥.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'A762.K86.A54.Q62', ['4♥', '2♥', '3♥'], 0, 'Fit et 13 points : la manche, 4♥.'], ['Ton partenaire ouvre 1♦. Que dis-tu ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', 'Passe'], 0, '7 points et 4 piques : 1♠.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'J83.Q72.9654.T83', ['Passe', '2♥', '1SA'], 0, '3 points : passe.']],
-  c7: [['Tu as ouvert 1♦, ton partenaire dit 1♠. Que dis-tu ?', 'KJ73.A5.AQ842.94', ['2♠', '3♠', '1SA', '2♦'], 0, 'Fit et 14 points : 2♠.'], ['Tu as ouvert 1♣, ton partenaire dit 1♥. Que dis-tu ?', 'K82.Q4.AJ5.KJ863', ['1SA', '2♣', '2♥'], 0, 'Pas 4 cœurs, bien ronde, 14 points : 1SA.'], ['Tu as ouvert 1♥, ton partenaire dit 1SA. Que dis-tu ?', 'A4.KQJ985.K72.83', ['2♥', '3♥', 'Passe'], 0, 'Six cœurs, petite main : tu les répètes, 2♥.']],
+  c6: [['Ton partenaire ouvre 1♥. Que dis-tu ?', 'Q73.K86.A542.J62', ['2♥', '4♥', '1SA', 'Passe'], 0, 'Fit et 10 points : 2♥.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'A762.K86.A54.Q62', ['4♥', '2♥', '3♥'], 0, 'Fit et 13 points : la manche, 4♥.'], ['Ton partenaire ouvre 1♦. Que dis-tu ?', 'KJ75.Q84.963.J72', ['1♠', '1SA', 'Passe'], 0, '7 points et 4 piques : 1♠.'], ['Ton partenaire ouvre 1♥. Que dis-tu ?', 'J83.Q72.9654.T83', ['Passe', '2♥', '1SA'], 0, '3 points : passe.']],
+  c7: [['Tu as ouvert 1♦, ton partenaire dit 1♠. Que dis-tu ?', 'KJ73.A52.KJ42.94', ['2♠', '3♠', '1SA', '2♦'], 0, 'Fit et petite main, 12 points : 2♠.'], ['Tu as ouvert 1♣, ton partenaire dit 1♥. Que dis-tu ?', 'K82.Q4.AJ5.KJ863', ['1SA', '2♣', '2♥'], 0, 'Pas 4 cœurs, bien ronde, 14 points : 1SA.'], ['Tu as ouvert 1♥, ton partenaire dit 1SA. Que dis-tu ?', 'A4.KQJ985.K72.83', ['2♥', '3♥', 'Passe'], 0, 'Six cœurs, petite main : tu les répètes, 2♥.']],
   c8: [['Tu fais 4♠ tout juste, non vulnérable. Combien marques-tu ?', null, ['420', '120', '300'], 0, '4 × 30 = 120, + 300 = 420.'], ['Tu fais 2♥ tout juste. Combien marques-tu ?', null, ['110', '60', '360'], 0, '2 × 30 = 60, + 50 = 110.'], ['Ton contrat de 3SA rate de 1 pli, non vulnérable. Qui marque, et combien ?', null, ['Les adversaires, 50', 'Toi, 50', 'Les adversaires, 400'], 0, '50 par pli manquant.']],
   d2: [['Ton partenaire ouvre 1SA. Que dis-tu ?', 'Q2.KJ874.Q63.954', ['2♦', '2♥', '2♣', 'Passe'], 0, 'Cinq cœurs : le Texas, 2♦.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'KQ74.A52.J83.964', ['2♣', '3SA', '2♠'], 0, '4 piques et 10 points : le Stayman, 2♣.'], ['Ton partenaire ouvre 1SA. Que dis-tu ?', 'K72.Q83.J964.T85', ['Passe', '2SA', '2♣'], 0, '6 points, rien à montrer : passe.']],
   d5: [['Les adversaires ouvrent 1♦. Que dis-tu ?', 'KQJ84.73.A52.964', ['1♠', 'Passe', '1SA'], 0, '10 points, cinq beaux piques : 1♠.'], ['Les adversaires ouvrent 1♥. Que dis-tu ?', 'KJ4.AQ7.KJ52.Q73', ['1SA', 'Passe', '2♦'], 0, '16 points, bien ronde, arrêt cœur : 1SA.'], ['Les adversaires ouvrent 1♠. Que dis-tu ?', '94.Q8752.K63.J84', ['Passe', '2♥'], 0, '6 points : trop faible, passe.']],
   d1: [['Tu es le donneur. Que dis-tu ?', 'AK5.KQ4.AQJ6.AJ3', ['2♦', '2SA', '1SA'], 0, '24 points : 2♦.'], ['Tu es le donneur. Que dis-tu ?', 'AQ5.KJ4.AQ73.KJ2', ['2SA', '1SA', '2♣'], 0, '20 points, bien ronde : 2SA.'], ['Ton partenaire ouvre 2♣. Tu as 2 points. Que dis-tu ?', 'J842.Q73.9654.82', ['2♦', 'Passe'], 0, 'Le relais est obligatoire.']],
   d4: [['Tu es le donneur. Que dis-tu ?', '7.KQT864.J52.973', ['2♥', '1♥', 'Passe'], 0, 'Six beaux cœurs, 6 points : 2♥.'], ['Tu es le donneur. Que dis-tu ?', 'QJ98753.4.K82.73', ['3♠', '2♠', '1♠'], 0, 'Sept piques, 6 points : 3♠.'], ['Ton partenaire ouvre 2♠ (faible). Que dis-tu ?', 'K84.Q73.9652.J86', ['3♠', 'Passe', '4♠'], 0, 'Trois atouts : 3♠, le barrage monte.']],
-  d6: [['Les adversaires ouvrent 1♦. Que dis-tu ?', 'KJ74.AQ63.5.KJ84', ['Contre', '1♥', 'Passe'], 0, '14 points et les majeures : contre.'], ['1♦ – Contre – Passe – ? Que dis-tu ?', '9742.Q83.J65.874', ['1♠', 'Passe', '1SA'], 0, 'Obligatoire : ta majeure, 1♠.'], ['1♣ – Contre – Passe – ? Que dis-tu ?', 'KQ853.A74.962.84', ['2♠', '1♠', '4♠'], 0, '9 points et 5 piques : un saut, 2♠.']],
+  d6: [['Les adversaires ouvrent 1♦. Que dis-tu ?', 'KJ74.AQ63.5.KJ84', ['Contre', '1♥', 'Passe'], 0, '14 points et les majeures : contre.'], ['1♦ – Contre – Passe – ? Que dis-tu ?', '9742.Q83.J65.874', ['1♠', 'Passe', '1SA'], 0, 'Obligatoire : ta majeure, 1♠.'], ['1♣ – Contre – Passe – ? Que dis-tu ?', 'KQ85.A74.9632.84', ['2♠', '1♠', '4♠'], 0, '9 points et 4 piques : un saut, 2♠.']],
   d10: [['Ton partenaire entame l\'As de cœur. Tu as ♥ 8 3. Tu mets :', null, ['Le 8', 'Le 3'], 0, 'Deux cartes, pair : la grosse d\'abord.'], ['Ton partenaire entame l\'As de cœur. Tu as ♥ 8 6 3. Tu mets :', null, ['Le 3', 'Le 8'], 0, 'Trois cartes, impair : la plus petite.'], ['Tu ne peux pas fournir. Tu aimes les piques. Tu jettes :', null, ['Un pique impair, le 9', 'Un pique pair, le 2'], 0, 'Carte impaire jetée : j\'aime. Le 2, pair, dirait « je n\'en veux pas ».']],
   e3: [['Ton partenaire répond 5♣ à ton 4SA (0 ou 3 clés). Tu as 2 clés. Il a sûrement 3 clés. Combien en avez-vous ?', null, ['5', '2', '3'], 0, '2 + 3 = 5 : aucune ne manque !'], ['Vous avez 3 clés sur 5. Tu dis :', null, ['5 de l\'atout, on s\'arrête', 'Le petit chelem', 'Le grand chelem'], 0, 'Il en manque 2 : stop au palier 5.'], ['Vous avez 30 points à deux. Le chelem ?', null, ['Non, il en faut 33', 'Oui, toujours'], 0, '33 points pour le petit chelem.']],
 };
@@ -27695,6 +27697,94 @@ SA_ROWS[2][0] = 'Mineure 6e et 0 à 9 H'; C_SA1.memo = C_SA1.memo.replace('Mineu
 FL_LES.d3 = [6];
 // dans la série de la fiche, une fois la leçon lue
 { const g = T2_BATS.pmh6.gen; T2_BATS.pmh6.gen = () => (PM_RUN && bibRead('d3') && Math.random() < .2 && txmGen()) || g(); }
+
+
+// ====================================================================
+//  v356 — VOUS AVEZ OUVERT DE 1SA · LE RÉVEIL · LA SUITE DU CUE-BID
+// ====================================================================
+const nmBid = b => b === 'P' ? 'Passe' : b === 'X' ? 'Contre' : /N$/.test(b) ? b[0] + 'SA' : B(b);
+function bidQ(key, dealer, calls, h, good, why, means, intro, ask) {
+  Object.keys(means).forEach(b => { if (!means[b] || b === good) delete means[b]; });
+  const w = Object.keys(means); if (!w.length) return null;
+  return { key: key + chStr(h).slice(0, 14), bb: { legal: legalFromCalls(dealer, calls, 'S'), means }, p: `${intro}${aucSimple(dealer, calls, 'S', true)}${chHand(h)}${ask || 'Que dites-vous ?'}`, o: [[nmBid(good), 1, why]].concat(w.slice(0, 4).map(b => [nmBid(b), 0, means[b]])) };
+}
+// ---------- 1 · l'ouvreur de 1SA : au Stayman, au Texas, à la proposition ----------
+function op1saGen() {
+  const t = pick(['s', 's', 's', 't', 'c', 'c', 'c']);
+  if (t === 'c') {
+    const A = pmCaseItem(C_CAPI, ['e', 'g', 'h', 'i']); if (!A) return null;
+    const v = hcp(A.h), g = A.good, tx = A.calls[2], M = tx === '2D' ? 'H' : tx === '2H' ? 'S' : null, last = A.calls[A.calls.length - 2], game = b => b === '3N' || b[0] === '4' || (last === '3N' && b === 'P'), k = M ? n(A.h, M) : 0;
+    const L = !M ? ['P', '3N'] : last === '3N' ? ['P', '4' + M] : last === '2N' ? ['P', '3' + M, '3N', '4' + M] : ['P', '3N', '4' + M], means = {};
+    L.forEach(b => { if (b === g) return; means[b] = last === '3' + M && b === '3N' ? `Non : Nord promet 6 ${NOMS[M]}, le fit est sûr. À Sans-Atout, vous y renoncez.` : game(b) !== game(g) ? (v === 15 ? 'Non : avec 15 H, le minimum de votre ouverture, vous refusez la proposition.' : `Non : avec ${v} H, vous n'êtes pas minimum. Nord vous le demande : acceptez la manche.`) : k >= 3 ? `Non : vous avez ${k} ${NOMS[M]} et Nord en a 5 : huit atouts, le fit se joue à la couleur.` : `Non : vous n'avez que ${k} ${NOMS[M]}. Avec les 5 de Nord, il n'y a pas de fit.`; });
+    return bidQ('op1c', 'S', A.calls, A.h, g, A.why, means, 'Vous avez ouvert de <b>1SA</b>. ');
+  }
+  const h = chGen({ reg: true, shape: { S: [2, 4], H: [2, 4] }, hcp: [15, 17] }, x => { const o = openingOf(x); return o && o.bid === '1N'; }); if (!h) return null;
+  const H = n(h, 'H'), S = n(h, 'S');
+  if (t === 't') { const M = pick(['H', 'S']), tx = M === 'H' ? '2D' : '2H', g = '2' + M, o = OM(M);
+    return bidQ('op1t', 'S', ['1N', 'P', tx, 'P'], h, g, `${B(tx)} est un <b>Texas</b> : Nord a 5 ${NOMS[M]} ou plus. Vous complétez toujours, avec 2, 3 ou 4 cartes → <b>${B(g)}</b>. Vous jouerez le contrat : la main forte reste cachée.`,
+      { P: `Non : passer, ce serait jouer ${B(tx)}, une couleur que Nord n'a pas annoncée. Le Texas est forcing.`, '2N': `Non : même avec 2 petits ${NOMS[M]}, on complète. Vos points, vous les direz seulement si Nord les demande.`, ['3' + M]: `Non : on complète au palier de 2. Nord peut avoir une main très faible.`, '2S': M === 'H' ? 'Non : Nord a des cœurs, pas des piques. Le Texas annonce la couleur juste au-dessus.' : undefined }, 'Vous avez ouvert de <b>1SA</b>. ');
+  }
+  const g = H >= 4 && S >= 4 ? '2N' : H >= 4 ? '2H' : S >= 4 ? '2S' : '2D', me = `Vous avez ${H} cœurs et ${S} piques`;
+  if (g === '2D' && Math.random() < .3) return null;
+  return bidQ('op1s', 'S', ['1N', 'P', '2C', 'P'], h, g, `2♣ est le <b>Stayman</b> : « avez-vous 4 cartes en majeure ? » ${me} → <b>${nmBid(g)}</b>${g === '2N' ? ', qui montre les deux majeures' : g === '2D' ? ' : aucune majeure de 4 cartes' : ''}. Vos points ne comptent pas ici.`,
+    { '2D': `Non : 2♦ dit « aucune majeure de 4 cartes ». ${me}.`, '2H': g === '2N' ? 'Non : 2♥ dirait « 4 cœurs, mais pas 4 piques ». Avec les deux majeures, c\'est 2SA.' : `Non : 2♥ promet 4 cœurs. ${me}.`, '2S': g === '2N' ? 'Non : 2♠ dirait « 4 piques, mais pas 4 cœurs ». Avec les deux majeures, c\'est 2SA.' : `Non : 2♠ promet 4 piques. ${me}.`, '2N': `Non : 2SA promet 4 cœurs et 4 piques. ${me}.`, P: 'Non : le Stayman est une question, il faut répondre. Nord n\'a pas annoncé de trèfles.' }, 'Vous avez ouvert de <b>1SA</b>. ');
+}
+T2_BATS.op1sa = { ic: '🎩', t: 'Vous avez ouvert de 1SA : que répondez-vous à Nord ?', d: 'Au Stayman, au Texas et à la proposition', n: 8, gen: gen10(op1saGen) };
+// ---------- 2 · le réveil, pour l'élève et pour les robots ----------
+function rvDecide(h, x) {
+  const v = hcp(h); if (v < 8 || v > 15) return null; const RK = { C: 0, D: 1, H: 2, S: 3 }, O = SU.filter(s => s !== x);
+  const s5 = O.filter(s => n(h, s) >= 5 && hon4(h[s]) >= 1).sort((a, b) => n(h, b) - n(h, a) || RK[b] - RK[a])[0];
+  if (s5) { const l = RK[s5] > RK[x] ? 1 : 2; if (l === 1 || v >= 10) return { bid: l + s5, s: s5, why: `Réveil : je prête un Roi à mon partenaire. ${v} H et ${n(h, s5)} ${NOMS[s5]} → ${B(l + s5)}.`, mean: MM(8, 15, { [s5]: 5 }, { al: 'Réveil : dès 8-9 H' }) }; return null; }
+  if (v >= 10 && n(h, x) <= 2 && O.every(s => n(h, s) >= 3) && O.filter(isMaj).some(s => n(h, s) >= 4) && !(v >= 11 && v <= 14 && regular(h) && arret(h[x]))) return { bid: 'X', why: `Réveil : ${v} H, court dans leur couleur, au moins 3 cartes ailleurs → contre.`, mean: MM(10, 37, {}, { al: 'Contre de réveil : environ 10 H' }) };
+  if (v >= 11 && v <= 14 && regular(h) && arret(h[x])) return { bid: '1N', why: `Réveil : ${v} H, main régulière, un arrêt → 1SA.`, mean: MM(11, 14, {}, { bal: 1, al: '1SA de réveil : 11 à 14 H' }) };
+  return null;
+}
+{ const _r = robotDecide; robotDecide = function (seat, A) { try { const ev = A.ev, real = ev.filter(e => e.b !== 'P'); if (real.length === 1 && /^1[CDHS]$/.test(real[0].b) && ev.length >= 3 && ev[ev.length - 1].b === 'P' && ev[ev.length - 2].b === 'P' && ev[ev.length - 3] === real[0] && pairOf(real[0].s) !== pairOf(seat)) { const d = rvDecide(A.hands[seat], real[0].b[1]); if (d && legalCalls(ev, seat).includes(d.bid)) return { bid: d.bid, why: d.why, ctx: 'intervenir', mean: d.mean }; } } catch (e) { } return _r.apply(this, arguments); }; }
+function reveilGen() {
+  const x = pick(['C', 'D', 'H', 'S', 'H', 'S']), O = SU.filter(s => s !== x), RK = { C: 0, D: 1, H: 2, S: 3 }, k = pick(['c', 'c', 'c', 'X', 'X', 'N', 'N', 'P', 'R']), calls = ['1' + x, 'P', 'P'], intro = `Ouest ouvre de <b>${B('1' + x)}</b>, Nord et Est passent : si vous passez aussi, ils jouent ${B('1' + x)}. `;
+  if (k === 'R') { const y = pick(O.filter(s => RK[s] > RK[x])); if (!y) return null; const h = chGen({ hcp: [10, 12], shape: { [y]: [3, 3], [x]: [2, 4] } }, z => regular(z) && O.every(s => n(z, s) <= 4)); if (!h) return null; const v = hcp(h), g = '2' + y;
+    return bidQ('rvR', 'E', ['1' + x, 'P', 'P', '1' + y, 'P'], h, g, `Nord a <b>réveillé</b> : il a peut-être seulement 8 H, il vous a prêté un Roi. Retirez 3 points : vos ${v} H en valent ${v - 3}. Avec 3 atouts → <b>${B(g)}</b>, le soutien simple.`,
+      { ['3' + y]: `Non : Nord n'a peut-être que 8 H. Vos ${v} H, il les a déjà comptés en réveillant.`, ['4' + y]: 'Non : la manche demande 25 points. Nord a réveillé, il n\'a pas promis une ouverture.', [(RK[x] > RK[y] ? '1' : '2') + x]: `Non : le cue-bid cherche la manche. Avec ${v} H face à un réveil, vous en êtes loin.`, P: `Non : vous avez huit atouts à deux et ${v} H. Soutenez, sans aller plus haut.` }, `Est ouvre de <b>${B('1' + x)}</b>, vous passez, Ouest passe, et Nord réveille. `); }
+  let h, g, why;
+  if (k === 'P') { h = chGen({ hcp: [1, 6], shape: { [x]: [2, 4] } }, z => O.every(s => n(z, s) <= 5)); g = 'P'; }
+  else { h = chGen(k === 'c' ? { hcp: [8, 13] } : k === 'X' ? { hcp: [10, 14], shape: { [x]: [0, 2] } } : { reg: true, hcp: [11, 14] }, z => { const d = rvDecide(z, x); if (!d) return false; return k === 'c' ? !!d.s && n(z, x) <= 4 && !(regular(z) && arret(z[x]) && hcp(z) >= 11) && O.filter(s => n(z, s) >= 5).length === 1 : k === 'X' ? d.bid === 'X' : d.bid === '1N' && n(z, x) >= 3; }); }
+  if (!h) return null; const v = hcp(h), d = g === 'P' ? null : rvDecide(h, x); if (d) g = d.bid;
+  const roi = 'En réveil, on <b>prête un Roi</b> à son partenaire : il a sûrement des points, il n\'a pas pu parler.';
+  why = g === 'P' ? `${v} H seulement : même en réveil, il faut 8-9 H pour parler → <b>passe</b>.` : g === 'X' ? `${roi} ${v} H, court à ${SYM[x]} et au moins 3 cartes ailleurs → <b>contre</b>. En réveil, environ 10 H suffisent.` : g === '1N' ? `${roi} ${v} H, main régulière et un arrêt à ${SYM[x]} (${cardsTxt(h[x])}) → <b>1SA</b>, qui montre 11 à 14 H en réveil, et non 16 à 18.` : `${roi} ${v} H et ${n(h, d.s)} ${NOMS[d.s]} → <b>${B(g)}</b>.`;
+  const s2 = O.slice().sort((a, b) => n(h, b) - n(h, a))[0], cb = (RK[s2] > RK[x] ? '1' : '2') + s2;
+  const means = { P: g === 'P' ? undefined : `Non : vous laisseriez l'adversaire jouer tranquillement au palier de 1. Avec ${v} H en réveil, on parle.`,
+    X: g === 'P' ? `Non : ${v} H, c'est trop peu, même en prêtant un Roi. Le contre de réveil demande environ 10 H.` : g === '1N' ? `Non : le contre montre une main courte à ${SYM[x]}. La vôtre est régulière avec un arrêt : 1SA la décrit mieux.` : `Non : le contre demande de choisir entre les autres couleurs. Vous avez une couleur à vous : nommez-la.`,
+    '1N': g === 'P' ? 'Non : 1SA en réveil promet 11 à 14 H, une main régulière et un arrêt.' : `Non : 1SA en réveil promet une main régulière, 11 à 14 H et un arrêt à ${SYM[x]}.`,
+    [cb]: n(h, s2) >= 5 ? (g === 'P' ? `Non : même avec 5 cartes, il faut 8-9 H pour réveiller.` : undefined) : `Non : ${B(cb)} promet 5 ${NOMS[s2]}. Vous en avez ${n(h, s2)}.` };
+  return bidQ('rv' + k, 'O', calls, h, g, why, means, intro);
+}
+// ---------- 3 · après le cue-bid du répondant ----------
+function cueSuiteGen() {
+  const [M, y, cue] = pick([['H', '1S', '2S'], ['H', '2C', '3C'], ['H', '2D', '3D'], ['S', '2C', '3C'], ['S', '2D', '3D'], ['S', '2H', '3H']]), T = y[1], b3 = '3' + M, b4 = '4' + M;
+  if (Math.random() < .65) {
+    const h = chGen({ shape: { [M]: [5, 6], [T]: [1, 4] }, hcp: [12, 17] }, z => { const o = openingOf(z); return o && o.bid === '1' + M; }); if (!h) return null;
+    const d = dist(h, M, null), g = d.p <= 14 ? b3 : b4;
+    return bidQ('cs1', 'S', ['1' + M, y, cue, 'P'], h, g, `${B(cue)} est un <b>cue-bid</b> : Nord a le fit et 11 points ou plus. Vous recomptez avec vos couleurs courtes : ${d.txt}. ${d.p <= 14 ? `C'est le minimum (12 à 14) → vous revenez au plus bas, <b>${B(b3)}</b>. Avec 13 points ou plus, Nord conclura.` : `Avec les 11 de Nord, cela fait ${d.p + 11} au moins → la manche, <b>${B(b4)}</b>.`}`,
+      { P: `Non : le cue-bid est forcing. Passer, ce serait jouer ${B(cue)}, leur couleur !`, [b3]: `Non : revenir à ${B(b3)} montrerait un minimum, 12 à 14 points. Vous en avez ${d.p}.`, [b4]: `Non : avec ${d.p} points, vous êtes minimum. Revenez à ${B(b3)} : Nord décidera s'il a 13 points ou plus.`, '3N': `Non : le fit à ${NOMS[M]} est connu. La manche se jouera dans cette couleur.` }, `Vous avez ouvert de <b>${B('1' + M)}</b>, Ouest intervient à ${B(y)}, Nord dit <b>${B(cue)}</b>. `);
+  }
+  const h = chGen({ shape: { [M]: [3, 4], [T]: [1, 3] }, hcp: [8, 15] }, z => { const p = dist(z, M, 3).p; return p >= 11 && p <= 16; }); if (!h) return null; const d = dist(h, M, 3), g = d.p >= 13 ? b4 : 'P';
+  return bidQ('cs2', 'N', ['1' + M, y, cue, 'P', b3, 'P'], h, g, `Votre cue-bid montrait le fit et 11 points ou plus. Nord revient à ${B(b3)} : il est <b>minimum</b>, 12 à 14 points. Vous avez ${d.txt}. ${g === 'P' ? `Au total ${d.p + 12} à ${d.p + 14} : Nord a déjà refusé → <b>passe</b>.` : `Avec 13 points ou plus, vous concluez vous-même → <b>${B(b4)}</b>.`}`,
+    { P: `Non : avec ${d.p} points face à 12 à 14, la manche est là : ne la manquez pas.`, [b4]: `Non : vous avez ${d.p} points, déjà annoncés par votre cue-bid. Nord a refusé, respectez sa réponse.`, '3N': `Non : vous avez le fit à ${NOMS[M]}, le contrat se joue dans cette couleur.` }, `Nord a ouvert de <b>${B('1' + M)}</b>, Est est intervenu à ${B(y)}, vous avez fait le cue-bid. `);
+}
+T2_BATS.reveil = { ic: '⏰', t: 'Le réveil : parler, ou les laisser jouer ?', d: 'Une couleur, le contre, 1SA ou passe ; et répondre au réveil', n: 8, gen: gen10(reveilGen) };
+T2_BATS.cuesuite = { ic: '🎯', t: 'La suite du cue-bid : manche ou pas ?', d: 'L\'ouvreur répond, puis le répondant décide', n: 8, gen: gen10(cueSuiteGen) };
+[['op1sa', 'd2', 'sa'], ['reveil', 'e1', 'contre'], ['cuesuite', 'cue2', 'interv']].forEach(([b, l, t]) => { THEME_BATS[l] = uq((THEME_BATS[l] || []).concat([b])); LES_T2[l] = uq((LES_T2[l] || []).concat([['t2', b]])); T2_LES[b] = [l]; const X = bibFind(t); X.b = uq([X.b[0], b].concat(X.b.slice(1))); });
+// ---------- les leçons ----------
+{ const L = id => (cFind(id) || [])[1]; let c;
+  const edit = (c, f) => { if (!c) return; const D = Object.getOwnPropertyDescriptor(c, 'th'); if (D && D.get) { const g = D.get; Object.defineProperty(c, 'th', { get() { return f(g.call(c)); }, configurable: true, enumerable: true }); } else c.th = f(c.th); };
+  const add = (id, h) => edit(L(id), x => { const i = x.lastIndexOf('<div class="keep'); return i > 0 ? x.slice(0, i) + h + x.slice(i) : x + h; });
+  add('d2', `<h3>Et si c'est vous qui avez ouvert de 1SA ?</h3><p>Vous avez déjà tout dit : 15 à 17 H, main régulière. Le partenaire est le capitaine, vous répondez à ses questions.</p>
+${TBL(['Il dit', 'Vous répondez'], [['2♣, le Stayman', '2♦ : aucune majeure 4e · 2♥ ou 2♠ : cette majeure · 2SA : les deux'], ['2♦ ou 2♥, le Texas', 'vous complétez toujours : 2♥ ou 2♠'], ['2SA, la proposition', '15 H : passe · 16-17 H : 3SA'], ['Texas, puis 2SA (5 cartes, 8-9 H)', 'avec 3 atouts : 3 ou 4 de la majeure · sinon : passe ou 3SA'], ['Texas, puis 3SA (5 cartes, 10-15 H)', 'avec 3 atouts : 4 de la majeure · sinon : passe'], ['Texas, puis 3 de la majeure (6 cartes, 8-9)', '15 H : passe · 16-17 H : 4 de la majeure']])}`);
+  add('e1', `<p>Votre place au tableau : Ouest a ouvert à votre gauche, votre partenaire et Est ont passé, <b>vous parlez en dernier</b>. En dessous de 8 H, vous passez.</p>`);
+  c = L('cue2'); edit(c, x => x.replace(/(?:<b>)?minimum(?:<\/b>)?, il revient dans sa majeure au plus bas ; (?:<b>)?plus fort(?:<\/b>)?, il dit la manche\./, 'il recompte avec ses couleurs courtes. <b>12 à 14 points</b> : il revient dans sa majeure au plus bas. <b>15 et plus</b> : il dit la manche.')); }
+try { SR_TOP.unshift({ k: 'ouvreur 1sa stayman texas repondre deux majeures 2sa proposition ouvert', t: 'J\'ai ouvert de 1SA, et ensuite ?', a: 'Stayman : 2♦ aucune majeure, 2♥ ou 2♠, 2SA avec les deux. Texas : je complète toujours. Proposition de 2SA : 15 H passe, 16-17 H 3SA.', th: [['cch', 'd2']], ex: [['t2', 'op1sa']] },
+  { k: 'reveil reveiller quatrieme position passe passe rouvrir', t: 'Le réveil', a: '1♥ – passe – passe – ? Je prête un Roi à mon partenaire : une couleur dès 8-9 H, le contre vers 10 H, 1SA avec 11 à 14 H et un arrêt.', th: [['cch', 'e1']], ex: [['t2', 'reveil']] },
+  { k: 'cue bid suite ouvreur repond apres minimum manche', t: 'Après le cue-bid du répondant', a: 'L\'ouvreur recompte : 12 à 14, il revient au plus bas ; 15 et plus, la manche. Avec 13 points ou plus, le répondant conclut lui-même.', th: [['cch', 'cue2']], ex: [['t2', 'cuesuite']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
