@@ -2571,6 +2571,8 @@ body.hastabs:not(.tv) .tvbtn{bottom:84px}
 .ctE .mtE .mtc.sm,.ctO .mtO .mtc.sm{min-width:20px;padding:0 1px}
 ol.ppp{margin:8px 0;padding-left:1.4em;text-align:left}
 ol.ppp li{margin:6px 0}
+
+.brz{border:2px solid #c9971f}
 </style>
 </head>
 <body>
@@ -7369,7 +7371,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v358';
+const APP_V = 'v359';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -26961,7 +26963,7 @@ function bilHome() {
   BTOK++; BQ = null; BSEL = null; ACUR = null; PCUR = null; const B = bilST(), any = bilDone();
   show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre volets courts, à faire d'affilée ou un par jour. Le test <b>s'adapte</b> : il s'arrête dès qu'un domaine devient trop difficile, et deux bonnes réponses suffisent à valider un point.</p><p>🎯 <b>« Je ne sais pas » est une vraie réponse.</b> C'est elle qui rend votre parcours juste. Une réponse au hasard, si elle tombe bien, vous ferait sauter une leçon dont vous avez besoin.</p></div>
    ${BIL.map(D => { const on = B.run && B.run.d === D.id, dn = B.dom[D.id], c = bilCount(D.id); return `<div class="card pp4 ${dn ? 'done' : ''}"><div class="pp4h"><span>${D.ic}</span><div><b>${D.t}</b><small>${on ? `En cours : ${B.run.n} question${B.run.n > 1 ? 's' : ''} faite${B.run.n > 1 ? 's' : ''}` : dn ? `${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre` : D.conv ? 'Seulement celles que vous jouez' : `${D.L.length} points, du plus simple au plus difficile`}</small></div></div><div class="acts"><button class="btn ${dn && !on ? 'sec' : ''}" data-bil="go" data-v="${D.id}">${on ? '▶ Reprendre' : dn ? 'Refaire' : '▶ Commencer'}</button>${dn ? `<button class="btn sec" data-bil="res" data-v="${D.id}">Le résultat</button>` : ''}</div></div>`; }).join('')}
-   ${any ? bilStartAt() + '<div class="acts"><button class="btn sec" data-bil="copy">📋 Copier le bilan pour mon professeur</button><button class="btn sec" data-bil="zero">Effacer le test</button></div><p class="small" id="bilmsg"></p>' : ''}</div>`); }
+   ${any ? bilStartAt() + '<div class="acts"><button class="btn sec" data-bil="copy">📋 Copier le bilan pour l’envoyer</button><button class="btn sec" data-bil="zero">Effacer le test</button></div><p class="small" id="bilmsg"></p>' : ''}</div>`); }
 const bilText = () => `Bridge : mon test de niveau du ${new Date().toLocaleDateString('fr-BE')}\n\n` + BIL.filter(D => bilST().dom[D.id]).map(D => `${D.t}\n` + ['a', 'c', 'n'].map(v => { const L = D.L.filter(S => (bilST().sk[S.id] || 'n') === v); return L.length ? `${BIL_IC[v]} ${BIL_TX[v][0].toUpperCase() + BIL_TX[v].slice(1)} : ${L.map(S => S.t).join(' ; ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
 let BZ = 0;
 document.addEventListener('click', e => { const t = e.target.closest('[data-bil],[data-bilbid]'); if (!t || t.disabled) return; e.stopPropagation(); e.preventDefault(); if (t.dataset.bilbid) return bilAnswer(t.dataset.bilbid); const a = t.dataset.bil, v = t.dataset.v;
@@ -28038,6 +28040,32 @@ function ctFix() {
   });
 }
 new MutationObserver(() => { try { ctFix(); } catch (e) { console.log('v358', e); } }).observe(app, { childList: true, subtree: true });
+
+
+// ====================================================================
+//  v359 — LE TEST DE NIVEAU : RECOMMENCER UN VOLET, OU TOUT REMETTRE À ZÉRO
+// ====================================================================
+let BRZ = null; // la demande à confirmer : l'identifiant d'un volet, ou '*'
+const brName = v => v === '*' ? 'tout le test' : `le volet « ${bilD(v).t} »`;
+function brReset(v) {
+  const B = bilST(); ST.bilOld = JSON.stringify({ bil: ST.bil, niv: ST.niv || {}, nd: ST.nivDone || 0, best: marST().best || 0 });
+  if (v === '*') { ST.bil = null; ST.niv = {}; ST.nivDone = 0; marST().best = 0; }
+  else { bilD(v).L.forEach(S => { delete B.sk[S.id]; }); delete B.dom[v]; if (B.run && B.run.d === v) B.run = null; if (B.last && B.last.d === v) delete B.last; }
+  BSEL = null; try { marState(); } catch (e) { } save();
+}
+function brUndo() { try { const o = JSON.parse(ST.bilOld); ST.bil = o.bil; ST.niv = o.niv; ST.nivDone = o.nd; marST().best = o.best; delete ST.bilOld; try { marState(); } catch (e) { } save(); } catch (e) { } }
+{ const _s = bilStart; bilStart = function () { delete ST.bilOld; BRZ = null; return _s.apply(this, arguments); }; }
+{ const _h = bilHome; bilHome = function () { const r = _h.apply(this, arguments); try {
+  const w = app.querySelector('.wrap.bil'), B = bilST(), any = bilDone() || B.run; if (!w) return r;
+  const old = w.querySelector('[data-bil="zero"]'); if (old) old.remove();
+  if (B.run) { const g = w.querySelector(`[data-bil="go"][data-v="${B.run.d}"]`); if (g) g.insertAdjacentHTML('afterend', `<button class="btn sec" data-brz="ask" data-v="${B.run.d}">↺ Recommencer ce volet</button>`); }
+  if (BRZ) { const one = BRZ !== '*', c = `<div class="card brz" role="alertdialog" aria-label="Confirmer"><h2>Effacer ${brName(BRZ)} ?</h2><p><b>Effacé :</b> ${one ? 'les réponses et le résultat de ce volet' : 'les réponses et les résultats des quatre volets, et votre meilleur grade'}. Votre grade sera recalculé.</p><p><b>Gardé :</b> vos leçons lues, vos exercices réussis et votre carnet d'erreurs.</p><div class="acts"><button class="btn" data-brz="yes" data-v="${BRZ}">↺ Oui, effacer</button><button class="btn sec" data-brz="no">Non, garder</button></div></div>`; w.insertAdjacentHTML('afterbegin', c); }
+  else if (ST.bilOld) w.insertAdjacentHTML('afterbegin', '<div class="card brz"><p><b>✅ C\'est effacé.</b> Vous pouvez recommencer.</p><div class="acts"><button class="btn sec" data-brz="undo">↩ Annuler, retrouver mes résultats</button></div></div>');
+  if (any && !BRZ) w.insertAdjacentHTML('beforeend', '<div class="card"><h2>↺ Repartir de zéro</h2><p>Pour refaire les quatre volets depuis le début.</p><div class="acts"><button class="btn sec" data-brz="ask" data-v="*">Remettre tout le test à zéro</button></div></div>');
+} catch (e) { console.log('v359', e); } return r; }; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-brz]'); if (!t) { if (BRZ && !e.target.closest('.brz')) BRZ = null; return; } e.stopPropagation(); e.preventDefault(); const a = t.dataset.brz, v = t.dataset.v;
+  if (a === 'ask') BRZ = v; else { BRZ = null; if (a === 'yes') brReset(v); if (a === 'undo') brUndo(); } bilHome(); window.scrollTo(0, 0); }, true);
+try { SR_TOP.push({ k: 'test de niveau recommencer remettre a zero reset effacer refaire', t: 'Refaire le test de niveau', a: 'Dans « Mon test de niveau » : « Recommencer ce volet », ou tout en bas « Remettre tout le test à zéro ».', th: [], ex: [['t2', 'niveau']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
