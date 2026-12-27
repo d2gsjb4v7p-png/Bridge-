@@ -7383,7 +7383,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v361';
+const APP_V = 'v362';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28100,13 +28100,15 @@ function xpState(S) {
   if (S.D.conv) return S.ok.some(k => { try { return k.startsWith('l:') && pLesOk(k.slice(2)); } catch (e) { return false; } }) ? 'unk' : 'closed';
   const L = S.D.L; return L.slice(0, L.indexOf(S)).filter(x => xpState(x) !== 'ok').length < 3 ? 'unk' : 'closed';
 }
+// trois réussites, ou quatre pour un thème raté plus de deux fois dans la même partie
+const xpNeed = m => 3 + (m && m.x ? 1 : 0);
 // r : 1 = juste et sûr, 0.5 = juste mais hésitant, 0 = faux ou deviné
 function xpRec(S, r) {
   const X = xpST(), st = xpState(S), T = xpTest(S); let m = X.s[S.id], ev = null; if (!m || (T && T.d > m.t)) m = X.s[S.id] = { h: [], w: st === 'weak' ? 1 : 0, run: 0, ds: [], t: 0 };
   m.h.push(r); if (m.h.length > 5) m.h.shift(); m.t = Date.now(); const d = pToday();
   if (r === 1) { m.run++; if (!m.ds.includes(d)) m.ds.push(d); } else if (r === 0) { m.run = 0; m.ds = []; }
   if (!m.w && xpErr(m.h) / m.h.length >= .33) { m.w = 1; m.run = 0; m.ds = []; ev = 'new'; }
-  else if (m.w && m.run >= 3 && m.ds.length >= 2) { m.w = 0; m.h = [1, 1, 1]; m.ok = Date.now(); m.run = 0; m.ds = []; ev = 'out'; try { const B = bilST(); if (B.sk[S.id] && B.sk[S.id] !== 'a') B.sk[S.id] = 'a'; marST().les[S.id] = Date.now(); marSync(); } catch (e) { } }
+  else if (m.w && m.run >= xpNeed(m) && m.ds.length >= 2) { m.w = 0; m.h = [1, 1, 1]; m.ok = Date.now(); m.run = 0; m.ds = []; delete m.x; ev = 'out'; try { const B = bilST(); if (B.sk[S.id] && B.sk[S.id] !== 'a') B.sk[S.id] = 'a'; marST().les[S.id] = Date.now(); marSync(); } catch (e) { } }
   return ev;
 }
 const xpSk = src => { const k = marB(String(src || '')); return BIL_ALL.filter(S => S.src.some(x => marB(x) === k)); };
@@ -28145,7 +28147,7 @@ function xpHead() { const h = app.querySelector('.top'); if (!h || !XP) return; 
 const XP_RULE = { e7: 'Une main régulière avec une majeure de 4 cartes : on dit d\'abord la majeure, car 1SA, 2SA et 3SA la nient. Après 1♣ – 1♥ ou 1♠, 2♦ est un bicolore cher : 17 H et plus.', c4: 'Impasse : je joue vers la main qui tient l\'honneur à faire passer, jamais en partant de lui. Défausse : je jette une perdante sur une carte maîtresse, avant de rendre la main.', d8: 'Je prends, puis je rejoue la couleur de mon partenaire. Il me reste un nombre pair de cartes : la plus grosse. Un nombre impair : la plus petite.' };
 function xpRule(S) { if (XP_RULE[S.id]) return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${XP_RULE[S.id]}</p></details>`; for (const k of S.ok) { if (!k.startsWith('l:')) continue; try { const c = cFind(k.slice(2))[1]; if (!c) continue; const d = document.createElement('div'); d.innerHTML = c.th; const x = d.querySelector('.keep'); if (x) return `<details class="xprule" open><summary>📌 La règle à retenir</summary>${x.innerHTML.replace(/^\s*<b>[^<]*retenir[^<]*<\/b>/i, '')}</details>`; } catch (e) { } } return ''; }
 const xpLes = S => { for (const k of S.ok) if (k.startsWith('l:')) { const b = lesBtn(k.slice(2)); if (b) return b; } return ''; };
-const xpDots = S => { const m = xpST().s[S.id] || { run: 0, ds: [] }, n = Math.min(3, m.run || 0); return `<span class="xpd" role="img" aria-label="${n} réussite${n > 1 ? 's' : ''} sur 3">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`; };
+const xpDots = S => { const m = xpST().s[S.id] || { run: 0, ds: [] }, N = xpNeed(m), n = Math.min(N, m.run || 0); return `<span class="xpd" role="img" aria-label="${n} réussite${n > 1 ? 's' : ''} sur ${N}">${Array.from({ length: N }, (_, i) => i).map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`; };
 { const _a = t2Answer; t2Answer = function (i) {
   const T = T2, was = !T || T.done || !T.q, o = !was && T.q.o[i], xp = !was && T.id === 'express' && XP, j = !was && T.q._j, src = xp ? XP.cur.src : j ? j.src || (j.err && j.err.src) : T && T.q && T.q.ref ? T.q.ref.src : T && T.id, res = o && o.ok ? (XP_NSP ? 0 : CONF.hes ? .5 : 1) : 0, n0 = xp ? errList().length : 0; if (xp) xpTick(90);
   const r = _a.apply(this, arguments); if (was || !o) return r;
@@ -28153,9 +28155,12 @@ const xpDots = S => { const m = xpST().s[S.id] || { run: 0, ds: [] }, n = Math.m
     let ev = null; if (xpOn() && !/^(niveau|champtest)$/.test(T.id)) (xp ? [XP.cur.S] : xpSk(src)).forEach(S => { const e = xpRec(S, res); if (xp) ev = e; });
     if (xp) { const S = XP.cur.S; errList().slice(n0).forEach(e => { if (e.src === 'express') e.src = String(src).replace(/^t2:/, ''); });
       try { if (o.ok && res) marOk(S.id); else if (!o.ok) marKo(S.id, true); } catch (e) { }
-      XP.log.push({ id: S.id, r: res, ev }); if (res === 0) XP.again.push({ S, at: XP.k + 2 });
+      XP.log.push({ id: S.id, r: res, ev, ko: !o.ok && !XP_NSP });
+      const mm = xpST().s[S.id], ko3 = mm && !mm.x && mm.w && XP.log.filter(x => x.id === S.id && x.ko).length > 2; if (ko3) mm.x = 1;
+      // il ne manque que la réussite supplémentaire : elle suit tout de suite (sauf si elle doit attendre un autre jour)
+      if (res === 1 && mm && mm.w && mm.x && mm.run === 3 && mm.ds.length >= 2) XP.again.unshift({ S, at: 0 }); if (res === 0) XP.again.push({ S, at: XP.k + 2 });
       const c = app.querySelector('.t2 .card.win, .t2 .card.lose'), st = xpState(S), m = xpST().s[S.id];
-      const nt = ev === 'out' ? `🎉 <b>Point faible résorbé : ${S.t}.</b> Il quitte le jeu express.` : ev === 'new' ? `🔎 <b>Point faible repéré : ${S.t}.</b> Il reviendra jusqu'à trois réussites sûres, sur deux jours au moins.` : st === 'weak' ? (m.run >= 3 ? `🎯 <b>${S.t}</b> : trois réussites. Encore une un autre jour, et il quitte le jeu.` : `🎯 <b>${S.t}</b> ${xpDots(S)} ${res === 1 ? 'Réussite sûre.' : res ? 'Juste, mais hésitant : cela ne compte pas encore.' : XP_NSP && o.ok ? 'Deviné : on repart de zéro.' : 'On repart de zéro, il revient bientôt.'}`) : '';
+      const nt = ev === 'out' ? `🎉 <b>Point faible résorbé : ${S.t}.</b> Il quitte le jeu express.` : ev === 'new' ? `🔎 <b>Point faible repéré : ${S.t}.</b> Il reviendra jusqu'à ${m.x ? 'quatre' : 'trois'} réussites sûres, sur deux jours au moins.` : st === 'weak' ? (ko3 ? `🎯 <b>${S.t}</b> ${xpDots(S)} Troisième erreur dans cette partie : il faudra <b>quatre</b> réussites sûres au lieu de trois.` : res === 1 && m.x && m.run === 3 && m.ds.length >= 2 ? `🎯 <b>${S.t}</b> ${xpDots(S)} Plus qu'une : la question supplémentaire arrive tout de suite.` : m.run >= 3 ? `🎯 <b>${S.t}</b> ${xpDots(S)} Encore une un autre jour, et il quitte le jeu.` : `🎯 <b>${S.t}</b> ${xpDots(S)} ${res === 1 ? 'Réussite sûre.' : res ? 'Juste, mais hésitant : cela ne compte pas encore.' : XP_NSP && o.ok ? 'Deviné : on repart de zéro.' : 'On repart de zéro, il revient bientôt.'}`) : '';
       if (c) c.insertAdjacentHTML('beforeend', (res === 0 ? xpRule(S) : '') + (nt ? `<p class="xpn">${nt}</p>` : ''));
       const ac = app.querySelector('.t2 .acts [data-t2n]') || app.querySelector('[data-t2n]'); if (ac) { ac.insertAdjacentHTML('afterend', '<button class="btn sec" data-xp="stop">J\'arrête là</button>'); }
       xpHead(); xpAhead(); }
@@ -28166,7 +28171,7 @@ const xpDots = S => { const m = xpST().s[S.id] || { run: 0, ds: [] }, n = Math.m
 // ---------- le bilan ----------
 function xpBoard() {
   const W = xpWeak(), O = xpOut(), U = xpUnk().length, li = (S, x) => `<li><span>${S.D.ic} ${S.t}</span>${x}</li>`;
-  return `${W.length ? `<div class="card"><h2>🎯 Vos points faibles</h2><p class="small">Trois réussites sûres, sur deux jours au moins, et le point quitte le jeu.</p><ul class="xpl">${W.map(S => li(S, xpDots(S))).join('')}</ul>${xpLes(W[0]) ? `<p class="small">Pour avancer plus vite, relisez :</p><div class="acts">${xpLes(W[0])}</div>` : ''}</div>` : `<div class="card"><h2>🎯 Vos points faibles</h2><p>${U ? 'Aucun repéré pour l\'instant. Le jeu continue de chercher.' : 'Aucun en ce moment. Le jeu entretient ce que vous savez.'}</p></div>`}${O.length ? `<div class="card"><h2>✅ Résorbés</h2><ul class="xpl">${O.slice(0, 8).map(S => li(S, '')).join('')}</ul><p class="small">Ils ne reviennent que de temps en temps, pour vérifier.</p></div>` : ''}`;
+  return `${W.length ? `<div class="card"><h2>🎯 Vos points faibles</h2><p class="small">Trois réussites sûres, sur deux jours au moins, et le point quitte le jeu.${W.some(S => (xpST().s[S.id] || {}).x) ? ' Il en faut quatre pour un thème raté plus de deux fois dans la même partie.' : ''}</p><ul class="xpl">${W.map(S => li(S, xpDots(S))).join('')}</ul>${xpLes(W[0]) ? `<p class="small">Pour avancer plus vite, relisez :</p><div class="acts">${xpLes(W[0])}</div>` : ''}</div>` : `<div class="card"><h2>🎯 Vos points faibles</h2><p>${U ? 'Aucun repéré pour l\'instant. Le jeu continue de chercher.' : 'Aucun en ce moment. Le jeu entretient ce que vous savez.'}</p></div>`}${O.length ? `<div class="card"><h2>✅ Résorbés</h2><ul class="xpl">${O.slice(0, 8).map(S => li(S, '')).join('')}</ul><p class="small">Ils ne reviennent que de temps en temps, pour vérifier.</p></div>` : ''}`;
 }
 function xpEnd() {
   const L = XP.log, n = L.length, ok = L.filter(x => x.r > 0).length, X = xpST(); X.n++; X.last = Date.now(); save(); const nu = L.filter(x => x.ev === 'new'), out = L.filter(x => x.ev === 'out'), nm = A => [...new Set(A.map(x => x.id))].map(id => BIL_ALL.find(S => S.id === id).t).join(', ');
