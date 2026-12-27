@@ -7348,7 +7348,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v354';
+const APP_V = 'v355';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -12919,7 +12919,8 @@ Object.assign(C_SLIDES, {
     { auction: { d: 'N', b: ['1N', 'P', '2S', 'P', '3C', 'P', 'P', 'P'] }, contract: '3♣ par Nord', say: 'Nord complète à 3♣, Sud passe. Le contrat est trouvé, joué par la main forte.' },
     { deal: { S: '84.7.QJ9642.9853' }, up: 'S', pts: 'S', tally: { S: 3 }, auction: { d: 'N', b: ['1N', 'P'] }, contract: null, q: 'Et avec six carreaux ?', a: '<b>3♣</b> : le Texas mineur pour les carreaux. Nord dira 3♦.' },
     { auction: { d: 'N', b: ['1N', 'P', '3C', 'P', '3D', 'P', 'P', 'P'] }, contract: '3♦ par Nord', say: 'Une fois de plus : l\'ouvreur complète, le répondant passe.' },
-    { hide: 1, big: `<div class="tsum"><h3>À retenir</h3>${TTAB([['6 trèfles, faible', '<b>2♠</b> → 3♣'], ['6 carreaux, faible', '<b>3♣</b> → 3♦']])}</div>`, say: 'Deux Texas, toujours suivis d\'un passe.' },
+    { deal: { S: 'A87.K9.KQ8765.84' }, up: 'S', pts: 'S', tally: { S: 12 }, auction: { d: 'N', b: ['1N', 'P'] }, contract: null, q: 'Six carreaux encore, mais 12 points. Que dit Sud ?', a: '<b>3SA</b>, tout de suite : le Texas mineur est réservé aux mains de 0 à 9 points.' },
+    { hide: 1, big: `<div class="tsum"><h3>À retenir</h3>${TTAB([['6 trèfles, faible', '<b>2♠</b> → 3♣'], ['6 carreaux, faible', '<b>3♣</b> → 3♦'], ['mineure 6e, 10 H et plus', '<b>3SA</b>']])}</div>`, say: 'Deux Texas, toujours suivis d\'un passe.' },
   ] },
   c_barr: { ic: '🌊', t: 'Les deux faibles et les barrages', steps: [
     { big: TBIG('Le barrage', 'Niveau 2 · chapitre 4'), say: 'Main faible, mais longue couleur : on ouvre haut pour <b>voler de la place</b> aux adversaires.' },
@@ -18841,18 +18842,18 @@ const C_TEXMIN = {
   id: 'texmin', num: 18, track: 'bid', title: 'Répondre à 1SA : les Texas mineurs', short: 'Texas mineurs',
   memo: `<p>Mineure 6e et main faible : on joue au palier 3, dans la mineure, et c'est l'ouvreur qui joue.</p>${memoTable(['J\'ai', 'Je dis', 'L\'ouvreur dit', 'Ensuite'], TEXMIN_ROWS)}`,
   scen: [
-    { key: 'tc', w: 1, ctx: () => ({ m: 'C' }), hand: c => ({ shape: { C: [6, 7], D: [0, 3], H: [0, 3], S: [0, 3] }, hcp: [0, 7] }) },
-    { key: 'td', w: 1, ctx: () => ({ m: 'D' }), hand: c => ({ shape: { D: [6, 7], C: [0, 3], H: [0, 3], S: [0, 3] }, hcp: [0, 7] }) },
+    { key: 'tc', w: 1, ctx: () => ({ m: 'C' }), hand: c => ({ shape: { C: [6, 7], D: [0, 3], H: [0, 3], S: [0, 3] }, hcp: pick([[0, 7], [0, 7], [8, 9]]) }) },
+    { key: 'td', w: 1, ctx: () => ({ m: 'D' }), hand: c => ({ shape: { D: [6, 7], C: [0, 3], H: [0, 3], S: [0, 3] }, hcp: pick([[0, 7], [0, 7], [8, 9]]) }) },
   ],
   solve(h, c) {
-    const m = c.m, k = n(h, m), v = hcp(h); if (k < 6 || v > 7 || n(h, 'H') >= 4 || n(h, 'S') >= 4) return null;
+    const m = c.m, k = n(h, m), v = hcp(h); if (k < 6 || v > 9 || n(h, 'H') >= 4 || n(h, 'S') >= 4) return null;
     const tx = m === 'C' ? '2S' : '3C', key = m === 'C' ? 'tc' : 'td', row = m === 'C' ? 0 : 1, nm = NOMS[m];
     const ex = memoTable(['J\'ai', 'Je dis', 'L\'ouvreur dit', 'Ensuite'], TEXMIN_ROWS, row);
     return {
       key, dealer: 'N', calls: ['1N', 'P'], notes: [note('N', '1N', '15 à 17 H, main régulière.'), note('E', 'P', 'Rien à dire.')],
       steps: [
         step({ q: 'Que répondez-vous ?', bid: tx, why: `${k} ${nm} et ${v} H : main faible avec une mineure 6e → Texas mineur, ${B(tx)} pour les ${nm}. ${m === 'C' ? '2♠ est libre (le Texas majeur 2♥ montre déjà les piques) : il sert pour les trèfles.' : '3♣ annonce les carreaux.'} 1SA risquerait de chuter ; au palier 3 dans votre mineure, c'est plus sûr.`, traps: ['Je passe : 1SA suffit.', `Je dis 3${SYM[m]} : c'est ma couleur.`, '2♠ montre des piques.'], explain: ex,
-          diag: u => { if (u === 'P') return 'Avec une main faible et une mineure 6e, 1SA risque de chuter : le Texas mineur fait jouer la mineure.'; if (u === '3' + m && m === 'C') return '3♣ est le Texas pour les carreaux ! Pour les trèfles, c\'est 2♠.'; if (u === '2N') return '2SA est la proposition de manche avec 8-9 points : vous en avez ' + v + '.'; if (u === '2C') return 'Le Stayman cherche une majeure 4e : vous n\'en avez pas.'; return null; },
+          diag: u => { if (u === 'P') return 'Avec une main faible et une mineure 6e, 1SA risque de chuter : le Texas mineur fait jouer la mineure.'; if (u === '3' + m && m === 'C') return '3♣ est le Texas pour les carreaux ! Pour les trèfles, c\'est 2♠.'; if (u === '2N') return v >= 8 ? '2SA propose la manche avec 8-9 H, mais sans mineure 6e. Avec six cartes, on joue la mineure au palier 3.' : '2SA est la proposition de manche avec 8-9 points : vous en avez ' + v + '.'; if (u === '3N') return `${v} H et 15 à 17 : ${v + 15} à ${v + 17}, trop peu. Et sans rentrée, votre longue ne fera pas de levées à Sans-Atout.`; if (u === '2C') return 'Le Stayman cherche une majeure 4e : vous n\'en avez pas.'; return null; },
           after: { calls: ['P', '3' + m, 'P'], notes: [note('O', 'P', 'Rien à dire.'), note('N', '3' + m, `Il complète le Texas mineur : 3${SYM[m]}. Il ne dit rien de sa main.`), note('E', 'P', 'Rien à dire.')] } }),
         step({ q: 'Nord a complété. Que dites-vous maintenant ?', bid: 'P', why: `Le Texas mineur montre 6 ${nm} et 0 à 9 H : vous cherchiez seulement à jouer 3${SYM[m]}. C'est fait : vous passez. 3SA ou 4${SYM[m]} demanderaient des points que vous n'avez pas.`, traps: ['Je dis 3SA : Nord a 15 à 17.', `Je dis 4${SYM[m]} : j'ai 6 cartes.`, 'Je dois parler : le Texas est forcing.'], explain: ex,
           diag: u => u !== 'P' ? `Après le Texas mineur, on passe : le contrat de 3${SYM[m]} était le but.` : null }),
@@ -21660,7 +21661,7 @@ const PM_STEPS = [
   { ic: '🧭', t: 'Le répondant décide (2e et 3e tour)', src: [['t2', 'rep_mM2', 2], ['t2', 'rep_mM3', 1.5], ['t2', 'rep6', 1]],
     flash: () => TBL(['Feu', 'Je fais'], [['rouge : même son maximum ne donne pas 25', 'passe'], ['orange : seul son maximum donne 25', 'je propose'], ['vert : même son minimum donne 25', 'je conclus']]) + KEEP('Celui qui a limité sa main a tout dit : il passe quand le partenaire conclut.') },
   { ic: '🎯', t: 'Répondre à 1SA : Stayman et Texas', src: [['case', C_SA1, ['P', '2N', '3N', '4N', '6N', '5N', 'tx', 'st'], 2, /^(P|2[CDHN]|3N|4N|5N|6N)$/], ['case', C_TEXAS, null, 1.5], ['case', C_STAYMAN, null, 1.5]],
-    flash: () => TBL(['Dans l\'ordre', 'Je dis'], [['5 cartes en majeure (dès 0 H)', 'Texas : 2♦ = ♥, 2♥ = ♠'], ['4 cartes en majeure et 8 H', 'Stayman 2♣'], ['0-7 H', 'Passe'], ['8-9 H', '2SA'], ['10-15 H', '3SA']]) + KEEP('5 cartes : Texas. 4 cartes et 8 H : Stayman. Sinon, je compte.') },
+    flash: () => TBL(['Dans l\'ordre', 'Je dis'], [['5 cartes en majeure (dès 0 H)', 'Texas : 2♦ = ♥, 2♥ = ♠'], ['4 cartes en majeure et 8 H', 'Stayman 2♣'], ['6 cartes en mineure et 0-9 H, sans majeure 4e', 'Texas mineur : 2♠ = ♣, 3♣ = ♦, puis je passe'], ['0-7 H', 'Passe'], ['8-9 H', '2SA'], ['10-15 H', '3SA']]) + KEEP('5 cartes en majeure : Texas. 4 cartes et 8 H : Stayman. 6 cartes en mineure et main faible : Texas mineur. Sinon, je compte.') },
   { ic: '💪', t: 'Ouvertures fortes et barrages', src: [['case', C_OUVRIR, ['2D', '2C', '2N', 'B2', 'B3', 'B4'], 1, /^([2-4][CDHSN]|P)$/]],
     flash: () => TBL(['Ma main', 'J\'ouvre'], [['24 H et plus', '2♦'], ['22-23 H', '2♣'], ['20-21 H régulier', '2SA'], ['6 cartes, 6-10 H', '2♥ / 2♠'], ['7 cartes', 'palier 3'], ['8 cartes', 'palier 4']]) + KEEP('2SA, 2♣, 2♦ : du moins fort au plus fort. Barrage : la longueur fixe le palier.') },
   { ic: '🤲', t: 'Répondre aux ouvertures fortes et aux barrages', src: [['case', C_FORTES, null, 1.5], ['case', C_BARRAGE, null, 1.5]],
@@ -27651,6 +27652,49 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.matches && 
 } catch (e) { console.log('v354b', e); } return r; }; }
 // la fiche flash « Ouvrir » dit aussi l'exception du système : une majeure sans aucun honneur
 { const s = PM_STEPS[0], f = s.flash; s.flash = () => f().replace('même 15-17 régulier', 'même 15-17 régulier (sauf sans aucun honneur : 1SA)'); }
+
+
+// ====================================================================
+//  v355 — LES TEXAS MINEURS AU COMPLET : 0 à 9 H, 10 H et plus, et pourquoi pas 3SA
+// ====================================================================
+{ const [, c] = cFind('d3') || []; if (c) {
+  c.th = c.th.replace('<h3>Pourquoi 2♠ ?</h3>', `<h3>Et avec 10 H ou plus ?</h3>
+<p>Le Texas mineur est réservé aux mains <b>faibles</b>. Avec 10 H ou plus, 6 cartes en mineure et pas de majeure 4e, on reste à Sans-Atout : <b>3SA tout de suite</b> (neuf levées, contre onze pour 5♣ ou 5♦).</p>
+${TBL(['Mineure 6e, pas de majeure 4e', 'Je dis'], [['0 à 9 H', 'le Texas mineur, puis je passe'], ['10 à 13 H', '3SA directement']])}
+<h3>Pourquoi ne pas finir à 3SA avec une main faible ?</h3>
+<div class="ex">${cH('943.A732.A4.AK96', 'Votre partenaire · 15 H')}${cH('J87.J9.QT8765.J4', 'Votre main · 5 H')}${aucSimple('N', ['1N', 'P', '3C', 'P', '3D', 'P'], 'S', true)}<b>Passe</b>. Vous avez 20 points à deux, loin des 25 de la manche.<br>À 3SA, il n'y a que <b>4 levées sûres</b> : l'As de carreau, l'As de cœur, l'As et le Roi de trèfle. Vos longs carreaux ne servent à rien : il faut d'abord en perdre, puis revenir dans votre main, et vous n'avez <b>aucune rentrée sûre</b>.<br>À l'atout carreau, au contraire, vos petits carreaux font des levées : ils coupent.</div>
+<p><b>3SA n'est pas un relais</b> : c'est une conclusion. Le relais, c'est l'enchère de l'ouvreur, 3♣ ou 3♦. Une fois qu'il a complété, votre message est terminé.</p>
+<h3>Pourquoi 2♠ ?</h3>`).replace('passe par <b>2SA</b>, comme d\'habitude', 'sans mineure 6e passe par <b>2SA</b>, comme d\'habitude').replace(/L'ouvreur complète, je passe\./, 'L\'ouvreur complète, je passe. Avec 10 H ou plus : 3SA directement.');
+  c.qs.push(['Vous avez 6 carreaux, 11 H et pas de majeure 4e. Sur 1SA, vous dites :', ['3SA, directement', '3♣, puis 3SA', '3♣, puis passe'], 0, 'Le Texas mineur annonce une main faible, 0 à 9 H. Avec 10 H ou plus, on dit 3SA tout de suite.'],
+    ['Avec 6 carreaux et une main faible, pourquoi préférer 3♦ à 3SA ?', ['À Sans-Atout, il faudrait une rentrée pour encaisser les carreaux', 'Parce que 3♦ rapporte davantage que 3SA', 'Parce que l\'ouvreur a promis des carreaux'], 0, 'Sans rentrée, une longue couleur reste bloquée à Sans-Atout. À l\'atout, elle fait des levées en coupant.']);
+  c.ex.push(['1SA – 3♣ – 3♦ – ? Que dites-vous ?', 'J87.J9.QT8765.J4', ['Passe', '3SA', '4♦'], 0, '5 H et 15 à 17 : 22 au mieux. Le Texas mineur a tout dit : passe.'],
+    ['1SA – ? Que répondez-vous ?', 'A87.K9.KQ8765.84', ['3SA', '3♣', '2SA', 'Passe'], 0, '12 H : trop fort pour le Texas mineur, réservé à 0 à 9 H. 3SA directement.'],
+    ['1SA – ? Que répondez-vous ?', 'K87.95.KJT865.J4', ['3♣', '2SA', '3SA', 'Passe'], 0, '8 H et six carreaux : encore une main faible, 0 à 9 H. Texas mineur 3♣, puis passe.']);
+} }
+// la série : 0 à 9 H, 10 H et plus, puis le 2e tour
+function txmGen() {
+  const k = pick(['t', 't', 'h', 'g', 'g', 's', 's']), m = pick(['C', 'D']), o = other(m), r = k === 'g' ? [10, 13] : k === 'h' ? [8, 9] : k === 's' ? pick([[2, 7], [8, 9]]) : [2, 7];
+  const h = chGen({ hcp: r, shape: { [m]: [6, 6], S: [2, 3], H: [2, 3], [o]: [1, 3] } }, x => n(x, 'S') <= 3 && n(x, 'H') <= 3); if (!h) return null;
+  const v = hcp(h), nm = NOMS[m], tx = m === 'C' ? '2S' : '3C', ot = m === 'C' ? '3C' : '2S', M3 = '3' + SYM[m], calls = k === 's' ? ['1N', 'P', tx, 'P', '3' + m, 'P'] : ['1N', 'P'], good = k === 's' ? 'P' : k === 'g' ? '3N' : tx;
+  const sum = `${v} H et 15 à 17 chez Nord : ${v + 15} à ${v + 17}`;
+  const why = k === 's' ? `Votre Texas mineur a tout dit : six ${nm} et 0 à 9 H. Nord a complété, le contrat est trouvé → <b>passe</b>. ${sum}.` : k === 'g' ? `Six ${nm}, pas de majeure 4e et ${v} H. Le Texas mineur est réservé à 0 à 9 H. ${sum} : la manche → <b>3SA</b>, tout de suite.` : `Six ${nm} et ${v} H : une main faible, 0 à 9 H → Texas mineur, <b>${B(tx)}</b> pour les ${nm}. Nord dira ${M3} et vous passerez.`;
+  const sa3 = 'Une longue mineure sans rentrée ne fait pas de levées à Sans-Atout ; à l\'atout, elle en fait en coupant.';
+  const means = k === 's' ? { '3N': `Non : 3SA est une conclusion, pas un relais. ${sum}, et votre main est trop faible. ${sa3}`, ['4' + m]: `Non : 4${SYM[m]} monte d'un palier sans raison. Le contrat cherché était ${M3}.`, X: 'Non : personne n\'a parlé en face.' }
+    : k === 'g' ? { [tx]: `Non : ${B(tx)} montre une main faible, 0 à 9 H. Vous en avez ${v}.`, '2N': `Non : 2SA propose la manche avec 8 ou 9 H. Vous en avez ${v} : concluez.`, P: `Non : ${sum}. La manche est là, ne la manquez pas.`, '2C': 'Non : le Stayman cherche une majeure 4e. Vous n\'en avez pas.', [ot]: `Non : ${B(ot)} montrerait six ${NOMS[o]} et une main faible.` }
+      : { P: 'Non : avec une main faible et une mineure 6e, 1SA risque de chuter. Votre longue sera plus utile comme atout.', '3N': `Non : ${sum}. ${sa3}`, '2N': `Non : 2SA propose la manche avec 8 ou 9 H, sans mineure 6e. Avec six ${nm}, on joue ${M3}.`, [ot]: `Non : ${B(ot)} est le Texas pour les ${NOMS[o]}. Pour les ${nm}, c'est ${B(tx)}.`, '2C': 'Non : le Stayman cherche une majeure 4e. Vous n\'en avez pas.', ...(m === 'D' ? { '3D': 'Non : 3♦ ferait jouer la main faible, et Nord ne comprendrait pas. Le Texas pour les carreaux est 3♣.' } : {}) };
+  Object.keys(means).forEach(b => { if (!means[b] || b === good) delete means[b]; });
+  const nmB = b => b === 'P' ? 'Passe' : /N$/.test(b) ? b[0] + 'SA' : B(b), L = [good].concat((k === 's' ? ['3N', '4' + m] : k === 'g' ? [tx, '2N', 'P'] : ['P', '2N', ot, '3N']));
+  return { key: 'txm' + k + chStr(h).slice(0, 14), bb: { legal: legalFromCalls('N', calls, 'S'), means }, p: `${k === 's' ? 'Vous avez fait un Texas mineur et Nord a complété.' : 'Votre partenaire ouvre de <b>1SA</b> (15-17).'}${aucSimple('N', calls, 'S', true)}${chHand(h)}Que dites-vous ?`, o: L.map(b => [nmB(b), b === good ? 1 : 0, b === good ? why : means[b]]) };
+}
+T2_BATS.txm = { ic: '🔀', t: 'Six cartes en mineure sur 1SA : Texas mineur ou 3SA ?', d: '0 à 9 H : le Texas, puis je passe · 10 H et plus : 3SA', n: 8, gen: gen10(txmGen) };
+THEME_BATS.d3 = uq((THEME_BATS.d3 || []).concat(['txm'])); LES_T2.d3 = uq((LES_T2.d3 || []).concat([['t2', 'txm']])); T2_LES.txm = ['d3'];
+{ const X = bibFind('sa'); X.b = uq([X.b[0], 'txm'].concat(X.b.slice(1))); }
+try { SR_TOP.unshift({ k: 'texas mineur mineurs trefle carreau 6 cartes 1sa 3sa relais passe faible', t: 'Les Texas mineurs : et après ?', a: '6 cartes en mineure, 0 à 9 H : 2♠ = trèfles, 3♣ = carreaux. L\'ouvreur complète, je passe. Avec 10 H ou plus : 3SA directement.', th: [['cch', 'd3']], ex: [['t2', 'txm']] }); } catch (e) { }
+// la fiche flash et l'aide-mémoire « Répondre à 1SA »
+SA_ROWS[2][0] = 'Mineure 6e et 0 à 9 H'; C_SA1.memo = C_SA1.memo.replace('Mineure 6e (faible)', 'Mineure 6e et 0 à 9 H');
+FL_LES.d3 = [6];
+// dans la série de la fiche, une fois la leçon lue
+{ const g = T2_BATS.pmh6.gen; T2_BATS.pmh6.gen = () => (PM_RUN && bibRead('d3') && Math.random() < .2 && txmGen()) || g(); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
