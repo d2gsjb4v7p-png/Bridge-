@@ -2603,6 +2603,10 @@ html.lxopen{overflow:hidden}
 .lxq{width:100%;box-sizing:border-box;font-size:17px;padding:11px 14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .lxt{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0;min-height:44px}.lxt input{width:21px;height:21px}
 .lxl>div{padding:11px 0;border-top:1px solid var(--line)}.lxl>div[hidden]{display:none}.lxl p{margin:3px 0 0}.lxl span{opacity:.8;font-style:italic}
+
+/* v366 — qui a ouvert ? */
+.qobox{margin:14px 0 4px;padding:12px;border:1px solid #c9971f;border-radius:12px;background:rgba(201,151,31,.08)}.qobox p{margin:8px 0}.qobox .qoh{margin:0 0 8px}
+.qot{width:100%;font-size:14.5px}.qot td,.qot th{padding:7px 6px;vertical-align:top}.qot th{text-transform:none!important}.qot td:first-child{font-weight:700;white-space:nowrap}.qot .on{background:rgba(201,151,31,.2)}.qot td:not(.on):not(:first-child){opacity:.72}.qot .hot{font-weight:800;outline:2px solid #c9971f;outline-offset:-2px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -7399,7 +7403,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v365';
+const APP_V = 'v366';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28365,6 +28369,41 @@ function lexScan() {
 // ---------- les portes d'entrée ----------
 { const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try { const m = lexOn() && app.querySelector('[data-tabv="moi"]'), a = m && (m.querySelector('.moiacts') || m); if (a && !m.querySelector('[data-lx]')) a.insertAdjacentHTML('afterbegin', '<button class="btn sec" data-lx="all">📖 Le lexique</button>'); } catch (e) { } return r; }; }
 try { RUBR.push(['data-lx="all"', '📖', 'Le lexique', 'lexique mot mots dictionnaire definition jargon vocabulaire terme ' + LEX.map(e => lexNorm(e.t)).join(' ')]); } catch (e) { }
+
+
+// ====================================================================
+//  v366 — QUI A OUVERT ? Soutenir comme répondant, ou soutenir comme ouvreur : deux comptes, deux échelles
+//  Chaque correction rappelle comment ne pas confondre, et ce que la même main vaudrait dans l'autre cas.
+// ====================================================================
+const qoZone = p => (p <= 14 ? 0 : p <= 17 ? 1 : 2), qoBid = (p, M) => ['2', '3', '4'][qoZone(p)] + M;
+function qoTable(M, moi, row) {
+  const c = (k, t, i) => `<td class="${k === moi ? (i === row ? 'on hot' : 'on') : ''}"> ${t} </td>`, L = [['Il promet', '5 cartes, 12 points', '4 cartes, 5 points'], ['Il me faut', '3 atouts', '4 atouts'], ['Je compte', 'H + courtes<br>+1 par atout au\u2011delà du 3ᵉ', 'H + courtes'], [B('2' + M), '6 à 10', '12 à 14'], [B('3' + M), '11 à 12', '15 à 17'], [B('4' + M), '13 à 15', '18 et plus'], ['Plus fort', `16 et plus : ${B('2C')} ou ${B('2D')}`, '—']];
+  return `<div class="qobox"><p class="qoh">🧭 <b>Pour ne pas confondre : qui a ouvert ?</b></p><table class="mini qot"><tr><th></th><th class="${moi === 'r' ? 'on' : ''}">C'est lui</th><th class="${moi === 'o' ? 'on' : ''}">C'est moi</th></tr>${L.map((r, i) => `<tr><td>${r[0]} </td>${c('r', r[1], i - 3)}${c('o', r[2], i - 3)}</tr>`).join('')}</table><p>${moi === 'r' ? '<b>Il a ouvert</b> : il a déjà 5 cartes et 12 points. Trois atouts suffisent, mon 4ᵉ est un vrai supplément, et 13 points donnent la manche (12 + 13 = 25).' : '<b>J\'ai ouvert</b> : il n\'a promis que 4 cartes et 5 points. Mon 4ᵉ atout sert à faire le fit, il n\'est pas un supplément, et il me faut 18 points pour aller seul à la manche.'}</p>`;
+}
+function qoGen() {
+  const M = pick(['H', 'S']), lui = Math.random() < .5, sig = h => dist(h, M, 3), NM = NOMS[M];
+  if (lui) { // Nord a ouvert, je suis le répondant
+    const z = pick(['2', '2', '3', '3', '4', '4', '4', 'm']), h = chGen({ hcp: z === 'm' ? [13, 18] : z === '4' ? [9, 15] : z === '3' ? [7, 12] : [4, 10], shape: { [M]: [3, 5], [OM(M)]: M === 'H' ? [0, 3] : [0, 4] } }, x => { const p = sig(x).p, r = soutienBid(p, M); if (z === 'm' ? r !== 'm' || p > 20 : r !== z + M) return false; if (p >= 13 && n(x, M) >= 4 && SU.some(s => s !== M && n(x, s) <= 1)) return false; return z !== 'm' || (n(x, 'C') !== n(x, 'D') && Math.max(n(x, 'C'), n(x, 'D')) >= 4); }); if (!h) return null;
+    const d = sig(h), k = n(h, M), m = n(h, 'C') > n(h, 'D') ? 'C' : 'D', good = z === 'm' ? '2' + m : z + M, row = z === 'm' ? 3 : +z - 2, plus = k > 3 ? k - 3 : 0, q = d.p - plus;
+    const autre = k >= 5 ? `<p>🔁 <b>Et si c'était à moi d'ouvrir ?</b> Avec ${k} ${NM}, j'ouvrirais moi-même de ${B('1' + M)} dès 12 H, et c'est Nord qui compterait ses atouts en plus.</p>` : k === 4 ? `<p>🔁 <b>La même main, si j'avais ouvert</b> et que Nord avait répondu ${B('1' + M)} : mon 4ᵉ atout ne rapporterait rien, ${q} points au lieu de ${d.p}. ${q < 12 ? 'Je n\'aurais même pas de quoi ouvrir.' : `Je dirais <b>${B(qoBid(q, M))}</b>.`}</p>` : `<p>🔁 <b>Si j'avais ouvert</b> et que Nord avait répondu ${B('1' + M)} : avec ${k} cartes en face de 4, il n'y aurait pas de fit. Je ne soutiendrais pas.</p>`;
+    const why = `Nord a ouvert : il a 5 ${NM}, j'en ai ${k}, le fit est là. ${d.txt}. ${z === 'm' ? `16 et plus : je dis d'abord <b>${B(good)}</b>, et je montrerai le fit au tour suivant.` : `${['6 à 10', '11 à 12', '13 à 15'][row]} → <b>${B(good)}</b>.`}${qoTable(M, 'r', row)}${autre}</div>`;
+    const W = { P: d.p >= 6 ? `Non : dès 6 points avec le fit, on soutient. Vous en avez ${d.p}.` : '', ['2' + M]: `Non : ${B('2' + M)} montre 6 à 10 points. Vous en avez ${d.p}${q >= 12 && q <= 14 ? '. C\'est l\'échelle de l\'<b>ouvreur</b> (12 à 14), et ici, c\'est Nord qui a ouvert' : ''}.`, ['3' + M]: `Non : ${B('3' + M)} montre 11 ou 12 points. Vous en avez ${d.p}${d.p >= 15 && d.p <= 17 ? '. C\'est l\'échelle de l\'<b>ouvreur</b> (15 à 17), et ici, c\'est Nord qui a ouvert' : ''}.`, ['4' + M]: `Non : ${B('4' + M)} montre 13 à 15 points. ${d.p > 15 ? `Avec ${d.p}, vous pouvez espérer un chelem : ne fermez pas la porte.` : `Vous en avez ${d.p}, et Nord peut n'en avoir que 12 : ${12 + d.p} à deux, il en faut 25.`}` };
+    return bidQ('qr', 'N', ['1' + M, 'P'], h, good, why, W, '', 'Que répondez-vous ?');
+  }
+  // j'ai ouvert d'une mineure, Nord a dit 1♥ ou 1♠
+  const sans = Math.random() < .15, z = pick([0, 0, 0, 1, 1, 1, 2]), h = chGen({ hcp: sans ? [12, 14] : z === 2 ? [15, 19] : z === 1 ? [13, 17] : [12, 14], shape: { [M]: sans ? [3, 3] : [4, 4], S: M === 'H' ? [0, 3] : sans ? [3, 3] : [4, 4] } }, x => { const o = openingOf(x); if (!o || !/^1[CD]$/.test(o.bid)) return false; if (sans) return regular(x); const p = dist(x, M, null).p; return qoZone(p) === z && p <= 20 && !SU.some(s => s !== M && n(x, s) >= 6); }); if (!h) return null;
+  const o = openingOf(h).bid, d = dist(h, M, null), r3 = dist(h, M, 3), alt = soutienBid(r3.p, M), good = sans ? '1N' : qoBid(d.p, M), row = sans ? -1 : qoZone(d.p), altT = alt === 'm' ? `${B('2C')} ou ${B('2D')} d'abord` : B(alt);
+  const autre = `<p>🔁 <b>La même main, si Nord avait ouvert</b> de ${B('1' + M)} : ${sans ? `mes 3 ${NM} suffiraient, le fit serait là. ${r3.txt}` : `mon 4ᵉ atout rapporterait 1 point, ${r3.p} au lieu de ${d.p}`}. Je dirais <b>${altT}</b>.</p>`;
+  const why = sans ? `J'ai ouvert, et Nord n'a promis que 4 ${NM}. J'en ai 3 : 7 à deux, <b>pas de fit</b>. Main régulière de ${hcp(h)} H → <b>1SA</b>. Sans fit, je ne compte pas la distribution.${qoTable(M, 'o', -9)}${autre}</div>` : `J'ai ouvert. Nord promet 4 ${NM}, j'en ai 4 : le fit est là. ${d.txt}. ${['Zone minimum (12 à 14)', 'Zone moyenne (15 à 17)', 'Zone forte (18 et plus)'][row]} → <b>${B(good)}</b>.${row < 2 ? ' S\'il a davantage, c\'est lui qui ira plus haut.' : ''}${qoTable(M, 'o', row)}${autre}</div>`;
+  const p = d.p, W = { P: `Non : ${B('1' + M)} est forcing. Nord peut avoir une main forte, vous devez reparler.`, ['2' + M]: sans ? `Non : avec 3 ${NM} en face de 4, vous n'êtes pas sûr du fit. Trois atouts suffisent seulement quand Nord a <b>ouvert</b> de cette couleur.` : `Non : ${B('2' + M)} montre 12 à 14 points. Vous en avez ${p}.`, ['3' + M]: sans ? 'Non : pas de fit, et une main minimum.' : `Non : ${B('3' + M)} montre 15 à 17 points. Vous en avez ${p}${r3.p === 15 ? '. Le +1 du 4ᵉ atout est réservé au <b>répondant</b>' : ''}.`, ['4' + M]: sans ? 'Non : pas de fit, et une main minimum.' : `Non : ${B('4' + M)} montre 18 points et plus. Vous en avez ${p}${r3.p >= 13 && r3.p <= 15 ? '. Aller à la manche avec 13 à 15, c\'est l\'échelle du <b>répondant</b>, et ici, c\'est vous qui avez ouvert' : ''}. Nord peut n'en avoir que 5.` };
+  return bidQ('qo', 'S', [o, 'P', '1' + M, 'P'], h, good, why, W, '', 'Et maintenant, que dites-vous ?');
+}
+T2_BATS.qouv = { ic: '🧭', t: 'Qui a ouvert ?', d: 'Soutenir comme répondant ou comme ouvreur, sans confondre', n: 8, gen: gen10(qoGen) };
+{ const src = { e4: ['rM1'], e6: ['rm2'] }; Object.keys(src).forEach(k => { const S = BIL_ALL.find(x => x.id === k); if (S && !S.src.includes('qouv')) S.src.push('qouv'); }); }
+['c6', 'c7', 'rM1', 'rm2'].forEach(k => { try { if (!cFind(k) && !THEME_BATS[k]) return; THEME_BATS[k] = uq((THEME_BATS[k] || []).concat(['qouv'])); LES_T2[k] = uq((LES_T2[k] || []).concat([['t2', 'qouv']])); } catch (e) { } });
+T2_LES.qouv = ['c7'];
+['redem'].forEach(k => { const X = bibFind(k); if (X) X.b = uq(['qouv'].concat(X.b)); });
+try { SR_TOP.unshift({ k: 'qui a ouvert soutenir repondant ouvreur confondre compter distribution 4e atout surplus fit 2 3 4 majeure zone', t: 'Soutenir : répondant ou ouvreur, comment ne pas confondre ?', a: 'Il a ouvert : 3 atouts suffisent, +1 par atout au-delà du 3ᵉ, manche dès 13. J\'ai ouvert : 4 atouts, pas de +1, manche à 18.', th: [['cch', 'c7']], ex: [['t2', 'qouv']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
