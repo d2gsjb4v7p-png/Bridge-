@@ -2614,6 +2614,9 @@ html.lxopen{overflow:hidden}
 .retl>span:nth-child(n+6){margin-bottom:16px}
 .retl>.out{opacity:.4}.retl>.mid{border-style:dashed;border-color:#c9971f}.retl>.moi{background:rgba(201,151,31,.3);border:2px solid #c9971f}.retl>.lui{background:rgba(34,122,76,.28);border:2px solid #2f9d63}
 .retl small{position:absolute;left:-6px;right:-6px;top:100%;margin-top:2px;font-size:12px;font-weight:600}
+
+/* v368 */
+.mlt td{opacity:1!important;white-space:nowrap}.mlt .lon td{background:rgba(201,151,31,.3);font-weight:800}
 </style>
 </head>
 <body>
@@ -7410,7 +7413,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v367';
+const APP_V = 'v368';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28443,6 +28446,41 @@ XP_RULE.e7 = 'Une main régulière avec une majeure de 4 cartes : on dit d\'abor
 { const e = LEX.find(x => x.t === 'Bicolore cher'); if (e) { e.d = 'L\'ouvreur montre une deuxième couleur plus haute que la première, au palier de 2. Si le partenaire préfère la première, il doit monter au palier de 3 : c\'est ce retour qui coûte cher. Il faut donc 17\u00a0H.'; e.x = '1♣, puis 2♦ : pour revenir à trèfle, il faut dire 3♣. À l\'inverse, 1♦ puis 2♣ est bon marché : le retour se fait à 2♦.'; } }
 { const S = SR_TOP.find(x => /6 trèfles et 4 carreaux/.test(x.t)); if (S) { S.t = 'Ma deuxième couleur : 2♣ ou 2♦ ? Le bicolore cher'; S.a = 'Nord peut-il revenir à ma première couleur au palier de 2 ? Oui (1♦ puis 2♣) : 12 H. Non (1♣ puis 2♦) : 17\u00a0H.'; S.k += ' cher bon marche retour deuxieme couleur'; } }
 { const c = (cFind('c7') || [])[1]; if (c) { const D = Object.getOwnPropertyDescriptor(c, 'th'), f = x => { const i = x.lastIndexOf('<div class="keep'), a = `<h3>Montrer ma deuxième couleur : bon marché ou chère ?</h3><p>${BC_RULE}</p>${retBox('C', 'D')}${retBox('D', 'C')}<p>Au palier de 1, il n'y a pas de question à se poser : 1♣ – 1♥ – <b>1♠</b> ne coûte jamais cher.</p>`; return i > 0 ? x.slice(0, i) + a + x.slice(i) : x + a; }; if (D && D.get) { const g = D.get; Object.defineProperty(c, 'th', { get() { return f(g.call(c)); }, configurable: true, enumerable: true }); } else c.th = f(c.th); } }
+
+
+// ====================================================================
+//  v368 — LONGUE MINEURE : J'OUVRE, JE BARRE OU JE PASSE ?
+// ====================================================================
+const ML_RULE = 'Une longue mineure et 6 à 10 H : ce sont les <b>cartes</b> qui décident. <b>6</b> : passe. <b>7</b> : palier de 3. <b>8</b> : palier de 4. Il faut 2 honneurs dans la couleur. À 2♣ et 2♦, pas de barrage : ce sont les ouvertures fortes.';
+function mlTable(m, row) {
+  const L = [['12 et plus', 'la plus longue', B('1' + m)], ['6 à 10', '8 cartes', B('4' + m)], ['6 à 10', '7 cartes', B('3' + m)], ['6 à 10', '6 cartes', 'Passe']];
+  return `<div class="qobox"><p class="qoh">🧭 <b>D'abord mes points, ensuite mes cartes</b></p><table class="mini qot mlt"><tr><th>Mes H</th><th>${m === 'D' ? 'Carreaux' : 'Trèfles'}</th><th>Je dis</th></tr>${L.map((r, i) => `<tr class="${i === row ? 'lon' : ''}">${r.map(c => `<td> ${c} </td>`).join('')}</tr>`).join('')}</table><p>Pour barrer, il me faut <b>2 honneurs</b> dans la couleur (A, R, D, V).</p></div>`;
+}
+function mlGen() {
+  const m = pick(['D', 'D', 'D', 'C', 'C']), z = pick(['6', '6', '6', '6', '7', '7', '7', '8', '1', '1', 'f']), k = z === '1' ? pick([6, 6, 7]) : z === 'f' ? pick([6, 7, 7]) : +z, nm = '\u00a0' + NOMS[m];
+  const h = chGen({ hcp: z === '1' ? [12, 16] : [6, 10], shape: { [m]: [k, k], S: [0, 3], H: [0, 3] } }, x => {
+    if (n(x, m === 'D' ? 'C' : 'D') > 4) return false; const o = openingOf(x); if (!o || o.key !== { 6: 'P6m', 7: 'B3', 8: 'B4', 1: '1' + m, f: 'Pfaible' }[z]) return false;
+    if (z !== '1') { const l = SU.map(s => n(x, s)).sort((a, b) => b - a); if (hcp(x) + l[0] + l[1] >= 20) return false; } return true; }); if (!h) return null;
+  const v = hcp(h), H = v + '\u00a0H', good = z === '1' ? '1' + m : z === '7' || z === '8' ? (k - 4) + m : 'P', hon = hon4(h[m]), fort = m === 'D' ? '24\u00a0H et plus' : 'une main très forte (22-23\u00a0H, ou une couleur presque maîtresse)';
+  const why = { 6: `${H} : pas assez pour ouvrir de ${B('1' + m)}. J'ai 6${nm}, et le barrage au palier de 3 en demande 7 → <b>passe</b>. Si les enchères s'y prêtent, je montrerai mes ${NOMS[m]} plus tard.`,
+    7: `${H} : une main faible. 7${nm} avec ${hon} honneurs → <b>${B('3' + m)}</b>, le barrage. Je décris ma main d'un coup, et je prends la place des adversaires.`,
+    8: `${H} : une main faible. 8${nm} avec ${hon} honneurs → <b>${B('4' + m)}</b>. Une carte de plus, un palier de plus.`,
+    1: `${H} : j'ai l'ouverture. Avec 12\u00a0H et plus, je ne barre jamais, même avec ${k}${nm} → <b>${B('1' + m)}</b>.`,
+    f: `${H} et ${k}${nm}, mais ${hon ? 'un seul honneur' : 'aucun honneur'} dans la couleur : il m'en faut 2 pour barrer → <b>passe</b>.` }[z] + mlTable(m, { 6: 3, 7: 2, 8: 1, 1: 0, f: -1 }[z]) + (z === '6' ? `<p>🔁 <b>Et avec 6 cartes en majeure ?</b> La même force permettrait d'ouvrir de ${B('2H')} ou ${B('2S')} : ces deux enchères-là sont des barrages.</p>` : '');
+  const W = { P: z === '1' ? `Non : vous avez ${H}, c'est une ouverture. Nord ne vous croirait jamais aussi fort.` : `Non : c'est trop timide. ${k}${nm} et ${hon} honneurs, c'est le barrage idéal : laissez les adversaires chercher leur contrat plus haut.`,
+    ['2' + m]: `Non : c'est le piège. ${B('2' + m)} ne montre pas des ${NOMS[m]}, mais ${fort}. Nord ne passerait pas, et vous seriez emportés beaucoup trop haut.`,
+    ['3' + m]: z === '6' ? `Non : ${B('3' + m)} promet 7 cartes, vous en avez 6. Il vous manque une levée, et la chute coûte cher.` : z === '8' ? `Non : ${B('3' + m)} montre 7 cartes. Avec 8, montez d'un palier de plus.` : z === '1' ? `Non : ${B('3' + m)} montre une main faible, 6 à 10\u00a0H. Avec ${H}, Nord passerait et vous manqueriez peut-être la manche.` : `Non : un barrage demande 2 honneurs dans la couleur. La vôtre est trop creuse.`,
+    ['1' + m]: `Non : ${B('1' + m)} promet 12\u00a0H, vous en avez ${v}. Nord vous croirait plus fort et irait trop haut.`,
+    ['4' + m]: k === 8 ? '' : z === '1' ? `Non : ${B('4' + m)} montre 8 cartes et une main faible.` : `Non : ${B('4' + m)} promet 8 cartes, vous en avez ${k}.` };
+  const E = Math.random() < .5;
+  return bidQ('ml', E ? 'E' : 'S', E ? ['P'] : [], h, good, why, W, '', E ? 'Est a passé. Que dites-vous ?' : 'Vous parlez en premier. Que dites-vous ?');
+}
+T2_BATS.minlong = { ic: '📏', t: 'Longue mineure : j\'ouvre, je barre ou je passe ?', d: '6, 7 ou 8 cartes à trèfle ou à carreau, et le piège du 2♦', n: 8, gen: gen10(mlGen) };
+{ const S = BIL_ALL.find(x => x.id === 'e9'); if (S && !S.src.includes('minlong')) S.src.push('minlong'); }
+THEME_BATS.d4 = uq((THEME_BATS.d4 || []).concat(['minlong'])); LES_T2.d4 = uq((LES_T2.d4 || []).concat([['t2', 'minlong']])); T2_LES.minlong = ['d4'];
+{ const X = bibFind('forts'); if (X) X.b = uq(['minlong'].concat(X.b)); const Y = bibFind('ouvrir'); if (Y) Y.b = uq(Y.b.concat(['minlong'])); }
+{ const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'minlong') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${ML_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+SR_TOP.unshift({ k: 'longue mineure barrage 3 carreau 3 trefle 6 cartes 7 cartes 8 cartes passe ouvrir 2 carreau faible 6 carreaux', t: 'Longue mineure : ouvrir, barrer ou passer ?', a: '12 H et plus : 1♣ ou 1♦. De 6 à 10 H : 6 cartes, passe ; 7 cartes, palier de 3 ; 8 cartes, palier de 4. 2♣ et 2♦ sont les ouvertures fortes.', th: [['cch', 'd4']], ex: [['t2', 'minlong']] });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
