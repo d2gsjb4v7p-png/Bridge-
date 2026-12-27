@@ -2550,6 +2550,27 @@ body.hastabs:not(.tv) .tvbtn{bottom:84px}
 .resu>.th{padding-top:10px}.resu .th table{width:100%}.unpt .acts{padding-top:10px;display:flex;flex-direction:column;gap:8px}.unpt .acts .btn{margin:0;width:100%}
 .ptools .planlink{margin:10px 0 0;box-shadow:none}
 .tfit{font-size:.84em;display:block!important;width:100%;overflow-x:auto}.tfit td,.tfit th{padding:5px 4px!important;hyphens:auto}
+
+/* v358 — toucher sa carte */
+.cthide{display:none!important}
+.ctap .mts.me .mtr{gap:4px;margin-bottom:3px}
+.ctap .mts.me .mtc.sm{min-width:33px;height:44px;font-size:17px;border-radius:6px}
+.ctap .mts.me .mtc.sm i{font-size:13px}
+.ctap .ctok{cursor:pointer;touch-action:manipulation;transition:transform .15s ease,box-shadow .15s ease}
+.ctap .ctok:focus-visible{outline:3px solid #ffd25a;outline-offset:2px}
+.ctap .ctsel{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd25a,0 6px 12px rgba(0,0,0,.35)}
+.ctap .ctoff:not(.gone){opacity:.5}
+.ctask{font-weight:700;margin:10px 0 2px}
+.cthint{margin:2px 0 6px;font-size:14px;opacity:.85}
+.ctap .mto,.ctread .mto{display:none}
+.ctE .mtgH{grid-template-columns:58px 104px 1fr;gap:6px}
+.ctO .mtgH{grid-template-columns:1fr 104px 58px;gap:6px}
+.ctE .mtt,.ctO .mtt{width:104px}
+.ctE .mtE .mts,.ctO .mtO .mts{width:100%}
+.ctE .mtE .mtr,.ctO .mtO .mtr{gap:1px}
+.ctE .mtE .mtc.sm,.ctO .mtO .mtc.sm{min-width:20px;padding:0 1px}
+ol.ppp{margin:8px 0;padding-left:1.4em;text-align:left}
+ol.ppp li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -7348,7 +7369,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v357';
+const APP_V = 'v358';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -27824,6 +27845,199 @@ THEME_BATS.e2 = uq((THEME_BATS.e2 || []).concat(['punir'])); LES_T2.e2 = uq((LES
 <div class="ex">${cH('A73.QJT9.A52.864', 'Votre main')}${aucSimple('O', ['1H', 'P', '3H', 'P', '4H', 'P', 'P'], 'S', true)}Deux levées d'atout (D V 10 9) et deux As : <b>quatre levées</b>, la chute est assurée → <b>contre</b>. Avec 11 H mais deux levées sûres seulement, vous passeriez : on compte ses levées, pas ses points.</div>
 <h3>Le surcontre, en une main</h3><div class="ex">${cH('7.KQ94.AJT5.Q862', 'Votre main')}${aucSimple('N', ['1S', 'X'], 'S', true)}12 H et pas de fit à pique : <b>surcontre</b>. Nord sait que la donne est à vous.</div>`; return i > 0 ? x.slice(0, i) + a + x.slice(i) : x + a; }; if (D && D.get) { const g = D.get; Object.defineProperty(c, 'th', { get() { return f(g.call(c)); }, configurable: true, enumerable: true }); } else c.th = f(c.th); } }
 try { SR_TOP.unshift({ k: 'contre punitif surcontre punir contrer 1sa manche levees', t: 'Quand contrer pour punir ? Quand surcontrer ?', a: 'Sur 1SA : 15 H et plus. Le partenaire a parlé : de beaux atouts dans leur couleur. Sur une manche : quatre levées comptées. Surcontre : 10 H et plus, sans fit, après leur contre d\'appel.', th: [['cch', 'e2']], ex: [['t2', 'punir']] }); } catch (e) { }
+
+
+// ====================================================================
+//  v358 — LA DÉFENSE EN SITUATION RÉELLE : les enchères, le tapis, toute la main ; on touche la carte à jouer
+// ====================================================================
+const CTN = (s, r) => `${v230Nom(r)} de ${NOM[s]}`, CTL = (s, r) => v239Cap(CTN(s, r)), CT_AC = 'Une autre couleur', CT_P = ['N', 'E', 'S', 'O'];
+const ctDesc = c => c.slice().sort((a, b) => b - a), ctLow = c => c[c.length - 1];
+// complète une donne dont une couleur (ou deux) est déjà répartie entre les quatre joueurs
+function ctFill(fix) { // fix : { couleur: { N:[], E:[], S:[], O:[] } }
+  const D = {}; CT_P.forEach(p => { D[p] = {}; SU.forEach(s => { D[p][s] = fix[s] ? ctDesc(fix[s][p] || []) : []; }); });
+  const rest = shuffle(SU.filter(s => !fix[s]).flatMap(s => ALL.map(r => [s, r]))); let k = 0;
+  for (const p of CT_P) { let m = 13 - SU.reduce((t, s) => t + D[p][s].length, 0); if (m < 0) return null; while (m-- > 0) { const c = rest[k++]; if (!c) return null; D[p][c[0]].push(c[1]); } }
+  CT_P.forEach(p => SU.forEach(s => D[p][s].sort((a, b) => b - a))); return D;
+}
+const ctPart = { N: 'S', S: 'N', E: 'O', O: 'E' };
+const ctQuiet = h => hcp(h) <= 11 && !SU.some(s => n(h, s) >= 6 || (n(h, s) === 5 && hcp(h) >= 9 && hon4(h[s]) >= 2));
+// les enchères qui mènent au contrat, ou null si les mains ne les justifient pas
+function ctAucSA(D, decl) {
+  const a = D[decl], b = D[ctPart[decl]], v = hcp(a), w = hcp(b), o = CT_P.filter(p => p !== decl && p !== ctPart[decl]);
+  if (!regular(a) || n(a, 'S') > 4 || n(a, 'H') > 4 || n(b, 'S') > 3 || n(b, 'H') > 3 || SU.some(s => n(b, s) > 5) || !o.every(p => ctQuiet(D[p]))) return null;
+  if (v >= 15 && v <= 17 && w >= 10 && w <= 15) return ['1N', 'P', '3N', 'P', 'P', 'P'];
+  if (v === 17 && (w === 8 || w === 9)) return ['1N', 'P', '2N', 'P', '3N', 'P', 'P', 'P'];
+  if (v >= 20 && v <= 21 && w >= 5 && w <= 10) return ['2N', 'P', '3N', 'P', 'P', 'P'];
+  return null;
+}
+function ctAucM(D, decl, T) {
+  const a = D[decl], b = D[ctPart[decl]], o = CT_P.filter(p => p !== decl && p !== ctPart[decl]), v = hcp(a);
+  if (n(a, T) < 5 || n(a, T) > 6 || SU.some(s => s !== T && n(a, s) > 4) || n(b, T) < 3 || n(b, T) > 4 || SU.some(s => s !== T && n(b, s) > 5) || !o.every(p => ctQuiet(D[p]))) return null;
+  const r = soutienBid(dist(b, T, 3).p, T);
+  if (r === '2' + T && v >= 17 && v <= 19) return ['1' + T, 'P', r, 'P', '4' + T, 'P', 'P', 'P'];
+  if (r === '3' + T && v >= 14 && v <= 18) return ['1' + T, 'P', r, 'P', '4' + T, 'P', 'P', 'P'];
+  if (r === '4' + T && v >= 12 && v <= 15) return ['1' + T, 'P', r, 'P', 'P', 'P'];
+  return null;
+}
+function ctDeal(fix, auc, ok, tries) { for (let t = 0; t < (tries || 2500); t++) { const D = ctFill(fix()); if (!D || (ok && !ok(D))) continue; const A = auc(D); if (A) { D.auc = A; return D; } } return null; }
+const ctCtr = (ct, decl) => `Contrat : ${ct} · joué par ${SEATNAME[decl]}`;
+const ctOl = L => `<ol class="ppp">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ol>`;
+const ctRow = (D, S) => `<p class="small">Les quatre mains à ${NOM[S]} : ${CT_P.map(p => `${SEATNAME[p]} ${cardsTxt(D[p][S])}`).join(' · ')}.</p>`;
+// l'énoncé : tableau d'enchères, tapis animé ; tap = la couleur à fournir, '*' = toute la main, '' = question à lire
+function ctQ(D, o) {
+  const H = { S: o.H && o.H.S || D.S }; if (o.dummy) H[o.dummy] = o.H && o.H[o.dummy] || D[o.dummy];
+  const hands = {}; ['N', 'O', 'E', 'S'].forEach(p => { if (H[p]) hands[p] = H[p]; });
+  return `${aucSimple(o.decl, D.auc, 'S', false)}<p class="ctask">${o.ask}</p><div class="${o.tap ? 'ctap' : 'ctread'}${o.dummy ? ' ct' + o.dummy : ''}" data-ct="${o.tap || ''}">${TAPISH({ hands, me: 'S', dummy: o.dummy || ctPart[o.decl], decl: o.decl, ctr: ctCtr(o.ct, o.decl) + (o.more ? ` · ${o.more}` : ''), seq: o.seq })}</div>`;
+}
+const ctOpts = (S, cards, good, f, why) => cards.map(r => [CTL(S, r), r === good ? 1 : 0, r === good ? why : f(r).trim()]);
+
+// ---------------------------------------------------------------- 1 · LA PARITÉ SUR L'ENTAME
+genParite = function () {
+  const k = pick([2, 2, 3, 3, 4, 5]), kind = Math.random() < .7 ? 'AR' : 'SA', S = pick(SU), T = kind === 'SA' ? null : pick(['S', 'H'].filter(x => x !== S)); let P;
+  const D = ctDeal(() => { do { P = pzDeal(k, kind); } while (!P || (kind === 'AR' && (P.lead.length < 3 || P.lead.length > 5)) || P.decl.length > 5); return { [S]: { N: P.lead, E: P.dummy, S: P.mine, O: P.decl } }; },
+    d => (T ? ctAucM(d, 'O', T) : ctAucSA(d, 'O')), d => (T ? true : SU.every(s => s === S || n(d.N, s) < n(d.N, S)))); if (!D) return null;
+  const mine = P.mine, even = k % 2 === 0, hi = mine[0], lo = ctLow(mine), good = even ? hi : lo, ct = T ? `4${SYM[T]}` : '3SA', led = kind === 'AR' ? 14 : P.lead[3], dc = kind === 'AR' ? ctLow(P.dummy) : 14;
+  const rest = 13 - P.lead.length - P.dummy.length, poss = pzPoss(rest, even), decl = poss.map(x => rest - x);
+  const why = ctOl([`<b>Qui gagne ce pli ?</b> ${kind === 'AR' ? 'Votre partenaire, avec son As.' : 'Le mort, avec son As.'} Vous ne pouvez pas prendre : votre carte sert à <b>parler</b>.`,
+    `<b>Je compte mes cartes.</b> ${k} ${NOMS[S]} (${cardsTxt(mine)}), un nombre <b>${even ? 'pair' : 'impair'}</b> : ${even ? 'une <b>grosse</b> d\'abord, puis je descends' : 'la <b>plus petite</b> d\'abord, puis je monte'} → <b>${CTN(S, good)}</b>.`,
+    `<b>Ce que lit mon partenaire.</b> Il voit ses ${P.lead.length} cartes et les ${P.dummy.length} du mort : il en reste ${rest}. Je suis ${even ? 'pair' : 'impair'} (${pzOr(poss)}), le déclarant en a donc ${pzOr(decl)}.`,
+    `<b>La suite.</b> ${kind === 'AR' && k === 2 ? 'Il joue son Roi, puis un troisième tour : je coupe.' : kind === 'AR' ? 'Il sait si son Roi tiendra au deuxième tour.' : 'Il sait combien de tours il faut pour affranchir sa couleur.'}`]) + ctRow(D, S);
+  return { key: 'par' + S + mine, p: ctQ(D, { ct, decl: 'O', dummy: 'E', tap: S, seq: [['N', S, led, `Votre partenaire entame ${CTN(S, led)}${kind === 'SA' ? ', sa quatrième meilleure' : ''}.`], ['E', S, dc, `Le mort fournit ${CTN(S, dc)}.`], ['S', S, '?', 'À vous.']], ask: 'Quelle carte fournissez-vous ?' }),
+    o: ctOpts(S, mine, good, r => (r === (even ? lo : hi) ? `Cette carte dirait « ${even ? 'impair' : 'pair'} » : votre partenaire compterait mal. ` : 'Une carte du milieu brouille le message. '), why) };
+};
+genPariteL = function () {
+  const k = pick([1, 2, 2, 3, 3, 4]), S = pick(SU), T = pick(['S', 'H'].filter(x => x !== S)), even = k % 2 === 0; let P;
+  const D = ctDeal(() => { do { P = pzDeal(k, 'AR'); } while (!P || P.lead.length < 3 || P.lead.length > 5 || P.decl.length > 5 || P.decl.length < 2 || P.dummy.length < 2); return { [S]: { S: P.lead, O: P.dummy, N: P.mine, E: P.decl } }; }, d => ctAucM(d, 'E', T)); if (!D) return null;
+  const m = P.mine, c1 = even ? m[0] : ctLow(m), c2 = k === 1 ? null : even ? ctLow(m) : m[k - 2], rest = 13 - P.lead.length - P.dummy.length, dm = P.dummy, od = SU.filter(s => s !== S && s !== T).sort((a, b) => n(D.N, b) - n(D.N, a))[0], dis = ctLow(D.N[od]);
+  const pp = k === 1 ? [1] : pzPoss(rest, even).filter(x => x >= 2), why = ctOl([`<b>Premier tour.</b> Il fournit ${CTN(S, c1)}.`, k === 1 ? '<b>Deuxième tour.</b> Il ne fournit plus : il n\'en avait qu\'<b>une</b>.' : `<b>Deuxième tour.</b> Il fournit ${CTN(S, c2)} : il <b>${even ? 'descend' : 'monte'}</b>, donc un nombre <b>${even ? 'pair' : 'impair'}</b>.`,
+    `<b>Je compte.</b> J'ai ${P.lead.length} cartes, le mort ${dm.length} : il en reste ${rest}. ${pp.length > 1 ? `Il en a ${pzOr(pp)}, le déclarant ${pzOr(pp.map(x => rest - x))}.` : `Il en a ${pp[0]}, le déclarant ${rest - pp[0]}.`}`, `<b>La suite.</b> ${k === 1 ? 'Je rejoue la couleur, et il coupe.' : even ? 'S\'il en avait deux, il coupera au troisième tour : je rejoue la couleur.' : 'Il ne coupera pas au troisième tour : je cherche ailleurs.'}`]) + ctRow(D, S);
+  const seq = [['S', S, 14, `Vous entamez l'As de ${NOM[S]}.`], ['O', S, ctLow(dm), 'Le mort fournit.'], ['N', S, c1, `Votre partenaire fournit ${CTN(S, c1)}.`], ['E', S, ctLow(P.decl), 'Le déclarant fournit.'], ['-', null, null, 'Vous continuez avec le Roi.'], ['S', S, 13, 'Vous jouez le Roi.'], ['O', S, dm[dm.length - 2], 'Le mort fournit.'], k === 1 ? ['N', od, dis, `Votre partenaire défausse ${CTN(od, dis)}.`] : ['N', S, c2, `Au premier tour ${CTN(S, c1)}, maintenant ${CTN(S, c2)}.`]];
+  const A = k === 1 ? ['Une seule', 'Un nombre pair', 'Un nombre impair, 3 ou plus'] : ['Un nombre pair', 'Un nombre impair, 3 ou plus', 'Une seule'], g = k === 1 || even ? 0 : 1;
+  return { key: 'parL' + S + m, p: ctQ(D, { ct: `4${SYM[T]}`, decl: 'E', dummy: 'O', seq, ask: `Combien de ${NOMS[S]} votre partenaire avait-il au départ ?` }), o: A.map((t, i) => [t, i === g ? 1 : 0, i === g ? why : k === 1 ? 'Non : il n\'a pas fourni au deuxième tour.' : `Non : ses deux cartes ${even ? 'descendent' : 'montent'}.`]) };
+};
+
+// ---------------------------------------------------------------- 2 · LA PARITÉ DU RÉSIDU
+genResidu = function () {
+  const nr = pick([2, 2, 3, 3, 1]), S = pick(SU); let P;
+  const D = ctDeal(() => { do { P = rzDeal(nr, { noHon: nr === 3 }); } while (!P || P.decl.length < 2 || P.decl.length > 4); return { [S]: { N: P.lead, E: P.dummy, S: P.third, O: P.decl } }; }, d => ctAucSA(d, 'O'), d => SU.every(s => s === S || n(d.N, s) < n(d.N, S))); if (!D) return null;
+  const res = P.third.slice(1), good = rzBack(res), even = res.length % 2 === 0, led = P.lead[3], dc = ctLow(P.dummy), xo = ctLow(P.decl);
+  const why = ctOl([`<b>Premier pli.</b> Vous prenez de l'As. Votre partenaire a entamé sa longue : vous <b>rejouez sa couleur</b>.`, res.length === 1 ? 'Il ne vous reste qu\'une carte : pas de choix.' : `<b>Je compte ce qui me reste.</b> ${res.length} cartes (${cardsTxt(res)}), un nombre <b>${even ? 'pair' : 'impair'}</b> → la <b>plus ${even ? 'grosse' : 'petite'}</b>, ${CTN(S, good)}.`,
+    `<b>Ce que lit mon partenaire.</b> Avec l'As, j'avais ${res.length + 1} cartes. Il en a ${P.lead.length}, le mort ${P.dummy.length} : le déclarant en avait <b>${P.decl.length}</b>.`, '<b>La suite.</b> Il sait combien de tours il faut encore pour rendre ses cartes maîtresses.']) + ctRow(D, S);
+  const H = { S: Object.assign({}, D.S), E: D.E };
+  return { key: 'res' + S + P.third, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', tap: '*', H, seq: [['N', S, led, `Votre partenaire entame ${CTN(S, led)}, sa quatrième meilleure.`], ['E', S, dc, 'Le mort fournit petit.'], ['S', S, 14, 'Vous prenez de l\'As.'], ['O', S, xo, 'Le déclarant fournit.'], ['-', null, null, 'Vous avez la main.'], ['S', S, '?', 'À vous de rejouer.']], ask: 'Quelle carte rejouez-vous ?' }),
+    o: ctOpts(S, res, good, r => (`Votre partenaire lirait un nombre ${even ? 'impair' : 'pair'} de cartes : il se tromperait sur le déclarant. `), why).concat([[CT_AC, 0, 'Non : les levées de la défense sont dans la couleur de votre partenaire.']]) };
+};
+genResiduL = function () {
+  const nr = pick([1, 2, 3]), S = pick(SU); let P;
+  const D = ctDeal(() => { do { P = rzDeal(nr, { noHon: nr === 3 }); } while (!P || P.decl.length < 2 || P.decl.length > 4 || (nr === 1 && P.decl.length + P.dummy.length < 5)); return { [S]: { S: P.lead, O: P.dummy, N: P.third, E: P.decl } }; }, d => ctAucSA(d, 'E'), d => SU.every(s => s === S || n(d.S, s) < n(d.S, S))); if (!D) return null;
+  const res = P.third.slice(1), c1 = rzBack(res), c2 = nr > 1 ? res[1] : null, od = SU.filter(s => s !== S).sort((a, b) => n(D.N, b) - n(D.N, a))[0], dis = ctLow(D.N[od]), org = nr + 1;
+  const why = ctOl([`<b>Premier pli.</b> Il prend de l'As : une carte.`, `<b>Deuxième pli.</b> Il rejoue ${CTN(S, c1)}.`, nr === 1 ? '<b>Troisième tour.</b> Il défausse : c\'était sa dernière.' : `<b>Troisième tour.</b> Il fournit ${CTN(S, c2)} : ${nr === 2 ? '<b>grosse puis petite</b>, il lui restait un nombre pair, 2 cartes' : '<b>petite puis plus grosse</b>, il lui restait un nombre impair, 3 cartes'}.`, `<b>Je compte.</b> ${org} chez lui, ${P.lead.length} chez moi, ${P.dummy.length} au mort : le déclarant en avait <b>${P.decl.length}</b>.`]) + ctRow(D, S);
+  const seq = [['S', S, P.lead[3], `Vous entamez ${CTN(S, P.lead[3])}.`], ['O', S, ctLow(P.dummy), 'Le mort fournit.'], ['N', S, 14, 'Votre partenaire prend de l\'As.'], ['E', S, 'x', 'Le déclarant fournit.'], ['-', null, null, `Votre partenaire rejoue ${NOM[S]}.`], ['N', S, c1, `Il rejoue ${CTN(S, c1)}.`], ['-', null, null, 'Plus tard, la couleur est jouée une troisième fois.'], nr === 1 ? ['N', od, dis, `Il défausse ${CTN(od, dis)}.`] : ['N', S, c2, `D'abord ${CTN(S, c1)}, maintenant ${CTN(S, c2)}.`]];
+  return { key: 'resL' + S + P.third, p: ctQ(D, { ct: '3SA', decl: 'E', dummy: 'O', seq, ask: `Combien de ${NOMS[S]} votre partenaire avait-il au départ, avec l'As ?` }), o: [2, 3, 4].map(v => [`${v} cartes`, v === org ? 1 : 0, v === org ? why : 'Non : regardez l\'ordre de ses cartes après l\'As.']) };
+};
+
+// ---------------------------------------------------------------- 3 · LA 2e MAIN
+const ctThird = (c, best) => { if (!c.length) return null; if (c[0] < best) return ctLow(c); let r = c[0]; while (c.includes(r - 1) && r - 1 > best) r--; return r; };
+function ctSplit(a) { // répartit les 13 cartes : honneurs imposés, le reste au hasard selon les longueurs
+  const used = new Set(CT_P.flatMap(p => (a[p].h || []).concat(a[p].k || []))), pool = shuffle(ALL.filter(r => !used.has(r))), out = {}; let left = 13; const L = {};
+  for (const p of ['E', 'S', 'O'].filter(p => p !== a.rest)) { L[p] = a[p].n; left -= L[p]; } L[a.rest || 'N'] = left; if (left < (a.min || 2) || left > 5) return null;
+  for (const p of CT_P) { out[p] = (a[p].h || []).slice(); while (out[p].length < L[p]) { const i = pool.findIndex(r => !(a[p].no || []).includes(r)); if (i < 0) return null; out[p].push(pool.splice(i, 1)[0]); } if (out[p].length !== L[p]) return null; out[p] = ctDesc(out[p]); }
+  return out;
+}
+gen2e = function () {
+  const K = pick(['base', 'base', 'base', 'dev', 'dev', 'four', 'four', 'cov', 'cov', 'mort', 'chute', 'chute']), S = pick(SU), P34 = () => pick([3, 3, 4]);
+  if (K === 'chute') {
+    const T = pick(['S', 'H']), X = pick(SU.filter(s => s !== T && s !== S)); if (S === T) return null; const h2 = pick([12, 11]);
+    const D = ctDeal(() => { let a, b; do { a = ctSplit({ E: { n: 1, no: [14, 13, 12, 11, 10] }, S: { n: P34(), h: [14], no: [13, 12, 11, 10] }, O: { n: 4, h: [13, h2], no: [14, 12, 11] }, N: { } }); } while (!a);
+      do { b = ctSplit({ E: { n: 3, no: [14, 13, 12] }, S: { n: 4, h: [14, 13], no: [12] }, O: { n: 3, no: [14, 13, 12] }, N: { h: [12] } }); } while (!b); return { [S]: a, [X]: b }; }, d => ctAucM(d, 'E', T), d => d.E[T].includes(14) && n(d.N, T) >= 1 && n(d.S, T) >= 1); if (!D) return null;
+    const cut = p => { const h = {}; SU.forEach(s => { h[s] = D[p][s].slice(); }); h[X] = p === 'S' ? [h[X].find(r => r < 12)] : []; h[T] = h[T].slice(0, -1); return h; }, me = D.S[S], led = D.E[S][0];
+    const why = ctOl([`<b>Je compte.</b> ${B('4' + T)} chute à la <b>4ᵉ levée</b> de la défense. Nous en avons déjà trois : As, Roi et Dame de ${NOM[X]}.`, `<b>J'ai la quatrième en main.</b> C'est l'As de ${NOM[S]} : je le prends tout de suite.`, `<b>Si je joue petit</b>, le Roi du mort gagne. C'était la seule carte du déclarant à ${NOM[S]} : il ne rejouera jamais la couleur, et mon As ne fera plus de pli.`, '« 2ᵉ main petite » est un principe. La levée de chute passe avant.']) + ctRow(D, S);
+    return { key: '2c' + S + me, p: ctQ(D, { ct: B('4' + T), decl: 'E', dummy: 'O', tap: S, more: '3 levées pour la défense', H: { S: cut('S'), O: cut('O') }, seq: [['-', null, null, `La défense a déjà pris As, Roi et Dame de ${NOM[X]}. Le déclarant a repris la main avec l'As d'atout.`], ['E', S, led, `Il joue ${CTN(S, led)} vers le mort.`], ['S', S, '?', 'À vous.']], ask: `La défense a <b>trois levées</b> : ${NOMS[X]}, As, Roi et Dame. Le déclarant joue maintenant ${NOM[S]}. Quelle carte ?` }), o: ctOpts(S, me, 14, r => ('Non : vous laissez passer la levée qui fait chuter. '), why) };
+  }
+  if (K === 'mort') { // le mort (Est) joue la Dame, je suis juste après, avec le Roi
+    let L; const D = ctDeal(() => { let a; do { a = ctSplit({ rest: 'N', E: { n: 3, h: [12], no: [14, 13, 11, 10] }, S: { n: P34(), h: [13], no: [14, 12, 11, 10] }, O: { n: 3, h: [14], no: [13, 12, 11, 10] }, N: { h: [11] } }); } while (!a); return { [S]: a }; }, d => ctAucSA(d, 'O'), d => { L = SU.find(s => s !== S && n(d.N, s) >= 4 && SU.every(t => t === s || n(d.N, t) < n(d.N, s))); return L && !saSeq(d.N[L]) && [14, 13].includes(d.E[L][0]) && n(d.S, L) && d.S[L][0] <= 9 && n(d.O, L); }); if (!D) return null;
+    const me = D.S[S], led = D.N[L][3], my = n(D.S, L) % 2 ? ctLow(D.S[L]) : D.S[L][0], w = D.E[L][0];
+    const why = ctOl([`<b>Qui joue avant moi ?</b> Le mort, et il présente un <b>honneur</b>, la Dame. Je couvre : <b>honneur sur honneur</b>.`, `<b>Avec le Roi.</b> Le déclarant dépense l'As pour le prendre : deux de ses honneurs partent d'un coup. Le Valet de mon partenaire devient maître. Il fait <b>une</b> levée.`, `<b>Si je joue petit</b>, la Dame gagne, puis l'As : il fait <b>deux</b> levées.`]) + ctRow(D, S);
+    return { key: '2m' + S + me, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', tap: S, seq: [['N', L, led, `Votre partenaire entame ${CTN(L, led)}.`], ['E', L, w, `Le mort prend : ${CTN(L, w)}.`], ['S', L, my, 'Vous fournissez.'], ['O', L, ctLow(D.O[L]), 'Le déclarant fournit.'], ['-', null, null, `Le mort rejoue ${NOM[S]}.`], ['E', S, 12, `Le mort joue la Dame de ${NOM[S]}.`], ['S', S, '?', 'À vous.']], ask: 'Quelle carte fournissez-vous ?' }), o: ctOpts(S, me, 13, r => ('Non : la Dame passe et gagne le pli. '), why) };
+  }
+  // le déclarant (Est) joue vers le mort (Ouest) ; je suis juste après lui
+  let a, led, good, L1; const v = pick([0, 1]);
+  const mk = () => { let r; do {
+    r = K === 'base' ? ctSplit({ E: { n: P34(), h: [v ? 13 : 12], no: [14, 13, 12, 11, 10] }, S: { n: P34(), h: [14], no: [13, 12, 11, 10] }, O: { n: 3, h: [v ? 12 : 13], no: [14, 13, 12, 11, 10] }, N: { h: [11] } })
+      : K === 'dev' ? ctSplit({ E: { n: 3, no: [14, 13, 12, 11, 10] }, S: { n: P34(), h: [v ? 12 : 14], no: [14, 13, 12, 11, 10] }, O: { n: 3, h: [13, 11], no: [14, 12, 10] }, N: { h: [v ? 14 : 12] } })
+      : K === 'four' ? ctSplit({ E: { n: 3, no: [14, 13, 12, 11, 10] }, S: { n: P34(), h: [13], no: [14, 12, 11, 10] }, O: { n: 3, h: [14, v ? 11 : 12], no: [13, 12, 11, 10] }, N: { h: [v ? 12 : 11] } })
+      : ctSplit({ min: 3, E: { n: 3, h: [12, 11], no: [14, 13, 10] }, S: { n: 3, h: [13], no: [14, 12, 11, 10] }, O: { n: 3, h: [14], no: [13, 12, 11, 10] }, N: { h: [10] } }); } while (!r); return { [S]: r }; };
+  let t1; const D = ctDeal(mk, d => ctAucSA(d, 'E'), d => { const L = SU.find(s => s !== S && n(d.S, s) >= 4 && SU.every(t => t === s || n(d.S, t) < n(d.S, s))); if (!L || !n(d.O, L) || !n(d.N, L) || !n(d.E, L)) return false; const q = saSeq(d.S[L]), c = q ? q.r : d.S[L][3], m = ctLow(d.O[L]), p = ctThird(d.N[L], Math.max(c, m)), b = Math.max(c, m, p), w = ctDesc(d.E[L]).filter(r => r > b); if (!w.length) return false; t1 = [['S', L, c, `Vous avez entamé ${CTN(L, c)}.`], ['O', L, m, 'Le mort fournit.'], ['N', L, p, `Votre partenaire joue ${CTN(L, p)}.`], ['E', L, ctLow(w), `Le déclarant prend : ${CTN(L, ctLow(w))}.`]]; return true; }); if (!D) return null;
+  const me = D.S[S], dm = D.O[S], de = D.E[S]; led = K === 'cov' ? 12 : ctLow(de); good = K === 'cov' ? 13 : ctLow(me); const hon = me[0], HN = v230Nom(hon), ch = v230Nom(v ? 12 : 13).replace(/^(le|la) /, ''), dh = v230Nom(v ? 13 : 12).replace(/^(le|la) /, ''), oth = v ? '' : '';
+  const L = K === 'cov' ? [`<b>Qui joue avant moi ?</b> Le déclarant, et il présente un <b>honneur</b>, la Dame. Je couvre : <b>honneur sur honneur</b>.`, '<b>Avec le Roi.</b> Le mort dépense l\'As. Le déclarant fait encore son Valet, puis le 10 de mon partenaire est maître : <b>deux</b> levées pour lui.', '<b>Si je joue petit</b>, la Dame gagne. Il rejoue le Valet, et mon Roi est pris au piège sous l\'As : <b>trois</b> levées.']
+    : [`<b>Qui jouera en dernier ?</b> Mon partenaire. Il verra la carte du mort avant de choisir : je joue petit, <b>${CTN(S, good)}</b>.`].concat(K === 'base' ? [`<b>Avec petit.</b> ${v ? 'La Dame' : 'Le Roi'} du mort gagne ce pli. Plus tard, le déclarant jouera vers ${v ? 'son Roi' : 'sa Dame'}, et mon As est derrière : <b>une</b> levée pour lui.`, `<b>Si je plonge avec l'As</b> sur un ${rk(led)}, son Roi et sa Dame sont maîtres : <b>deux</b> levées.`]
+      : K === 'dev' ? [`<b>Le déclarant doit deviner.</b> Au mort, le Roi ou le Valet ? Il ne sait pas où sont l'As et la Dame.`, `<b>Si je joue ${HN}</b>, il n'a plus rien à deviner. ${v ? 'Le Roi du mort force l\'As de mon partenaire, et le Valet reste.' : 'Mon As prend un petit, et le Roi du mort est maître.'}`]
+      : [`<b>Mon Roi est mal placé</b>, juste avant l'As du mort. Mais le déclarant ne le sait pas : il doit encore choisir sa carte.`, `<b>Si je joue le Roi</b>, l'As le prend${v ? ', et mon partenaire garde seul la Dame contre le Valet' : ' et la Dame du mort devient maîtresse'}. Je lui montre tout, pour rien.`]);
+  const why = ctOl(L) + ctRow(D, S), SQ = D.auc[0] === '2N';
+  return { key: '2' + K + S + me, p: ctQ(D, { ct: '3SA', decl: 'E', dummy: 'O', tap: S, seq: t1.concat([['-', null, null, `Le déclarant attaque maintenant ${NOM[S]}.`], ['E', S, led, `Il joue ${CTN(S, led)} vers le mort.`], ['S', S, '?', 'À vous.']]), ask: 'Quelle carte fournissez-vous ?' }),
+    o: ctOpts(S, me, good, r => (K === 'cov' ? 'Non : la Dame passe et gagne le pli. ' : r === hon ? 'Non : un honneur sert à prendre un honneur, pas un petit. ' : 'Presque : cette carte ne prend rien non plus. Jouez la plus petite et gardez celle-ci. '), why) };
+};
+
+// ---------------------------------------------------------------- 4 · L'ENTAME À SANS-ATOUT, AVEC TOUTE LA MAIN
+genSeq = function () {
+  const T = pick(['franche', 'brisée', 'brisée', 'intérieure', 'intérieure', 'rien', 'rien', 'lire']), S = pick(SU);
+  const TOPS = { franche: [[14, 13, 12], [13, 12, 11], [12, 11, 10], [11, 10, 9]], brisée: [[14, 13, 11], [13, 12, 10], [12, 11, 9], [11, 10, 8]], intérieure: [[14, 12, 11], [13, 11, 10], [14, 11, 10], [12, 10, 9]], rien: [[13, 12, 9], [13, 11, 8], [12, 10, 8], [14, 12, 9], [13, 12, 7], [14, 11, 8]] };
+  const lire = T === 'lire', W = lire ? 'N' : 'S', decl = lire ? 'O' : 'E', top = lire ? pick([[13, 12, 11], [13, 12, 10], [12, 11, 10], [12, 11, 9], [14, 12, 11], [11, 10, 9], [11, 10, 8], [13, 11, 10], [14, 11, 10]]) : pick(TOPS[T]); let c;
+  const D = ctDeal(() => { const L = pick([4, 5, 5, 6]), low = shuffle([2, 3, 4, 5, 6, 7].filter(r => r < top[2] - 1)); c = ctDesc(top.concat(low.slice(0, L - 3))); const o = shuffle(ALL.filter(r => !c.includes(r))), F = { N: [], E: [], S: [], O: [] }; F[W] = c; const Q = CT_P.filter(p => p !== W); o.forEach(r => { const p = pick(Q); F[p].push(r); }); return { [S]: F }; },
+    d => ctAucSA(d, decl), d => c.length >= 4 && SU.every(s => s === S || n(d[W], s) < c.length) && CT_P.every(p => p === W || n(d[p], S) <= 4), 6000); if (!D) return null;
+  const sq = saSeq(c), good = sq ? sq.r : c[3];
+  if (lire) { const k = good, dc = n(D.E, S) ? ctLow(D.E[S]) : null; if (dc == null) return null; const nx = v230Nom(k - 1), O = [[`${v239Cap(nx)}, juste en dessous`, 1], ['Rien d\'autre : c\'est un singleton', 0], [`Seulement ${v230Nom(k)}, sans la carte en dessous`, 0]];
+    const why = ctOl([`<b>À Sans-Atout</b>, on n'entame un honneur que s'il est <b>soutenu</b> par la carte juste en dessous : ici, ${nx}.`, k === 13 ? 'Sous la Dame, il a aussi le Valet ou le 10.' : 'Un honneur peut se trouver plus haut, non touchant : c\'est la séquence intérieure.', `<b>Le compte.</b> Votre partenaire avait ${cardsTxt(c)}.`]) + ctRow(D, S);
+    return { key: 'sql' + S + c, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', seq: [['N', S, k, `Votre partenaire entame ${CTN(S, k)}.`], ['E', S, dc, 'Le mort fournit.'], ['S', S, '?', 'Avant de jouer, lisez l\'entame.']], ask: 'Quelle autre carte cette entame vous promet-elle ?' }), o: O.map(([t, ok]) => [t, ok, ok ? why : 'Non : à Sans-Atout, un honneur entamé est toujours soutenu.']) }; }
+  const why = ctOl([`<b>Quelle couleur ?</b> Contre Sans-Atout, la plus longue : ${c.length} ${NOMS[S]}.`, sq ? `<b>Quelle carte ?</b> ${cardsTxt(c.slice(0, 3))} : une <b>séquence ${sq.k}</b>. ${sq.k === 'intérieure' ? `L'honneur de tête est isolé. On entame la plus haute des cartes qui se suivent` : 'On entame la plus haute'} → <b>${CTN(S, good)}</b>.` : `<b>Quelle carte ?</b> Pas de séquence : ${c[1] === c[0] - 1 ? 'deux honneurs qui se suivent ne suffisent pas, il faut une troisième carte à un cran au plus' : 'les honneurs ne se suivent pas'}. La <b>4ᵉ meilleure</b>, en comptant depuis la plus haute : ${cardsTxt(c.slice(0, 4))} → <b>${CTN(S, good)}</b>.`,
+    sq ? '<b>La suite.</b> Même prise, cette carte affranchit les suivantes.' : '<b>La suite.</b> Votre partenaire sait que vous avez trois cartes plus fortes que celle-ci.']);
+  return { key: 'sq' + S + c, p: ctQ(D, { ct: '3SA', decl: 'E', tap: '*', seq: [['S', S, '?', 'À vous d\'entamer. Le mort est encore caché.']], ask: 'Quelle carte entamez-vous ?' }), o: ctOpts(S, c, good, r => (r === c[0] && sq && sq.k === 'intérieure' ? `Non : ${v230Nom(c[0])} n'est pas soutenu. ` : 'Bonne couleur, mais pas la bonne carte. '), why).concat([[CT_AC, 0, 'Non : cette couleur est plus courte.']]) };
+};
+
+// ---------------------------------------------------------------- 5 · BLACKWOOD : DÉCIDER DU CONTRAT, AVEC SA MAIN ET LES ENCHÈRES
+genBWdec = function () {
+  const T = pick(['S', 'H']), K = pick(['lim', 'lim', 'saut', 'saut', 'fort']), want = pick([0, 1, 1, 2, 2]), ctl = h => SU.every(s => s === T || h[s].includes(14) || h[s].includes(13) || n(h, s) === 1) && SU.every(s => n(h, s) >= 1);
+  for (let g = 0; g < 40; g++) {
+    const h = K === 'lim' ? chGen({ shape: { [T]: [5, 6] }, hcp: [17, 20] }, z => ctl(z) && !SU.some(s => s !== T && n(z, s) > 4)) : chGen({ shape: { [T]: [4, 6], [OM(T)]: [1, 3] }, hcp: K === 'saut' ? [15, 19] : [13, 20] }, z => ctl(z) && !SU.some(s => s !== T && n(z, s) >= n(z, T))); if (!h) continue;
+    const mine = dist(h, T, K === 'lim' ? 3 : 4), lo = K === 'lim' ? 11 : K === 'saut' ? 15 : 18, hi = K === 'lim' ? 12 : K === 'saut' ? 17 : 20; if (mine.p + lo < 32 || (want === 0 && Math.random() < .3 && mine.p + lo < 37)) continue;
+    for (let t = 0; t < 90; t++) {
+      const N = dealAll({ S: h }).N; let calls, dl;
+      if (K === 'lim') { if (n(N, T) < 3 || n(N, T) > 4 || soutienBid(dist(N, T, 3).p, T) !== '3' + T) continue; dl = 'S'; calls = ['1' + T, 'P', '3' + T, 'P', '4N', 'P']; }
+      else { if (n(N, T) !== 4) continue; const o = openingOf(N), p = dist(N, T, 4).p; if (!o || !/^1[CD]$/.test(o.bid) || p < lo || p > hi || n(N, OM(T)) > 4 || (T === 'S' && n(N, 'H') > 3)) continue; dl = 'N'; calls = [o.bid, 'P', '1' + T, 'P', (K === 'saut' ? '3' : '4') + T, 'P', '4N', 'P']; }
+      const m = keysOf(h, T), p = keysOf(N, T), qN = N[T].includes(12), qS = h[T].includes(12); if (p === 5) continue; const miss = 5 - m - p; if (Math.min(miss, 2) !== want) continue;
+      const alt = p <= 1 ? p + 3 : p >= 3 ? p - 3 : null; if (alt !== null && m + alt <= 5) continue; const r = bwAns(p, qN), ri = bidIdx(r), t5 = bidIdx('5' + T); if (miss >= 2 && ri > t5) continue; const q = qS || r === '5S'; if (miss < 2 && !q) continue;
+      const sure = mine.p + lo, seven = miss === 0 && sure >= 37, good = miss >= 2 ? (ri === t5 ? 'P' : '5' + T) : (seven ? '7' : '6') + T;
+      const L = [h[T].includes(13) ? `le Roi de ${NOM[T]}` : ''].concat(SU.filter(s => h[s].includes(14)).map(s => `l'As de ${NOM[s]}`)).filter(Boolean), pl = m > 1 ? 's' : '';
+      const why = ctOl([`<b>Mes clés.</b> ${L.length ? v239Cap(L.join(', ')) : 'Aucune'} : <b>${m}</b>.`, `<b>Sa réponse.</b> ${BC(r)} = ${bwAns(0) === r ? '0 ou 3 clés' : bwAns(1) === r ? '1 ou 4 clés' : r === '5H' ? `2 clés, sans la Dame d'atout` : `2 clés, avec la Dame d'atout`}, donc <b>${p}</b>${alt !== null ? ` : ${alt} est impossible avec les miennes` : ''}.`, `<b>Je compte.</b> ${m} + ${p} = ${m + p} sur 5. Il en manque <b>${miss}</b>.`, miss >= 2 ? `<b>Je m'arrête.</b> ${miss === 2 ? 'Deux' : 'Trois'} clés manquent : ils ont ${miss === 2 ? 'deux' : 'trois'} levées. ${good === 'P' ? `${B(r)} est déjà notre contrat : je <b>passe</b>.` : `Je dis <b>${B(good)}</b>.`}` : miss === 1 ? `<b>Je conclus.</b> Une seule clé manque : le petit chelem, <b>${B(good)}</b>.` : seven ? `<b>Je conclus.</b> Toutes les clés, la Dame d'atout, et au moins ${sure} points à nous deux (il en faut 37) : <b>${B(good)}</b>.` : `<b>Je conclus.</b> Toutes les clés sont là. Mais je ne suis sûr que de ${sure} points à nous deux, et le grand chelem en demande 37 : <b>${B(good)}</b>.`]);
+      const M = { P: ri === t5 ? 'Vous vous arrêtez trop bas. ' : `Non : ${B(r)} n'est pas votre couleur, il répond seulement au Blackwood. `, ['5' + T]: 'Vous vous arrêtez trop bas. ', ['6' + T]: miss >= 2 ? 'Trop haut : il manque deux clés ou plus. ' : 'Trop bas : tout y est. ', ['7' + T]: miss ? 'Trop haut : il manque une clé. ' : 'Trop haut : les points ne sont pas assurés. ' }; if (miss >= 2) M['7' + T] = 'Beaucoup trop haut. ';
+      if (ri >= t5) delete M['5' + T]; Object.keys(M).forEach(k => { M[k] = M[k].trim(); });
+      return bidQ('bwd', dl, calls.concat([r, 'P']), h, good, why, M, `<b>${v239Cap(NOMS[T])}</b> atout : vous avez demandé les clés par 4SA, Nord a répondu. `, 'Quel contrat ?');
+    } }
+  return null;
+};
+const ctG = f => () => { for (let t = 0; t < 12; t++) { const q = f(); if (q) return q; } return null; };
+[['parite', genParite], ['pariteL', genPariteL], ['residu', genResidu], ['residuL', genResiduL], ['deuxm', gen2e], ['seqsa', genSeq], ['bwd', genBWdec]].forEach(([k, f]) => { T2_BATS[k].gen = ctG(f); T2_BATS[k].n = 8; });
+Object.assign(T2_BATS.deuxm, { t: 'La 2ᵉ main : petite, ou pas ?', d: 'Le principe, et ses deux exceptions' });
+Object.assign(T2_BATS.seqsa, { d: 'Avec les enchères et toute votre main' }); Object.assign(T2_BATS.bwd, { d: 'Combien de clés manquent, et où s\'arrêter ?' });
+
+// ---------------------------------------------------------------- toucher sa carte, puis confirmer
+const ctNorm = t => String(t || '').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/[’']/g, '’').trim();
+const CT_RX = /^(Le|La|L’).{0,12} de (pique|cœur|carreau|trèfle)$/;
+function ctFix() {
+  app.querySelectorAll('.ctap:not([data-on])').forEach(el => {
+    const w = el.closest('.wrap') || app, bs = [...w.querySelectorAll('button')].filter(b => { const t = ctNorm(b.textContent); return CT_RX.test(t) || t === CT_AC; }); if (!bs.length) return; el.dataset.on = '1';
+    if (bs.some(b => b.disabled)) { bs.forEach(b => { if (!/good|badb/.test(b.className)) b.style.display = 'none'; }); return; }
+    const box = bs[0].parentElement; box.classList.add('cthide'); const free = el.dataset.ct, me = el.querySelector('.mts.me'); if (!me) { box.classList.remove('cthide'); return; }
+    let sel = null; const hint = document.createElement('p'); hint.className = 'cthint'; hint.textContent = '👆 Touchez la carte dans votre main.'; el.insertAdjacentElement('beforebegin', hint);
+    const INV = { A: 14, R: 13, D: 12, V: 11 };
+    me.querySelectorAll('[data-k]').forEach(c => { const k = c.dataset.k, s = k[1], r = INV[k.slice(2)] || +k.slice(2), lab = ctNorm(CTL(s, r)); let b = bs.find(x => ctNorm(x.textContent) === lab);
+      if (!b && free === '*' && !bs.some(x => ctNorm(x.textContent).endsWith(' ' + NOM[s]))) b = bs.find(x => ctNorm(x.textContent) === CT_AC);
+      if (!b) { c.classList.add('ctoff'); return; } c.classList.add('ctok'); c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', lab);
+      const go = e => { e.preventDefault(); e.stopPropagation(); if (sel) sel.classList.remove('ctsel'); sel = c; c.classList.add('ctsel'); b.click(); setTimeout(() => { const v = [...w.querySelectorAll('button')].find(x => /Je suis sûr/.test(x.textContent)); if (v) { v.closest('.card, div').scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 60); };
+      c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); });
+  });
+}
+new MutationObserver(() => { try { ctFix(); } catch (e) { console.log('v358', e); } }).observe(app, { childList: true, subtree: true });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
