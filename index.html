@@ -2585,6 +2585,24 @@ ol.ppp li{margin:6px 0}
 .wrap.xp>.acts{margin-bottom:14px}
 .xprule{margin:12px 0;padding:10px 12px;border-left:4px solid #c9971f;background:rgba(201,151,31,.12);border-radius:8px;text-align:left}.xprule summary{font-weight:700;cursor:pointer}
 .xpn{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* v364 — le lexique */
+.t2two{display:block;margin:4px 0 8px}.t2two small{display:block;opacity:.75}
+.lxw{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#c9971f;cursor:pointer;touch-action:manipulation}
+.lxw:focus-visible{outline:2px solid #c9971f;outline-offset:3px;border-radius:3px}
+.lxr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 2px;font-size:14px}.lxr>span{opacity:.8;width:100%}
+.lxr button{font:inherit;color:inherit;background:none;border:1px dashed #c9971f;border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer}
+html.lxopen{overflow:hidden}
+.lxo{position:fixed;inset:0;z-index:99990;background:rgba(5,15,11,.55);display:flex;align-items:flex-end;justify-content:center}
+.lxs{background:var(--paper);color:var(--ink);width:100%;max-width:620px;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;border-top:3px solid #c9971f;padding:18px 20px calc(20px + env(safe-area-inset-bottom));font-size:17px;line-height:1.5;box-sizing:border-box}
+@media (min-width:700px){.lxo{align-items:center}.lxs{border-radius:20px}}
+.lxs h2{margin:2px 0 8px;font-size:23px}.lxs p{margin:8px 0}.lxk{font-size:14px;opacity:.75;margin:0!important}
+.lxe{padding:10px 12px;border-left:4px solid #c9971f;background:rgba(201,151,31,.13);border-radius:8px}
+.lxa{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lxh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lxq{width:100%;box-sizing:border-box;font-size:17px;padding:11px 14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.lxt{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0;min-height:44px}.lxt input{width:21px;height:21px}
+.lxl>div{padding:11px 0;border-top:1px solid var(--line)}.lxl>div[hidden]{display:none}.lxl p{margin:3px 0 0}.lxl span{opacity:.8;font-style:italic}
 </style>
 </head>
 <body>
@@ -5227,9 +5245,7 @@ ${KEEP('Le bon joueur juge au lieu d\'appliquer. Objectif : 55 % contre de très
 ${KEEP('Le champion ne fait pas des miracles : il ne fait pas de cadeaux. Objectif : 60 % contre des champions.')}` },
   { id: 'lexique', t: 'Le lexique du bridgeur', d: 'Tous les mots, de A à Z', cases: [], html: `
 <p>Le bridge a sa langue. La parler, c'est déjà jouer mieux (et impressionner au bar du club).</p>
-${TBL(['Mot', 'Ce que ça veut dire'], [
- ['Affranchir', 'rendre maîtresses ses petites cartes en faisant tomber celles des adversaires'], ['Arrêt', 'une carte qui empêche l\'adversaire d\'encaisser toute sa couleur (As, Roi second, Dame troisième…)'], ['Barrage', 'enchère haute avec peu de points et une longue couleur, pour gêner'], ['Capitaine', 'celui des deux qui connaît le mieux la force du camp et décide du contrat'], ['Chicane', 'aucune carte dans une couleur (zéro)'], ['Contre d\'appel', 'contre qui demande au partenaire de choisir une couleur'], ['Coupe', 'jouer un atout quand on n\'a plus de la couleur demandée'], ['Cue-bid', 'enchère dans la couleur adverse : main forte, ou contrôle pour le chelem'], ['Défausse', 'jouer une carte d\'une autre couleur, sans couper'], ['Déclarant', 'le joueur qui joue le contrat'], ['Double mort', 'jeu parfait des quatre joueurs, cartes visibles : la référence des analyses'], ['Doubleton', 'deux cartes dans une couleur'], ['Entame', 'la première carte de la donne'], ['Fit', 'au moins 8 cartes à deux dans une couleur'], ['Forcing', 'enchère qui interdit au partenaire de passer'], ['Hold-up', 'laisser passer volontairement une levée pour couper les communications adverses'], ['Impasse', 'jouer vers un honneur en espérant que celui qui manque soit bien placé'], ['Levée (ou pli)', 'les quatre cartes jouées à chaque tour'], ['Main régulière', '4-3-3-3, 4-4-3-2 ou 5-3-3-2 : ni singleton ni chicane'], ['Maîtresse', 'la plus haute carte encore en jeu dans sa couleur'], ['Manche', '3SA, 4♥, 4♠, 5♣, 5♦ ou plus : la prime de manche'], ['Mort', 'le partenaire du déclarant, dont les cartes sont étalées'], ['Partielle', 'contrat en dessous de la manche'], ['Singleton', 'une seule carte dans une couleur'], ['Squeeze', 'forcer un adversaire à défausser une carte utile : le sommet de l\'art'], ['Surcontre', 'réponse à un contre, qui double encore la mise'], ['Texas', 'réponse dans la couleur juste en dessous de sa majeure 5e, sur 1SA'], ['Vulnérable', 'situation où primes et pénalités sont plus fortes']
-])}
+<p>Dans les exercices et les leçons, touchez un mot souligné en pointillé : son explication s'affiche, et vous restez où vous êtes.</p><p><button class="btn" type="button" data-lx="all">📖 Ouvrir le lexique</button></p>
 ${KEEP('Un mot inconnu à la table ? Revenez ici. (Et si votre partenaire dit « squeeze » en souriant, méfiez-vous.)')}` },
   { id: 'aiguilleur', t: 'Quel comptage choisir ?', d: 'L\'aiguilleur : le bon calcul pour chaque situation', cases: ['compter', 'hld'], html: `
 <p>On se trompe rarement dans l'addition. On se trompe de <b>méthode</b>. Avant d'additionner, posez-vous ces <b>trois questions, dans l'ordre</b>. La première réponse « oui » vous donne la méthode.</p>
@@ -7383,7 +7399,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v363';
+const APP_V = 'v364';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21988,6 +22004,10 @@ function t2Enhance(p) {
   let out = p, extra = '';
   const G = '[♠♥♦♣]\\uFE0E?\\s*(?:—|-|(?:(?:10|[ARDV2-9])(?:\\s(?=10|[ARDV2-9]))?)+)';
   const reH = new RegExp(`${G}(?:\\s*·\\s*${G}){3}`);
+  const two = out.match(new RegExp(reH.source, 'g')) || [];
+  const rd = t => { const h = { S: [], H: [], D: [], C: [] }, seen = new Set(); t.split(/\s*·\s*/).forEach(g => { const x = T2_SS[g.trim()[0]]; if (x) seen.add(x); (g.slice(1).match(/10|[ARDV2-9]/g) || []).forEach(r => { if (x) h[x].push(T2_RK[r] || +r); }); }); return seen.size === 4 && SU.reduce((a, x) => a + h[x].length, 0) === 13 ? h : null; };
+  // deux mains (le mort et la vôtre) : chacune en cartes, à sa place, sous son nom
+  if (two.length > 1 && two.every(rd)) return out.replace(new RegExp(reH.source, 'g'), t => { const h = rd(t); return `<span class="t2two"><small>${hcp(h)} H</small>${drawHand(h)}</span>`; });
   const m = out.match(reH);
   if (m) {
     const h = { S: [], H: [], D: [], C: [] }, seen = new Set(); let ok = true;
@@ -28212,6 +28232,132 @@ function xpMean(code, p) {
 function xpWho() { AGE_OK = true; if (!xpOn()) { ST.prof = ST.opt.xpProf || 'confirme'; save(); } }
 { const _ag = ageGate; ageGate = function () { const r = _ag.apply(this, arguments); try { if (!xpOn() && !ST.opt.xpProf) return r; const h = app.querySelector('.agepage .ageh'); if (h && !app.querySelector('.agepage [data-xp]')) h.insertAdjacentHTML('afterend', `<div class="xpgate">${xpTile()}${ST.opt.xpProf ? '<button class="btn sec" data-xp="home">☀️ Reprendre mon parcours</button>' : ''}</div>`); } catch (e) { console.log('v361', e); } return r; }; }
 try { if (app.querySelector('.agepage')) ageGate(); } catch (e) { }
+
+
+// ====================================================================
+//  v364 — LE LEXIQUE AU BOUT DU DOIGT : les mots du bridge restent, un toucher les explique simplement, sans quitter l'exercice
+//  [mot, motif reconnu dans les textes, explication simple, exemple, 1 = mot de base (souligné pour les débutants seulement)]
+// ====================================================================
+const LEX = [
+  ['4ᵉ meilleure', '(?:4e|4ᵉ|quatrième) meilleure', 'La quatrième carte d\'une couleur, en comptant depuis la plus haute. C\'est l\'entame classique contre Sans-Atout.', 'R V 8 <b>6</b> 2 : le 6.'],
+  ['Affranchir', 'affranch\\p{L}*', 'Rendre ses petites cartes gagnantes, en faisant tomber les cartes plus fortes des adversaires.', 'Vous avez R D V 10. Vous jouez le Roi, l\'As le prend. La Dame, le Valet et le 10 gagnent ensuite : ils sont affranchis.'],
+  ['Arrêt', 'arrêts?', 'Une carte qui empêche les adversaires de gagner toute leur couleur d\'affilée.', 'As, Roi avec une petite carte, Dame avec deux petites.'],
+  ['Atout', 'atouts?', 'La couleur choisie par les enchères. Elle est plus forte que les trois autres.', 'Dans 4♥, le 2 de cœur bat l\'As de pique, si vous n\'avez plus de pique.', 1],
+  ['Barrage', 'barrages?', 'Une enchère haute avec peu de points et une longue couleur, pour prendre la place des adversaires.', '3♥ avec sept cœurs et 7 points.'],
+  ['Bicolore', 'bicolores?(?! chers?)', 'Une main avec deux couleurs longues : au moins cinq cartes dans l\'une et quatre dans l\'autre.', 'Cinq piques et quatre carreaux.'],
+  ['Bicolore cher', 'bicolores? chers?', 'L\'ouvreur dit une deuxième couleur plus haute que la première, au palier de 2. Le partenaire doit monter encore pour revenir à la première : il faut donc une main forte.', '1♣, puis 2♦.'],
+  ['Blackwood', 'blackwood', 'L\'enchère de 4SA. Elle demande au partenaire combien de cartes clés il possède, avant un chelem.', ''],
+  ['Capitaine', 'capitaine', 'Celui des deux partenaires qui connaît le mieux la force totale. C\'est lui qui décide du contrat.', 'Votre partenaire ouvre de 1SA : il a dit sa force exacte. Le capitaine, c\'est vous.'],
+  ['Chelem', '(?:petit |grand )?chelems?', 'Un contrat de 12 levées (petit chelem, palier de 6) ou de 13 levées (grand chelem, palier de 7).', '6♠, 7SA.', 1],
+  ['Chicane', 'chicanes?', 'Aucune carte dans une couleur.', '', 1],
+  ['Clés', '(?:cartes? )?clés?(?= (?:manqu|sur|cinq|5))|(?:cinq|5|deux|2|trois|3) clés|cartes? clés?', 'Les cinq cartes qui comptent le plus pour un chelem : les quatre As et le Roi d\'atout.', ''],
+  ['Communications', 'communications?', 'Les moyens de passer d\'une main à l\'autre : de la vôtre au mort, et du mort à la vôtre.', 'Le mort a l\'As de trèfle et vous un petit trèfle : vous pouvez aller au mort.'],
+  ['Contre d\'appel', 'contres? d[\'’]appel', 'Un contre qui ne cherche pas à punir. Il dit au partenaire : « J\'ai une ouverture. Dis-moi ta meilleure couleur. »', 'Ils ouvrent de 1♦, vous contrez.'],
+  ['Contre punitif', '(?:contres? )?punitifs?', 'Un contre qui dit : « Ils vont chuter. » On passe, pour que la chute leur coûte plus cher.', ''],
+  ['Contrôle', 'contrôles?', 'Une carte ou une courte qui empêche les adversaires de gagner les deux premières levées d\'une couleur.', 'As ou aucune carte : ils ne gagnent pas la première. Roi ou une seule carte : ils ne gagnent pas la deuxième.'],
+  ['Coupe', 'coupes?|couper|coupez', 'Jouer un atout quand on n\'a plus de carte dans la couleur demandée.', '', 1],
+  ['Coupe et défausse', 'coupe et défausse', 'Un cadeau de l\'adversaire : il joue une couleur que ni vous ni le mort n\'avez plus. Vous coupez d\'un côté et vous jetez une carte perdante de l\'autre.', ''],
+  ['Couvrir', 'couvr(?:ir|e|ez)', 'Mettre un honneur plus fort sur l\'honneur que l\'adversaire vient de jouer.', 'Il joue la Dame, vous mettez le Roi.'],
+  ['Cue-bid', 'cue-bids?', 'Une enchère qui ne propose pas de jouer cette couleur. Elle montre une main forte (dans la couleur des adversaires), ou un contrôle quand on cherche un chelem.', 'Ils ont dit 1♥. Vous dites 2♥ : ce n\'est pas pour jouer cœur.'],
+  ['Débloquer', 'débloqu\\p{L}*', 'Se séparer d\'une grosse carte pour laisser passer les cartes gagnantes de l\'autre main.', 'Vous avez A R, le mort a D V 10 5. Jouez d\'abord l\'As et le Roi.'],
+  ['Déclarant', 'déclarants?', 'Celui qui joue le contrat, avec sa main et celle du mort.', '', 1],
+  ['Défausse', 'défauss\\p{L}*', 'Jeter une carte d\'une autre couleur, sans couper, quand on n\'a plus la couleur demandée.', ''],
+  ['Défausse italienne', 'défausses? italiennes?', 'Un code entre défenseurs. Une carte impaire dit : « J\'aime cette couleur. » Une carte paire dit : « Je ne l\'aime pas. »', ''],
+  ['Doubleton', 'doubletons?', 'Deux cartes seulement dans une couleur.', '', 1],
+  ['Drury', 'drury', 'Vous aviez passé, puis votre partenaire ouvre de 1♥ ou 1♠. Votre 2♣ dit alors : « J\'ai un fit et une bonne main. »', ''],
+  ['Élimination', 'éliminations?', 'Jouer toutes les cartes des couleurs gênantes, pour que l\'adversaire n\'ait plus de bonne carte à rejouer.', ''],
+  ['Entame', 'entam(?:e|es|er|ez)', 'La toute première carte de la donne. C\'est le joueur à gauche du déclarant qui la joue.', '', 1],
+  ['Fit', 'fits?', 'Au moins huit cartes à deux dans la même couleur.', 'Cinq piques chez vous, trois chez votre partenaire.', 1],
+  ['Forcing', '(?:non[- ])?forcing', 'Une enchère sur laquelle le partenaire n\'a pas le droit de passer. « Non forcing » : il peut passer.', '1♣ – 1♥ : l\'ouvreur doit reparler.'],
+  ['Forcing de manche', 'forcing (?:de )?manche', 'À partir de cette enchère, personne ne passe avant d\'avoir atteint la manche.', 'L\'ouverture de 2♦.'],
+  ['Fort indéterminé', 'fort indéterminé', 'Une main très forte dont on n\'a pas encore dit la couleur. On la dira au tour suivant.', 'L\'ouverture de 2♣.'],
+  ['Fourchette', 'fourchettes?', 'Deux grosses cartes avec un trou entre elles. On espère que la carte manquante est placée juste avant.', 'As et Dame : il manque le Roi.'],
+  ['Fourchette de points', '(?:haut|bas|milieu) de (?:votre |la |ma |sa )?fourchette', 'Entre un minimum et un maximum de points. « Le haut », c\'est près du maximum ; « le bas », près du minimum.', '6 à 10 points : avec 9, vous êtes dans le haut.'],
+  ['Gagnante', 'gagnantes?', 'Une carte qui fait sa levée à coup sûr.', '', 1],
+  ['HL, HLD', 'HLD?', 'Des façons de compter. H : les honneurs (As 4, Roi 3, Dame 2, Valet 1). L : un point par carte à partir de la cinquième. D : les points de distribution, pour les couleurs courtes, quand il y a un fit.', ''],
+  ['Honneurs', 'honneurs?', 'Les grosses cartes : As, Roi, Dame, Valet et 10.', '', 1],
+  ['Impasse', '(?:double )?impasses?', 'Jouer une carte qui gagne seulement si la carte manquante est du bon côté.', 'Vous avez As et Dame. Vous jouez petit vers eux et vous mettez la Dame : elle gagne si le Roi est chez l\'adversaire qui vient de jouer.'],
+  ['Intervention', 'interven(?:tions?|ir)', 'Parler après une ouverture des adversaires.', 'Ils ouvrent de 1♦, vous dites 1♠.'],
+  ['Laisser passer', 'laiss(?:er|e|ez) passer', 'Ne pas prendre une levée que l\'on pourrait gagner, pour la prendre à un meilleur moment.', 'À 3SA, garder l\'As jusqu\'à ce que l\'un des adversaires n\'ait plus la couleur.'],
+  ['Lebensohl', 'lebensohl|rubensohl', 'Une convention pour répondre après 1SA quand un adversaire a parlé. Elle sépare les mains faibles des mains fortes.', ''],
+  ['Main courte, main longue', 'mains? (?:courte|longue)', 'Entre vous et le mort, dans une couleur : celle qui a le moins de cartes est la main courte, l\'autre la main longue.', ''],
+  ['Main dangereuse', 'mains? dangereuses?', 'L\'adversaire qui vous ferait perdre le contrat s\'il prenait la main.', 'Celui qui a encore les cartes gagnantes de l\'entame.'],
+  ['Main régulière', '(?:mains? )?régulières?', 'Une main sans couleur très courte : pas de chicane, pas de singleton, un seul doubleton au plus.', '4-3-3-3, 4-4-3-2 ou 5-3-3-2.'],
+  ['Maîtresse', 'maîtress?es?', 'La carte la plus forte encore en jeu dans sa couleur.', 'L\'As et le Roi sont tombés : la Dame est maîtresse.'],
+  ['Manche', 'manche', 'Un contrat qui rapporte une grosse prime.', '3SA, 4♥, 4♠, 5♣ ou 5♦.', 1],
+  ['Menace', 'menaces?', 'Une carte qui ne gagne pas encore, mais qui gagnera si l\'adversaire jette la carte qui la bat.', ''],
+  ['Mise en main', 'mises? en main', 'Donner volontairement la levée à un adversaire, au moment où tout ce qu\'il peut rejouer vous arrange.', ''],
+  ['Mort', 'mort', 'Le partenaire du déclarant. Il pose ses cartes sur la table et ne joue plus.', '', 1],
+  ['Mort inversé', 'mort inversé', 'Couper avec la main qui a le plus d\'atouts. On garde alors les atouts du mort pour enlever ceux des adversaires.', ''],
+  ['Ouvreur', 'ouvreurs?', 'Le premier joueur qui dit autre chose que « passe ».', '', 1],
+  ['Palier', 'paliers?', 'Le chiffre de l\'enchère. Ajoutez 6 : vous avez le nombre de levées à faire.', '2♠ : palier de 2, donc 8 levées.', 1],
+  ['Parité', 'parités?', 'Un code entre défenseurs. La carte fournie dit si l\'on a un nombre pair ou impair de cartes.', 'Pair : une grosse, puis une petite. Impair : la plus petite d\'abord.'],
+  ['Parité du résidu', '(?:parité du )?résidu', 'Le résidu, ce sont les cartes qui vous restent dans la couleur de votre partenaire quand vous la rejouez. La carte choisie lui dit si ce nombre est pair ou impair.', ''],
+  ['Perdante', 'perdantes?', 'Une carte qui perdra sa levée, si l\'on ne fait rien pour l\'éviter.', '', 1],
+  ['Promotion d\'atout', 'promotions? (?:d[\'’]atouts?)?', 'Un petit atout devient gagnant, parce que l\'adversaire a dû dépenser un gros atout.', ''],
+  ['Purger', 'purg\\p{L}*', 'Jouer atout plusieurs fois, jusqu\'à ce que les adversaires n\'en aient plus.', ''],
+  ['Rectifier le compte', 'rectifier le compte', 'Avant un squeeze : perdre tôt une levée que l\'on perdrait de toute façon. L\'adversaire n\'a alors plus de carte inutile à jeter.', ''],
+  ['Redemande', 'redemand\\p{L}*', 'La deuxième enchère de l\'ouvreur.', '1♣ – 1♥ – <b>1SA</b>.'],
+  ['Relais', 'relais', 'Une enchère qui ne montre rien. Elle dit seulement : « Continue, je t\'écoute. »', '2♦ sur l\'ouverture de 2♣.'],
+  ['Répondant', 'répondants?', 'Le partenaire de l\'ouvreur.', '', 1],
+  ['Reprise', '(?:reprises?|remontées?|rentrées?)|entrées?(?= (?:au mort|en main|vers))', 'Une carte qui permet d\'aller dans une main précise. On dit aussi « rentrée », « remontée » ou « entrée ».', 'Le mort a l\'As de trèfle : c\'est une reprise au mort.'],
+  ['Réveil', 'réveils?|réveiller', 'Parler juste avant que les enchères s\'arrêtent, après deux « passe », pour ne pas leur laisser un contrat facile.', ''],
+  ['Roudi', 'roudi', 'Une question du répondant, 2♣, quand l\'ouvreur a redit 1SA. Elle demande s\'il a trois cartes dans la majeure, et s\'il est minimum ou maximum.', ''],
+  ['Sec', '(?:As|Roi|Dame|Valet|10) (?:sec|sèche)', 'Tout seul dans sa couleur.', 'Roi sec : le Roi, sans petite carte avec lui.'],
+  ['Séquence', '(?:têtes? de )?séquences?(?: (?:franche|brisée|intérieure)s?)?', 'Des grosses cartes qui se suivent. Franche : trois de suite (R D V). Brisée : deux de suite, puis un petit trou (R D 10). Intérieure : une carte isolée, puis deux qui se suivent (A D V).', 'La tête de séquence, c\'est la plus haute de celles qui se suivent.'],
+  ['Singleton', 'singletons?', 'Une seule carte dans une couleur.', '', 1],
+  ['Splinter', 'splinters?', 'Un double saut dans une nouvelle couleur. Il montre un fit et une seule carte, ou aucune, dans la couleur annoncée.', '1♠ – 4♣.'],
+  ['Spoutnik', 'spoutnik', 'Le contre du répondant, quand un adversaire est intervenu. Il montre surtout la majeure qui n\'a pas été dite.', '1♦ – (1♠) – contre : quatre cœurs.'],
+  ['Squeeze', 'squeezes?', 'Forcer un adversaire à jeter une carte dont il avait besoin, parce qu\'il doit garder trop de choses à la fois.', ''],
+  ['Stayman', 'stayman', 'Sur l\'ouverture de 1SA, 2♣ demande : « As-tu quatre cartes à cœur ou à pique ? »', ''],
+  ['Surcontre', 'surcontr\\p{L}*', 'Contrer leur contre. Cela dit : « La donne est à nous. »', ''],
+  ['Surcouper', 'surcoup\\p{L}*', 'Couper avec un atout plus gros que celui qui vient d\'être joué.', ''],
+  ['Texas', 'texas', 'Dire la couleur juste en dessous de la sienne. Le partenaire dit alors la vraie couleur, et c\'est sa main, plus forte, qui reste cachée.', 'Sur 1SA, 2♥ montre des piques.'],
+  ['Unicolore', 'unicolores?', 'Une main avec une seule couleur longue, d\'au moins six cartes.', ''],
+  ['Vulnérable', 'vulnérab\\p{L}*', 'Une situation indiquée sur chaque donne. Les primes sont plus grosses, les chutes coûtent plus cher.', ''],
+].map(([t, re, d, x, b]) => ({ t, re, d, x, b: !!b }));
+const LEX_BASE = [['Levée (ou pli)', 'Les quatre cartes jouées à chaque tour, une par joueur.', ''], ['Majeures, mineures', 'Les majeures : pique et cœur. Les mineures : carreau et trèfle.', ''], ['Partielle', 'Un contrat plus bas que la manche.', '2♠, 3♣.'], ['Double mort', 'Le résultat parfait, si les quatre joueurs voyaient toutes les cartes. Les ordinateurs s\'en servent pour analyser une donne.', '']].map(([t, d, x]) => ({ t, d, x, b: true }));
+// le motif le plus long d'abord : « bicolore cher » avant « bicolore »
+const LEX_ORD = LEX.slice().sort((a, b) => b.t.length - a.t.length), LEX_RX = new RegExp('(?<![\\p{L}\\p{N}-])(?:' + LEX_ORD.map(e => `(${e.re})`).join('|') + ')(?![\\p{L}\\p{N}-])', 'giu');
+const lexOf = m => LEX_ORD[m.slice(1, 1 + LEX_ORD.length).findIndex(x => x !== undefined)];
+const lexSkip = (e, m) => (e.t === 'HL, HLD' && m !== m.toUpperCase()) || (e.t === 'Maîtresse' && /maîtres$/i.test(m));
+const lexOn = () => tone() !== 'enfant' && ST.prof !== 'enseignant';
+const lexBasic = () => ST.prof === 'adulte' || tone() === 'ado';
+
+// ---------- la fiche : elle s'ouvre par-dessus, l'exercice reste en place ----------
+let LXF = null;
+function lexClose() { const o = document.querySelector('.lxo'); if (!o) return; o.remove(); document.documentElement.classList.remove('lxopen'); try { if (LXF && LXF.isConnected) LXF.focus({ preventScroll: true }); } catch (e) { } LXF = null; }
+function lexSheet(html, label) { let o = document.querySelector('.lxo'); if (!o) { LXF = document.activeElement; o = document.createElement('div'); o.className = 'lxo'; document.body.appendChild(o); document.documentElement.classList.add('lxopen'); } o.innerHTML = `<div class="lxs" role="dialog" aria-modal="true" aria-label="${label}">${html}</div>`; const f = o.querySelector('[data-lx="close"]'); if (f) f.focus({ preventScroll: true }); }
+const lexTxt = h => colorize(nbLex(h)), nbLex = h => h.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+function lexShow(t) { const e = LEX.concat(LEX_BASE).find(x => x.t === t); if (!e) return; lexSheet(`<p class="lxk">📖 Lexique</p><h2>${e.t}</h2><p>${lexTxt(e.d)}</p>${e.x ? `<p class="lxe"><b>Exemple</b><br>${lexTxt(e.x)}</p>` : ''}<div class="lxa"><button class="btn" type="button" data-lx="close">Compris</button><button class="btn sec" type="button" data-lx="all">Tout le lexique</button></div>`, e.t); }
+const lexNorm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lexAll() { const L = LEX.concat(LEX_BASE).sort((a, b) => lexNorm(a.t).localeCompare(lexNorm(b.t), 'fr')); lexSheet(`<div class="lxh"><h2>📖 Le lexique</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div><input type="search" class="lxq" placeholder="Chercher un mot" aria-label="Chercher un mot" autocomplete="off"><label class="lxt"><input type="checkbox" ${ST.opt.lexOff ? '' : 'checked'}> Souligner ces mots dans les textes</label><div class="lxl">${L.map(e => `<div data-n="${lexNorm(e.t)}"><b>${e.t}</b><p>${lexTxt(e.d)}${e.x ? ` <span>${lexTxt(e.x)}</span>` : ''}</p></div>`).join('')}</div><p class="lxz" hidden>Aucun mot ne correspond.</p>`, 'Le lexique'); }
+document.addEventListener('input', e => { if (!e.target.matches || !e.target.matches('.lxq')) return; const v = lexNorm(e.target.value.trim()), o = e.target.closest('.lxs'); let n = 0; o.querySelectorAll('.lxl>div').forEach(d => { const ok = !v || d.dataset.n.includes(v); d.hidden = !ok; if (ok) n++; }); o.querySelector('.lxz').hidden = n > 0; });
+document.addEventListener('change', e => { if (!e.target.closest || !e.target.closest('.lxt')) return; ST.opt.lexOff = !e.target.checked; save(); if (ST.opt.lexOff) app.querySelectorAll('.lxw').forEach(x => x.replaceWith(document.createTextNode(x.textContent))); else lexScan(); });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-lxw],[data-lx],.lxo'); if (!t) return; if (t.closest('.lxt,.lxq')) return; if (t.classList.contains('lxo')) { if (e.target === t) { e.stopPropagation(); lexClose(); } else if (!e.target.closest('.lxt,.lxq')) e.stopPropagation(); return; } e.stopPropagation(); e.preventDefault(); if (t.dataset.lxw) return lexShow(t.dataset.lxw); if (t.dataset.lx === 'all') return lexAll(); lexClose(); }, true);
+document.addEventListener('keydown', e => { if (document.querySelector('.lxo')) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); lexClose(); } else if (e.key === 'Tab') { const F = [...document.querySelectorAll('.lxo button,.lxo input')], i = F.indexOf(document.activeElement); if (F.length && (i < 0 || (e.shiftKey ? i === 0 : i === F.length - 1))) { e.preventDefault(); F[e.shiftKey ? F.length - 1 : 0].focus(); } } return; } const t = e.target.closest && e.target.closest('.lxw'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); lexShow(t.dataset.lxw); } }, true);
+
+// ---------- les mots soulignés dans les textes : une fois par encadré ----------
+const LX_NO = 'button,a,h1,h2,h3,summary,label,input,textarea,select,svg,script,style,.top,.tbar,.felt,.mtapis,.mhand,.mrow,.auc,.lxw,.lxr,.lvroot,.teach,.defx,.chhd,.ctab,.hub,.jgrp>summary,[contenteditable],[data-lxno]';
+// une question qui demande le sens d'un mot, ou le test de niveau : pas de lexique avant la réponse
+const lexAsk = t => /(?:qu['’]est-ce qu|que (?:veut dire|signifie|promet|montre|demande)|(?:est|c['’]est|signifie|veut dire)\s*…|à quoi sert|définition|sert à\s*…)/i.test(t);
+const lexMute = () => { if (!T2 || T2.done || !app.querySelector('.wrap.t2')) return !!(app.querySelector('.wrap.bil') && !app.querySelector('.card.win,.card.lose') && bilST().run); return T2.id === 'niveau' || T2.id === 'champtest' || !!(T2.q && lexAsk(plainQ(T2.q.p))); };
+function lexScan() {
+  if (!lexOn() || !app.querySelector('.wrap')) return; const mute = lexMute();
+  if (!mute && !ST.opt.lexOff) app.querySelectorAll('.wrap').forEach(W => { if (W.closest('.lvroot,.teach')) return;
+    const w = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.length < 3 || !n.parentElement || n.parentElement.closest(LX_NO) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) }), L = []; while (w.nextNode()) L.push(w.currentNode);
+    L.forEach(n => { const box = n.parentElement.closest('.card,.ex,.keep,.wrap'); box._lx = box._lx || new Set([...box.querySelectorAll('.lxw')].filter(x => x.closest('.card,.ex,.keep,.wrap') === box).map(x => x.dataset.lxw)); const v = n.nodeValue; LEX_RX.lastIndex = 0; let m, p = 0, f = null;
+      while ((m = LEX_RX.exec(v))) { const e = lexOf(m), txt = m[0].replace(/\s+$/, ''); if (!e || lexSkip(e, txt) || (e.b && !lexBasic()) || box._lx.has(e.t)) continue; box._lx.add(e.t); f = f || document.createDocumentFragment(); f.append(v.slice(p, m.index)); const s = document.createElement('span'); s.className = 'lxw'; s.dataset.lxw = e.t; s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', `${txt} : voir le lexique`); s.textContent = txt; f.append(s); p = m.index + txt.length; }
+      if (f) { f.append(v.slice(p)); n.replaceWith(f); } }); });
+  // les réponses sont des boutons : leurs mots sont rappelés dessous
+  const o = app.querySelector('.wrap.t2 .t2o'); if (o && !mute && T2 && T2.q && !T2.done && !o.parentElement.querySelector('.lxr')) { const S = []; T2.q.o.forEach(x => { const t = plainQ(x.t); let m; LEX_RX.lastIndex = 0; while ((m = LEX_RX.exec(t))) { const e = lexOf(m); if (e && !lexSkip(e, m[0].trim()) && (!e.b || lexBasic()) && !S.includes(e.t) && ![...app.querySelectorAll('.wrap.t2 .lxw')].some(z => z.dataset.lxw === e.t)) S.push(e.t); } }); if (S.length) o.insertAdjacentHTML('afterend', `<div class="lxr"><span>📖 Les mots des réponses</span>${S.sort((a, b) => a.localeCompare(b, 'fr')).slice(0, 5).map(t => `<button type="button" data-lxw="${t.replace(/"/g, '&quot;')}">${t}</button>`).join('')}</div>`); }
+}
+{ let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { lexScan(); } catch (e) { console.log('v364', e); } }); }).observe(app, { childList: true, subtree: true }); }
+// l'ancienne parenthèse ajoutée après « défausse » : le lexique la remplace
+{ const _d = defausseText; defausseText = function () { if (lexOn() && !ST.opt.lexOff) return; return _d.apply(this, arguments); }; }
+// ---------- les portes d'entrée ----------
+{ const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try { const m = lexOn() && app.querySelector('[data-tabv="moi"]'), a = m && (m.querySelector('.moiacts') || m); if (a && !m.querySelector('[data-lx]')) a.insertAdjacentHTML('afterbegin', '<button class="btn sec" data-lx="all">📖 Le lexique</button>'); } catch (e) { } return r; }; }
+try { RUBR.push(['data-lx="all"', '📖', 'Le lexique', 'lexique mot mots dictionnaire definition jargon vocabulaire terme ' + LEX.map(e => lexNorm(e.t)).join(' ')]); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
