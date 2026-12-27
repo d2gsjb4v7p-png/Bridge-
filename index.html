@@ -2545,6 +2545,11 @@ body.hastabs:not(.tv) .tvbtn{bottom:84px}
 .jgrp{margin:0 0 10px!important}.jgrp .plibin{padding-top:8px}.jgrp .menu{margin:0}.jgrp .menu>*{margin-top:0}.jautres{margin:18px 0 10px}
 .pmopt .mc.suS b{color:var(--suS)!important}.pmopt .mc.suH b{color:var(--suH)!important}.pmopt .mc.suD b{color:var(--suD)!important}.pmopt .mc.suC b{color:var(--suC)!important}
 .pmopt .mhand{display:block}.pmopt .mrow{display:flex}.wrap.t2 p .pmopt,.wrap.t2 h2 .pmopt{margin:8px 0 10px;font-family:var(--f-body,inherit)}
+
+/* ===== v354 ===== */
+.resu>.th{padding-top:10px}.resu .th table{width:100%}.unpt .acts{padding-top:10px;display:flex;flex-direction:column;gap:8px}.unpt .acts .btn{margin:0;width:100%}
+.ptools .planlink{margin:10px 0 0;box-shadow:none}
+.tfit{font-size:.84em;display:block!important;width:100%;overflow-x:auto}.tfit td,.tfit th{padding:5px 4px!important;hyphens:auto}
 </style>
 </head>
 <body>
@@ -7343,7 +7348,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v353';
+const APP_V = 'v354';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -7697,7 +7702,7 @@ function trackStat(track) { const l = CASES.filter(c => c.track === track); retu
 function tileStatus(id) {
   const g = ST.games || {}, last = a => (a && a.length ? a[a.length - 1] : null);
   switch (id) {
-    case 'theorie': return `${Object.keys(ST.theo || {}).length}/${THEORY.length} fiches lues`;
+    case 'theorie': return `${thRead()}/${TH_ALL.length} repères lus`;
     case 'compter': { const d = ST.drills || {}; const lv = [3, 2, 1].find(k => d['suivi' + k]); return lv ? `Suivre les cartes : niveau ${SV_LV[lv].t.toLowerCase()} fait (${d['suivi' + lv].best} %)` : 'Commencez par ici après la théorie'; }
     case 'encheres': return trackStat('bid');
     case 'entames': return trackStat('lead');
@@ -8206,7 +8211,7 @@ function tourFinal() {
 // ---------------- progression ----------------
 function progressBlock() {
   const tr = t => { const l = CASES.filter(c => c.track === t); return [l.filter(c => cs(c.id).acq).length, l.length]; };
-  const rows = [['Théorie', `${Object.keys(ST.theo || {}).length}/${THEORY.length} fiches lues`], ['Enchères', trackStat('bid')], ['Entames', trackStat('lead')], ['Chelems', trackStat('slam')]];
+  const rows = [['Les repères', `${thRead()}/${TH_ALL.length} repères lus`], ['Enchères', trackStat('bid')], ['Entames', trackStat('lead')], ['Chelems', trackStat('slam')]];
   const ex = ST.exams || []; if (ex.length) rows.push(['Examens', `dernier ${ex[ex.length - 1].score}/20 · moyenne ${fmt1(ex.reduce((a, x) => a + x.score, 0) / ex.length)}/20`]);
   const to = ST.tours || []; if (to.length) rows.push(['Tournois', `${to.length} joué${to.length > 1 ? 's' : ''} · dernier ${fmt1(to[to.length - 1].pct)} % · meilleur ${fmt1(Math.max(...to.map(t => t.pct)))} %`]);
   const weakCases = CASES.filter(c => cs(c.id).weak).map(c => c.id);
@@ -16414,8 +16419,8 @@ function srIndex() {
   const F = (txt) => SRN(txt).split(/\s+/).filter(Boolean);
   SR_TOP.forEach((T, i) => { const c = T.th && T.th[0] && T.th[0][0] === 'cch' ? srChap(T.th[0][1]) : null; I.push({ ty: 'top', i, T, t: T.t || (c ? c.t : T.k), kw: F(T.k + ' ' + (T.t || '')), tw: F(T.t || (c ? c.t : '')), bw: [] }); });
   COURS.forEach(L => L.ch.forEach(c => I.push({ ty: 'cch', id: c.id, t: c.t, tw: F(c.t), kw: F(c.d), bw: F(c.th) })));
-  THEORY.forEach(f => I.push({ ty: 'chap', id: f.id, t: f.t, tw: F(f.t), kw: F(f.d), bw: F(f.html) }));
-  Object.entries(T2_BATS).forEach(([k, b]) => I.push({ ty: 't2', id: k, t: b.t, tw: F(b.t), kw: F(b.d), bw: [] }));
+  THEORY.filter(f => TH_ALL.includes(f.id)).forEach(f => I.push({ ty: 'chap', id: f.id, t: f.t, tw: F(f.t), kw: F(f.d), bw: F(f.html) }));
+  Object.entries(T2_BATS).filter(([k]) => !T2_IN[k]).forEach(([k, b]) => I.push({ ty: 't2', id: k, t: b.t, tw: F(b.t), kw: F(b.d), bw: [] }));
   CASES.forEach(c => I.push({ ty: 'case', id: c.id, t: c.short || c.title, tw: F(c.title + ' ' + (c.short || '')), kw: [], bw: F(c.memo) }));
   CASC_BID.forEach(P => P.L.forEach(l => I.push({ ty: 'casc', id: l.id, t: 'Cascade : ' + l.t, tw: F(l.t), kw: F(l.learn), bw: F(l.rule) })));
   PB_T.forEach(t => I.push({ ty: 'pb', id: t.id, t: t.t, tw: F(t.t), kw: F(t.d || ''), bw: F(t.hint || '') }));
@@ -26594,7 +26599,7 @@ function bibHome() {
   <button class="ppit" data-t2="champtest"><b>Le test d'entrée Champions<em class="bibd">Pour savoir si les conventions de compétition sont pour vous</em></b><small>›</small></button>
   <button class="ppit" data-cch="chx"><b>La carte des conventions<em class="bibd">Le parcours Champions, des plus jouées aux options</em></b><small>›</small></button>
   <button class="ppit" data-eco="home"><b>L'école à deux<em class="bibd">Douze séances avec un coach, chacun sur son écran</em></b><small>›</small></button>
-  <button class="ppit" data-sec="theorie"><b>Les fiches express<em class="bibd">Les règles sur une carte, pour réviser vite</em></b><small>›</small></button>
+  <button class="ppit" data-sec="theorie"><b>Les repères<em class="bibd">Huit fiches utiles à toutes les leçons</em></b><small>›</small></button>
   <button class="ppit" data-sec="examens"><b>Les examens<em class="bibd">Pour vérifier un étage complet</em></b><small>›</small></button>
   <button class="ppit" data-cours="1"><b>Le cours pour enseigner<em class="bibd">Les leçons dans l'ordre, avec diaporama et donnes</em></b><small>›</small></button></div></div>`); } finally { BIBPG = false; }
 }
@@ -26673,7 +26678,7 @@ const RUBR = [
   ['data-pmfiches="1"', '📋', 'Les 14 fiches flash', 'fiche flash memoire resume carte'], ['data-pmhome="1"', '🧠', 'Le parcours mémoire', 'memoire memoriser coeur etape'], ['data-t2="pmhall"', '🧠', 'Tout le système, mélangé', 'qcm memoire questionnaire vrai faux systeme melange'], ['data-m2home="1"', '⏱️', 'Les séries par cœur', 'serie coeur'],
   ['data-casc="bid"', '🪜', 'Les enchères en cascade', 'cascade encheres'], ['data-casc="carte"', '🪜', 'La carte en cascade', 'cascade carte jeu'], ['data-t2="reflex"', '⚡', 'Le réflexe', 'reflexe chrono chronometre rapide'], ['data-pnlgo="1"', '🧐', 'Le panel d\'experts', 'panel expert jugement'], ['data-t2="jour"', '🔁', 'Mes 10 minutes', 'aujourd revision jour minutes serie'], ['data-t2="rev"', '📒', 'Mes erreurs à revoir', 'erreur faute carnet'],
   ['data-potd="1"', '🧩', 'Le problème du jour', 'probleme jour'], ['data-proh="1"', '🎓', 'Jouer avec le pro', 'pro professionnel voir faire'], ['data-sec="ecole"', '♥', 'L\'école de la carte', 'ecole carte technique'], ['data-t2="niveau"', '📏', 'Le test de niveau', 'test niveau evaluer acquis commencer ou debuter bilan competences placement'], ['data-t2="champtest"', '🏅', 'Le test d\'entrée Champions', 'test champion'], ['data-sec="examens"', '📋', 'Les examens', 'examen'],
-  ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours à deux, avec Miss Whitcombe ou Mademoiselle Célestine', 'professeur celestine clermont tornade voix accent whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les fiches express', 'fiche theorie express regle'],
+  ['data-bib="home"', '📚', 'La bibliothèque', 'bibliotheque lecon chapitre theme liste tout'], ['data-parc="home"', '🧭', 'Le parcours', 'parcours chemin etage lecon'], ['data-prog="home"', '👒', 'Le cours à deux, avec Miss Whitcombe ou Mademoiselle Célestine', 'professeur celestine clermont tornade voix accent whitcombe miss cours seance tele television programme'], ['data-eco="home"', '🎓', 'L\'école à deux', 'ecole deux coach'], ['data-cours="1"', '📚', 'Le cours pour enseigner', 'cours enseigner diaporama saison chapitre donner'], ['data-sec="theorie"', '📖', 'Les repères', 'fiche theorie express regle repere lexique'],
   ['data-etp="home"', '🧳', 'Les 32 étuis, à quatre', 'etui etuis valise quatre donne qr'], ['data-duo="home"', '👥', 'Jouer à deux', 'deux duo valerie partenaire ecran'], ['data-pbh="1"', '🃏', 'Jouer une donne', 'jouer donne'], ['data-plan="home"', '🧭', 'Planifiez avant la première carte', 'plan planifier'], ['data-sec="tournoi"', '🏆', 'Le tournoi duplicate', 'tournoi duplicate imp pourcentage'], ['data-rd="real"', '📝', 'Mes donnes réelles', 'donne reelle club funbridge entrer'],
   ['data-dqh="1"', '🕵️', 'Les donnes-enquêtes', 'enquete donne'], ['data-minib="1"', '🂡', 'Le mini-bridge', 'mini bridge minibridge'], ['data-rk="1"', '🎩', 'Le rikiki', 'rikiki jeu cartes'], ['data-cg="whist"', '🤝', 'Le whist', 'whist'], ['data-live="home"', '📽️', 'Le direct, sur projecteur', 'direct projecteur classe enseigner'], ['data-sec="systeme"', '⚙️', 'Mon système', 'systeme convention reglage activer'], ['data-sec="progres"', '📈', 'Ma progression et ma sauvegarde', 'progression sauvegarde code bilan score']];
 function rubFind(q) { const W = SRN(q).split(/\s+/).filter(w => w.length >= 3 && !SR_STOP.has(w)).map(w => w.replace(/s$/, '')); if (!W.length) return [];
@@ -27557,6 +27562,95 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-pmhi
 PM_STEPS.forEach(s => { const f = s.flash; s.flash = () => f().replace(/([♠♥♦♣]\uFE0E?) (ou|\/) (?=[♠♥♦♣\d])/g, '$1\u00a0$2\u00a0'); });
 // la main corrigée, sans point orphelin
 { const _r = t2Render; t2Render = function () { const r = _r.apply(this, arguments); try { app.querySelectorAll('.wrap.t2 p .pmopt').forEach(h => { let n = h; while (n && !n.nextSibling && n.parentNode && !n.parentNode.matches('p')) n = n.parentNode; n = n && n.nextSibling; if (n && n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^\s*\.\s*/, ''); }); } catch (e) { } return r; }; }
+
+
+// ====================================================================
+//  v354 — LE GRAND RANGEMENT, étape 2 : l'essentiel dans la leçon, huit repères, les séries jumelles réunies
+// ====================================================================
+// ---------- 1 · chaque fiche rejoint sa leçon ----------
+// (plusieurs adresses : la première leçon présente dans le cours de l'élève ; une fiche complète vient quand tout a été vu)
+const TH_HOME = { bases: ['c3'], points: ['c4'], marque: ['c8'], ouvrir: ['d4', 'c5'], repondre: ['rm1', 'c6'], sa: ['rf2', 'd2'], troisieme: ['rm2', 'c7'], fortes: ['d4', 'd1'], deuxtr: ['d1'], intervenir: ['cue2', 'd6', 'd5'], bicolores: ['chbico'], spoutnik: ['e2'], contres: ['e2', 'd6'], chelem: ['e3'], jeu: ['d7'], maniement: ['e7', 'd8'], impasses: ['e7', 'd8'], comptage: ['e4', 'd7'], compter2: ['c9'], comms: ['e5', 'c9'], entame: ['c10'], entpart: ['ent2', 'c10'], entbonnes: ['ent2', 'c10'], defench: ['dfm', 'd9'], cartedef: ['d9'], signaux: ['d10'], flanc: ['e8', 'd10', 'd9'], tournoi: ['d11'], mlandy: ['chmland'], csoutien: ['chcsout'] };
+const lesAll = () => COURS.flatMap(L => L.ch.map(c => c.id));
+const thHome = (id, A) => { A = A || lesAll(); return (TH_HOME[id] || []).find(x => A.includes(x)) || null; };
+const FL_LES = { c5: [0], rM1: [1, 2], rm1: [3], c7: [4], rM2: [5], d2: [6], d1: [7], rf2: [8], d5: [9], d6: [10, 11], cue2: [12], e3: [13] };
+const TH_IN = { qualites: 'champion', palier4: 'champion', palier1: 'saisons', palier2: 'saisons', palier3: 'saisons' };
+{ const f = id => THEORY.find(x => x.id === id), sub = (t, h) => `<h2>${t}</h2>${h}`;
+  const ch = f('champion'); if (ch) { ch.t = 'Du bon joueur au champion'; ch.d = 'Ce qui fait la différence, les qualités à cultiver, la constance'; ch.html += sub('Les qualités à cultiver', f('qualites').html) + sub('Au-delà du cours : la constance', f('palier4').html); }
+  THEORY.push({ id: 'saisons', t: 'Ce qu\'il faut maîtriser, saison par saison', d: 'Pour vérifier où vous en êtes', cases: [], html: ['palier1', 'palier2', 'palier3'].map(p => sub(f(p).t.replace(/ · Ce qu.*$/, '') + ' · ' + f(p).d, f(p).html)).join('') }); }
+const TH_REFS = [['Pour toutes les leçons', ['aiguilleur', 'regles', 'lexique', 'excentriques']], ['Le tournoi, et plus loin', ['duplicate', 'imp', 'saisons', 'champion']]];
+const TH_ALL = TH_REFS.flatMap(g => g[1]);
+const thOf = id => { const c = THEORY.find(x => x.id === id); if (!c) return null; const a = typeof theoAge === 'function' ? theoAge(id) : null; return a ? { t: a.t, d: a.d, html: a.h() } : c; };
+const thMark = id => { ST.theo = ST.theo || {}; if (!ST.theo[id]) { ST.theo[id] = 1; save(); } };
+const thRead = () => TH_ALL.filter(id => (ST.theo || {})[id]).length;
+const lesName = id => { const x = COURS.flatMap(L => L.ch).find(c => c.id === id); return x ? x.t : ''; };
+{ const S = SECTIONS.find(x => x.id === 'theorie'); if (S) { S.t = 'Les repères'; S.d = 'Huit fiches utiles à toutes les leçons'; } }
+{ const _c = chapter; chapter = function (id) {
+  if (TH_IN[id]) id = TH_IN[id]; const c = thOf(id), les = thHome(id); if (!c) return _c.apply(this, arguments);
+  const r = _c.call(this, id); thMark(id);
+  try {
+    const h = app.querySelector('.top h1, .top .ti, .top b'); const w = app.querySelector('.wrap'), nav = [...w.querySelectorAll(':scope > .acts')].pop(); if (nav) nav.remove();
+    [...app.querySelectorAll('.top *')].forEach(e => { if (e.children.length === 0 || e.firstChild && e.firstChild.nodeType === 3) [...e.childNodes].forEach(n => { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^Fiche \d+ · /, les ? '📌 ' : '📎 '); }); });
+    w.querySelectorAll('.th table').forEach(x => { if (x.offsetWidth > x.parentNode.clientWidth) x.classList.add('tfit'); });
+    const i = TH_ALL.indexOf(id), p = TH_ALL[i - 1], n = TH_ALL[i + 1];
+    w.insertAdjacentHTML('beforeend', les ? `<div class="acts"><button class="btn" data-cch="${les}">📖 La leçon complète : ${colorize(lesName(les))} ›</button></div>` : `<div class="acts">${p ? `<button class="btn sec" data-chap="${p}">‹ ${thOf(p).t}</button>` : ''}${n ? `<button class="btn" data-chap="${n}">${thOf(n).t} ›</button>` : '<button class="btn" data-sec="theorie">Tous les repères ›</button>'}</div>`);
+  } catch (e) { console.log('v354c', e); } return r; }; }
+{ const _o = openSection; openSection = function (id) { const r = _o.apply(this, arguments); if (id !== 'theorie') return r; try {
+  const w = app.querySelector('.wrap'), rd = ST.theo || {}, tu = PTU(), A = lesAll(), more = Object.keys(TH_HOME).filter(x => !thHome(x, A)); let k = 0;
+  w.innerHTML = colorize(`<div class="card"><p class="small">Huit fiches qui servent à toutes les leçons. L'essentiel de chaque leçon, lui, se trouve à la fin de cette leçon : ${tu ? 'touche' : 'touchez'} 📌.</p></div>${TH_REFS.concat(more.length ? [[T3('Le coin des grands (pour plus tard)', 'Pour aller plus loin', 'Pour aller plus loin'), more]] : []).map(([g, L]) => `<div class="grp">${g}</div><div class="card"><ul class="cases">${L.map(x => { const c = thOf(x); return `<li data-chap="${x}"><span class="num">${++k}</span><span class="t"><b>${c.t}</b><br><span class="small">${c.d}</span></span>${rd[x] ? '<span class="pill acq">✓ lu</span>' : '<span class="pill">à lire</span>'}</li>`; }).join('')}</ul></div>`).join('')}<div class="acts"><button class="btn sec" data-pmfiches="1">📋 Les 14 fiches flash</button><button class="btn sec" data-bib="home">📚 La bibliothèque</button></div>`);
+} catch (e) { console.log('v354o', e); } return r; }; }
+
+// ---------- 2 · les séries jumelles : une seule porte, toutes leurs questions ----------
+const T2_IN = { rep_fit: 'pmh1', rep_sf: 'pmh2', rep_min: 'pmh3', rep_mM: 'pmh3', rep_2: 'pmh8', interv: 'pmh9', rep_mM3: 'rep_mM2', q4sa: 'bwq', bw4n: 'bwq', perd8: 'perd', ch33: 'chmix', ch37: 'chmix', residuL: 'residu', pariteL: 'parite' };
+const t2Of = id => T2_IN[id] || id, t2In = id => Object.keys(T2_IN).filter(k => T2_IN[k] === id);
+const uq = L => L.filter((x, i) => L.findIndex(y => String(y) === String(x)) === i);
+Object.assign(T2_BATS.rep_mM2, { t: 'Le 2e et le 3e tour, après une réponse sur 1♣ ou 1♦', d: 'Montrer le fit mineur gardé, puis passer ou accepter' });
+Object.assign(T2_BATS.bwq, { t: '4SA : le Blackwood, une proposition, ou rien ?', d: 'Quand le dire, et comment le comprendre' });
+Object.assign(T2_BATS.perd, { t: 'Compter ses perdantes', d: 'Couleur par couleur, sur les trois premières cartes' });
+Object.assign(T2_BATS.chmix, { t: 'Petit ou grand chelem ?', d: 'La barre des 33 et celle des 37, à un point près' });
+Object.assign(T2_BATS.residu, { t: 'La parité du résidu : la donner, la lire', d: 'Je relance, ou mon partenaire relance' });
+Object.assign(T2_BATS.parite, { t: 'La parité sur l\'entame : la donner, la lire', d: 'Quelle carte jouer, et combien de cartes a-t-il ?' });
+// le mélange ne vit que dans la série lancée ; les duels et le test de niveau gardent leurs propres questions
+{ const _s = t2Start; t2Start = function (id) { const k = t2Of(id), B = T2_BATS[k], M = t2In(k); if (/^pmh/.test(k) || !M.length || !B) return _s.call(this, k);
+  const n = Math.min(10, B.n || 10), src = shuffle([k].concat(M)), out = [], seen = new Set(); for (let g = 0; out.length < n && g < 80; g++) { const b = T2_BATS[src[g % src.length]]; let q = null; try { q = b.bank ? pick(b.bank) : b.gen(); } catch (e) { } if (!q || !q.o) continue; const key = plainQ(q.p) + (String(q.p).match(/data-hand="[^"]+"/) || ''); if (seen.has(key)) continue; seen.add(key); out.push(q); }
+  const old = B.bank, on = B.n; B.bank = out; B.n = out.length; try { return _s.call(this, k); } finally { if (old) B.bank = old; else delete B.bank; B.n = on; T2 && T2.id === k && (T2.n = out.length); } }; }
+{ const _e = t2End; t2End = function () { const id = T2 && T2.id, r = _e.apply(this, arguments); try { const M = id ? t2In(id) : []; if (M.length && ST.t2) { M.forEach(m => { ST.t2[m] = Math.max(ST.t2[m] || 0, ST.t2[id] || 0); }); save(); } } catch (e) { } return r; }; }
+// les renvois suivent
+const reL = L => uq(L.map(x => x[0] === 't2' ? ['t2', t2Of(x[1])] : x));
+Object.keys(THEME_BATS).forEach(k => { THEME_BATS[k] = uq(THEME_BATS[k].map(t2Of)); });
+Object.keys(LES_T2).forEach(k => { LES_T2[k] = reL(LES_T2[k]); });
+T2_PATH.forEach(s => { if (s.it) s.it = reL(s.it); });
+BIBL.forEach(X => { X.b = uq(X.b.map(t2Of)); });
+{ const add = (id, L) => { const X = bibFind(id); X.b = uq(X.b.concat(L)); }; add('repmaj', ['pasvite']); add('forts', ['dfsuite']); }
+PALL.forEach(X => { X.e = uq(X.e.map(t2Of)); X.c = reL(X.c); X.d = reL(X.d); });
+BIL_ALL.forEach(S => { S.ok = uq(S.ok.map(k => k.startsWith('t2:') ? 't2:' + t2Of(k.slice(3)) : k)); });
+Object.keys(BIL_BY).forEach(k => delete BIL_BY[k]); BIL_ALL.forEach(S => S.ok.forEach(k => (BIL_BY[k] = BIL_BY[k] || []).push(S)));
+for (let i = REP_LIST.length - 1; i >= 0; i--) if (T2_IN[REP_LIST[i][0]]) REP_LIST.splice(i, 1);
+// pas de chelem avant la leçon des chelems ; les 16 points et plus avec le fit restent dans leur leçon
+{ const SL = ['bwq', 'q6sa', 'chmix', 'bwr', 'bwd', 'ctlm']; ['d2', 'sa1'].forEach(k => { if (THEME_BATS[k]) THEME_BATS[k] = THEME_BATS[k].filter(b => !SL.includes(b)); if (LES_T2[k]) LES_T2[k] = LES_T2[k].filter(x => !(x[0] === 't2' && SL.includes(x[1]))); }); THEME_BATS.rM1 = uq((THEME_BATS.rM1 || []).concat(['rep_16'])); }
+// un score déjà acquis dans une série jumelle compte pour la série réunie
+function mig354() { try { if (ST.m354) return; ST.m354 = 1; if (ST.t2) Object.keys(T2_IN).forEach(m => { const k = T2_IN[m]; if (ST.t2[m] != null) ST.t2[k] = Math.max(ST.t2[k] || 0, ST.t2[m]); }); save(); } catch (e) { } }
+{ const _m = menu; menu = function () { mig354(); return _m.apply(this, arguments); }; }
+
+// ---------- 3 · la fin d'une leçon : l'essentiel, s'exercer, puis ce qu'on veut ----------
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try {
+  const w = app.querySelector('.wrap'); if (!w || w.querySelector('.resu')) return r; const th = w.querySelector('.card.th'); if (!th) return r;
+  w.querySelectorAll('.rep12c').forEach(x => x.remove());
+  const A = lesAll(), cta = w.querySelector('.pcta'), bat = w.querySelector('.thbat');
+  const res = Object.keys(TH_HOME).filter(k => thHome(k, A) === id).map(k => { const c = thOf(k); return `<details class="card bibx resu" data-resu="${k}"><summary><b>📌 L'essentiel</b><span class="small">${c.t}</span></summary><div class="th">${c.html}</div></details>`; }).join('');
+  const fl = tone() === 'enfant' ? '' : (FL_LES[id] || []).map(k => `<details class="card bibx resu"><summary><b>📋 La fiche flash</b><span class="small">${PM_STEPS[k].t}</span></summary><div class="th">${PM_STEPS[k].flash()}<div class="acts"><button class="btn sec small" data-pmstep="${k}">La réciter, puis s'exercer ›</button></div></div></details>`).join('');
+  if (fl + res) th.insertAdjacentHTML('afterend', colorize(fl + res)); w.querySelectorAll('.resu').forEach(d => d.addEventListener('toggle', () => d.querySelectorAll('table').forEach(x => { if (x.offsetWidth > x.parentNode.clientWidth) x.classList.add('tfit'); })));
+  if (bat) { const B = [...bat.querySelectorAll('[data-t2]')]; const d = document.createElement('details'); d.className = 'card bibx unpt'; d.innerHTML = `<summary><b>🎯 Travailler un seul point</b><span class="small">${B.length} série${B.length > 1 ? 's' : ''} de cette leçon</span></summary><div class="acts"></div>`; B.forEach(b => d.lastChild.appendChild(b)); bat.remove(); if (B.length) (cta || th).insertAdjacentElement('afterend', d); }
+  const tl = w.querySelector('.ptools'), pl = w.querySelector('.planlink'); if (tl && pl && tl.tagName === 'DETAILS' && ST.prof !== 'enseignant') tl.appendChild(pl);
+} catch (e) { console.log('v354l', e); } return r; }; }
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('.resu[data-resu]') && d.open) thMark(d.dataset.resu); }, true);
+// ---------- 4 · un thème de la bibliothèque : le pas à pas rangé à part ----------
+{ const _p = bibPage; bibPage = function () { const r = _p.apply(this, arguments); try {
+  const D = [...app.querySelectorAll('.bibx')].find(d => /Travailler un seul point/.test(d.querySelector('summary').textContent)); if (!D) return r;
+  const C = [...D.querySelectorAll('[data-case]')]; if (C.length) { const n = document.createElement('details'); n.className = 'card pp4 bibx'; n.innerHTML = `<summary><b>🪜 Le raisonnement, pas à pas</b><span class="small">${C.length} série${C.length > 1 ? 's' : ''} guidée${C.length > 1 ? 's' : ''}</span></summary>`; C.forEach(c => { const s = c.querySelector('small'); if (s) s.textContent = ''; n.appendChild(c); }); D.insertAdjacentElement('beforebegin', n); }
+  const k = D.querySelectorAll('.ppit').length, s = D.querySelector('summary .small'); if (!k) D.remove(); else if (s) s.textContent = `${k} exercice${k > 1 ? 's' : ''} séparé${k > 1 ? 's' : ''}`;
+} catch (e) { console.log('v354b', e); } return r; }; }
+// la fiche flash « Ouvrir » dit aussi l'exception du système : une majeure sans aucun honneur
+{ const s = PM_STEPS[0], f = s.flash; s.flash = () => f().replace('même 15-17 régulier', 'même 15-17 régulier (sauf sans aucun honneur : 1SA)'); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
