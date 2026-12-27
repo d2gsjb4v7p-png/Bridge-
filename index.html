@@ -4731,7 +4731,7 @@ function contested(seat, A, c) {
         const mean = b === 'X' ? MM(12, 37, {}, { al: 'Contre d\'appel' }) : b === '1N' ? MM(16, 18, {}, { bal: 1 }) : b === 'P' ? null : MM(+b[0] === 1 ? 8 : 11, 17, { [b[1]]: 5 });
         return D(b, why, b === 'X' || o.key === 'X' ? 'contre' : 'intervenir', mean, st && st.accept[0] === b ? { short: st.short, qs: st.qs, count: st.count } : {});
       }
-      if (ob === '1N') { const s = SU.find(t => n(h, t) >= 6); if (s && v >= 10 && can(lowestIn(ev, s))) return D(lowestIn(ev, s), `Sur 1SA adverse : ${cnt(h, s)} et ${v} H → ${B(lowestIn(ev, s))}.`, 'intervenir', MM(10, 17, { [s]: 6 })); if (v >= 16 && can('X')) return D('X', `${v} H face à leur 1SA : contre punitif.`, 'intervenir', MM(16, 37, {}, { al: 'Contre punitif' })); return D('P', 'Sur 1SA adverse : pas d\'intervention.', 'intervenir'); }
+      if (ob === '1N') { const s = SU.find(t => n(h, t) >= 6); if (s && v >= 10 && can(lowestIn(ev, s))) return D(lowestIn(ev, s), `Sur 1SA adverse : ${cnt(h, s)} et ${v} H → ${B(lowestIn(ev, s))}.`, 'intervenir', MM(10, 17, { [s]: 6 })); if (v >= 15 && can('X')) return D('X', `${v} H face à leur 1SA : contre punitif.`, 'intervenir', MM(15, 37, {}, { al: 'Contre punitif' })); return D('P', 'Sur 1SA adverse : pas d\'intervention.', 'intervenir'); }
       if (/^[234][HSDC]$/.test(ob) && !(ob === '2C' || ob === '2D')) {
         const shortX = n(h, x) <= 2, maj = ['H', 'S'].filter(s => s !== x);
         if (v >= 13 && shortX && maj.every(s => n(h, s) >= 3) && can('X')) return D('X', `Barrage adverse : ${v} H, court à ${NOM[x]} → contre d'appel.`, 'contre', MM(13, 37, {}, { al: 'Contre d\'appel' }));
@@ -7348,7 +7348,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v356';
+const APP_V = 'v357';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -27702,7 +27702,7 @@ FL_LES.d3 = [6];
 // ====================================================================
 //  v356 — VOUS AVEZ OUVERT DE 1SA · LE RÉVEIL · LA SUITE DU CUE-BID
 // ====================================================================
-const nmBid = b => b === 'P' ? 'Passe' : b === 'X' ? 'Contre' : /N$/.test(b) ? b[0] + 'SA' : B(b);
+let nmBid = b => b === 'P' ? 'Passe' : b === 'X' ? 'Contre' : /N$/.test(b) ? b[0] + 'SA' : B(b);
 function bidQ(key, dealer, calls, h, good, why, means, intro, ask) {
   Object.keys(means).forEach(b => { if (!means[b] || b === good) delete means[b]; });
   const w = Object.keys(means); if (!w.length) return null;
@@ -27785,6 +27785,45 @@ ${TBL(['Il dit', 'Vous répondez'], [['2♣, le Stayman', '2♦ : aucune majeure
 try { SR_TOP.unshift({ k: 'ouvreur 1sa stayman texas repondre deux majeures 2sa proposition ouvert', t: 'J\'ai ouvert de 1SA, et ensuite ?', a: 'Stayman : 2♦ aucune majeure, 2♥ ou 2♠, 2SA avec les deux. Texas : je complète toujours. Proposition de 2SA : 15 H passe, 16-17 H 3SA.', th: [['cch', 'd2']], ex: [['t2', 'op1sa']] },
   { k: 'reveil reveiller quatrieme position passe passe rouvrir', t: 'Le réveil', a: '1♥ – passe – passe – ? Je prête un Roi à mon partenaire : une couleur dès 8-9 H, le contre vers 10 H, 1SA avec 11 à 14 H et un arrêt.', th: [['cch', 'e1']], ex: [['t2', 'reveil']] },
   { k: 'cue bid suite ouvreur repond apres minimum manche', t: 'Après le cue-bid du répondant', a: 'L\'ouvreur recompte : 12 à 14, il revient au plus bas ; 15 et plus, la manche. Avec 13 points ou plus, le répondant conclut lui-même.', th: [['cch', 'cue2']], ex: [['t2', 'cuesuite']] }); } catch (e) { }
+
+
+// ====================================================================
+//  v357 — PUNIR OU SE TAIRE : le contre punitif et le surcontre, en situation
+// ====================================================================
+{ const _n = nmBid; nmBid = b => b === 'XX' ? 'Surcontre' : _n(b); }
+const honTx = (h, s) => cardsTxt(h[s]);
+function sureTr(h, T) { // levées sûres contre une manche : As, Roi-Dame, et mes atouts solides
+  let k = 0; const L = []; SU.forEach(s => { if (s === T) return; const c = h[s]; if (c.includes(14)) { k++; L.push(`l'As de ${NOM[s]}`); } if (c.includes(13) && c.includes(12)) { k++; L.push(`le mariage Roi-Dame à ${NOM[s]}`); } });
+  const t = h[T], at = t.length >= 4 && [12, 11, 10].every(r => t.includes(r)) ? 2 : t.includes(14) ? 1 : 0; if (at) L.unshift(at === 2 ? `deux levées d'atout (${honTx(h, T)})` : `l'As d'atout`); return { k: k + at, L };
+}
+function punirGen() {
+  const t = pick(['n', 'n', 'n', 'b', 'b', 'm', 'm', 'm', 'x', 'x', 'x', 't']);
+  if (t === 'n') { const yes = Math.random() < .55, h = chGen({ reg: true, hcp: yes ? [15, 19] : [8, 13], shape: { S: [2, 4], H: [2, 4] } }); if (!h || (n(h, 'S') >= 4 && n(h, 'H') >= 4)) return null; const v = hcp(h);
+    return bidQ('pn', 'E', ['1N'], h, yes ? 'X' : 'P', yes ? `Sur leur ouverture de 1SA, le contre est <b>punitif</b> : il montre 15 H et plus, une main au moins aussi forte que l'ouvreur. Avec ${v} H → <b>contre</b>.` : `Sur 1SA, le contre est punitif et demande 15 H. Avec ${v} H, main régulière, vous n'avez rien à annoncer → <b>passe</b>.`,
+      yes ? { P: `Non : avec ${v} H, vous êtes au moins aussi fort que l'ouvreur. Faites payer la chute.`, '2N': 'Non : vous joueriez vous-même, juste devant une main de 15 à 17 H. Mieux vaut les laisser jouer, contrés.', '2C': 'Non : 2♣ ne montrerait pas votre force.' } : { X: `Non : sur 1SA, le contre n'est pas d'appel. Il promet 15 H et plus, vous en avez ${v}.`, '2C': 'Non : vous n\'avez pas de longue couleur à montrer.', '2N': 'Non : à Sans-Atout, la force est chez eux.' }, 'Est ouvre de <b>1SA</b>. '); }
+  if (t === 'b') { if (convOn('spout')) return null; const M = pick(['H', 'S']), m = pick(['C', 'D']), yes = Math.random() < .6;
+    const h = chGen({ hcp: yes ? [9, 12] : [7, 10], shape: { [M]: [0, 2], [OM(M)]: [1, 3], [m]: yes ? [4, 5] : [1, 3], [other(m)]: yes ? [2, 4] : [3, 5] } }, z => yes ? top3(z[m]) >= 2 && !(regular(z) && hcp(z) >= 11) : !(hcp(z) >= 8 && arret(z[m]))); if (!h) return null; const v = hcp(h), y = '2' + m;
+    return bidQ('pb', 'N', ['1' + M, y], h, yes ? 'X' : 'P', yes ? `Nord a parlé : votre contre est <b>punitif</b>. Vous avez ${n(h, m)} ${NOMS[m]} solides (${honTx(h, m)}), ${v} H, et pas de fit à ${NOM[M]}. Ils sont tombés dans votre couleur → <b>contre</b>.` : `Pas de fit à ${NOM[M]}, pas de longue à montrer, et vos ${NOMS[m]} (${honTx(h, m)}) ne punissent personne → <b>passe</b>. Nord pourra reparler.`,
+      yes ? { P: `Non : vous laisseriez échapper l'occasion. Avec de tels ${NOMS[m]}, ${B(y)} contré doit chuter.`, ['2' + M]: `Non : vous n'avez que ${n(h, M)} ${NOMS[M]}. Le soutien en demande 3.`, '2N': 'Non : la défense rapporte davantage. Leur contrat est dans votre couleur forte.' } : { X: `Non : quand le partenaire a parlé, le contre est punitif. Il promet de beaux ${NOMS[m]}, vous avez ${honTx(h, m)}.`, ['2' + M]: `Non : vous n'avez que ${n(h, M)} ${NOMS[M]}. Le soutien en demande 3.`, '2N': `Non : 2SA promet 11-12 H et un arrêt à ${NOM[m]}.` }, `Nord ouvre de <b>${B('1' + M)}</b>, Est intervient à <b>${B(y)}</b>. `); }
+  if (t === 'm') { const T = pick(['H', 'S']), yes = Math.random() < .5; let h;
+    if (yes) { const o = SU.filter(s => s !== T), [a, b, c] = shuffle(o), la = pick([2, 3]), lb = 3, lc = 9 - la - lb; const low = (k, not) => shuffle([9, 8, 7, 6, 5, 4, 3, 2].filter(r => !not.includes(r))).slice(0, k); h = {}; h[T] = [12, 11, 10, 9]; h[a] = [14].concat(low(la - 1, [])); h[b] = [14].concat(low(lb - 1, [])); h[c] = low(lc, []); SU.forEach(s => h[s].sort((p, q) => q - p)); }
+    else h = chGen({ hcp: [8, 11], shape: { [T]: [1, 3] } }, z => sureTr(z, T).k <= 2 && sureTr(z, T).k >= 1 && !SU.some(s => s !== T && n(z, s) >= 6)); if (!h) return null;
+    const S = sureTr(h, T), v = hcp(h), g4 = '4' + T;
+    return bidQ('pm', 'O', ['1' + T, 'P', '3' + T, 'P', g4, 'P', 'P'], h, yes ? 'X' : 'P', yes ? `On contre une manche quand on compte ses levées, pas ses points. Vous avez ${S.L.join(', ')} : <b>${S.k} levées</b>, la chute est assurée → <b>contre</b>.` : `Vous comptez ${S.k === 1 ? 'une seule levée sûre' : S.k + ' levées sûres'} : ${S.L.join(', ')}. Il en faut quatre, et Nord n'a rien annoncé → <b>passe</b>. On ne contre pas « pour voir » : réussi, ${B(g4)} contré coûte très cher.`,
+      yes ? { P: `Non : avec ${S.k} levées en main, ils chutent. Contré, cela rapporte au moins le double.`, '4N': 'Non : vous n\'avez rien à chercher, la chute est dans votre main.' } : { X: `Non : ${v} H ne font pas chuter une manche. Vous n'avez que ${S.k} levée${S.k > 1 ? 's' : ''} sûre${S.k > 1 ? 's' : ''}.`, '4N': 'Non : vous n\'avez pas de contrat à jouer à ce palier.' }, `Est et Ouest ont trouvé un fit et disent la manche. `); }
+  if (t === 'x') { const M = pick(['H', 'S']), yes = Math.random() < .6, h = chGen(yes ? { hcp: [10, 14], shape: { [M]: [0, 2] } } : { hcp: [4, 9], shape: { [M]: [3, 4] } }, z => yes ? !SU.some(s => n(z, s) >= 6) : dist(z, M, 3).p >= 6 && dist(z, M, 3).p <= 10 && n(z, M) === 3); if (!h) return null; const v = hcp(h), d = dist(h, M, 3);
+    return bidQ('px', 'N', ['1' + M, 'X'], h, yes ? 'XX' : '2' + M, yes ? `Est a contré l'ouverture de Nord. Avec <b>10 H et plus</b>, sans fit → <b>surcontre</b>. Vous dites à Nord : « la donne est à nous ». S'ils se sauvent dans votre couleur, vous contrerez.` : `Vous avez le fit et ${d.txt} : de 6 à 10, comme sans le contre → <b>${B('2' + M)}</b>, le soutien simple. Vous leur prenez aussi de la place.`,
+      yes ? { P: `Non : Nord vous croirait faible. ${v} H et une ouverture en face : c'est vous les plus forts.`, '1N': `Non : 1SA montrerait 6 à 10 H. Le surcontre annonce votre force d'un seul mot.`, ['2' + M]: `Non : vous n'avez que ${n(h, M)} ${NOMS[M]}. Le soutien en promet 3.` } : { XX: `Non : le surcontre promet 10 H et plus, vous avez ${v} H. Et vous avez le fit : dites-le.`, P: 'Non : avec 3 atouts et 6 points, on soutient. Passer cacherait le fit.', ['4' + M]: `Non : la manche demande 13 points avec le fit, vous en avez ${d.p}.` }, `Nord ouvre de <b>${B('1' + M)}</b>, Est contre (d'appel). `); }
+  const T = pick(['H', 'S', 'D']), h = chGen({ hcp: [6, 10], shape: { [T]: [5, 5], [T === 'S' ? 'H' : 'S']: [1, 3], C: [2, 4] } }, z => [12, 11, 10].every(r => z[T].includes(r)) && SU.filter(isMaj).every(s => s === T || n(z, s) <= 3)); if (!h) return null;
+  return bidQ('pt', 'O', ['1' + T, 'X', 'P'], h, 'P', `Nord a contré pour vous demander une couleur. Mais la leur, c'est la vôtre : 5 beaux ${NOMS[T]} (${honTx(h, T)}). Vous <b>passez</b>, et le contre d'appel devient <b>punitif</b>. C'est la seule raison de passer, jamais la faiblesse.`,
+    { '1N': 'Non : 1SA montrerait un arrêt et 8 à 10 H, mais vous gagnerez bien plus en les laissant chuter.', ['2' + T]: 'Non : le cue-bid cherche une manche. Ici, c\'est leur contrat qui vous rapporte.', '2C': 'Non : on ne quitte pas une couleur où l\'on tient cinq atouts solides.' }, `Ouest ouvre de <b>${B('1' + T)}</b>, Nord contre (d'appel), Est passe. `);
+}
+T2_BATS.punir = { ic: '💥', t: 'Punir ou se taire ? Le contre et le surcontre', d: 'Sur 1SA, sur une intervention, sur une manche ; et le surcontre', n: 8, gen: gen10(punirGen) };
+THEME_BATS.e2 = uq((THEME_BATS.e2 || []).concat(['punir'])); LES_T2.e2 = uq((LES_T2.e2 || []).concat([['t2', 'punir']])); T2_LES.punir = ['e2']; { const X = bibFind('contre'); X.b = uq(X.b.concat(['punir'])); }
+{ const c = (cFind('e2') || [])[1]; if (c) { const D = Object.getOwnPropertyDescriptor(c, 'th'), f = x => { const i = x.lastIndexOf('<div class="keep'), a = `<h3>Avant de contrer une manche : je compte mes levées</h3>
+<div class="ex">${cH('A73.QJT9.A52.864', 'Votre main')}${aucSimple('O', ['1H', 'P', '3H', 'P', '4H', 'P', 'P'], 'S', true)}Deux levées d'atout (D V 10 9) et deux As : <b>quatre levées</b>, la chute est assurée → <b>contre</b>. Avec 11 H mais deux levées sûres seulement, vous passeriez : on compte ses levées, pas ses points.</div>
+<h3>Le surcontre, en une main</h3><div class="ex">${cH('7.KQ94.AJT5.Q862', 'Votre main')}${aucSimple('N', ['1S', 'X'], 'S', true)}12 H et pas de fit à pique : <b>surcontre</b>. Nord sait que la donne est à vous.</div>`; return i > 0 ? x.slice(0, i) + a + x.slice(i) : x + a; }; if (D && D.get) { const g = D.get; Object.defineProperty(c, 'th', { get() { return f(g.call(c)); }, configurable: true, enumerable: true }); } else c.th = f(c.th); } }
+try { SR_TOP.unshift({ k: 'contre punitif surcontre punir contrer 1sa manche levees', t: 'Quand contrer pour punir ? Quand surcontrer ?', a: 'Sur 1SA : 15 H et plus. Le partenaire a parlé : de beaux atouts dans leur couleur. Sur une manche : quatre levées comptées. Surcontre : 10 H et plus, sans fit, après leur contre d\'appel.', th: [['cch', 'e2']], ex: [['t2', 'punir']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
