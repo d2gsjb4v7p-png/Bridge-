@@ -7383,7 +7383,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v362';
+const APP_V = 'v363';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -21796,7 +21796,7 @@ const SQ_CDIT = [
       ['Couper d\'abord les deux piques, et garder l\'impasse à carreau pour la fin', 0, 'Non : après la 2e coupe, vous êtes au mort une seule fois. Vous ne pourrez faire qu\'<b>une</b> impasse, alors qu\'avec A D 10 il faut souvent partir deux fois du mort. Ici, il faut alterner : coupe, impasse, coupe, impasse.'],
       ['Purger les atouts d\'abord, puis couper les piques et faire l\'impasse', 0, 'Non : en purgeant, le mort fournit ses atouts. Il ne pourra plus couper les piques, et vous n\'aurez plus aucun moyen d\'aller au mort pour l\'impasse.']] },
   { p: 'Toujours sur cette donne de 4♥ (♦ A D 10 en Sud, ♦ 7 6 5 au mort, pas de remontée au mort sauf les coupes) : <b>pourquoi</b> l\'impasse à carreau se fait-elle en même temps que les coupes ?',
-    o: [['Parce que chaque coupe vous amène au mort, et l\'impasse doit partir du mort', 1, 'Exactement. Une impasse se joue <b>vers</b> la fourchette (A D 10) : il faut donc partir de la main d\'en face. Les coupes sont vos seules entrées au mort : on profite de chacune pour faire l\'impasse.'],
+    o: [['Parce que chaque coupe vous amène au mort, et l\'impasse doit partir du mort', 1, 'Exactement. Une impasse se joue <b>vers</b> la fourchette (A D 10) : il faut donc partir de la main d\'en face. Ici, vous n\'allez au mort qu\'en coupant : on profite de chaque coupe pour faire l\'impasse.'],
       ['Parce que l\'impasse est plus sûre que la coupe', 0, 'Non : la coupe est sûre, l\'impasse ne marche qu\'une fois sur deux. C\'est pour cela que C-D-I la classe en dernier dans le <b>choix</b>. Ici, on la joue tôt pour une autre raison : les communications.'],
       ['Parce qu\'il faut toujours commencer par l\'impasse', 0, 'Non : en général, on commence par ce qui est sûr. Ici, l\'impasse se joue tôt seulement parce que les coupes sont le seul chemin vers le mort.']] },
   { p: `Vous jouez <b>4♠</b> en Sud. Ouest entame le Roi de cœur, vous prenez de l'As.${CDIT_L('Nord (le mort)', '♠ 5 4 3 2 · ♥ 6 5 · ♦ A R D 4 · ♣ 7 6 5')}${CDIT_L('Sud (vous)', '♠ A D V 10 9 · ♥ A 4 · ♦ 6 5 · ♣ A 4 3 2')}Vous comptez défausser un trèfle sur le 3e carreau du mort. Il vous manque le Roi d'atout.<br>Que jouez-vous maintenant ?`,
@@ -21813,16 +21813,16 @@ const SQ_CDIT = [
       ['Faire une impasse à trèfle d\'abord', 0, 'Non : le problème, ce sont les piques, et la coupe au mort les règle à coup sûr. L\'impasse est un pari, réservé à ce qui reste quand la coupe et la défausse ne suffisent pas.']] },
   { p: 'Que veut dire l\'ordre <b>C-D-I</b> (Coupe, Défausse, Impasse) ?',
     o: [['L\'ordre de préférence des outils : les plus sûrs d\'abord, l\'impasse en dernier recours', 1, 'C-D-I classe les outils par <b>sûreté</b> : la coupe et la défausse sont des levées sûres, l\'impasse ne marche qu\'une fois sur deux. Ce n\'est pas toujours l\'ordre dans lequel on joue les cartes : ce sont les communications et les deux règles de temps qui le décident.'],
-      ['L\'ordre exact dans lequel il faut toujours jouer les cartes', 0, 'Non : une impasse se joue parfois tôt, par exemple quand elle se joue depuis le mort et que les coupes sont vos seules entrées, ou quand c\'est une impasse à l\'atout à faire avant les défausses.'],
+      ['L\'ordre exact dans lequel il faut toujours jouer les cartes', 0, 'Non : une impasse se joue parfois tôt, par exemple quand elle se joue depuis le mort et que vous n\'y allez qu\'en coupant, ou quand c\'est une impasse à l\'atout à faire avant les défausses.'],
       ['L\'ordre dans lequel on compte ses perdantes', 0, 'Non : on compte d\'abord ses perdantes depuis la main longue en atout. C-D-I sert ensuite à choisir comment les supprimer.']] },
   { p: 'Quelles sont les deux règles de <b>temps</b> qu\'on ne peut jamais oublier à la couleur ?',
     o: [['Couper avant de purger tous les atouts, et défausser avant de rendre la main', 1, 'Ce sont les deux seules règles d\'ordre impératives. Le reste (quand faire l\'impasse, par exemple) dépend des communications.'],
       ['Purger les atouts avant tout, et faire l\'impasse en dernier', 0, 'Non : purger avant tout empêche les coupes au mort, et l\'impasse se joue parfois tôt (quand les coupes vous amènent au mort, ou quand c\'est une impasse à l\'atout).'],
       ['Faire l\'impasse avant les coupes, et défausser en dernier', 0, 'Non : on défausse au contraire <b>avant</b> de rendre la main, sinon l\'adversaire encaisse la levée que vous vouliez supprimer.']] },
-  { p: 'Dans quel cas joue-t-on une impasse <b>tôt</b>, en même temps que les coupes ?',
-    o: [['Quand elle doit partir du mort et que les coupes sont vos seules entrées au mort', 1, 'Oui : chaque coupe vous met au mort, vous en profitez pour faire l\'impasse. On la joue aussi tôt quand c\'est une impasse à l\'<b>atout</b> (la purge passe avant les défausses), ou quand son résultat décide de la suite du plan.'],
-      ['Quand on a beaucoup d\'atouts', 0, 'Non : le nombre d\'atouts ne décide pas du moment de l\'impasse. Ce sont les communications (d\'où doit-elle partir ?) qui décident.'],
-      ['Jamais : l\'impasse vient toujours en dernier', 0, 'Non : en dernier dans le <b>choix</b>, oui. Dans le <b>jeu</b>, elle se fait parfois tôt, quand les communications l\'exigent.']] },
+  { p: 'Vous êtes le déclarant. Dans quel cas fait-on une impasse <b>tôt</b>, sans attendre la fin des coupes ?',
+    o: [['Quand l\'impasse se joue depuis le mort, et que je ne peux y aller qu\'en coupant', 1, 'Un exemple : vous avez ♦ A D 10, le mort a ♦ 7 6 5. L\'impasse se joue <b>du mort vers votre Dame</b> : il faut donc être au mort. Si le mort n\'a ni As ni Roi pour prendre la main, seule une coupe vous y amène. Vous coupez, vous êtes au mort, et vous faites l\'impasse <b>tout de suite</b>. Plus tard, il n\'y aura plus de coupe pour y retourner.<br>On la joue aussi tôt quand c\'est une impasse à l\'<b>atout</b> (la purge passe avant les défausses), ou quand son résultat décide de la suite du plan.'],
+      ['Quand j\'ai beaucoup d\'atouts, car je garde toujours la main', 0, 'Non : le nombre d\'atouts ne décide pas du moment de l\'impasse. La vraie question est : de quelle main doit-elle se jouer, et pourrai-je encore y aller plus tard ?'],
+      ['Jamais : on coupe d\'abord, et l\'impasse se joue toujours en dernier', 0, 'Non : en dernier dans le <b>choix</b>, oui. Dans le <b>jeu</b>, elle se fait parfois tôt, quand c\'est la seule occasion d\'être dans la bonne main.']] },
 ];
 T2_BATS.cdit = { ic: '🧭', t: 'C-D-I : l\'ordre du choix et l\'ordre du jeu', d: 'Quand l\'impasse se fait en même temps que la coupe', bank: SQ_CDIT, n: 9 };
 THEME_BATS.d7 = (THEME_BATS.d7 || []).concat(['cdit']); LES_T2.d7 = (LES_T2.d7 || []).concat([['t2', 'cdit']]);
@@ -28141,7 +28141,7 @@ function xpTurn() { const b = Math.floor(XP.used / XPT); if (b === XP.blk) retur
 function xpTick(max) { const n = Date.now(); XP.used += Math.min(max, (n - XP.t0) / 1000); XP.t0 = n; }
 { const _s = t2Start; t2Start = function (id) { if (id === 'express') { const W = xpWeak(), X = xpST(); XP = { blk: 0, k: 0, used: 0, t0: Date.now(), seen: new Set(), cnt: {}, dom: {}, again: [], log: [], next: null, lastS: null, focus: W.sort((a, b) => ((X.s[a.id] || {}).l || 0) - ((X.s[b.id] || {}).l || 0)).slice(0, 3) }; XP.focus.forEach(S => { if (X.s[S.id]) X.s[S.id].l = Date.now(); }); XP.had = W.length; } return _s.apply(this, arguments); }; }
 { const _n = t2Next; t2Next = function () { XP_NSP = false; if (T2 && T2.id === 'express' && XP) { if (T2.i) xpTick(60); xpTurn(); XP.t0 = Date.now(); const r = _n.apply(this, arguments); if (T2 && T2.q && XP.cur) { T2.q._j = { k: 'xp', src: XP.cur.src, t: XP.cur.S.t }; } return r; } return _n.apply(this, arguments); }; }
-function xpHead() { const h = app.querySelector('.top'); if (!h || !XP) return; const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) if (/Question\s\d+\s\/\s\d+/.test(x.nodeValue)) { x.nodeValue = T2.i || T2.done ? `${T2.ok} juste${T2.ok > 1 ? 's' : ''} sur ${T2.i}${XP.used >= 60 ? ` · ${Math.floor(XP.used / 60)} min` : ''}` : 'Aussi longtemps que vous voulez'; break; } }
+function xpHead() { const h = app.querySelector('.top'); if (!h || !XP) return; const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) if (/Question\s\d+\s\/\s\d+/.test(x.nodeValue)) { x.nodeValue = T2.i || T2.done ? `${T2.ok} juste${T2.ok > 1 ? 's' : ''} sur ${T2.i}${XP.used >= 60 ? ` · ${Math.floor(XP.used / 60)} min` : ''}` : 'À votre rythme'; break; } }
 { const _r = t2Render; t2Render = function (fb) { const r = _r.apply(this, arguments); if (T2 && T2.id === 'express') try { xpHead(); } catch (e) { } return r; }; }
 { const _d = sureDo; sureDo = function (k) { XP_NSP = k === 'nsp'; return _d.apply(this, arguments); }; }
 const XP_RULE = { e7: 'Une main régulière avec une majeure de 4 cartes : on dit d\'abord la majeure, car 1SA, 2SA et 3SA la nient. Après 1♣ – 1♥ ou 1♠, 2♦ est un bicolore cher : 17 H et plus.', c4: 'Impasse : je joue vers la main qui tient l\'honneur à faire passer, jamais en partant de lui. Défausse : je jette une perdante sur une carte maîtresse, avant de rendre la main.', d8: 'Je prends, puis je rejoue la couleur de mon partenaire. Il me reste un nombre pair de cartes : la plus grosse. Un nombre impair : la plus petite.' };
