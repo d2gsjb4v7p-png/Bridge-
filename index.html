@@ -3102,7 +3102,7 @@ const C_TROIS = {
       const bid = d.p <= 14 ? 'P' : d.p <= 17 ? '3' + M : '4' + M;
       const why = `Nord a soutenu (fit, 6 à 10 points). Je recompte (l'ouvreur ajoute ses couleurs courtes) : ${d.txt}. Zone ${zoneOf(d.p)} → ${B(bid)}${bid === 'P' ? ' : même avec ses 10, pas 25' : bid[0] === '3' ? ' : je propose, Nord dira 4 s\'il est maximum (9-10)' : ''}.`;
       const traps = bid === 'P' ? ['Je passe car je ne connais pas les points de Nord.', 'Je compte seulement mes H.', 'Minimum : je répète ma couleur.'] : bid[0] === '3' ? ['Je compte seulement mes H.', '3 de la majeure est un barrage.', 'Zone forte : je propose.'] : ['Zone moyenne : je conclus.', 'Je propose : Nord décide.', 'Je compte mes atouts au-delà du 3e.'];
-      return { key: 'A', dealer: 'S', calls: ['1' + M, 'P', '2' + M, 'P'], notes: [note('S', '1' + M, `Votre ouverture : ${v} H, ${cnt(h, M)}.`), note('O', 'P', 'Rien à dire.'), note('N', '2' + M, `Soutien simple : au moins 3 ${NOMS[M]} et 6 à 10 points. Enchère limitée : c'est vous le capitaine.`), note('E', 'P', 'Rien à dire.')], steps: [step({ q: 'Que dites-vous au 3e tour ?', bid, why, traps, explain: `<p>${why}</p><p>12-14 : passe (14 + 10 = 24) · 15-17 : 3${SYM[M]} · 18 et plus : 4${SYM[M]}.</p>`, diag: u => { const hb = v <= 14 ? 'P' : v <= 17 ? '3' + M : '4' + M; return hb === u && hb !== bid ? 'Le fit est trouvé : l\'ouvreur aussi ajoute ses points de distribution.' : null; } })] };
+      return { key: 'A', dealer: 'S', calls: ['1' + M, 'P', '2' + M, 'P'], notes: [note('S', '1' + M, `Votre ouverture : ${v} H, ${cnt(h, M)}.`), note('O', 'P', 'Rien à dire.'), note('N', '2' + M, `Soutien simple : au moins 3 ${NOMS[M]} et 6 à 10 points. Enchère limitée : c'est vous le capitaine.`), note('E', 'P', 'Rien à dire.')], steps: [step({ q: 'Et maintenant, que dites-vous ?', bid, why, traps, explain: `<p>${why}</p><p>12-14 : passe (14 + 10 = 24) · 15-17 : 3${SYM[M]} · 18 et plus : 4${SYM[M]}.</p>`, diag: u => { const hb = v <= 14 ? 'P' : v <= 17 ? '3' + M : '4' + M; return hb === u && hb !== bid ? 'Le fit est trouvé : l\'ouvreur aussi ajoute ses points de distribution.' : null; } })] };
     }
     const x = c.x, y = c.y, o = openingOf(h); if (!o || o.bid !== '1' + x) return null;
     if (!isMaj(x) && y === 'H' && n(h, 'S') >= 4 && n(h, 'H') < 4) return null;
@@ -3121,7 +3121,7 @@ const C_TROIS = {
       why = `Pas de fit (${cnt(h, y)} seulement, il en faut 4), main régulière (${shapeTxt(h)}), ${v} H : ${bid === '1N' ? '12-14 → 1SA' : '18-19 → 2SA (trop fort pour avoir ouvert 1SA)'}.`;
       traps = bid === '1N' ? ['Je soutiens avec 3 cartes.', 'Je calcule le total : Nord peut avoir 5 points.', '1SA montre 15 à 17 H.'] : [`J'ai 3 ${NOMS[y]} : je saute à 3${SYM[y]}.`, '2SA montre 12 à 14 H.', 'Je calcule le total : 18 + 5 = 23.'];
     } else return null;
-    return { key, dealer: 'S', calls: ['1' + x, 'P', '1' + y, 'P'], notes: [note('S', '1' + x, `Votre ouverture (${v} H).`), note('O', 'P', 'Rien à dire.'), note('N', '1' + y, `Au moins 4 ${NOMS[y]}, 5-6 H et plus, sans maximum. Forcing : vous devez reparler.`), note('E', 'P', 'Rien à dire.')], steps: [step({ q: 'Que dites-vous au 3e tour ?', bid, why, traps, explain: `<p>${why}</p>${memoTable(['Zone', 'Je fais'], ZONE_ROWS, row)}`, diag: u => { if (u[1] === y && n(h, y) === 3) return 'Pour soutenir le répondant, il faut 4 cartes : il n\'en promet que 4.'; if (u[1] === 'N' && !regular(h)) return 'SA demande une main régulière.'; return null; } })] };
+    return { key, dealer: 'S', calls: ['1' + x, 'P', '1' + y, 'P'], notes: [note('S', '1' + x, `Votre ouverture (${v} H).`), note('O', 'P', 'Rien à dire.'), note('N', '1' + y, `Au moins 4 ${NOMS[y]}, 5-6 H et plus, sans maximum. Forcing : vous devez reparler.`), note('E', 'P', 'Rien à dire.')], steps: [step({ q: 'Et maintenant, que dites-vous ?', bid, why, traps, explain: `<p>${why}</p>${memoTable(['Zone', 'Je fais'], ZONE_ROWS, row)}`, diag: u => { if (u[1] === y && n(h, y) === 3) return 'Pour soutenir le répondant, il faut 4 cartes : il n\'en promet que 4.'; if (u[1] === 'N' && !regular(h)) return 'SA demande une main régulière.'; return null; } })] };
   },
 };
 
@@ -7399,7 +7399,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v364';
+const APP_V = 'v365';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28220,7 +28220,12 @@ function xpSens(code, calls) { // null quand le sens n'est pas certain : on ne d
 }
 function xpMean(code, p) {
   const calls = xpCalls(p), hd = /data-hand="([^"]+)"/.exec(p); let f = ''; try { if (hd) { const h = H7(hd[1]), v = hcp(h); f = `Votre main : <b>${v} H</b>, ${SU.map(s => `${n(h, s)}\u00a0${SYM[s]}`).join(', ')}.`; } } catch (e) { }
-  let m = calls && xpSens(code, calls); if (m) { m = m.replace(/\.\s*$/, ''); return `Voici ce que votre partenaire comprendrait. <b>${m.charAt(0).toUpperCase() + m.slice(1)}.</b> ${f}`; }
+  let m = calls && xpSens(code, calls);
+  // un fit est trouvé : on compte la distribution, et on le montre
+  if (m && hd && /fit/i.test(m) && /^[2-7][CDHS]$/.test(code)) try { const h = H7(hd[1]), T = code[1], we = calls.filter((c, i) => (calls.length - i) % 2 === 0 && c !== 'P'), pi = we.lastIndexOf(we.filter(c => c[1] === T).pop());
+    if (pi >= 0) { const ouvreur = we.length === 2 && pi === 1 && /^1/.test(we[1]) && we[0][1] !== T, d = dist(h, T, ouvreur ? 4 : pi === 0 && isMaj(T) ? 3 : null); f = `Vous avez raison de compter la distribution, puisque le fit est trouvé : <b>${d.txt}</b>.`; if (d.p === hcp(h)) f = `Votre main : <b>${d.txt}</b>.`;
+      if (ouvreur && isMaj(T) && +code[0] >= 4 && d.p + 5 < 25) f += ` Mais Nord peut n’avoir que 5 points : ${d.p} + 5 = ${d.p + 5}, et la manche en demande 25. S'il a plus, c'est lui qui montera.`; } } catch (e) { }
+  if (m) { m = m.replace(/\.\s*$/, ''); return `Voici ce que votre partenaire comprendrait. <b>${m.charAt(0).toUpperCase() + m.slice(1)}.</b> ${f}`; }
   return f ? `${code === 'P' ? 'Passer' : B(code)} ne décrit pas cette main. ${f} Comparez avec la bonne enchère, juste en dessous.` : null; }
 { const _t = t2BidAnswer; t2BidAnswer = function (code) { try { const q = T2 && T2.q; if (q && q.bb && !T2.done && !bbIsOpen(q.p) && !q.o.some(o => optBid(o.t) === code)) { q.bb.means = q.bb.means || {}; if (!q.bb.means[code]) { const m = xpMean(code, q.p); if (m) q.bb.means[code] = m; } } } catch (e) { console.log('v360', e); } return _t.apply(this, arguments); }; }
 
@@ -28314,6 +28319,8 @@ const LEX = [
   ['Surcouper', 'surcoup\\p{L}*', 'Couper avec un atout plus gros que celui qui vient d\'être joué.', ''],
   ['Texas', 'texas', 'Dire la couleur juste en dessous de la sienne. Le partenaire dit alors la vraie couleur, et c\'est sa main, plus forte, qui reste cachée.', 'Sur 1SA, 2♥ montre des piques.'],
   ['Unicolore', 'unicolores?', 'Une main avec une seule couleur longue, d\'au moins six cartes.', ''],
+  ['Points de distribution', '(?:points? de )?distribution', 'Des points en plus pour les couleurs courtes, dès qu\'un fit est trouvé : on pourra couper. Aucune carte : 3. Une seule : 2. Deux : 1.', '12 H et deux doubletons, avec un fit : 14 points.'],
+  ['Zone', 'zones?', 'La tranche de points où se trouve une main. Pour l\'ouvreur : minimum 12-14, moyenne 15-17, forte 18 et plus.', 'Avec 14 points, vous êtes dans la zone minimum : vous parlez au plus bas.'],
   ['Vulnérable', 'vulnérab\\p{L}*', 'Une situation indiquée sur chaque donne. Les primes sont plus grosses, les chutes coûtent plus cher.', ''],
 ].map(([t, re, d, x, b]) => ({ t, re, d, x, b: !!b }));
 const LEX_BASE = [['Levée (ou pli)', 'Les quatre cartes jouées à chaque tour, une par joueur.', ''], ['Majeures, mineures', 'Les majeures : pique et cœur. Les mineures : carreau et trèfle.', ''], ['Partielle', 'Un contrat plus bas que la manche.', '2♠, 3♣.'], ['Double mort', 'Le résultat parfait, si les quatre joueurs voyaient toutes les cartes. Les ordinateurs s\'en servent pour analyser une donne.', '']].map(([t, d, x]) => ({ t, d, x, b: true }));
