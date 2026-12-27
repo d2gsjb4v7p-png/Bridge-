@@ -2607,6 +2607,13 @@ html.lxopen{overflow:hidden}
 /* v366 — qui a ouvert ? */
 .qobox{margin:14px 0 4px;padding:12px;border:1px solid #c9971f;border-radius:12px;background:rgba(201,151,31,.08)}.qobox p{margin:8px 0}.qobox .qoh{margin:0 0 8px}
 .qot{width:100%;font-size:14.5px}.qot td,.qot th{padding:7px 6px;vertical-align:top}.qot th{text-transform:none!important}.qot td:first-child{font-weight:700;white-space:nowrap}.qot .on{background:rgba(201,151,31,.2)}.qot td:not(.on):not(:first-child){opacity:.72}.qot .hot{font-weight:800;outline:2px solid #c9971f;outline-offset:-2px;border-radius:6px}
+
+/* v367 — le test du retour */
+.retl{display:flex;align-items:flex-end;gap:5px;margin:14px 0 24px}
+.retl>span{flex:1;position:relative;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:8px;font-weight:700;white-space:nowrap;font-size:15px}
+.retl>span:nth-child(n+6){margin-bottom:16px}
+.retl>.out{opacity:.4}.retl>.mid{border-style:dashed;border-color:#c9971f}.retl>.moi{background:rgba(201,151,31,.3);border:2px solid #c9971f}.retl>.lui{background:rgba(34,122,76,.28);border:2px solid #2f9d63}
+.retl small{position:absolute;left:-6px;right:-6px;top:100%;margin-top:2px;font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -7403,7 +7410,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v366';
+const APP_V = 'v367';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28404,6 +28411,38 @@ T2_BATS.qouv = { ic: '🧭', t: 'Qui a ouvert ?', d: 'Soutenir comme répondant 
 T2_LES.qouv = ['c7'];
 ['redem'].forEach(k => { const X = bibFind(k); if (X) X.b = uq(['qouv'].concat(X.b)); });
 try { SR_TOP.unshift({ k: 'qui a ouvert soutenir repondant ouvreur confondre compter distribution 4e atout surplus fit 2 3 4 majeure zone', t: 'Soutenir : répondant ou ouvreur, comment ne pas confondre ?', a: 'Il a ouvert : 3 atouts suffisent, +1 par atout au-delà du 3ᵉ, manche dès 13. J\'ai ouvert : 4 atouts, pas de +1, manche à 18.', th: [['cch', 'c7']], ex: [['t2', 'qouv']] }); } catch (e) { }
+
+
+// ====================================================================
+//  v367 — LE BICOLORE CHER, EXPLIQUÉ PAR LE CHEMIN DU RETOUR
+// ====================================================================
+// c1 : ma première couleur ; c2 : la deuxième, au palier de 2
+function retBox(c1, c2, v) {
+  const L = ['2C', '2D', '2H', '2S', '2N', '3C', '3D'], i2 = L.indexOf('2' + c2), cher = SU.indexOf(c2) < SU.indexOf(c1), back = (cher ? '3' : '2') + c1, ib = L.indexOf(back), nb = cher ? 9 : 8;
+  return `<div class="qobox retb"><p class="qoh">🪜 <b>Le test du retour</b></p><p>Nord est faible, et il préfère ma première couleur, ${NOM[c1]}. <b>Où doit-il monter pour y revenir ?</b></p><div class="retl" role="img" aria-label="Je dis 2 ${NOM[c2]}, Nord revient à ${back[0]} ${NOM[c1]}">${L.slice(0, 6).map((b, i) => `<span class="${i === i2 ? 'moi' : i === ib ? 'lui' : i > i2 && i < ib ? 'mid' : 'out'}">${B(b)}${i === i2 ? '<small>moi</small>' : i === ib ? '<small>Nord</small>' : ''}</span>`).join('')}</div><p>${cher ? `Il doit dire <b>${B(back)}</b> : <b>9 levées</b>. Je le force à monter d'un étage, c'est pour cela qu'on dit « <b>cher</b> ». ${v >= 17 ? `Avec mes ${v}\u00a0H et ses 5 points, nous en avons ${v + 5} : 9 levées sont jouables. Je peux payer.` : `Avec ${v || 13} points chez moi et 5 chez lui, c'est la chute. Il me faut <b>17\u00a0H</b> pour payer.`}` : `Il dit <b>${B(back)}</b> : <b>8 levées</b>, au même étage. Cela ne lui coûte rien : <b>12\u00a0H suffisent</b>.`}</p></div>`;
+}
+const _redmin0 = redminGen;
+redminGen = function () {
+  const eco = Math.random() < .35; // le cas facile, pour voir la différence : 1♦ puis 2♣
+  if (eco) {
+    const M = pick(['H', 'S']), OMj = OM(M), h = chGen({ shape: { D: [5, 5], C: [4, 4], [M]: [0, 2], [OMj]: [0, 3] }, hcp: [12, 15] }); if (!h) return null; const v = hcp(h);
+    const why = `Pas de fit ${SYM[M]} (il faut 4 cartes). J'ai 5 carreaux et 4 trèfles : je montre ma deuxième couleur → <b>${B('2C')}</b>. Trèfle est <b>plus bas</b> que carreau : le retour ne coûte rien, ${v}\u00a0H suffisent.${retBox('D', 'C')}<p><b>À l'inverse</b>, ouvrir de 1♣ puis dire 2♦ serait cher : Nord devrait revenir à 3♣.</p>`;
+    const Z = { P: `Non : ${B('1' + M)} est forcing, vous devez reparler.`, '2D': `Non : ${B('2D')} promet 6 carreaux, vous en avez 5. Montrez plutôt vos trèfles : ils ne coûtent rien.`, '1N': 'Non : 1SA montre une main régulière, la vôtre a deux couleurs longues.', '3C': `Non : ${B('3C')} est un saut, il montre une main très forte. Vous avez ${v}\u00a0H.`, ['2' + M]: `Non : pour soutenir, il faut 4 ${NOMS[M]}.` };
+    return bidQ('rec', 'S', ['1D', 'P', '1' + M, 'P'], h, '2C', why, Z, '', 'Et maintenant, que dites-vous ?');
+  }
+  const q = _redmin0.apply(this, arguments); if (!q) return null; const g = q.o.find(x => x[1]), fort = /2♦/.test(String(g[0]).replace(/<[^>]+>|\ufe0e/g, '')), v = (/(\d+) H/.exec(g[2]) || [])[1];
+  g[2] = fort ? `Pas de fit. ${v}\u00a0H : je suis assez fort pour payer le retour. Je montre ma deuxième couleur → <b>${B('2D')}</b>. Nord doit reparler.${retBox('C', 'D', +v)}` : `Pas de fit (il faut 4 cartes). ${v}\u00a0H, un minimum : je ne peux pas payer le retour. J'ai 6 trèfles, je les répète → <b>${B('2C')}</b>. Je ne parle pas de mes carreaux.${retBox('C', 'D', +v)}`;
+  const bad = `Non : carreau est <b>plus haut</b> que trèfle. Pour revenir à trèfle, Nord devrait monter à ${B('3C')}, 9 levées. Avec ${v}\u00a0H, c'est trop cher.`;
+  if (!fort) { if (q.bb && q.bb.means) q.bb.means['2D'] = bad; q.o.forEach(x => { if (!x[1] && /2♦/.test(String(x[0]).replace(/<[^>]+>|\ufe0e/g, ''))) x[2] = bad; }); } else if (q.bb && q.bb.means) { const m2 = `Non : ${B('2C')} montre un minimum, 12 à 14 H. Vous avez ${v}\u00a0H : vous pouvez payer le retour, montrez vos carreaux.`; q.bb.means['2C'] = m2; q.o.forEach(x => { if (!x[1] && /2♣/.test(String(x[0]).replace(/<[^>]+>|\ufe0e/g, ''))) x[2] = m2; }); }
+  q.p = q.p.replace('Que redemandez-vous ?', 'Et maintenant, que dites-vous ?'); return q;
+};
+Object.assign(T2_BATS.redmin, { t: 'Ma deuxième couleur : bon marché ou chère ?', d: 'Le test du retour : où Nord doit-il monter pour revenir ?', gen: gen10(() => redminGen()) });
+const BC_RULE = 'Avant de dire une deuxième couleur au palier de 2, je me demande : « Nord peut-il revenir à ma première couleur au palier de 2 ? »<br><b>Oui</b> (1♦ puis 2♣ → il dit 2♦) : bon marché, 12\u00a0H suffisent.<br><b>Non</b> (1♣ puis 2♦ → il doit dire 3♣) : cher, il me faut 17\u00a0H.';
+XP_RULE.e7 = 'Une main régulière avec une majeure de 4 cartes : on dit d\'abord la majeure, car 1SA, 2SA et 3SA disent qu\'on n\'en a pas.';
+{ const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'redmin') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${BC_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+{ const e = LEX.find(x => x.t === 'Bicolore cher'); if (e) { e.d = 'L\'ouvreur montre une deuxième couleur plus haute que la première, au palier de 2. Si le partenaire préfère la première, il doit monter au palier de 3 : c\'est ce retour qui coûte cher. Il faut donc 17\u00a0H.'; e.x = '1♣, puis 2♦ : pour revenir à trèfle, il faut dire 3♣. À l\'inverse, 1♦ puis 2♣ est bon marché : le retour se fait à 2♦.'; } }
+{ const S = SR_TOP.find(x => /6 trèfles et 4 carreaux/.test(x.t)); if (S) { S.t = 'Ma deuxième couleur : 2♣ ou 2♦ ? Le bicolore cher'; S.a = 'Nord peut-il revenir à ma première couleur au palier de 2 ? Oui (1♦ puis 2♣) : 12 H. Non (1♣ puis 2♦) : 17\u00a0H.'; S.k += ' cher bon marche retour deuxieme couleur'; } }
+{ const c = (cFind('c7') || [])[1]; if (c) { const D = Object.getOwnPropertyDescriptor(c, 'th'), f = x => { const i = x.lastIndexOf('<div class="keep'), a = `<h3>Montrer ma deuxième couleur : bon marché ou chère ?</h3><p>${BC_RULE}</p>${retBox('C', 'D')}${retBox('D', 'C')}<p>Au palier de 1, il n'y a pas de question à se poser : 1♣ – 1♥ – <b>1♠</b> ne coûte jamais cher.</p>`; return i > 0 ? x.slice(0, i) + a + x.slice(i) : x + a; }; if (D && D.get) { const g = D.get; Object.defineProperty(c, 'th', { get() { return f(g.call(c)); }, configurable: true, enumerable: true }); } else c.th = f(c.th); } }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
