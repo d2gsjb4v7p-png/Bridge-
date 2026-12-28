@@ -2652,6 +2652,12 @@ html.lxopen{overflow:hidden}
 /* v372 — toutes les séquences */
 .epsq{display:block;padding-left:4.9em;text-indent:-4.9em;line-height:1.4}.epsq i{font-style:normal;display:inline-block;width:4.9em;text-indent:0;opacity:.8;font-size:.92em}.epsq u{text-decoration:none;white-space:nowrap;margin-right:.55em;text-indent:0;display:inline-block}.epsq b{color:#8a5f00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .epsq b{color:#ffd25a}}[data-theme="dark"] .epsq b{color:#ffd25a}
+
+/* v374 — la fiche des séquences */
+.sqfl{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;background:none;border:0;border-top:1px dashed #c9971f;margin:8px 0 0;padding:10px 0 4px;min-height:42px;cursor:pointer;text-decoration:underline;text-decoration-color:#c9971f;text-underline-offset:4px}
+.sqft{display:flex;gap:8px;margin:10px 0}.sqft button{flex:1;font:inherit;font-weight:700;color:inherit;background:none;border:1px solid #c9971f;border-radius:12px;padding:10px 6px;min-height:46px;cursor:pointer}.sqft .on{background:rgba(201,151,31,.3)}
+.lxs h3.sqfok,.lxs h3.sqfno{margin:16px 0 0;font-size:19px}.sqfg{padding:8px 0;border-top:1px solid var(--line)}.sqfg p{margin:2px 0}.sqfc{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px!important}
+.sqfc span{border:1px solid;border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:17px}.sqfc.ok span{border-color:#2f9d63;background:rgba(47,157,99,.12)}.sqfc.no span{border-color:#c0392b;background:rgba(192,57,43,.1)}.sqfc b{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -7448,7 +7454,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v373';
+const APP_V = 'v374';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28534,7 +28540,7 @@ function epFan(h) {
 }
 function epTable(sa, row) {
   const L = sa ? ['La couleur de mon <b>partenaire</b>', 'Ma couleur <b>la plus longue</b>, si les adversaires ne l\'ont pas nommée', 'La carte : une séquence → <b>la plus haute</b> des cartes qui se suivent', 'La carte : pas de séquence → <b>la 4ᵉ meilleure</b>'] : ['Un <b>singleton</b>, ou deux honneurs qui se suivent', 'La couleur de mon <b>partenaire</b>', '<b>Atout</b>, si j\'ai des honneurs partout', 'Par défaut, un <b>doubleton</b>, la plus haute'];
-  return `<div class="qobox"><p class="qoh">🧭 <b>${sa ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre'}</b></p><ol class="epord">${L.map((t, i) => `<li class="${row.includes(i) ? 'on' : ''}">${t}</li>`).join('')}</ol></div>`;
+  return `<div class="qobox"><p class="qoh">🧭 <b>${sa ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre'}</b></p><ol class="epord">${L.map((t, i) => `<li class="${row.includes(i) ? 'on' : ''}">${t}</li>`).join('')}</ol>${sqfLink(sa ? 'SA' : 'C')}</div>`;
 }
 function epQ(e) {
   const [cat, dl, auc, T0, P, nom, sN, sE, sS, sO, g, tr] = e, sa = T0 === 'N', T = sa ? null : T0, need = sa ? 5 : 4, ct = sa ? '3SA' : `4${SYM[T]}`, D = { N: epH(sN), E: epH(sE), S: epH(sS), O: epH(sO) }, h = D.S, calls = auc.split(' ');
@@ -28610,9 +28616,10 @@ try { SR_TOP.unshift({ k: 'entame meilleure entame tapis eventail paon premiere 
 let EPW = { m: 'SA', q: [] };
 const EPW_M = { SA: EP_SA, C: EP_C };
 const EPW_R = {
-  SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent.<span class="epsq"><i>Franche</i> <u><b>A</b> R D</u> <u><b>R</b> D V</u> <u><b>D</b> V 10</u> <u><b>V</b> 10 9</u></span><span class="epsq"><i>Brisée</i> <u><b>A</b> R V</u> <u><b>R</b> D 10</u> <u><b>D</b> V 9</u> <u><b>V</b> 10 8</u></span><span class="epsq"><i>Intérieure</i> <u>A <b>D</b> V</u> <u>A <b>V</b> 10</u> <u>A <b>10</b> 9</u> <u>R <b>V</b> 10</u> <u>R <b>10</b> 9</u> <u>D <b>10</b> 9</u></span>'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
+  SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent. <b>R</b> D V, <b>R</b> D 10, R <b>V</b> 10.'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
   C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
-const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}`;
+const sqfLink = m => `<button type="button" class="sqfl" data-sqf="${m}">📋 Séquences admises et interdites ›</button>`;
+const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}${sqfLink(m)}`;
 const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
 function epwGen() {
   if (!EPW.q.length) EPW.q = shuffle((EPW.m === 'X' ? shuffle(EP_SA).slice(0, 4).concat(shuffle(EP_C).slice(0, 4)) : EPW_M[EPW.m]).slice());
@@ -28657,7 +28664,7 @@ epHub = function () {
   ACUR = null; PCUR = null; T2 = null; const nx = epsNext();
   show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🧭 Le chemin conseillé</h2><ol class="epst">${EPS.map(s => `<li class="${epsOk(s) ? 'ok' : s === nx ? 'on' : ''}"><i>${epsOk(s) ? '✅' : epsNo(s)}</i><span><b>${s.t}</b><small>${s.d} · objectif ${s.g} sur ${s.n}${epsST()[s.k] ? ` · votre meilleur : ${epsST()[s.k]}` : ''}</small></span></li>`).join('')}</ol><p class="epq">💡 À chaque donne, une première question : <b>« Mon partenaire a-t-il nommé une couleur ? »</b></p><div class="acts">${nx ? epsBtn(nx) : '<button class="btn" data-epw="go">▶ Rejouer sans les règles</button>'}</div></div>
   <div class="card"><h2>🎲 Ou librement</h2><p class="small">Avec les règles, rien n'est compté dans vos points faibles. Sans les règles, vos réponses comptent.</p><div class="acts">${EPS.map(s => `<button class="btn sec" data-epw="${s.k}">${s.k === 'go' ? '🗡️' : '🌱'} ${s.t}</button>`).join('')}</div></div>
-  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<p class="small">Beaucoup de cours appellent aussi « brisée » la séquence intérieure.</p><h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
 };
 // la première question, à chaque donne de l'échauffement
 { const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
@@ -28667,6 +28674,21 @@ epHub = function () {
   if (id === 'ent') { const z = _e.apply(this, arguments); try { if (!ACUR && !(typeof BIBT !== 'undefined' && BIBT)) { const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', `<div class="card ephub">${epsSay(r, ok)}<div class="acts">${go}<button class="btn sec" data-epw="hub">🧭 Le chemin des entames</button></div></div>`); } } catch (e) { console.log('v371', e); } return z; }
   show(`${topBar('🌱 Échauffement à l\'entame', `Étape ${epsNo(r.s)} sur 4`, 'menu')}<div class="wrap ephub"><div class="card rxsum"><div class="rxbig">${ok} / ${T2.n}</div>${epsSay(r, ok)}<div class="acts">${go}${again}<button class="btn sec" data-epw="hub">🧭 Le chemin des entames</button></div></div></div>`); T2 = null; window.scrollTo(0, 0); }; }
 { const _t = xpTile; xpTile = function () { const nx = epsNext(); return _t.apply(this, arguments).replace('<small>avec échauffement</small>', `<small>${nx ? `étape ${epsNo(nx)} sur 4 : ${nx.t.charAt(0).toLowerCase() + nx.t.slice(1)}` : 'chemin terminé ✅'}</small>`); }; }
+
+
+// ====================================================================
+//  v374 — LES SÉQUENCES ADMISES ET INTERDITES : une fiche, ouverte depuis les règles, sans quitter la donne
+// ====================================================================
+const SQF = {
+  SA: { ok: [['Franches', 'trois cartes qui se suivent', ['*A R D', '*R D V', '*D V 10', '*V 10 9']], ['Brisées', 'deux qui se suivent en tête, puis un trou d\'une carte', ['*A R V', '*R D 10', '*D V 9', '*V 10 8']], ['Intérieures', 'un honneur, un trou, puis deux qui se suivent. Beaucoup de cours les appellent aussi « brisées »', ['A *D V', 'A *V 10', 'A *10 9', 'R *V 10', 'R *10 9', 'D *10 9']]],
+    no: [['La troisième est trop loin', 'le trou est de deux cartes ou plus', ['R D 9', 'D V 8', 'V 10 7']], ['Aucune ne se suit', '', ['A V 9', 'R V 9', 'D 10 8']]], alt: '→ J\'entame ma <b>4ᵉ meilleure</b> : R D 9 <b>5</b> 2.', rule: 'Trois cartes comptent : deux qui se suivent, et une troisième assez proche.' },
+  C: { ok: [['Franches', 'trois cartes qui se suivent', ['*A R D', '*R D V', '*D V 10', '*V 10 9']], ['Brisées', 'les deux qui se suivent sont en tête', ['*A R V', '*R D 10', '*D V 9', '*V 10 8']], ['Deux honneurs suffisent', 'même si la troisième carte est loin', ['*A R 5', '*R D 5', '*D V 5', '*V 10 5']]],
+    no: [['Intérieures, sous l\'As', 'leur Roi ferait une levée, et mon As risque la coupe', ['A D V', 'A V 10', 'A 10 9']], ['Intérieures, sous un honneur', 'je le garde en embuscade, le déclarant ouvrira la couleur', ['R V 10', 'R 10 9', 'D 10 9']]], alt: '→ Je <b>cherche ailleurs</b> : la couleur du partenaire, un petit atout ou un doubleton.', rule: 'Les deux honneurs qui se suivent doivent être mes <b>deux plus hautes cartes</b>.' } };
+function sqfSheet(m) {
+  const F = SQF[m], L = (A, c) => A.map(([t, d, X]) => `<div class="sqfg"><p><b>${t}</b>${d ? `<br><small>${d}</small>` : ''}</p><p class="sqfc ${c}">${X.map(x => `<span>${x.replace(/\*(\S+)/, '<b>$1</b>')}</span>`).join('')}</p></div>`).join('');
+  lexSheet(`<div class="lxh"><h2>📋 Les séquences</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div><div class="sqft" role="group" aria-label="Le contrat">${[['SA', 'À Sans-Atout'], ['C', 'À la couleur']].map(([k, t]) => `<button type="button" class="${k === m ? 'on' : ''}" aria-pressed="${k === m}" data-sqf="${k}">${t}</button>`).join('')}</div><p class="lxe">${F.rule}</p><h3 class="sqfok">✅ Admises</h3><p><small>J'entame la carte en gras.</small></p>${L(F.ok, 'ok')}<h3 class="sqfno">🚫 Interdites</h3>${L(F.no, 'no')}<p>${F.alt}</p>`, 'Les séquences admises et interdites');
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-sqf]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); const o = document.querySelector('.lxs'); sqfSheet(t.dataset.sqf); if (o) { const b = document.querySelector('.sqft .on'); if (b) b.focus({ preventScroll: true }); } }, true);
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
