@@ -7448,7 +7448,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v372';
+const APP_V = 'v373';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28566,6 +28566,7 @@ function epQ(e) {
     else if (s === T) t = 'Entamer atout, c\'est attendre. Ici, vous avez mieux à faire tout de suite.';
     else if (nom.includes(s)) t = `Les adversaires ont nommé les <b>${NOMS[s]}</b> : vous travaillez pour eux.`;
     else if (sa) t = `Cette couleur est plus courte : ${w.length} carte${w.length > 1 ? 's' : ''}. Contre Sans-Atout, on attaque sa longue, pour affranchir ses petites cartes.`;
+    else if (w.length > 2 && saSeq(w) && saSeq(w).k === 'intérieure') t = `vous y avez ${cardsTxt(w.slice(0, 3))}, une séquence <b>intérieure</b>. Elle est bonne à Sans-Atout, mais déconseillée contre une couleur : gardez ${v230Nom(w[0])} au-dessus, et laissez le déclarant ouvrir cette couleur.`;
     else if (w[0] === 14 && r !== 14) t = 'Une petite carte sous l\'As : le Roi du déclarant peut faire une levée, et votre As sera coupé plus tard. Jamais contre une couleur.';
     else if (r === 14) t = 'L\'As sans le Roi : vous prenez une levée, mais vous rendez leur Roi maître. L\'As sert à prendre un honneur.';
     else if (hon(w[0])) t = `Vous ouvrez une couleur où vous avez ${v230Nom(w[0])} sans la carte juste en dessous. Vous risquez d'offrir une levée.`;
@@ -28611,7 +28612,7 @@ const EPW_M = { SA: EP_SA, C: EP_C };
 const EPW_R = {
   SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent.<span class="epsq"><i>Franche</i> <u><b>A</b> R D</u> <u><b>R</b> D V</u> <u><b>D</b> V 10</u> <u><b>V</b> 10 9</u></span><span class="epsq"><i>Brisée</i> <u><b>A</b> R V</u> <u><b>R</b> D 10</u> <u><b>D</b> V 9</u> <u><b>V</b> 10 8</u></span><span class="epsq"><i>Intérieure</i> <u>A <b>D</b> V</u> <u>A <b>V</b> 10</u> <u>A <b>10</b> 9</u> <u>R <b>V</b> 10</u> <u>R <b>10</b> 9</u> <u>D <b>10</b> 9</u></span>'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
   C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
-const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais une petite carte sous un As.</p>' : ''}`;
+const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}`;
 const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
 function epwGen() {
   if (!EPW.q.length) EPW.q = shuffle((EPW.m === 'X' ? shuffle(EP_SA).slice(0, 4).concat(shuffle(EP_C).slice(0, 4)) : EPW_M[EPW.m]).slice());
@@ -28656,7 +28657,7 @@ epHub = function () {
   ACUR = null; PCUR = null; T2 = null; const nx = epsNext();
   show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🧭 Le chemin conseillé</h2><ol class="epst">${EPS.map(s => `<li class="${epsOk(s) ? 'ok' : s === nx ? 'on' : ''}"><i>${epsOk(s) ? '✅' : epsNo(s)}</i><span><b>${s.t}</b><small>${s.d} · objectif ${s.g} sur ${s.n}${epsST()[s.k] ? ` · votre meilleur : ${epsST()[s.k]}` : ''}</small></span></li>`).join('')}</ol><p class="epq">💡 À chaque donne, une première question : <b>« Mon partenaire a-t-il nommé une couleur ? »</b></p><div class="acts">${nx ? epsBtn(nx) : '<button class="btn" data-epw="go">▶ Rejouer sans les règles</button>'}</div></div>
   <div class="card"><h2>🎲 Ou librement</h2><p class="small">Avec les règles, rien n'est compté dans vos points faibles. Sans les règles, vos réponses comptent.</p><div class="acts">${EPS.map(s => `<button class="btn sec" data-epw="${s.k}">${s.k === 'go' ? '🗡️' : '🌱'} ${s.t}</button>`).join('')}</div></div>
-  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<p class="small">Beaucoup de cours appellent aussi « brisée » la séquence intérieure.</p><h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
 };
 // la première question, à chaque donne de l'échauffement
 { const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
