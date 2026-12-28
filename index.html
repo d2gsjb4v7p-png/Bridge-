@@ -2648,6 +2648,10 @@ html.lxopen{overflow:hidden}
 .epst{list-style:none;margin:8px 0;padding:0}.epst li{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;opacity:.75}.epst li.on{background:rgba(201,151,31,.22);opacity:1}.epst li.ok{opacity:1}
 .epst i{font-style:normal;font-weight:700;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid #c9971f;display:flex;align-items:center;justify-content:center}.epst li.ok i{border:0;font-size:20px}
 .epst small{display:block;opacity:.85;font-size:13.5px}.epq{margin:12px 0}.epq1{display:block;font-weight:600;opacity:.9}
+
+/* v372 — toutes les séquences */
+.epsq{display:block;padding-left:4.9em;text-indent:-4.9em;line-height:1.4}.epsq i{font-style:normal;display:inline-block;width:4.9em;text-indent:0;opacity:.8;font-size:.92em}.epsq u{text-decoration:none;white-space:nowrap;margin-right:.55em;text-indent:0;display:inline-block}.epsq b{color:#8a5f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .epsq b{color:#ffd25a}}[data-theme="dark"] .epsq b{color:#ffd25a}
 </style>
 </head>
 <body>
@@ -7444,7 +7448,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v371';
+const APP_V = 'v372';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28605,7 +28609,7 @@ try { SR_TOP.unshift({ k: 'entame meilleure entame tapis eventail paon premiere 
 let EPW = { m: 'SA', q: [] };
 const EPW_M = { SA: EP_SA, C: EP_C };
 const EPW_R = {
-  SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute des cartes qui se suivent : <b>R</b> D V, <b>R</b> D 10, R <b>V</b> 10.'], ['Pas de séquence ?', ' La 4ᵉ en partant du haut : R 10 7 <b>5</b> 3.']],
+  SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent.<span class="epsq"><i>Franche</i> <u><b>A</b> R D</u> <u><b>R</b> D V</u> <u><b>D</b> V 10</u> <u><b>V</b> 10 9</u></span><span class="epsq"><i>Brisée</i> <u><b>A</b> R V</u> <u><b>R</b> D 10</u> <u><b>D</b> V 9</u> <u><b>V</b> 10 8</u></span><span class="epsq"><i>Intérieure</i> <u>A <b>D</b> V</u> <u>A <b>V</b> 10</u> <u>A <b>10</b> 9</u> <u>R <b>V</b> 10</u> <u>R <b>10</b> 9</u> <u>D <b>10</b> 9</u></span>'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
   C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
 const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais une petite carte sous un As.</p>' : ''}`;
 const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
@@ -28655,7 +28659,7 @@ epHub = function () {
   <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
 };
 // la première question, à chaque donne de l'échauffement
-{ const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span> Quelle carte entamez-vous ?"); return q; }; }
+{ const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
 { const _e = t2End; t2End = function () {
   const id = T2 && T2.id; if (id !== 'entw' && id !== 'ent') return _e.apply(this, arguments);
   const ok = T2.ok, k = id === 'ent' ? 'go' : EPW.m, r = epsRec(k, ok), nx = epsNext(), again = `<button class="btn${r.now && nx ? ' sec' : ''}" data-epw="${k}">↺ ${r.now ? 'Rejouer cette étape' : 'Encore un tour'}</button>`, go = r.now && nx ? epsBtn(nx) : '';
