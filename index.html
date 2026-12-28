@@ -2635,6 +2635,14 @@ html.lxopen{overflow:hidden}
 .ep4{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.ep4 summary{cursor:pointer;font-weight:700}.ep4 p{margin:10px 0 0;line-height:1.55}.epsu{white-space:nowrap;margin-right:8px;display:inline-block}
 .epord,.ep4,.eptab+.small{text-align:left!important}.epord li,.ep4 p,.ep4 summary{text-align:left!important}@media (min-width:700px){.eptap .mtap{padding-left:26px!important;padding-right:26px!important}}
 .epgo{width:100%;margin:8px 0 12px}
+
+/* v370 — l'échauffement */
+.epw{margin:10px 0;padding:8px 12px;border:1px solid #c9971f;border-radius:12px;background:rgba(201,151,31,.1);font-size:14.5px;line-height:1.35}
+.epw summary{cursor:pointer;font-weight:700}
+.epwl{margin:6px 0 0;padding-left:1.4em}.epwl li{padding:3px 0}.epwn{margin:6px 0 2px;font-weight:600}
+.ephub .acts{display:flex;flex-direction:column;gap:8px}.ephub .acts .btn{width:100%;margin:0}.ephub h3{margin:14px 0 2px}
+.epw~.eptap .mtx{display:none}.epw~.eptap .epfan{margin-top:10px}.epw~.eptap .mtap{padding-top:10px!important;padding-bottom:0!important}.epw~.cthint{display:none}.epw~.eptap .mtgH{gap:3px 8px}
+.epgo small{display:block;font-weight:400;opacity:.8}
 </style>
 </head>
 <body>
@@ -7431,7 +7439,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v369';
+const APP_V = 'v370';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28584,6 +28592,39 @@ try { SR_TOP.unshift({ k: 'entame meilleure entame tapis eventail paon premiere 
 { const _x = xpRule; xpRule = function (S) { return XP && XP.cur && /class="ctap eptap"/.test(XP.cur.p) ? '' : _x.apply(this, arguments); }; }
 // les entames travaillées à part comptent aussi pour les points faibles
 { const _a = t2Answer; t2Answer = function (i) { const T = T2, o = T && T.id === 'ent' && !T.done && T.q && T.q.o[i], S = o && xpOn() && BIL_ALL.find(x => x.id === (/data-ec="SA"/.test(T.q.p) ? 'd2' : 'd3')), res = o && o.ok ? (XP_NSP ? 0 : CONF.hes ? .5 : 1) : 0; const r = _a.apply(this, arguments); if (S) try { xpRec(S, res); save(); } catch (e) { console.log('v369', e); } return r; }; }
+
+
+// ====================================================================
+//  v370 — L'ÉCHAUFFEMENT À L'ENTAME : LE TAPIS ET LES RÈGLES SOUS LES YEUX, SANS RIEN COMPTER
+// ====================================================================
+let EPW = { m: 'SA', q: [] };
+const EPW_M = { SA: EP_SA, C: EP_C };
+const EPW_R = {
+  SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute des cartes qui se suivent : <b>R</b> D V, <b>R</b> D 10, R <b>V</b> 10.'], ['Pas de séquence ?', ' La 4ᵉ en partant du haut : R 10 7 <b>5</b> 3.']],
+  C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
+const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais une petite carte sous un As.</p>' : ''}`;
+const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
+function epwGen() {
+  if (!EPW.q.length) EPW.q = shuffle((EPW.m === 'X' ? shuffle(EP_SA).slice(0, 4).concat(shuffle(EP_C).slice(0, 4)) : EPW_M[EPW.m]).slice());
+  EP_LC = []; const q = epGen([EPW.q.pop()]); if (!q) return null; const m = /data-ec="SA"/.test(q.p) ? 'SA' : 'C';
+  return Object.assign(q, { p: q.p.replace('<p class="ctask">', `<details class="epw" open><summary>🌱 ${epwT(m)}</summary>${epwRules(m)}</details><p class="ctask">`) });
+}
+T2_BATS.entw = { ic: '🌱', t: 'Échauffement à l\'entame', d: 'Avec les règles sous les yeux', n: 6, gen: epwGen };
+function epwStart(m) { EPW = { m, q: [] }; T2_BATS.entw.n = m === 'SA' ? 6 : m === 'C' ? 5 : 8; ACUR = null; PCUR = null; t2Start('entw'); }
+function epHub() {
+  ACUR = null; PCUR = null; T2 = null;
+  show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🌱 L'échauffement</h2><p>Le tapis, votre jeu en éventail, et <b>les règles sous les yeux</b>. Chaque réponse est expliquée. Rien n'est compté : vous pouvez vous tromper.</p><div class="acts"><button class="btn" data-epw="SA">Contre Sans-Atout</button><button class="btn" data-epw="C">Contre une couleur</button><button class="btn sec" data-epw="X">Les deux, mélangés</button></div></div>
+  <div class="card"><h2>🗡️ Sans les règles</h2><p>Huit donnes, comme à la table. Vos erreurs comptent dans vos points faibles.</p><div class="acts"><button class="btn" data-epw="go">Jouer</button></div></div>
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
+}
+{ const _t = xpTile; xpTile = function () { return _t.apply(this, arguments).replace('🗡️ Seulement les entames', '🗡️ Seulement les entames <small>avec échauffement</small>').replace('data-epgo="1"', 'data-epw="hub"'); }; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-epw]'); if (!t) return; e.stopPropagation(); e.preventDefault(); xpWho(); const a = t.dataset.epw; if (a === 'hub') return epHub(); if (a === 'go') { ACUR = null; PCUR = null; return t2Start('ent'); } epwStart(a); }, true);
+// l'échauffement ne laisse aucune trace : ni carnet d'erreurs, ni point faible
+{ const _e = errAddQ; errAddQ = function (q, src) { if (src === 'entw') return; return _e.apply(this, arguments); }; }
+{ const _a = t2Answer; t2Answer = function (i) { const w = T2 && T2.id === 'entw' && !T2.done, r = _a.apply(this, arguments); if (w) try { const d = app.querySelector('.epw'); if (d) d.removeAttribute('open'); app.querySelectorAll('.card.win .confhc,.card.lose .confhc,.card.win .confhes,.card.lose .confhes,.card.lose .cause').forEach(x => x.remove()); app.querySelectorAll('.card.win > p.small,.card.lose > p.small').forEach(x => { if (/carnet/.test(x.textContent)) x.remove(); }); } catch (e) { console.log('v370', e); } return r; }; }
+{ const _e = t2End; t2End = function () { if (!T2 || T2.id !== 'entw') return _e.apply(this, arguments); const n = T2.n, ok = T2.ok, m = EPW.m, o = m === 'SA' ? 'C' : 'SA';
+  show(`${topBar('🌱 Échauffement à l\'entame', 'Terminé', 'menu')}<div class="wrap ephub"><div class="card rxsum"><div class="rxbig">${ok} / ${n}</div><p>${ok === n ? 'Les règles sont en place. Essayez maintenant sans elles.' : ok >= n * .6 ? 'Bien. Encore un tour, ou essayez sans les règles.' : 'C\'est fait pour cela. Refaites un tour : les donnes seront différentes.'}</p><div class="acts"><button class="btn" data-epw="${ok >= n * .8 ? 'go' : m}">${ok >= n * .8 ? '🗡️ Sans les règles' : '🌱 Encore un tour'}</button>${m !== 'X' ? `<button class="btn sec" data-epw="${o}">🌱 ${o === 'SA' ? 'Contre Sans-Atout' : 'Contre une couleur'}</button>` : ''}<button class="btn sec" data-epw="hub">Les entames</button></div></div></div>`); T2 = null; window.scrollTo(0, 0); }; }
+try { SR_TOP.unshift({ k: 'echauffement entame regles de base sous les yeux aide couleur sans-atout', t: 'S\'échauffer à l\'entame, avec les règles sous les yeux', a: 'Le tapis, votre jeu en éventail et les règles de base. Rien n\'est compté.', th: [['cch', 'ent2']], ex: [['t2', 'entw'], ['t2', 'ent']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
