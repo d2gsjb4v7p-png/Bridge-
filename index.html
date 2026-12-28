@@ -2643,6 +2643,11 @@ html.lxopen{overflow:hidden}
 .ephub .acts{display:flex;flex-direction:column;gap:8px}.ephub .acts .btn{width:100%;margin:0}.ephub h3{margin:14px 0 2px}
 .epw~.eptap .mtx{display:none}.epw~.eptap .epfan{margin-top:10px}.epw~.eptap .mtap{padding-top:10px!important;padding-bottom:0!important}.epw~.cthint{display:none}.epw~.eptap .mtgH{gap:3px 8px}
 .epgo small{display:block;font-weight:400;opacity:.8}
+
+/* v371 — le chemin des entames */
+.epst{list-style:none;margin:8px 0;padding:0}.epst li{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;opacity:.75}.epst li.on{background:rgba(201,151,31,.22);opacity:1}.epst li.ok{opacity:1}
+.epst i{font-style:normal;font-weight:700;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid #c9971f;display:flex;align-items:center;justify-content:center}.epst li.ok i{border:0;font-size:20px}
+.epst small{display:block;opacity:.85;font-size:13.5px}.epq{margin:12px 0}.epq1{display:block;font-weight:600;opacity:.9}
 </style>
 </head>
 <body>
@@ -7439,7 +7444,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v370';
+const APP_V = 'v371';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28625,6 +28630,38 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-epw]
 { const _e = t2End; t2End = function () { if (!T2 || T2.id !== 'entw') return _e.apply(this, arguments); const n = T2.n, ok = T2.ok, m = EPW.m, o = m === 'SA' ? 'C' : 'SA';
   show(`${topBar('🌱 Échauffement à l\'entame', 'Terminé', 'menu')}<div class="wrap ephub"><div class="card rxsum"><div class="rxbig">${ok} / ${n}</div><p>${ok === n ? 'Les règles sont en place. Essayez maintenant sans elles.' : ok >= n * .6 ? 'Bien. Encore un tour, ou essayez sans les règles.' : 'C\'est fait pour cela. Refaites un tour : les donnes seront différentes.'}</p><div class="acts"><button class="btn" data-epw="${ok >= n * .8 ? 'go' : m}">${ok >= n * .8 ? '🗡️ Sans les règles' : '🌱 Encore un tour'}</button>${m !== 'X' ? `<button class="btn sec" data-epw="${o}">🌱 ${o === 'SA' ? 'Contre Sans-Atout' : 'Contre une couleur'}</button>` : ''}<button class="btn sec" data-epw="hub">Les entames</button></div></div></div>`); T2 = null; window.scrollTo(0, 0); }; }
 try { SR_TOP.unshift({ k: 'echauffement entame regles de base sous les yeux aide couleur sans-atout', t: 'S\'échauffer à l\'entame, avec les règles sous les yeux', a: 'Le tapis, votre jeu en éventail et les règles de base. Rien n\'est compté.', th: [['cch', 'ent2']], ex: [['t2', 'entw'], ['t2', 'ent']] }); } catch (e) { }
+
+
+// ====================================================================
+//  v371 — LES ENTAMES : LE CHEMIN CONSEILLÉ, EN QUATRE ÉTAPES (libre à chacun de le suivre)
+// ====================================================================
+const EPS = [
+  { k: 'SA', t: 'Contre Sans-Atout', d: 'avec les règles', g: 5, n: 6 },
+  { k: 'C', t: 'Contre une couleur', d: 'avec les règles', g: 4, n: 5 },
+  { k: 'X', t: 'Les deux, mélangés', d: 'avec les règles', g: 6, n: 8 },
+  { k: 'go', t: 'Sans les règles', d: 'comme à la table', g: 6, n: 8 } ];
+const epsST = () => (ST.eps = ST.eps || {}), epsOk = s => (epsST()[s.k] || 0) >= s.g, epsNext = () => EPS.find(s => !epsOk(s)), epsNo = s => EPS.indexOf(s) + 1;
+const epsBtn = s => `<button class="btn" data-epw="${s.k}">▶ Étape ${epsNo(s)} : ${s.t.charAt(0).toLowerCase() + s.t.slice(1)}</button>`;
+function epsRec(k, ok) { const s = EPS.find(x => x.k === k), was = epsOk(s), S = epsST(); S[k] = Math.max(S[k] || 0, ok); save(); return { s, now: ok >= s.g, first: !was && epsOk(s) }; }
+function epsSay(r, ok) {
+  const nx = epsNext(), s = r.s;
+  if (!r.now) return `<p><b>Étape ${epsNo(s)} : l'objectif est ${s.g} sur ${s.n}.</b> ${ok >= s.g - 1 ? 'Vous y êtes presque.' : 'Prenez votre temps : les donnes seront différentes.'}</p>`;
+  return `<p>🎉 <b>Étape ${epsNo(s)} réussie.</b> ${nx ? (nx.k === 'go' ? 'Les règles sont en place. Essayez maintenant sans elles.' : epsNo(nx) > epsNo(s) ? 'Vous pouvez passer à la suivante.' : `Il vous reste l'étape ${epsNo(nx)}.`) : 'Le chemin est terminé. Revenez de temps en temps, pour garder la main.'}</p>`;
+}
+epHub = function () {
+  ACUR = null; PCUR = null; T2 = null; const nx = epsNext();
+  show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🧭 Le chemin conseillé</h2><ol class="epst">${EPS.map(s => `<li class="${epsOk(s) ? 'ok' : s === nx ? 'on' : ''}"><i>${epsOk(s) ? '✅' : epsNo(s)}</i><span><b>${s.t}</b><small>${s.d} · objectif ${s.g} sur ${s.n}${epsST()[s.k] ? ` · votre meilleur : ${epsST()[s.k]}` : ''}</small></span></li>`).join('')}</ol><p class="epq">💡 À chaque donne, une première question : <b>« Mon partenaire a-t-il nommé une couleur ? »</b></p><div class="acts">${nx ? epsBtn(nx) : '<button class="btn" data-epw="go">▶ Rejouer sans les règles</button>'}</div></div>
+  <div class="card"><h2>🎲 Ou librement</h2><p class="small">Avec les règles, rien n'est compté dans vos points faibles. Sans les règles, vos réponses comptent.</p><div class="acts">${EPS.map(s => `<button class="btn sec" data-epw="${s.k}">${s.k === 'go' ? '🗡️' : '🌱'} ${s.t}</button>`).join('')}</div></div>
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
+};
+// la première question, à chaque donne de l'échauffement
+{ const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span> Quelle carte entamez-vous ?"); return q; }; }
+{ const _e = t2End; t2End = function () {
+  const id = T2 && T2.id; if (id !== 'entw' && id !== 'ent') return _e.apply(this, arguments);
+  const ok = T2.ok, k = id === 'ent' ? 'go' : EPW.m, r = epsRec(k, ok), nx = epsNext(), again = `<button class="btn${r.now && nx ? ' sec' : ''}" data-epw="${k}">↺ ${r.now ? 'Rejouer cette étape' : 'Encore un tour'}</button>`, go = r.now && nx ? epsBtn(nx) : '';
+  if (id === 'ent') { const z = _e.apply(this, arguments); try { if (!ACUR && !(typeof BIBT !== 'undefined' && BIBT)) { const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', `<div class="card ephub">${epsSay(r, ok)}<div class="acts">${go}<button class="btn sec" data-epw="hub">🧭 Le chemin des entames</button></div></div>`); } } catch (e) { console.log('v371', e); } return z; }
+  show(`${topBar('🌱 Échauffement à l\'entame', `Étape ${epsNo(r.s)} sur 4`, 'menu')}<div class="wrap ephub"><div class="card rxsum"><div class="rxbig">${ok} / ${T2.n}</div>${epsSay(r, ok)}<div class="acts">${go}${again}<button class="btn sec" data-epw="hub">🧭 Le chemin des entames</button></div></div></div>`); T2 = null; window.scrollTo(0, 0); }; }
+{ const _t = xpTile; xpTile = function () { const nx = epsNext(); return _t.apply(this, arguments).replace('<small>avec échauffement</small>', `<small>${nx ? `étape ${epsNo(nx)} sur 4 : ${nx.t.charAt(0).toLowerCase() + nx.t.slice(1)}` : 'chemin terminé ✅'}</small>`); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
