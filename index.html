@@ -2658,6 +2658,13 @@ html.lxopen{overflow:hidden}
 .sqft{display:flex;gap:8px;margin:10px 0}.sqft button{flex:1;font:inherit;font-weight:700;color:inherit;background:none;border:1px solid #c9971f;border-radius:12px;padding:10px 6px;min-height:46px;cursor:pointer}.sqft .on{background:rgba(201,151,31,.3)}
 .lxs h3.sqfok,.lxs h3.sqfno{margin:16px 0 0;font-size:19px}.sqfg{padding:8px 0;border-top:1px solid var(--line)}.sqfg p{margin:2px 0}.sqfc{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px!important}
 .sqfc span{border:1px solid;border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:17px}.sqfc.ok span{border-color:#2f9d63;background:rgba(47,157,99,.12)}.sqfc.no span{border-color:#c0392b;background:rgba(192,57,43,.1)}.sqfc b{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* v375 — à ne pas faire */
+.epn{margin:16px 0 6px;padding:12px 14px;border:2px solid #c0392b;border-radius:14px;background:rgba(192,57,43,.07);text-align:left}
+.epn p,.epn li{text-align:left!important}.epnh{margin:0 0 4px!important;font-size:1.05em}
+.epn ul{list-style:none;margin:0;padding:0}.epn li{padding:9px 8px;border-top:1px solid rgba(192,57,43,.35)}.epn li:first-child{border-top:0}.epn li>span{display:block;margin-top:2px;line-height:1.4}
+.epn li.on{background:rgba(192,57,43,.2);border-radius:10px}.epn em{display:inline-block;font-style:normal;font-size:.78em;font-weight:700;background:#b03225;color:#fff;border-radius:999px;padding:2px 9px;margin:0 8px 3px 0}
+.sqf2{display:flex;gap:6px;border-top:1px dashed #c9971f;margin-top:8px}.sqf2 .sqfl{border-top:0;margin:0;flex:1;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -7454,7 +7461,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v374';
+const APP_V = 'v375';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28619,12 +28626,12 @@ const EPW_R = {
   SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent. <b>R</b> D V, <b>R</b> D 10, R <b>V</b> 10.'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
   C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
 const sqfLink = m => `<button type="button" class="sqfl" data-sqf="${m}">📋 Séquences admises et interdites ›</button>`;
-const epwRules = m => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}${sqfLink(m)}`;
+const epwRules = (m, two) => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}${two ? `<div class="sqf2">${sqfLink(m).replace('admises et interdites ', '')}<button type="button" class="sqfl" data-epn="${m}">⛔ À ne pas faire ›</button></div>` : sqfLink(m)}`;
 const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
 function epwGen() {
   if (!EPW.q.length) EPW.q = shuffle((EPW.m === 'X' ? shuffle(EP_SA).slice(0, 4).concat(shuffle(EP_C).slice(0, 4)) : EPW_M[EPW.m]).slice());
   EP_LC = []; const q = epGen([EPW.q.pop()]); if (!q) return null; const m = /data-ec="SA"/.test(q.p) ? 'SA' : 'C';
-  return Object.assign(q, { p: q.p.replace('<p class="ctask">', `<details class="epw" open><summary>🌱 ${epwT(m)}</summary>${epwRules(m)}</details><p class="ctask">`) });
+  return Object.assign(q, { p: q.p.replace('<p class="ctask">', `<details class="epw" open><summary>🌱 ${epwT(m)}</summary>${epwRules(m, 1)}</details><p class="ctask">`) });
 }
 T2_BATS.entw = { ic: '🌱', t: 'Échauffement à l\'entame', d: 'Avec les règles sous les yeux', n: 6, gen: epwGen };
 function epwStart(m) { EPW = { m, q: [] }; T2_BATS.entw.n = m === 'SA' ? 6 : m === 'C' ? 5 : 8; ACUR = null; PCUR = null; t2Start('entw'); }
@@ -28664,7 +28671,7 @@ epHub = function () {
   ACUR = null; PCUR = null; T2 = null; const nx = epsNext();
   show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🧭 Le chemin conseillé</h2><ol class="epst">${EPS.map(s => `<li class="${epsOk(s) ? 'ok' : s === nx ? 'on' : ''}"><i>${epsOk(s) ? '✅' : epsNo(s)}</i><span><b>${s.t}</b><small>${s.d} · objectif ${s.g} sur ${s.n}${epsST()[s.k] ? ` · votre meilleur : ${epsST()[s.k]}` : ''}</small></span></li>`).join('')}</ol><p class="epq">💡 À chaque donne, une première question : <b>« Mon partenaire a-t-il nommé une couleur ? »</b></p><div class="acts">${nx ? epsBtn(nx) : '<button class="btn" data-epw="go">▶ Rejouer sans les règles</button>'}</div></div>
   <div class="card"><h2>🎲 Ou librement</h2><p class="small">Avec les règles, rien n'est compté dans vos points faibles. Sans les règles, vos réponses comptent.</p><div class="acts">${EPS.map(s => `<button class="btn sec" data-epw="${s.k}">${s.k === 'go' ? '🗡️' : '🌱'} ${s.t}</button>`).join('')}</div></div>
-  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}</div></div>`); window.scrollTo(0, 0);
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}${epnBox('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}${epnBox('C')}</div></div>`); window.scrollTo(0, 0);
 };
 // la première question, à chaque donne de l'échauffement
 { const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
@@ -28689,6 +28696,34 @@ function sqfSheet(m) {
   lexSheet(`<div class="lxh"><h2>📋 Les séquences</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div><div class="sqft" role="group" aria-label="Le contrat">${[['SA', 'À Sans-Atout'], ['C', 'À la couleur']].map(([k, t]) => `<button type="button" class="${k === m ? 'on' : ''}" aria-pressed="${k === m}" data-sqf="${k}">${t}</button>`).join('')}</div><p class="lxe">${F.rule}</p><h3 class="sqfok">✅ Admises</h3><p><small>J'entame la carte en gras.</small></p>${L(F.ok, 'ok')}<h3 class="sqfno">🚫 Interdites</h3>${L(F.no, 'no')}<p>${F.alt}</p>`, 'Les séquences admises et interdites');
 }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-sqf]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); const o = document.querySelector('.lxs'); sqfSheet(t.dataset.sqf); if (o) { const b = document.querySelector('.sqft .on'); if (b) b.focus({ preventScroll: true }); } }, true);
+
+
+// ====================================================================
+//  v375 — LES ENTAMES : CE QU'IL NE FAUT SURTOUT PAS FAIRE, ET POURQUOI (un encadré à Sans-Atout, un à la couleur)
+// ====================================================================
+const EPN = {
+  SA: [['Oublier la couleur de mon partenaire', 'S\'il l\'a nommée, il y a de la longueur et des honneurs. Sans mon aide, il ne pourra pas l\'affranchir à temps.'],
+    ['Entamer une couleur nommée par les adversaires', 'Ils y sont longs et forts. J\'affranchis leurs cartes à leur place.'],
+    ['Attaquer une couleur plus courte que ma longue', 'À Sans-Atout, je ne couperai jamais. Une couleur courte ne me donne aucune levée de longueur, et j\'aide souvent le déclarant.'],
+    ['Jouer un honneur isolé', 'Avec A 9 7 5 2, je joue le 5, pas l\'As. L\'As est ma <b>reprise</b> : la carte qui me rendra la main quand ma couleur sera affranchie.'],
+    ['Jouer petit avec une séquence', 'Avec R D V 5 2, si je joue le 5, le déclarant peut gagner avec un simple 10.']],
+  C: [['Jouer une petite carte sous un As', 'Le Roi du déclarant fait une levée qu\'il n\'aurait pas eue. Et mon As risque d\'être coupé plus tard.'],
+    ['Jouer l\'As sans le Roi', 'Mon As ne ramasse que des petites cartes, et leur Roi devient maître. Un As est fait pour prendre un honneur.'],
+    ['Entamer sous un honneur isolé', 'Avec R 8 5 ou D 6 3, j\'offre souvent une levée. Si j\'attends que le déclarant joue cette couleur, mon honneur a plus de chances de gagner.'],
+    ['Jouer atout par réflexe', 'Je retire mes propres atouts, ceux qui pouvaient couper, et je perds un temps pour installer mes levées.'],
+    ['Jouer petit avec deux honneurs qui se suivent', 'Avec R D 5, le 5 peut leur offrir une levée bon marché. Le Roi, lui, fait tomber l\'As et rend ma Dame maîtresse.']] };
+const epnBox = m => `<div class="epn" data-m="${m}"><p class="epnh">⛔ <b>À ne surtout pas faire ${m === 'SA' ? 'contre Sans-Atout' : 'contre une couleur'}</b></p><ul>${EPN[m].map(([t, w], i) => `<li data-i="${i}"><b>${t}</b><span>${w}</span></li>`).join('')}</ul>${m === 'C' ? '<p class="small">La couleur nommée par le partenaire fait exception : là, on peut jouer un honneur ou l\'As.</p>' : ''}</div>`;
+// quelle faute, pour cette carte ? (-1 : aucune des cinq)
+function epnOf(e, s, r) {
+  const sa = e[3] === 'N', T = e[3], P = e[4], h = epH(e[8]), w = h[s], gs = e[10][0], sup = w.length > 1 && w[1] === w[0] - 1;
+  if (sa) { if (P) return s === P ? -1 : 0; if (s !== gs) return e[5].includes(s) ? 1 : w.length < n(h, gs) ? 2 : -1; const q = saSeq(w); if (q) return r < 9 && r < q.r - 1 ? 4 : -1; return r >= 11 ? 3 : -1; }
+  if (s === P) return -1; if (s === T) return gs === T ? -1 : 3; if (w.length < 2) return -1;
+  if (w[0] >= 11 && sup) return r < w[1] ? 4 : -1; if (w[0] === 14) return r === 14 ? 1 : 0; return w[0] >= 11 ? 2 : -1;
+}
+{ const _q = epQ; epQ = function (e) { const q = _q(e), h = epH(e[8]); let i = 0; SU.forEach(s => h[s].forEach(r => { const o = q.o[i++]; if (o[1]) o[2] += epnBox(e[3] === 'N' ? 'SA' : 'C'); else { const k = epnOf(e, s, r); if (k >= 0) o[2] += `<span class="epnx" data-x="${k}"></span>`; } })); return q; }; }
+// la faute commise se voit dans l'encadré
+new MutationObserver(() => { try { app.querySelectorAll('.epnx:not([data-ok])').forEach(x => { x.dataset.ok = '1'; const li = app.querySelector(`.epn li[data-i="${x.dataset.x}"]`); if (li && !li.classList.contains('on')) { li.classList.add('on'); li.insertAdjacentHTML('afterbegin', '<em>Votre carte</em>'); } }); } catch (e) { console.log('v375', e); } }).observe(app, { childList: true, subtree: true });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-epn]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); lexSheet(`<div class="lxh"><h2>⛔ À éviter</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div>${epnBox(t.dataset.epn)}`, 'Ce qu\'il ne faut pas faire à l\'entame'); }, true);
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
