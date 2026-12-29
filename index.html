@@ -2731,6 +2731,14 @@ html.lxopen{overflow:hidden}
 @media (min-width:560px) and (max-width:999px){.agw-teen>.agart{object-position:100% 38%}}
 @media (min-width:560px){.salon{--hub:170px;max-width:560px;margin:0 auto}.salon b{font-size:21px}.salon small{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.hub{transition:none}}
+
+/* v381 — un geste pour se choisir, un bouton pour embarquer */
+.porw{position:relative;display:block}.porw em{position:absolute;right:2%;bottom:2%;width:36px;height:36px;border-radius:50%;background:#1f8a5b;border:3px solid #ffe9a8;box-sizing:border-box;color:#fff;font:800 19px/30px var(--f-body,sans-serif);text-align:center;transform:scale(0);transition:transform .2s ease}
+.porme.on .porw em{transform:scale(1)}.porme .porw+b{margin-top:10px}.porme .hub,.porme b,.porme small{transition:opacity .2s ease,filter .2s ease,box-shadow .2s ease}
+.porsel.done .porme:not(.on) .hub{filter:saturate(.65) brightness(.82)}.porsel.done .porme:not(.on) b,.porsel.done .porme:not(.on) small{opacity:.72}
+.agedoor.adult .salon .porgo{display:block;width:100%;margin:16px 0 0;padding:15px 14px;border-radius:999px;font:800 18px/1.2 var(--f-body,sans-serif);text-align:center;color:#0e2236!important;background:#e3c47a!important;box-shadow:0 3px 0 #9c7a2c!important}
+.agedoor.adult .salon .porgo.off{background:transparent!important;color:#f0d9a0!important;box-shadow:inset 0 0 0 1.5px rgba(227,196,122,.55)!important;cursor:default;opacity:1}
+@media (prefers-reduced-motion:reduce){.porw em,.porme .hub{transition:none}}
 </style>
 </head>
 <body>
@@ -7527,7 +7535,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v380';
+const APP_V = 'v381';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28877,12 +28885,15 @@ const POR_WHO = {
   O: ['chicane', 'La princesse Nour Sanzatou', 'Égyptologue et aviatrice, elle brille à 3SA.'],
   P: ['duke', 'The Duke of Blackwood', 'Il n\'élève jamais la voix : son sourcil gauche s\'en charge.'],
 };
+// on touche son portrait pour se choisir ; un seul bouton, toujours le même, pour embarquer
+const porGo = g => g ? `<button type="button" class="btn porgo" data-agesex="${g}">Embarquer en ${g === 'f' ? 'Archiduchesse' : 'Archiduc'} ›</button>` : '<button type="button" class="btn porgo off" disabled>Touchez votre portrait</button>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-porsel]'); if (!t) return; e.stopPropagation(); e.preventDefault(); const S = t.closest('.salon'); S.querySelectorAll('[data-porsel]').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); S.querySelector('.porsel').classList.add('done'); S.querySelector('.porgo').outerHTML = porGo(t.dataset.porsel); }, true);
 function porSalon() {
   const g = ['adulte', 'confirme', 'expert', 'champion'].includes(ST.prof) ? ST.opt.genre : '';
-  const me = (s, k, a, b) => `<button type="button" class="porme${g === s ? ' on' : ''}" data-agesex="${s}" aria-label="Je suis ${a.replace(/^L/, 'l')} ${b}">${porImg(k)}<b>${a}</b><small>${b}</small><i>${g === s ? 'Continuer' : 'Choisir'}</i></button>`;
+  const me = (s, k, a, b) => `<button type="button" class="porme${g === s ? ' on' : ''}" data-porsel="${s}" aria-pressed="${g === s}" aria-label="${a} ${b}"><span class="porw">${porImg(k)}<em aria-hidden="true">✓</em></span><b>${a}</b><small>${b}</small></button>`;
   const he = k => { const [p, n, t] = POR_WHO[k]; return `<button type="button" class="porhe" data-por="${k}" aria-label="${n} : lire sa présentation">${porImg(p)}<span class="port"><b>${n}</b><small>${t}</small></span></button>`; };
   const h = t => `<h3 class="porh"><span>${t}</span></h3>`;
-  return `<div class="salon">${h('Vous êtes')}<div class="por2">${me('m', 'archiduc', 'L\'Archiduc', 'Friedrich-Wilhelm von Spilkarte')}${me('f', 'archiduchesse', 'L\'Archiduchesse', 'Augusta-Theresia von Spilkarte')}</div>
+  return `<div class="salon">${h('Choisissez votre personnage')}<div class="por2 porsel${g ? ' done' : ''}" role="group" aria-label="Votre personnage">${me('m', 'archiduc', 'L\'Archiduc', 'Friedrich-Wilhelm von Spilkarte')}${me('f', 'archiduchesse', 'L\'Archiduchesse', 'Augusta-Theresia von Spilkarte')}</div>${porGo(g)}
   ${h('Votre partenaire')}<div class="por1">${he('N')}</div>${h('Vos adversaires')}<div class="por2">${he('E')}${he('O')}</div>${h('Votre professeur')}<div class="por1 inv">${he('P')}</div></div>`;
 }
 { const _ag = ageGate; ageGate = function () { const r = _ag.apply(this, arguments); try {
