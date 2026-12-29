@@ -2676,6 +2676,12 @@ html.lxopen{overflow:hidden}
 .eptap:not([data-mk]) .epfan::after{content:"👆 Touchez, ou glissez le doigt";position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#fff;pointer-events:none}
 .ctap.eptap .epc.eppv{transform:rotate(var(--a)) translateY(calc(var(--w)*-.36));box-shadow:0 0 0 3px #ffd25a,0 6px 12px rgba(0,0,0,.4)}
 .epbub{position:absolute;left:50%;top:calc(var(--w)*-1.9);transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#fffdf6;border:3px solid #ffd25a;border-radius:14px;padding:6px 18px;font-size:38px;line-height:1.1;font-weight:700;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}.epbub i{font-style:normal}
+
+/* v377 — quelle carte, quel message */
+.epml{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;background:rgba(201,151,31,.16);border:1px solid #c9971f;border-radius:12px;padding:10px 12px;margin:8px 0 4px;min-height:46px;cursor:pointer}
+.epmc{display:inline-block;border:1px solid #2f9d63;background:rgba(47,157,99,.12);border-radius:8px;padding:3px 10px;white-space:nowrap}.epmc b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.epmd{border:2px solid #c9971f;border-radius:14px;padding:10px 14px;margin:12px 0;background:rgba(201,151,31,.12)}
+.epmr{border-top:1px solid var(--line);padding:8px 6px}.epmr p{margin:3px 0}.epmr.on{background:rgba(201,151,31,.24);border-radius:10px}.epmr em{display:inline-block;font-style:normal;font-size:.78em;font-weight:700;background:#8a5f00;color:#fff;border-radius:999px;padding:2px 9px}
 </style>
 </head>
 <body>
@@ -7472,7 +7478,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v376';
+const APP_V = 'v377';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28635,7 +28641,7 @@ let EPW = { m: 'SA', q: [] };
 const EPW_M = { SA: EP_SA, C: EP_C };
 const EPW_R = {
   SA: [['La couleur de mon partenaire', ', s\'il en a nommé une. 2 cartes : la plus haute.'], ['Sinon, ma plus longue', ', sauf si les adversaires l\'ont nommée.'], ['La carte : une séquence ?', ' La plus haute de celles qui se suivent. <b>R</b> D V, <b>R</b> D 10, R <b>V</b> 10.'], ['Pas de séquence ?', ' La 4ᵉ : R 10 7 <b>5</b> 3.']],
-  C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
+  C: [['Un singleton', ', pour couper. Ou <b>deux honneurs qui se suivent</b> : <b>A</b> R, <b>R</b> D, <b>D</b> V, <b>V</b> 10.'], ['La couleur de mon partenaire', ' : 2 cartes, la plus haute ; 3, la plus petite ; 4, l\'avant-dernière ; avec l\'As, l\'As.'], ['Un petit atout', ', si j\'ai un honneur isolé dans chaque autre couleur.'], ['Sinon, un doubleton', ', la plus haute : <b>8</b> 3.']] };
 const sqfLink = m => `<button type="button" class="sqfl" data-sqf="${m}">📋 Séquences admises et interdites ›</button>`;
 const epwRules = (m, two) => `<ol class="epwl">${EPW_R[m].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${m === 'C' ? '<p class="epwn">🚫 Jamais sous un As. Ni dans R V 10 ou D 10 9 : bon à Sans-Atout, déconseillé ici.</p>' : ''}${two ? `<div class="sqf2">${sqfLink(m).replace('admises et interdites ', '')}<button type="button" class="sqfl" data-epn="${m}">⛔ À ne pas faire ›</button></div>` : sqfLink(m)}`;
 const epwT = m => m === 'SA' ? 'Contre Sans-Atout, dans l\'ordre' : 'Contre une couleur, dans l\'ordre';
@@ -28682,7 +28688,7 @@ epHub = function () {
   ACUR = null; PCUR = null; T2 = null; const nx = epsNext();
   show(`${topBar('🗡️ Les entames', 'Jeu express', 'menu')}<div class="wrap ephub"><div class="card"><h2>🧭 Le chemin conseillé</h2><ol class="epst">${EPS.map(s => `<li class="${epsOk(s) ? 'ok' : s === nx ? 'on' : ''}"><i>${epsOk(s) ? '✅' : epsNo(s)}</i><span><b>${s.t}</b><small>${s.d} · objectif ${s.g} sur ${s.n}${epsST()[s.k] ? ` · votre meilleur : ${epsST()[s.k]}` : ''}</small></span></li>`).join('')}</ol><p class="epq">💡 À chaque donne, une première question : <b>« Mon partenaire a-t-il nommé une couleur ? »</b></p><div class="acts">${nx ? epsBtn(nx) : '<button class="btn" data-epw="go">▶ Rejouer sans les règles</button>'}</div></div>
   <div class="card"><h2>🎲 Ou librement</h2><p class="small">Avec les règles, rien n'est compté dans vos points faibles. Sans les règles, vos réponses comptent.</p><div class="acts">${EPS.map(s => `<button class="btn sec" data-epw="${s.k}">${s.k === 'go' ? '🗡️' : '🌱'} ${s.t}</button>`).join('')}</div></div>
-  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}${epnBox('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}${epnBox('C')}</div></div>`); window.scrollTo(0, 0);
+  <div class="card"><h2>📌 Les règles</h2><h3>${epwT('SA')}</h3>${epwRules('SA')}<button type="button" class="sqfl" data-epm="SA">💬 Quelle carte, quel message ? ›</button>${epnBox('SA')}<h3>${epwT('C')}</h3>${epwRules('C')}<button type="button" class="sqfl" data-epm="C">💬 Quelle carte, quel message ? ›</button>${epnBox('C')}</div></div>`); window.scrollTo(0, 0);
 };
 // la première question, à chaque donne de l'échauffement
 { const _g = T2_BATS.entw.gen; T2_BATS.entw.gen = function () { const q = _g.apply(this, arguments); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
@@ -28759,6 +28765,35 @@ window.addEventListener('click', e => { const t = e.target.closest && e.target.c
   document.addEventListener('pointerup', e => { if (!G || e.pointerId !== G.id) return; const c = G.mv && G.c; clear(); G = null; if (c) { mute = Date.now() + 350; c.click(); } });
   window.addEventListener('click', e => { if (e.isTrusted && Date.now() < mute) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   document.addEventListener('pointercancel', () => { clear(); G = null; }); }
+
+
+// ====================================================================
+//  v377 — QUELLE CARTE, QUEL MESSAGE ? (le lien du point 3, avec la donne en cours)
+// ====================================================================
+const EPM = {
+  C: [['1', 'Une seule', '*7', 'Je veux couper au prochain tour.'], ['2', '2 cartes', '*8 3', 'Nombre pair. Je joue le 8, puis le 3 : je <b>descends</b>.'], ['3', '3 cartes', 'D 6 *2', 'Nombre impair. Je joue le 2, puis le 6 : je <b>monte</b>.'], ['4', '4 cartes', '6 4 *3 2', 'Nombre pair. Je joue le 3, puis le 2 : je <b>descends</b>.'], ['h', 'Deux honneurs qui se suivent', '*R D 5', 'J\'ai la carte juste en dessous.'], ['a', 'Avec l\'As', '*A 8 4', 'Je ne joue jamais petit sous un As.']],
+  SA: [['q', 'Une séquence', '*D V 10 6', 'J\'ai la carte juste en dessous. Je n\'ai pas celle juste au-dessus.'], ['4e', 'Ma longue, sans séquence', 'R 10 7 *5 3', 'J\'ai exactement 3 cartes plus fortes que celle-ci.'], ['2', 'Sa couleur, 2 cartes', '*9 4', 'Nombre pair. Je commence par la plus haute, pour ne pas le bloquer.'], ['3', 'Sa couleur, 3 cartes avec un honneur', 'R 7 *2', 'Nombre impair. Je garde mon honneur pour prendre une levée utile.'], ['1', 'Sa couleur, une seule carte', '*5', 'Je lui ouvre sa couleur. Je ne pourrai pas la rejouer.']] };
+const epmC = x => `<span class="epmc">${x.replace(/\*(\S+)/, '<b>$1</b>')}</span>`;
+function epmKind(e) { const c = epH(e[8])[e[10][0]], g = { A: 14, K: 13, Q: 12, J: 11, T: 10 }[e[10][1]] || +e[10][1], k = c.length, sa = e[3] === 'N', cat = e[0];
+  if (cat === 'at') return { k: 'at', c, g }; if (cat === 'pS' || cat === 'pC' || cat === 'db') return { k: k === 1 ? '1' : g === 14 ? 'a' : k > 2 && g >= 11 ? 'h' : k % 2 ? '3' : k === 2 ? '2' : '4', c, g }; if (cat === 'si') return { k: '1', c, g }; if (cat === 'sq') return { k: 'h', c, g }; return { k: saSeq(c) ? 'q' : '4e', c, g }; }
+// ce que mon partenaire comprend, avec les vraies cartes de la donne
+function epmDeal(e) {
+  const sa = e[3] === 'N', s = e[10][0], D = { N: epH(e[6]), E: epH(e[7]), S: epH(e[8]), O: epH(e[9]) }, { k, c, g } = epmKind(e), N = NOMS[s], sp = x => `${x} ${x > 1 ? NOMS[s] : NOM[s]}`, me = c.length, nx = c[c.indexOf(g) + 1]; let t;
+  if (k === 'at') t = `Un petit atout n'envoie aucun message sur ma main. Il dit seulement : « Je n'avais pas mieux à entamer. »`;
+  else if (k === '1') t = `C'est ma seule carte. Mon partenaire voit ${sp(n(D.O, s))} au mort et en a ${n(D.N, s)}. ${sa ? 'Il sait que je ne pourrai pas rejouer la couleur.' : 'S\'il prend la main, il rejoue la couleur, et je coupe.'}`;
+  else if (k === '2' || k === '4') t = `J'ai ${sp(me)}, un nombre <b>pair</b>. Je joue ${CTN(s, g)}, et au tour suivant ${CTN(s, nx)} : je <b>descends</b>. Mon partenaire en a ${n(D.N, s)} et en voit ${n(D.O, s)} au mort : il en reste ${me + n(D.E, s)} pour le déclarant et moi. S'il m'en donne ${me}, le déclarant en a ${n(D.E, s)}. ${sa ? 'Il sait alors si sa couleur est affranchie.' : 'Il sait alors combien de ses honneurs passeront avant la coupe.'}`;
+  else if (k === '3') t = `J'ai ${sp(me)}, un nombre <b>impair</b>. Je joue ${CTN(s, g)}, puis une carte plus haute : je <b>monte</b>. Mon partenaire en a ${n(D.N, s)} et en voit ${n(D.O, s)} au mort : il en reste ${me + n(D.E, s)} pour le déclarant et moi. S'il m'en donne ${me}, le déclarant en a ${n(D.E, s)}.`;
+  else if (k === 'a') t = `Je joue l'As, puis je continue la couleur. Mon partenaire sait que je n'ai pas joué une petite carte sous un As.`;
+  else if (k === 'h' || k === 'q') { const in_ = k === 'q' && c[0] !== g; t = `Je joue ${CTN(s, g)}. Mon partenaire comprend que j'ai aussi ${v230Nom(nx)}${in_ ? `. J'ai peut-être un honneur plus haut, et c'est le cas : ${v230Nom(c[0])}` : g < 14 ? `, mais pas ${v230Nom(g + 1)}` : ''}. ${g < 14 && !in_ ? `S'il ne le voit ni chez lui ni au mort, il est chez le déclarant.` : 'Il sait qu\'il peut rejouer la couleur.'}`; }
+  else { const up = h => h[s].filter(r => r > g).length, a = up(D.N), b = up(D.O), d = up(D.E); t = `Je joue ${CTN(s, g)}, ma 4ᵉ meilleure. Mon partenaire applique la <b>règle de 11</b> : 11 − ${g} = <b>${11 - g}</b>. Il y a ${11 - g} carte${11 - g > 1 ? 's' : ''} plus forte${11 - g > 1 ? 's' : ''} que la mienne dans les trois autres jeux. Il en a ${a}, le mort ${b} : le déclarant en a donc <b>${d}</b>.`; }
+  return `<div class="epmd"><p><b>Sur votre donne</b></p><p>${SYM[s]} ${epmC(c.map(r => (r === g ? '*' : '') + rk(r)).join(' '))}</p><p>${t}</p>${k === '2' || k === '4' || k === '3' ? '<p class="small">Un autre partage est parfois possible. Les enchères et la hauteur des cartes l\'aident à trancher.</p>' : ''}</div>`;
+}
+function epmSheet(m, e) {
+  const on = e ? epmKind(e).k : '', rows = EPM[m].map(([k, t, x, w]) => `<div class="epmr${k === on ? ' on' : ''}">${k === on ? '<em>Votre cas</em>' : ''}<p><b>${t}</b> ${epmC(x)}</p><p>${w}</p></div>`).join('');
+  lexSheet(`<div class="lxh"><h2>💬 Quelle carte ?</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div><p>Ma carte d'entame <b>parle à mon partenaire</b>. Il ne voit pas ma main : elle lui dit combien j'ai de cartes, ou quels honneurs.</p>${e ? epmDeal(e) : ''}<h3>${m === 'SA' ? 'Contre Sans-Atout' : 'Contre une couleur'}</h3><p><small>J'entame la carte en gras.</small></p>${rows}<p class="lxe"><b>Pour retenir</b><br>${m === 'C' ? 'Je <b>descends</b> : nombre <b>pair</b>. Je <b>monte</b> : nombre <b>impair</b>.' : 'Un honneur promet celui <b>juste en dessous</b>. Une petite carte dit : « j\'en ai <b>3 au-dessus</b> ».'}</p>`, 'Quelle carte, quel message');
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-epm]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); const [m, i] = t.dataset.epm.split(':'); epmSheet(m, i ? EP[+i] : null); }, true);
+{ const _q = epQ; epQ = function (e) { const q = _q(e), g = q.o.find(x => x[1]), i = EP.indexOf(e), a = g[2].indexOf('<b>Je choisis la carte.</b>'), z = g[2].indexOf('</li>', a); if (a > 0 && z > 0) g[2] = g[2].slice(0, z) + `<button type="button" class="epml" data-epm="${e[3] === 'N' ? 'SA' : 'C'}:${i}">💬 Pourquoi cette carte ? Le message à mon partenaire ›</button>` + g[2].slice(z); return q; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
