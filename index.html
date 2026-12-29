@@ -2665,6 +2665,17 @@ html.lxopen{overflow:hidden}
 .epn ul{list-style:none;margin:0;padding:0}.epn li{padding:9px 8px;border-top:1px solid rgba(192,57,43,.35)}.epn li:first-child{border-top:0}.epn li>span{display:block;margin-top:2px;line-height:1.4}
 .epn li.on{background:rgba(192,57,43,.2);border-radius:10px}.epn em{display:inline-block;font-style:normal;font-size:.78em;font-weight:700;background:#b03225;color:#fff;border-radius:999px;padding:2px 9px;margin:0 8px 3px 0}
 .sqf2{display:flex;gap:6px;border-top:1px dashed #c9971f;margin-top:8px}.sqf2 .sqfl{border-top:0;margin:0;flex:1;white-space:nowrap}
+
+/* v376 — choisir sa carte */
+.suret .sureback{background:rgba(201,151,31,.2)!important;border:2px solid #c9971f!important;color:var(--ink)!important;font-weight:700}
+.epnr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}.epnr .surev{font-size:24px;margin:0}
+.epnb{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:none;border:1px solid var(--line);border-radius:12px;min-width:66px;min-height:56px;padding:6px 8px;cursor:pointer;white-space:nowrap}.epnb0{min-width:66px}
+.epnb span{display:inline-flex;gap:3px;align-items:center;background:#fffdf6;border-radius:7px;padding:4px 7px}.epnb b,.epnb i{font-style:normal}.epnt{opacity:.85}
+.epnb .epS,.epbub.epS{color:#0b0b0b}.epnb .epH,.epbub.epH{color:#a8071a}.epnb .epD,.epbub.epD{color:#d06a00}.epnb .epC,.epbub.epC{color:#4c5560}
+.eptap .epfan{touch-action:pan-y;-webkit-touch-callout:none}.epw~.cthint,.wrap:has(.eptap) .cthint{display:none}
+.eptap:not([data-mk]) .epfan::after{content:"👆 Touchez, ou glissez le doigt";position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#fff;pointer-events:none}
+.ctap.eptap .epc.eppv{transform:rotate(var(--a)) translateY(calc(var(--w)*-.36));box-shadow:0 0 0 3px #ffd25a,0 6px 12px rgba(0,0,0,.4)}
+.epbub{position:absolute;left:50%;top:calc(var(--w)*-1.9);transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#fffdf6;border:3px solid #ffd25a;border-radius:14px;padding:6px 18px;font-size:38px;line-height:1.1;font-weight:700;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}.epbub i{font-style:normal}
 </style>
 </head>
 <body>
@@ -7461,7 +7472,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v375';
+const APP_V = 'v376';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28724,6 +28735,30 @@ function epnOf(e, s, r) {
 // la faute commise se voit dans l'encadré
 new MutationObserver(() => { try { app.querySelectorAll('.epnx:not([data-ok])').forEach(x => { x.dataset.ok = '1'; const li = app.querySelector(`.epn li[data-i="${x.dataset.x}"]`); if (li && !li.classList.contains('on')) { li.classList.add('on'); li.insertAdjacentHTML('afterbegin', '<em>Votre carte</em>'); } }); } catch (e) { console.log('v375', e); } }).observe(app, { childList: true, subtree: true });
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-epn]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); lexSheet(`<div class="lxh"><h2>⛔ À éviter</h2><button class="btn sec" type="button" data-lx="close">Fermer</button></div>${epnBox(t.dataset.epn)}`, 'Ce qu\'il ne faut pas faire à l\'entame'); }, true);
+
+
+// ====================================================================
+//  v376 — CHOISIR SA CARTE SANS SE TROMPER : revenir en un geste, glisser vers la voisine, faire défiler l'éventail du doigt
+// ====================================================================
+{ const _o = sureOpen; sureOpen = function (el) {
+  const r = _o.apply(this, arguments); try { const c = SURE && SURE.card, tap = c && c.querySelector('.ctap'), s = c && c.querySelector('.sure'); if (!r || !tap || !s || !CT_RX.test(ctNorm(el.textContent))) return r;
+    s.classList.add('suret'); const back = s.querySelector('.sureback'); if (back) { back.innerHTML = '🃏 Choisir une autre carte<small>retour à mon jeu</small>'; s.prepend(back); }
+    const L = [...tap.querySelectorAll('.epc')], i = L.findIndex(x => ctNorm(x.getAttribute('aria-label')) === ctNorm(el.textContent)), v = s.querySelector('.surev');
+    if (L.length && i >= 0 && v) { const nb = (k, side) => { const x = L[k]; return x ? `<button type="button" class="epnb" data-epk="${k}" aria-label="Plutôt ${x.getAttribute('aria-label')}">${side < 0 ? '‹ ' : ''}<span class="ep${x.dataset.k[1]}">${x.innerHTML}</span>${side > 0 ? ' ›' : ''}</button>` : '<span class="epnb0"></span>'; }; const box = document.createElement('div'); box.className = 'epnr'; v.replaceWith(box); box.innerHTML = nb(i - 1, -1) + nb(i + 1, 1); box.insertBefore(v, box.lastElementChild); box.insertAdjacentHTML('afterend', '<p class="small epnt">Mauvaise carte touchée ? La voisine est juste à côté.</p>'); }
+  } catch (e) { console.log('v376', e); } return r; }; }
+{ const _b = sureBack; sureBack = function () { const t = SURE && SURE.card.querySelector('.ctap'); const r = _b.apply(this, arguments); if (t && !SURE_BK) { t.querySelectorAll('.ctsel').forEach(x => x.classList.remove('ctsel')); } return r; }; }
+let SURE_BK = false;
+// une autre carte touchée pendant la confirmation remplace la première ; elle ne valide jamais la réponse
+function ctRe() { if (!SURE || !SURE.card.querySelector('.ctap')) return; SURE_BK = true; try { sureBack(); } finally { SURE_BK = false; } }
+window.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.ctap .ctok'); if (t) ctRe(); const n = e.target.closest && e.target.closest('[data-epk]'); if (n && SURE) { e.preventDefault(); e.stopImmediatePropagation(); const c = SURE.card.querySelectorAll('.epc')[+n.dataset.epk]; if (c) c.click(); } if (e.target.closest && e.target.closest('.suret .sureback')) { const f = app.querySelector('.ctap'); if (f) setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); } }, true);
+// le doigt glisse sur l'éventail : la carte se lève, son nom s'affiche en grand, on lâche sur la bonne
+{ let G = null, mute = 0; const clear = () => { if (!G) return; G.f.querySelectorAll('.eppv').forEach(x => x.classList.remove('eppv')); const b = G.f.querySelector('.epbub'); if (b) b.remove(); };
+  document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('.epfan'); if (!f || f.closest('[data-mk]') || !f.querySelector('.ctok') || e.isPrimary === false) return; G = { f, x: e.clientX, id: e.pointerId, mv: false, L: [...f.querySelectorAll('.epc')].map(c => { const r = c.querySelector('b').getBoundingClientRect(); return [c, r.left + r.width / 2]; }) }; });
+  document.addEventListener('pointermove', e => { if (!G || e.pointerId !== G.id) return; if (!G.mv && Math.abs(e.clientX - G.x) < 9) return; if (!G.mv) { G.mv = true; try { G.f.setPointerCapture(e.pointerId); } catch (x) { } }
+    const c = G.L.reduce((a, b) => Math.abs(b[1] - e.clientX) < Math.abs(a[1] - e.clientX) ? b : a)[0]; if (c === G.c) return; clear(); G.c = c; c.classList.add('eppv'); G.f.insertAdjacentHTML('beforeend', `<div class="epbub ep${c.dataset.k[1]}" aria-hidden="true">${c.innerHTML}</div>`); });
+  document.addEventListener('pointerup', e => { if (!G || e.pointerId !== G.id) return; const c = G.mv && G.c; clear(); G = null; if (c) { mute = Date.now() + 350; c.click(); } });
+  window.addEventListener('click', e => { if (e.isTrusted && Date.now() < mute) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('pointercancel', () => { clear(); G = null; }); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
