@@ -2803,7 +2803,7 @@ html.lxopen{overflow:hidden}
 /* v395 — le baiser */
 .agepage[data-w="adult"] .porsel{position:relative;grid-template-columns:repeat(2,minmax(0,calc(var(--hub,142px) + 34px)));justify-content:center}
 .porsel.bisou .hubi>img,.porsel.bisou .hubi>canvas,.porsel.bisou .livex{visibility:hidden!important}.porsel.bisou .porme .hub{filter:none!important}
-.xpgate>.mitile{margin-top:10px!important}.aghome .xpgate>.mitile{grid-column:1/-1;margin:0!important}.miart>img{object-position:50% 50%}@media (min-width:700px){.xpgate>.mitile b{font-size:25px}.mitile>.xpart+span{padding:12px 20px}.mitile>.miart{height:100%;min-height:170px;aspect-ratio:auto}}.epbis{border:1.5px solid var(--cgold,#c9972f);padding:12px 16px;margin-bottom:10px}.epbis p{margin:0}.epbis p+p{margin-top:4px}</style>
+.xpgate>.mitile{margin-top:10px!important}.aghome .xpgate>.mitile{grid-column:1/-1;margin:0!important}.miart>img{object-position:50% 50%}@media (min-width:700px){.xpgate>.mitile b{font-size:25px}.mitile>.xpart+span{padding:12px 20px}.mitile>.miart{height:100%;min-height:170px;aspect-ratio:auto}}.epbis{border:1.5px solid var(--cgold,#c9972f);padding:12px 16px;margin-bottom:10px}.epbis p{margin:0}.epbis p+p{margin-top:4px}.r11d{margin-top:10px;border-top:1px solid rgba(201,151,47,.45);padding-top:10px}.r11d>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -7608,7 +7608,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v402';
+const APP_V = 'v403';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29753,6 +29753,50 @@ const epBis = T => T && ['ent', 'seqsa', 'entcm', 'entw'].includes(T.id) && !T.o
   try { return _n.apply(this, arguments); } finally { if (own) B.gen = g; else delete B.gen; T.n = Math.max(T.n, n0); } }; }
 { const _r = t2Render; t2Render = function () { const r = _r.apply(this, arguments); try { if (T2 && T2.bis && epBis(T2)) { const c = (String(T2.q.p).match(/data-bis="([^"]+)"/) || [])[1], w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (/^Question \d+/.test(t.data)) { t.data = 'Donne d\'apprentissage'; break; }
   const C = app.querySelector('.wrap.t2 > .card'); if (C && !T2.done) C.insertAdjacentHTML('beforebegin', `<div class="card epbis"><p>🔁 <b>Le même principe, encore une fois :</b> ${EPP[c].charAt(0).toLowerCase() + EPP[c].slice(1)}.</p><p class="small">Pour bien le comprendre. Cette donne ne compte pas.</p></div>`); } } catch (e) { console.log('v402', e); } return r; }; }
+
+
+// ====================================================================
+//  v403 — LA RÈGLE DE 11 : LE PARTENAIRE DE L'ENTAMEUR DEVINE LA MAIN DU DÉCLARANT
+// ====================================================================
+const R11_RULE = 'Mon partenaire entame sa <b>4ᵉ meilleure</b>. <b>11 − sa carte</b> = le nombre de cartes plus fortes chez le mort, le déclarant et moi. J\'enlève celles du mort et les miennes : <b>le reste est chez le déclarant</b>. S\'il reste 0, je n\'ai pas besoin de monter.';
+const r11Pl = (k, w) => `${k} ${w}${k > 1 ? 's' : ''}`, r11Up = (c, l) => c.filter(r => r > l), r11L = c => c.length ? c.map(rk).join(', ') : 'aucune';
+const r11Box = (l, d, m) => `<div class="qobox"><p class="qoh">🧮 <b>11 − ${l} = ${11 - l} cartes plus fortes que le ${l}</b></p><table class="mini qot mlt"><tr><th>Où ?</th><th>Lesquelles</th><th>Combien</th></tr>${[['Au mort', r11L(d), d.length], ['Chez moi', r11L(m), m.length], ['Chez le déclarant', 'je le déduis', 11 - l - d.length - m.length]].map((x, i) => `<tr class="${i === 2 ? 'lon' : ''}">${x.map(y => `<td style="white-space:normal">${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+let R11_O = [];
+function r11Gen() { if (!R11_O.length) R11_O = shuffle(['n0', 'n1', 'bas', 'bas', 'haut', 'haut', 'juste', 'non']); const K = R11_O.pop(); for (let t = 0; t < 30; t++) { const q = r11Make(K); if (q) return q; } return null; }
+function r11Make(K) {
+  const S = pick(SU);
+  if (K === 'non') { // une séquence : ce n'est pas une 4e meilleure
+    let c; const D = ctDeal(() => { const top = pick([[13, 12, 11], [12, 11, 10], [13, 12, 10], [11, 10, 9]]), L = pick([4, 5]); c = ctDesc(top.concat(shuffle([2, 3, 4, 5, 6, 7]).slice(0, L - 3))); const F = { N: c, E: [], S: [], O: [] }; shuffle(ALL.filter(r => !c.includes(r))).forEach(r => F[pick(['E', 'S', 'O'])].push(r)); return { [S]: F }; }, d => ctAucSA(d, 'O'), d => SU.every(s => s === S || n(d.N, s) < c.length) && n(d.E, S) >= 2 && n(d.S, S) >= 2 && n(d.O, S) >= 1 && n(d.E, S) <= 4 && n(d.S, S) <= 4, 6000); if (!D) return null;
+    const l = c[0], dc = ctLow(D.E[S]), nm = v230Nom(l), why = ctOl([`<b>Quelle carte ?</b> ${v239Cap(nm)} : un honneur. À Sans-Atout, il annonce une <b>séquence</b>, pas une 4ᵉ meilleure.`, `<b>La règle de 11</b> suppose que mon partenaire a exactement 3 cartes au-dessus de son entame. Ici, ce n'est pas le cas : le calcul serait faux.`, `<b>Ce que je sais quand même.</b> Il a aussi ${v230Nom(l - 1)}, juste en dessous.`]) + ctRow(D, S);
+    return { key: 'r11non' + S + c, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', seq: [['N', S, l, `Votre partenaire entame ${CTN(S, l)}.`], ['E', S, dc, 'Le mort fournit.'], ['S', S, '?', 'Avant de jouer, réfléchissez.']], ask: 'La règle de 11 vous aide-t-elle ici ?' }), o: [['Non : l\'entame n\'est pas une 4ᵉ meilleure', 1, why], [`Oui : 11 − ${l}`, 0, `Non : ${nm} vient d'une séquence. La règle de 11 ne vaut que pour une 4ᵉ meilleure.`], ['Oui, elle marche sur toutes les entames', 0, 'Non : elle ne vaut que pour une 4ᵉ meilleure. Sur un honneur, un singleton ou un doubleton, on l\'oublie.']] }; }
+  let c, l, me, dm, dc, x;
+  const D = ctDeal(() => { for (let g = 0; g < 4000; g++) { const R = shuffle(ALL.slice()), L = pick([4, 5, 5]); c = ctDesc(R.slice(0, L)); if (saSeq(c) || c[0] < 11) continue; l = c[3]; if (l < 4 || l > 8) continue; const a = pick([2, 3, 3, 4]), b = pick([3, 3, 4]); if (L + a + b > 12) continue; me = ctDesc(R.slice(L, L + b)); dm = ctDesc(R.slice(L + b, L + a + b)); dc = ctDesc(R.slice(L + a + b)); if (dc.length > 4) continue;
+      const um = r11Up(me, l), ud = r11Up(dm, l), uo = r11Up(dc, l), low = me.some(r => r < l); if (!um.length || !dm.some(r => r < l) && K !== 'juste') continue;
+      if (K === 'n0' && uo.length) continue; if (K === 'n1' && (!uo.length || uo.length > 3)) continue;
+      if (K === 'bas' && (uo.length || !low || um[0] < 11)) continue;
+      if (K === 'haut' && (!uo.length || um.length !== 1 || !low || um[0] < 11 || dm.some(r => r >= 11 && r < um[0]) || uo.every(r => r > um[0]))) continue;
+      if (K === 'juste') { x = ud.length ? ctLow(ud) : 0; if (uo.length || !x || x > 11 || dm.some(r => r < l) || um.filter(r => r > x).length < 2 || !low) continue; }
+      return { [S]: { N: c, E: dm, S: me, O: dc } }; } return null; }, d => ctAucSA(d, 'O'), d => SU.every(s => s === S || n(d.N, s) < c.length), 900); if (!D) return null;
+  const um = r11Up(me, l), ud = r11Up(dm, l), uo = 11 - l - um.length - ud.length, m = K === 'juste' ? x : ctLow(dm), seq = [['N', S, l, `Votre partenaire entame ${CTN(S, l)}.`], ['E', S, m, `Le mort fournit ${CTN(S, m)}.`], ['S', S, '?', 'À vous.']];
+  const pas = [`<b>L'entame.</b> Le ${l}, une petite carte contre Sans-Atout : la <b>4ᵉ meilleure</b> de mon partenaire.`, `<b>Le calcul.</b> 11 − ${l} = <b>${11 - l}</b> cartes plus fortes que le ${l}, chez le mort, le déclarant et moi.`, `<b>J'enlève ce que je vois.</b> Au mort : ${r11L(ud)}. Chez moi : ${r11L(um)}. ${11 - l} − ${ud.length + um.length} = <b>${uo}</b> chez le déclarant.`], box = r11Box(l, ud, um);
+  if (K === 'n0' || K === 'n1') { const V = [0, 1, 2, 3].concat(uo > 3 ? [uo] : []), why = ctOl(pas.concat(uo ? `<b>À quoi ça sert ?</b> Le déclarant peut encore prendre : je dois jouer une carte forte.` : `<b>À quoi ça sert ?</b> Le déclarant ne peut plus battre le ${l}. ${m < l ? 'Je peux jouer petit.' : 'Il me suffit de battre le mort.'}`)) + box + ctRow(D, S);
+    return { key: 'r11c' + S + l + me, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', seq, ask: `Combien de cartes plus fortes que le ${l} le déclarant a-t-il à ${NOM[S]} ?` }), o: V.map(k => [k ? String(k) : 'Aucune', k === uo ? 1 : 0, k === uo ? why : k === 11 - l ? `Non : ${11 - l}, c'est le total des trois mains. Enlevez celles du mort et les vôtres.` : `Non : 11 − ${l} = ${11 - l}. Le mort en a ${ud.length}, vous ${um.length} : il en reste ${uo}.`]) }; }
+  const good = K === 'bas' ? ctLow(me) : K === 'haut' ? um[0] : ctLow(um.filter(r => r > x)), t = K === 'bas' ? `<b>Je joue petit</b>, ${CTN(S, good)}. Personne ne peut battre le ${l} : mon partenaire fait la levée, et je garde ${um.length > 1 ? 'mes cartes fortes' : v230Nom(um[0])}.` : K === 'haut' ? `<b>Je joue ${CTN(S, good)}.</b> Le déclarant a encore ${r11Pl(uo, 'carte')} plus forte${uo > 1 ? 's' : ''} que le ${l} : si je joue petit, il gagne à bon marché. En troisième, carte forte.` : `<b>Je bats le mort au plus juste</b>, avec ${CTN(S, good)}. Le déclarant n'a rien au-dessus : inutile de dépenser davantage.`, why = ctOl(pas.concat(t)) + box + ctRow(D, S);
+  return { key: 'r11' + K + S + l + me, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', tap: S, seq, ask: 'Quelle carte fournissez-vous ?' }), o: ctOpts(S, me, good, r => K === 'bas' ? (r > l ? `Non : vous dépensez une carte forte pour rien. Le déclarant n'a aucune carte au-dessus du ${l} : la levée était déjà à vous.` : 'Presque : le pli est à vous, mais jouez la plus petite et gardez celle-ci.') : K === 'haut' ? `Non : le déclarant a encore ${r11Pl(uo, 'carte')} au-dessus du ${l}. Il gagnerait le pli à bon marché.` : r < x ? `Non : ${CTN(S, x)}, au mort, gagnerait le pli.` : 'Non : cette carte gagne aussi, mais une plus petite suffisait. Le déclarant ne peut pas la battre.', why) };
+}
+T2_BATS.r11 = { ic: '🧮', t: 'La règle de 11', d: 'Votre partenaire entame une petite carte à Sans-Atout : devinez la main du déclarant', n: 8, gen: gen10(r11Gen) };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'r11') R11_O = []; return _s.apply(this, arguments); }; }
+// l'explication : la même dans la leçon et dans la fiche « Quelle carte ? »
+const r11Ex = () => `<div class="ex"><b>Un exemple.</b> Contre 3SA, mon partenaire entame le <b>7 de cœur</b>. Au mort : ♥ D 9 2. Chez moi : ♥ A V 3.${r11Box(7, [12, 9], [14, 11])}Le déclarant n'a rien au-dessus du 7. Le mort joue le 2 : je joue mon <b>3</b>, et le 7 fait la levée. L'As et le Valet serviront plus tard.</div>`;
+const r11Why = () => '<p><b>Pourquoi 11 ?</b> L\'As vaut 14, le Roi 13, la Dame 12, le Valet 11. Au-dessus du 7, il y a donc 14 − 7 = 7 cartes. Mon partenaire en a toujours 3, puisque c\'est sa 4ᵉ. Il en reste 4 : c\'est 11 − 7.</p><p>⚠️ <b>Deux précautions.</b> Elle ne vaut que pour une <b>4ᵉ meilleure</b> : jamais sur un honneur, un singleton ou un doubleton. Et le déclarant peut faire le même calcul.</p>';
+{ const c = (cFind('d9') || [])[1], D = c && Object.getOwnPropertyDescriptor(c, 'th'), sec = () => `<h3>La règle de 11 : que reste-t-il au déclarant ?</h3><p>À Sans-Atout, je peux souvent faire mieux que « carte forte ». ${R11_RULE}</p>${r11Ex()}${r11Why()}`, add = th => { const k = '<h3>À Sans-Atout : débloquer', i = th.indexOf(k), j = i > 0 ? i : th.lastIndexOf('<div class="keep'); return j > 0 ? th.slice(0, j) + sec() + th.slice(j) : th + sec(); }; try { if (D && D.get) Object.defineProperty(c, 'th', { configurable: true, enumerable: true, get() { return add(D.get.call(this)); }, set: D.set }); else if (D) c.th = add(c.th); } catch (e) { console.log('v403', e); } }
+THEME_BATS.d9 = uq((THEME_BATS.d9 || []).concat(['r11'])); LES_T2.d9 = uq((LES_T2.d9 || []).concat([['t2', 'r11']])); T2_LES.r11 = ['d9'];
+{ const X = bibFind('raison'); if (X && X.b) X.b = uq(X.b.concat(['r11'])); }
+{ const _x = xpRule; xpRule = function () { if (XP && XP.cur && XP.cur.src === 'r11') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${R11_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+{ const E = SR_TOP.find(x => /^regle 11 onze/.test(x.k)); if (E) { E.k += ' regle des 11 regle de onze 4e meilleure partenaire entame petite carte declarant'; E.th = [['cch', 'd9']]; E.ex = [['t2', 'r11']]; } }
+// dans la fiche d'une donne : une phrase juste, puis l'explication complète, sous la main
+{ const _d = epmDeal; epmDeal = function () { let h = _d.apply(this, arguments); if (!/règle de 11/.test(h)) return h; h = h.replace(/Il en a (\d+), le mort (\d+) : le déclarant en a donc <b>(\d+)<\/b>\./, (m, a, b, d) => `Sur cette donne, il en a ${a} et en voit ${b} au mort. Il sait donc que le déclarant ${+d ? `en a <b>${d}</b>` : 'n\'en a <b>aucune</b>'}.`);
+  return h.replace(/<\/div>$/, `<details class="r11d"><summary>🧮 C'est quoi, la règle de 11 ?</summary><p>${R11_RULE}</p>${r11Ex()}${r11Why()}</details></div>`); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
