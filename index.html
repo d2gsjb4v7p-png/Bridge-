@@ -4888,6 +4888,11 @@ function uncontested(seat, A, c) {
     if (ob === '2D' && r === '2H') { const s = o2[1]; if (s !== 'N' && n(h, s) >= 3) { const g = isMaj(s) ? '4' + s : '5' + s; return D(can(g) ? g : '3N', 'Manche obligatoire : fit → la manche.', 'fortes'); } return D(can('3N') ? '3N' : 'P', 'Manche obligatoire : 3SA.', 'fortes'); }
     if (o2 === 'P') return null;
   }
+  // ----- 1♥ – 1♠ – 2♥ – 3♥ : l'ouvreur accepte en montrant 3 piques, le répondant choisit -----
+  if (k >= 4 && ours.slice(0, 4).map(e => e.b).join(' ') === '1H 1S 2H 3H') {
+    if (iAmOpener && k === 4) { const d = dist(h, 'H', null); if (d.p < 14) return D('P', `Il propose (11-12) : ${d.txt}, je refuse.`, 'capitaine'); if (n(h, 'S') === 3 && can('3S')) return D('3S', `Il propose (11-12) : ${d.txt}, j'accepte. J'ai 3 piques : je les montre en passant → 3♠.`, 'capitaine', MM(12, 14, { S: 3, H: 6 }, { force: 1 })); return D(can('4H') ? '4H' : 'P', `Il propose (11-12) : ${d.txt}, j'accepte → 4♥.`, 'capitaine'); }
+    if (!iAmOpener && k === 5 && ours[4].b === '3S') { const b = n(h, 'S') >= 6 ? '4S' : '4H'; return D(can(b) ? b : 'P', `Il accepte, avec 3 piques. J'en ai ${n(h, 'S')} : ${b === '4S' ? `${n(h, 'S')} + 3 = ${n(h, 'S') + 3} atouts → 4♠` : 'le fit à cœur est au moins aussi long → 4♥'}.`, 'capitaine'); }
+  }
   // ----- 3e enchère de l'ouvreur -----
   if (iAmOpener && k === 4) {
     const r = ours[1].b, o2 = ours[2].b, r2 = ours[3].b;
@@ -7603,7 +7608,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v398';
+const APP_V = 'v399';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29557,6 +29562,49 @@ THEME_BATS.e3 = uq((THEME_BATS.e3 || []).concat(['texch', 'tresfort'])); LES_T2.
 { const S = BIL_ALL.find(x => x.id === 'v4'); if (S) S.src = uq(S.src.concat(['texch', 'tresfort'])); }
 { const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'texch') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${TS_RULE}</p></details>`; return _x.apply(this, arguments); }; }
 SR_TOP.unshift({ k: 'texas chelem 1sa 2 coeur 2 pique 4sa quantitatif 16 17 points 5 piques 5 coeurs 6 pique 6sa ouvreur accepte', t: 'Texas avec 16 points et plus : le chelem', a: 'Texas d\'abord, puis 4SA avec 16 à 17 H, 6SA avec 18 à 19. L\'ouvreur accepte dès 16 H : 6 de la majeure avec 3 cartes, 6SA avec 2.', th: [['cch', 'e3']], ex: [['t2', 'texch']] });
+
+
+// ====================================================================
+//  v399 — 1♥ – 1♠ : L'OUVREUR A 6 CŒURS ET 3 PIQUES (la donne de Funbridge : 1♥ – 1♠ – 2♥ – 3♥ – 3♠ – 4♠)
+// ====================================================================
+const TP_H = '\u00a0H', TP_RULE = 'Après <b>1♥ – 1♠</b>, je soutiens les piques avec <b>4 cartes</b>. Avec 3 piques et 6 cœurs, je répète mes cœurs : <b>2♥</b> de 12 à 14\u00a0H, <b>3♥</b> de 15 à 17. Si mon partenaire propose ensuite 3♥ et que j\'accepte, je montre mes 3 piques en passant : <b>3♠</b>. Avec 6 piques, il choisira 4♠.';
+const tpBox = (t, H, L, r) => `<div class="qobox"><p class="qoh">🧭 <b>${t}</b></p><table class="mini qot mlt"><tr>${H.map(x => `<th>${x}</th>`).join('')}</tr>${L.map((x, i) => `<tr class="${i === r ? 'lon' : ''}">${x.map(y => `<td style="white-space:normal">${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const tpT1 = r => tpBox('Après 1♥ – 1♠ : l\'ouvreur', ['Il a', 'Il dit'], [['4 piques', '2♠, 3♠ ou 4♠'], ['6 cœurs, 12 à 14' + TP_H, '2♥'], ['6 cœurs, 15 à 17' + TP_H, '3♥']], r);
+const tpT2 = r => tpBox('Après 2♥ : le répondant', ['Il a', 'Il dit'], [['2 cœurs, 11 à 12 points', '3♥ : il propose'], ['2 cœurs, 13 à 15 points', '4♥ : il conclut'], ['6 piques, main faible', '2♠ : pour jouer'], ['5 piques, main faible', 'Passe']], r);
+const tpT3 = r => tpBox('Après 3♥ : l\'ouvreur accepte', ['Il a', 'Il dit'], [['3 piques', '3♠, en passant'], ['2 piques ou moins', '4♥']], r);
+const tpT4 = r => tpBox('Après 3♠ : le répondant choisit', ['Il a', 'Atouts', 'Il dit'], [['6 piques', '6 + 3 = 9', '4♠'], ['5 piques', '8 des deux côtés', '4♥ ou 4♠'], ['4 piques', '4 + 3 = 7', '4♥ (6 + 2 = 8)']], r);
+let TP_O = [];
+function tpGen() {
+  if (!TP_O.length) TP_O = shuffle(['a', 'b', 'c', 'd', 'e', pick(['f', 'g']), pick(['h', 'i']), pick(['j', 'j', 'k'])]); const k = TP_O.pop(), H = TP_H, one = x => (openingOf(x) || {}).bid === '1H';
+  const A1 = ['1H', 'P', '1S', 'P'], A2 = A1.concat(['2H', 'P']), A3 = A2.concat(['3H', 'P']), A4 = A3.concat(['3S', 'P']);
+  if (k === 'a' || k === 'c') { const hi = k === 'c', h = chGen({ hcp: hi ? [15, 17] : [12, 14], shape: { H: [6, 6], S: [3, 3], C: [1, 3], D: [1, 3] } }, one); if (!h) return null; const v = hcp(h), g = hi ? '3H' : '2H';
+    return bidQ('tp' + k, 'S', A1, h, g, ctOl(['<b>Le fit à pique ?</b> Pas encore sûr. 1♠ promet 4 cartes ; j\'en ai 3 : 4 + 3 = 7.', '<b>Ma forme.</b> 6 cœurs : je les répète.', `<b>Ma force.</b> Le fit n'est pas trouvé : je compte mes H seulement. ${v + H} → <b>${B(g)}</b>.`, '<b>Et mes 3 piques ?</b> Je les garde en réserve. Si mon partenaire reparle, je pourrai les montrer.']) + tpT1(hi ? 2 : 1),
+      { [hi ? '3S' : '2S']: 'Non : le soutien direct promet <b>4 piques</b>. Si Nord n\'en a que 4, vous joueriez avec 7 atouts.', '1N': 'Non : 1SA montre une main régulière, de 12 à 14. Avec 6 cœurs, répétez-les.', [hi ? '2H' : '3H']: hi ? `Non : 2♥ montre 12 à 14${H}. Vous en avez ${v} : Nord passerait trop tôt.` : `Non : 3♥ montre 15 à 17${H}. Vous en avez ${v}.`, P: 'Non : 1♠ est forcing. Nord n\'a pas de maximum.', '4H': `Non : vous ne savez pas encore si Nord a 5 ou 12 points. Montrez votre zone.` }, '', 'Que redites-vous ?'); }
+  if (k === 'b') { const lo = Math.random() < .5, h = chGen({ hcp: [12, 14], shape: { H: [5, 6], S: [4, 4], C: [1, 3], D: [1, 3] } }, x => { const p = dist(x, 'S', null).p; return one(x) && (lo ? p <= 14 : p >= 15 && p <= 17); }); if (!h) return null; const v = hcp(h), d = dist(h, 'S', null), hi = d.p >= 15, g = hi ? '3S' : '2S', c = n(h, 'H');
+    return bidQ('tpb', 'S', A1, h, g, ctOl(['<b>Le fit à pique ?</b> Oui : 4 + 4 = 8. Il passe avant tout.', `<b>Ma force.</b> Le fit est trouvé : j'ajoute mes courtes. ${d.txt}.`, `<b>Je soutiens.</b> ${hi ? '15 à 17 : avec un saut' : '12 à 14 : au plus bas'} → <b>${B(g)}</b>.`]) + tpT1(0) + '<p>Avec <b>3 piques</b> seulement, je répéterais mes cœurs, si j\'en ai 6.</p>',
+      { '2H': `Non : vous cachez le fit. ${c} cœurs, c'est bien ; 4 + 4 piques, c'est <b>sûr</b>.`, [hi ? '2S' : '3S']: hi ? `Non : trop timide. Avec le fit, vos courtes comptent : ${d.p} points.` : `Non : trop haut. ${d.p} points avec le fit, c'est la zone 12 à 14.`, '1N': 'Non : 1SA dit « pas 4 piques ». Vous les avez.', '4S': `Non : 4♠ demande 18 points et plus. Vous en avez ${d.p}.` }, '', 'Que redites-vous ?'); }
+  if (k === 'd' || k === 'e') { const t = k === 'd', h = chGen({ hcp: [12, 14], shape: { H: [6, 6], S: t ? [3, 3] : [1, 2], C: [1, 4], D: [1, 4] } }, x => one(x) && (hcp(x) >= 13 || SU.some(s => n(x, s) === 1))); if (!h) return null; const v = hcp(h), d = dist(h, 'H', null), g = t ? '3S' : '4H', s = n(h, 'S'), cs = s === 1 ? '1 pique' : s + ' piques';
+    return bidQ('tp' + k, 'S', A3, h, g, ctOl(['<b>Ce que Nord propose.</b> 3♥ : 2 cœurs, 11 à 12 points.', `<b>J'accepte ?</b> Le fit est trouvé (6 + 2 = 8) : j'ajoute mes courtes. ${d.txt}. ${d.p} + 11 = ${d.p + 11} : la manche est là.`, t ? '<b>Quelle manche ?</b> J\'ai 3 piques, et Nord en a peut-être 6. Je les montre en passant → <b>3♠</b>.' : `<b>Quelle manche ?</b> ${cs} seulement : rien à montrer → <b>4♥</b>.`, t ? '<b>Sans danger.</b> Nous restons sous 4♥ : avec 4 piques, Nord reviendra à cœur.' : '']) + tpT3(t ? 0 : 1),
+      { P: `Non : Nord a 11 ou 12 points, et vous ${d.p} avec le fit. La manche est là.`, '4H': 'Non : la manche est bonne, mais vous cachez vos 3 piques. Si Nord en a 6, 4♠ se joue avec <b>9 atouts</b>. Dites 3♠, cela ne coûte rien.', '3S': `Non : 3♠ promet 3 cartes. Vous en avez ${s === 1 ? 'une seule' : s}.`, '4S': t ? 'Non : si Nord n\'a que 4 piques, 4♠ se joue avec 7 atouts. Laissez-le choisir.' : `Non : vous n'avez que ${cs}.`, '3N': 'Non : vous avez un fit de 8 cœurs. La manche à la couleur est plus sûre.' }, '', 'Que dites-vous maintenant ?'); }
+  if (k === 'j' || k === 'k') { const six = k === 'j', h = chGen({ hcp: [8, 11], shape: { H: [2, 2], S: six ? [6, 6] : [4, 4], C: [1, 5], D: [1, 5] } }, x => { const p = dist(x, 'H', null).p; return p === 11 || p === 12; }); if (!h) return null; const g = six ? '4S' : '4H';
+    return bidQ('tp' + k, 'N', A4, h, g, ctOl(['<b>Ce que Nord a dit.</b> 3♠ : il <b>accepte</b> la manche, et il a <b>3 piques</b>. S\'il en avait 4, il les aurait soutenus dès le début.', `<b>Je compare les deux fits.</b> Cœur : 6 + 2 = 8. Pique : ${six ? '6 + 3 = <b>9</b>' : '4 + 3 = 7'}.`, `<b>Je choisis</b> → <b>${B(g)}</b>.`]) + tpT4(six ? 0 : 2),
+      { P: 'Non : Nord vient d\'accepter la manche. À 3♠, vous vous arrêtez un palier trop bas.', '4H': 'Non : 8 atouts à cœur, mais <b>9 à pique</b>. Un atout de plus, et les mauvais partages font moins peur.', '4S': 'Non : 4 + 3 = 7 atouts seulement. À cœur, vous en avez 8.', '3N': 'Non : vous avez un fit en majeure. La manche à la couleur est plus sûre.' }, '', 'Que dites-vous maintenant ?'); }
+  // le répondant, juste après 2♥
+  const Z = { f: [8, 11], g: [11, 14], h: [6, 8], i: [6, 8] }[k], h = chGen({ hcp: Z, shape: { H: k === 'h' || k === 'i' ? [0, 1] : [2, 2], S: k === 'h' ? [6, 6] : k === 'i' ? [5, 5] : k === 'g' ? [4, 4] : [4, 6], C: [1, 5], D: [1, 5] } }, x => { const p = dist(x, 'H', null).p; return k === 'f' ? p === 11 || p === 12 : k === 'g' ? p >= 13 && p <= 15 : k === 'i' ? n(x, 'H') === 1 && Math.max(n(x, 'C'), n(x, 'D')) <= 4 : true; }); if (!h) return null;
+  const v = hcp(h), d = dist(h, 'H', null), g = { f: '3H', g: '4H', h: '2S', i: 'P' }[k], c = n(h, 'H'), fit = k === 'f' || k === 'g', cc = c ? '1 cœur' : 'aucun cœur';
+  return bidQ('tp' + k, 'N', A2, h, g, ctOl([`<b>Ce que Nord a dit.</b> 2♥ : <b>6 cœurs</b>, 12 à 14${H}, et pas 4 piques.`, fit ? `<b>Le fit ?</b> Oui : 6 + 2 = 8. J'ajoute mes courtes : ${d.txt}.` : `<b>Le fit à cœur ?</b> Non : j'ai ${cc}.`,
+    fit ? `<b>J'additionne.</b> ${d.p} + 12 à 14 = ${d.p + 12} à ${d.p + 14}. La manche demande 25 : ${k === 'f' ? 'elle est possible → <b>3♥</b>, je propose.' : 'elle est là, même face à 12 → <b>4♥</b>.'}` : `<b>La manche ?</b> ${v} + 14 = ${v + 14} au mieux : non. Je cherche le meilleur petit contrat.`,
+    fit ? '' : k === 'h' ? '<b>Mes 6 piques.</b> Ma longue ne sert à rien à cœur, elle sert à pique → <b>2♠</b>, pour jouer.' : '<b>Mes 5 piques.</b> Pour les répéter, il en faut 6. Nord a 6 cœurs : 2♥ est très bien → <b>je passe</b>.']) + tpT2({ f: 0, g: 1, h: 2, i: 3 }[k]),
+    { P: fit ? `Non : vous avez le fit et ${d.p} points. La manche est ${k === 'f' ? 'possible' : 'là'}.` : `Non : avec 6 piques et ${cc}, 2♠ est meilleur. Vos petits piques feront des levées à l'atout.`, '3H': k === 'g' ? `Non : ${d.p} + 12 = ${d.p + 12}. Le compte y est déjà : ne proposez pas, concluez.` : `Non : 3♥ propose la manche, avec 2 cœurs et 11 à 12 points.`, '4H': k === 'f' ? `Non : si Nord n'a que 12, cela fait ${d.p + 12}. Proposez, il décidera.` : `Non : vous n'avez ni le fit, ni les points.`, '2S': fit ? 'Non : 2♠ montre 6 piques et une main faible, pour jouer. Nord passerait, et vous avez un fit à cœur.' : 'Non : 2♠ promet <b>6 piques</b>. Vous en avez 5.', '2N': fit ? `Non : le fit à cœur est trouvé. Restez à la couleur.` : `Non : 2SA propose, avec 11 à 12${H}. Vous en avez ${v}.` }, '', 'Que dites-vous maintenant ?');
+}
+T2_BATS.troispi = { ic: '💞', t: '1♥ – 1♠ : 3 piques et 6 cœurs', d: 'Répéter ses cœurs, puis montrer ses 3 piques en acceptant. Et la suite chez le répondant', n: 8, gen: gen10(tpGen) };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'troispi') TP_O = []; return _s.apply(this, arguments); }; }
+{ const c = (cFind('rM2') || [])[1], D = c && Object.getOwnPropertyDescriptor(c, 'th'), sec = () => `<h3>5. 1♥ – 1♠ : 3 piques et 6 cœurs</h3><p>${TP_RULE}</p>${tpT1(1)}${tpT2(-1)}${tpT3(0)}${tpT4(-1)}<div class="ex">${cH('AK2.AT8653.6.J82', 'Votre main')}Vous ouvrez <b>1♥</b>, votre partenaire dit <b>1♠</b>.<br>3 piques seulement, 6 cœurs, 12${TP_H} : <b>2♥</b>.<br>Il dit <b>3♥</b> : 2 cœurs, 11 à 12 points.<br>12${TP_H} + singleton = 14 : vous acceptez, et vous montrez vos piques → <b>3♠</b>.<br>Il a 6 piques : 6 + 3 = 9 atouts → <b>4♠</b>.</div>`, add = th => { const i = th.lastIndexOf('<div class="keep'); return i > 0 ? th.slice(0, i) + sec() + th.slice(i) : th + sec(); }; try { if (D && D.get) Object.defineProperty(c, 'th', { configurable: true, enumerable: true, get() { return add(D.get.call(this)); }, set: D.set }); else if (D) c.th = add(c.th); } catch (e) { console.log('v399', e); } }
+THEME_BATS.rM2 = uq((THEME_BATS.rM2 || []).concat(['troispi'])); LES_T2.rM2 = uq((LES_T2.rM2 || []).concat([['t2', 'troispi']])); T2_LES.troispi = ['rM2'];
+{ const Y = bibFind('redem'); if (Y && Y.b) Y.b = uq(Y.b.concat(['troispi'])); }
+{ const S = BIL_ALL.find(x => x.id === 'e7'); if (S) S.src = uq(S.src.concat(['troispi'])); }
+{ const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'troispi') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${TP_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+SR_TOP.unshift({ k: '1 coeur 1 pique 3 piques 6 coeurs ouvreur redemande repeter 2 coeur 3 coeur 3 pique 4 pique soutien 3 cartes 1♥ 1♠ 2♥ 3♥ 3♠', t: '1♥ – 1♠ : j\'ai 3 piques et 6 cœurs', a: '2♥ de 12 à 14 H, 3♥ de 15 à 17. Le soutien direct demande 4 piques. Si le partenaire propose 3♥ et que j\'accepte : 3♠.', th: [['cch', 'rM2']], ex: [['t2', 'troispi']] });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
