@@ -7608,7 +7608,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v400';
+const APP_V = 'v401';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29689,6 +29689,45 @@ const MIRAGE = (() => {
 { const _ax = agExpress; agExpress = function () { const T = document.createElement('div'); T.innerHTML = _ax.apply(this, arguments); const b = T.querySelector('.epgo'); if (b) { const s = b.querySelector('small'), t = s ? s.textContent.trim() : ''; b.className = 'card pbtop xptile xpimg mitile'; b.innerHTML = `<span class="xpart miart" aria-hidden="true"><img src="${MIA.fixe}" alt=""></span><span><b>Seulement les entames</b><small>Leur contrat : oasis ou mirage ?${t ? `<br>${t.charAt(0).toUpperCase() + t.slice(1)}.` : ''}</small></span>`; } return T.innerHTML; }; }
 { const _ag = ageGate; ageGate = function () { const r = _ag.apply(this, arguments); try { MIRAGE.scan(); } catch (e) { console.log('v400', e); } return r; }; }
 try { if (app.querySelector('.agepage')) ageGate(); } catch (e) { }
+
+
+// ====================================================================
+//  v401 — JAMAIS DEUX FOIS DE SUITE LE MÊME CAS DE FIGURE
+// ====================================================================
+const EP_FAM = { pS: 'p', pC: 'p', fr: 'q', br: 'q', in: 'q', sq: 'q', '4e': 'l', ev: 'l' }, epFam = c => EP_FAM[c] || c;
+const epzLeft = cats => cats.filter(c => !epzOk(c) && !epzRest(c));
+epzPick = function (cats) {
+  const last = EP_LC[EP_LC.length - 1], A = epzLeft(cats), W = c => { const m = epzC(c); return !m ? 2 : m.w ? (m.l === 0 ? 6 : 4) : 2; };
+  const no = L => L.filter(c => c !== last), far = L => { const F = L.filter(c => epFam(c) !== epFam(last)); return F.length ? F : L; }, B = far(no(A));
+  if (B.length) return pick(B.flatMap(c => Array(W(c)).fill(c)));
+  // un seul principe à travailler : une donne d'un autre principe s'intercale toujours
+  const H = far(no(cats)), old = L => L.slice().sort((a, b) => ((epzC(a) || {}).t || 0) - ((epzC(b) || {}).t || 0)), hard = H.filter(c => !EP_EASY.includes(c)); return pick(old(hard.length ? hard : H).slice(0, 3)) || pick(cats);
+};
+// la même enchère avec la même réponse, ou le même principe d'entame
+const t2Sig = q => { const o = (q.o || []).find(x => x.ok || x[1]) || [], p = String(q.p || ''), e = (p.match(/data-ep="([^"]+)"/) || [])[1]; return e ? 'ep' + e : plainQ(p.replace(/data-hand="[^"]*"/g, '')).replace(/[♠♥♦♣]\s*[ARDV\d ]+(?=[♠♥♦♣]|$)/g, '').replace(/\s+/g, ' ').slice(0, 90) + '|' + plainQ(String(o.t || o[0] || '')); };
+const T2_FREE = ['rev', 'niveau', 'express', 'jour', 'champtest', 'flot'], EP_SER = { ent: () => EP_SA.concat(EP_C), seqsa: () => EP_SA, entcm: () => EP_C };
+let T2_EPN = 0;
+{ const _n = t2Next; t2Next = function () {
+  const T = T2, B = T && T2_BATS[T.id], L = T && EP_SER[T.id];
+  // les entames : la série s'arrête quand il ne reste rien à travailler aujourd'hui
+  if (L && !T.order) { if (!T.i) T2_EPN = epzLeft(L()).length; else if (T2_EPN && T.i >= 3 && T.i < T.n && !epzLeft(L()).length) { T.n = T.i; T.court = 1; } }
+  if (!B || T.order || !B.gen || T2_FREE.includes(T.id) || T.i >= T.n) return _n.apply(this, arguments);
+  const g = B.gen, own = Object.prototype.hasOwnProperty.call(B, 'gen'); B.gen = function () { let q = null; for (let k = 0; k < 7; k++) { q = g.call(B) || q; if (q && t2Sig(q) !== T.sig) break; } if (q) T.sig = t2Sig(q); return q; };
+  try { return _n.apply(this, arguments); } finally { if (own) B.gen = g; else delete B.gen; } }; }
+{ const _s = t2Start; t2Start = function (id) { const r = _s.apply(this, arguments); try { const O = T2 && T2.order; if (O && T2.i === 0 && !T2_FREE.includes(T2.id)) { const R = O.splice(1), S = R.map(t2Sig); let l = t2Sig(O[0]); while (R.length) { let k = S.findIndex(x => x !== l); if (k < 0) k = 0; l = S[k]; O.push(R[k]); R.splice(k, 1); S.splice(k, 1); } } } catch (e) { console.log('v401', e); } return r; }; }
+{ const _e = t2End; t2End = function () { const c = T2 && T2.court, r = _e.apply(this, arguments); if (c) { const a = app.querySelector('.wrap .card .acts'); if (a) a.insertAdjacentHTML('beforebegin', `<p>⏱️ <b>Série plus courte :</b> ${PTU() ? 'tu as travaillé' : 'vous avez travaillé'} tout ce qui n'était pas acquis.${EP_SER[T2.id]().some(epzRest) ? ' Le reste sera confirmé un autre jour.' : ''}</p>`); } return r; }; }
+// une série raccourcie compte en proportion pour le chemin des entames
+{ const _r = epsRec; epsRec = function (k, ok) { const s = EPS.find(x => x.k === k), T = T2; if (s && T && T.court && T.n && T.n < s.n) arguments[1] = Math.round(ok * s.n / T.n); return _r.apply(this, arguments); }; }
+// le jeu express ne reste jamais sans question
+{ const _g = T2_BATS.express.gen; T2_BATS.express.gen = function () { const q = _g.apply(this, arguments); if (q || !XP) return q;
+  const L = BIL_ALL.filter(S => xpState(S) !== 'closed' && S.src.some(x => !x.includes(':'))); for (let r = 0; r < 2; r++) { for (const S of shuffle((L.length ? L : BIL_ALL).slice())) { try { const id = pick(S.src.filter(x => !x.includes(':'))), y = id && progQ(id), Q = y && xpFmt(Object.assign(y, { p: t2Enhance(y.p) }), S, id); if (Q) { XP.next = Q; return _g.apply(this, arguments); } } catch (e) { } } XP.seen = new Set(); } return null; }; }
+// l'échauffement non plus ne se répète pas
+let EPW_L = null;
+{ const _g = epwGen; epwGen = function () {
+  if (!EPW.q.length) { const all = EPW.m === 'X' ? EP_SA.concat(EP_C) : EPW_M[EPW.m], A = epzLeft(all), H = all.filter(c => !A.includes(c)), hard = H.filter(c => !EP_EASY.includes(c)); let L = shuffle((A.length ? A : hard).slice());
+    if (EPW.m === 'X' && A.length > 8) L = shuffle(L.filter(c => EP_SA.includes(c)).slice(0, 4).concat(L.filter(c => EP_C.includes(c)).slice(0, 4))); if (L.length === 1) L = shuffle((hard.length ? hard : H).filter(c => c !== L[0])).slice(0, 1).concat(L);
+    if (L.length > 1 && L[L.length - 1] === EPW_L) L.unshift(L.pop()); EPW.q = L; }
+  EPW_L = EPW.q[EPW.q.length - 1]; return _g.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
