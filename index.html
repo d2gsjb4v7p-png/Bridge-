@@ -2559,7 +2559,7 @@ body.hastabs:not(.tv) .tvbtn{bottom:84px}
 .ctap .ctok{cursor:pointer;touch-action:manipulation;transition:transform .15s ease,box-shadow .15s ease}
 .ctap .ctok:focus-visible{outline:3px solid #ffd25a;outline-offset:2px}
 .ctap .ctsel{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd25a,0 6px 12px rgba(0,0,0,.35)}
-.ctap .ctoff:not(.gone){opacity:.5}
+.ctap .ctoff:not(.gone){filter:brightness(.74) saturate(.7)}
 .ctask{font-weight:700;margin:10px 0 2px}
 .cthint{margin:2px 0 6px;font-size:14px;opacity:.85}
 .ctap .mto,.ctread .mto{display:none}
@@ -2673,7 +2673,7 @@ html.lxopen{overflow:hidden}
 .epnb span{display:inline-flex;gap:3px;align-items:center;background:#fffdf6;border-radius:7px;padding:4px 7px}.epnb b,.epnb i{font-style:normal}.epnt{opacity:.85}
 .epnb .epS,.epbub.epS{color:#0b0b0b}.epnb .epH,.epbub.epH{color:#a8071a}.epnb .epD,.epbub.epD{color:#d06a00}.epnb .epC,.epbub.epC{color:#4c5560}
 .eptap .epfan{touch-action:pan-y;-webkit-touch-callout:none}.epw~.cthint,.wrap:has(.eptap) .cthint{display:none}
-.eptap:not([data-mk]) .epfan::after{content:"👆 Touchez, ou glissez le doigt";position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#fff;pointer-events:none}
+.eptap:not([data-mk]) .epfan::after{content:"👆 Touchez une carte";position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#fff;pointer-events:none}
 .ctap.eptap .epc.eppv{transform:rotate(var(--a)) translateY(calc(var(--w)*-.36));box-shadow:0 0 0 3px #ffd25a,0 6px 12px rgba(0,0,0,.4)}
 .epbub{position:absolute;left:50%;top:calc(var(--w)*-1.9);transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#fffdf6;border:3px solid #ffd25a;border-radius:14px;padding:6px 18px;font-size:38px;line-height:1.1;font-weight:700;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}.epbub i{font-style:normal}
 
@@ -7590,7 +7590,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v390';
+const APP_V = 'v391';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -25428,7 +25428,9 @@ function duelQ(id) {
   const B = T2_BATS[id]; if (!B) return null; let q = null;
   for (let k = 0; k < 6 && !q; k++) { try { q = B.bank ? pick(B.bank) : B.gen(); } catch (e) { q = null; } }
   if (!q || !q.o || q.o.length < 2) return null;
-  return { p: q.p, src: B.t, o: shuffle(q.o.slice(0, 4).map(x => ({ t: x[0], ok: !!x[1], sc: x[1] ? 10 : 0, why: x[2] || '' }))) };
+  // une main à toucher garde ses treize cartes ; ailleurs, quatre réponses au plus, dont toujours la bonne
+  let L = q.o; if (L.length > 4 && !/class="ctap/.test(q.p)) { const g = L.filter(x => x[1]), w = L.filter(x => !x[1]).slice(0, Math.max(1, 4 - g.length)); L = L.filter(x => g.includes(x) || w.includes(x)); }
+  return { p: q.p, src: B.t, o: shuffle(L.map(x => ({ t: x[0], ok: !!x[1], sc: x[1] ? 10 : 0, why: x[2] || '' }))) };
 }
 function duelStart() {
   const X = ECS, qs = [], used = new Set();
