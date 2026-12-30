@@ -2794,6 +2794,11 @@ html.lxopen{overflow:hidden}
 
 /* v390 — décors vivants */
 .decor{position:absolute;opacity:0;transition:opacity .3s;pointer-events:none;max-width:none}.agedoor{position:relative}
+
+/* v392 — confirmation unifiée, principes d'entame */
+.bnb{padding:4px 9px!important;color:#111}.epnb .bnb *{font-size:inherit}
+.epzl,.epzf{list-style:none;margin:0 0 10px;padding:0}.epzl li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);text-align:left}.epzl small{display:block;opacity:.8}.epzl li.wk{background:rgba(201,151,31,.13);border-radius:10px;padding-left:6px;padding-right:6px}.epzi{text-align:center}
+.epzr{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;white-space:nowrap}.epzf li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);text-align:left}.epzc h3{margin:14px 0 4px}.epzx{display:block;opacity:.85}
 </style>
 </head>
 <body>
@@ -7590,7 +7595,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v391';
+const APP_V = 'v392';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -28384,7 +28389,7 @@ const xpDots = S => { const m = xpST().s[S.id] || { run: 0, ds: [] }, N = xpNeed
 // ---------- le bilan ----------
 function xpBoard() {
   const W = xpWeak(), O = xpOut(), U = xpUnk().length, li = (S, x) => `<li><span>${S.D.ic} ${S.t}</span>${x}</li>`;
-  return `${W.length ? `<div class="card"><h2>🎯 Vos points faibles</h2><p class="small">Trois réussites sûres, sur deux jours au moins, et le point quitte le jeu.${W.some(S => (xpST().s[S.id] || {}).x) ? ' Il en faut quatre pour un thème raté plus de deux fois dans la même partie.' : ''}</p><ul class="xpl">${W.map(S => li(S, xpDots(S))).join('')}</ul>${xpLes(W[0]) ? `<p class="small">Pour avancer plus vite, relisez :</p><div class="acts">${xpLes(W[0])}</div>` : ''}</div>` : `<div class="card"><h2>🎯 Vos points faibles</h2><p>${U ? 'Aucun repéré pour l\'instant. Le jeu continue de chercher.' : 'Aucun en ce moment. Le jeu entretient ce que vous savez.'}</p></div>`}${O.length ? `<div class="card"><h2>✅ Résorbés</h2><ul class="xpl">${O.slice(0, 8).map(S => li(S, '')).join('')}</ul><p class="small">Ils ne reviennent que de temps en temps, pour vérifier.</p></div>` : ''}`;
+  return `${W.length ? `<div class="card"><h2>🎯 Vos points faibles</h2><p class="small">Trois réussites sûres, sur deux jours au moins, et le point quitte le jeu.${W.some(S => (xpST().s[S.id] || {}).x) ? ' Il en faut quatre pour un thème raté plus de deux fois dans la même partie.' : ''}</p><ul class="xpl">${W.map(S => li(S, epzCats(S) && epzCats(S).some(epzWk) ? '<small class=epzx>' + epzCats(S).filter(epzWk).map(c => EPP[c]).join(' · ') + '</small>' : xpDots(S))).join('')}</ul>${xpLes(W[0]) ? `<p class="small">Pour avancer plus vite, relisez :</p><div class="acts">${xpLes(W[0])}</div>` : ''}</div>` : `<div class="card"><h2>🎯 Vos points faibles</h2><p>${U ? 'Aucun repéré pour l\'instant. Le jeu continue de chercher.' : 'Aucun en ce moment. Le jeu entretient ce que vous savez.'}</p></div>`}${O.length ? `<div class="card"><h2>✅ Résorbés</h2><ul class="xpl">${O.slice(0, 8).map(S => li(S, '')).join('')}</ul><p class="small">Ils ne reviennent que de temps en temps, pour vérifier.</p></div>` : ''}`;
 }
 function xpEnd() {
   const L = XP.log, n = L.length, ok = L.filter(x => x.r > 0).length, X = xpST(); X.n++; X.last = Date.now(); save(); const nu = L.filter(x => x.ev === 'new'), out = L.filter(x => x.ev === 'out'), nm = A => [...new Set(A.map(x => x.id))].map(id => BIL_ALL.find(S => S.id === id).t).join(', ');
@@ -29302,6 +29307,88 @@ const DECOR = (() => {
 })();
 { const _ag = ageGate; ageGate = function () { const r = _ag.apply(this, arguments); try { DECOR.scan(); } catch (e) { console.log('v390', e); } return r; }; }
 try { if (app.querySelector('.agepage')) ageGate(); } catch (e) { }
+
+// ====================================================================
+//  v392 — LE MÊME ÉCRAN DE CONFIRMATION PARTOUT ; LES ENTAMES SUIVIES PRINCIPE PAR PRINCIPE
+// ====================================================================
+// ---------- le retour en haut, la voisine à côté : enchères, réponses et cartes ----------
+let SURE_NB = [];
+{ const _o = sureOpen; sureOpen = function (el) {
+  const r = _o.apply(this, arguments); try { SURE_NB = []; const s = r && SURE && SURE.card.querySelector('.sure'); if (!s) return r;
+    const tap = SURE.card.querySelector('.ctap'), v = s.querySelector('.surev'), nsp = el.classList.contains('bilnsp'), card = tap && CT_RX.test(ctNorm(el.textContent));
+    let L = [], i = -1, html = null, lab = null, what = '';
+    if (card) { if (s.querySelector('.epnr')) return r; L = [...tap.querySelectorAll('.ctok')]; i = L.findIndex(x => ctNorm(x.getAttribute('aria-label')) === ctNorm(el.textContent)); const RK = { A: 'A', R: 'R', D: 'D', V: 'V' }; html = x => `<span class="ep${x.dataset.k[1]}"><b>${RK[x.dataset.k.slice(2)] || x.dataset.k.slice(2)}</b><i>${TP_SYM[x.dataset.k[1]]}</i></span>`; lab = x => x.getAttribute('aria-label'); what = 'Mauvaise carte touchée ? La voisine est juste à côté.'; }
+    else { const box = el.closest('.bb, .bb2, .t2o, .psopts'), bid = !nsp && (el.closest('.bb, .bb2') || el.dataset.mysbid), back = s.querySelector('.sureback'); s.classList.add('suret');
+      if (back) { back.innerHTML = nsp ? '↩\uFE0E Revenir à la question' : bid ? '🔁 Choisir une autre enchère<small>retour au tableau d\'enchères</small>' : '🔁 Choisir une autre réponse<small>retour aux réponses</small>'; s.prepend(back); }
+      if (bid) { L = [...(box || el.parentElement).querySelectorAll('button')].filter(b => !b.disabled && !b.closest('.sure') && b.textContent.trim()); i = L.indexOf(el); html = x => `<span class="bnb">${x.innerHTML}</span>`; lab = x => x.textContent.trim(); what = 'Mauvaise enchère touchée ? La voisine est juste à côté.'; } }
+    if (i < 0 || L.length < 2 || !v) return r; SURE_NB = L; const nb = (k, d) => L[k] ? `<button type="button" class="epnb" data-snb="${k}" aria-label="Plutôt ${lab(L[k]).replace(/"/g, '')}">${d < 0 ? '‹ ' : ''}${html(L[k])}${d > 0 ? ' ›' : ''}</button>` : '<span class="epnb0"></span>';
+    const b = document.createElement('div'); b.className = 'epnr'; v.replaceWith(b); b.innerHTML = nb(i - 1, -1) + nb(i + 1, 1); b.insertBefore(v, b.lastElementChild); b.insertAdjacentHTML('afterend', `<p class="small epnt">${what}</p>`);
+  } catch (e) { console.log('v392', e); } return r; }; }
+window.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-snb]'); if (t && SURE) { e.preventDefault(); e.stopImmediatePropagation(); const x = SURE_NB[+t.dataset.snb]; if (!x) return; sureBack(); x.click(); } }, true);
+{ const _d = sureDo; sureDo = function (k) { const h = k === 'back' && SURE && !SURE.card.querySelector('.ctap') && SURE.hid[0], r = _d.apply(this, arguments); if (h && h.isConnected) { const b = h.getBoundingClientRect(); if (b.top < 70 || b.bottom > innerHeight - 10) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return r; }; }
+
+// ---------- onze principes, chacun avec son propre compteur ----------
+const EPP = { pS: 'La couleur de mon partenaire, à Sans-Atout', '4e': 'La 4ᵉ meilleure de ma longue', fr: 'La séquence franche', br: 'La séquence brisée', in: 'La séquence intérieure', ev: 'Éviter la couleur des adversaires',
+  si: 'Le singleton', sq: 'Deux honneurs qui se suivent', pC: 'La couleur de mon partenaire, contre une couleur', at: 'L\'atout, quand tout le reste offre une levée', db: 'Le doubleton' };
+const EPF = { c: 'La bonne couleur, mais pas la bonne carte', s: 'Une couleur qui ne préparait rien' };
+const EP_EASY = ['si'];                                   // évident : une réussite sûre suffit, et il ne sert jamais de vérification
+const epzST = () => { const M = ST.epz = ST.epz || {}; M.c = M.c || {}; M.f = M.f || []; return M; };
+const epzC = c => epzST().c[c], epzOk = c => { const m = epzC(c); return !!(m && m.ok); }, epzWk = c => { const m = epzC(c); return !!(m && m.w); };
+const epzNeed = c => epzWk(c) ? 3 : EP_EASY.includes(c) ? 1 : 2;
+const epzCats = S => S.id === 'd2' ? EP_SA : S.id === 'd3' ? EP_C : null;
+const epzDots = c => { const m = epzC(c) || {}, N = epzNeed(c), k = Math.min(N, m.r || 0); return `<span class="xpd" role="img" aria-label="${k} réussite${k > 1 ? 's' : ''} sur ${N}">${Array.from({ length: N }, (_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span>`; };
+// r : 1 juste et sûr, 0,5 hésitant, 0 faux ou deviné ; f : la faute commise
+function epzRec(c, r, f) {
+  const M = epzST(), m = M.c[c] = M.c[c] || { r: 0, w: 0, ds: [], n: 0 }, was = !!m.ok, d = pToday(); m.n++; m.t = Date.now(); m.l = r; let ev = null;
+  if (r === 1 && !was) { m.r++; if (!m.ds.includes(d)) m.ds.push(d); if (m.r >= epzNeed(c) && (!m.w || m.ds.length >= 2)) { m.ok = Date.now(); m.w = 0; m.r = 0; m.ds = []; M.f = M.f.filter(x => x.c !== c); ev = 'ok'; } }
+  else if (r === 0) { delete m.ok; ev = m.w ? null : 'weak'; m.w = 1; m.r = 0; m.ds = []; if (f) { M.f.push({ c, k: f, t: Date.now() }); if (M.f.length > 60) M.f.shift(); } }
+  return { ev, was };
+}
+// trois réussites aujourd'hui : il se repose jusqu'à demain
+const epzRest = c => { const m = epzC(c); return !!(m && m.w && m.r >= 3 && m.ds.length < 2 && m.ds[0] === pToday()); };
+// ce qui n'est pas acquis passe devant ; un principe acquis ne revient plus
+function epzPick(cats) {
+  const last = EP_LC[EP_LC.length - 1], A = cats.filter(c => !epzOk(c) && !epzRest(c)), H = cats.filter(c => (epzOk(c) || epzRest(c)) && !EP_EASY.includes(c)), old = L => L.slice().sort((a, b) => (epzC(a).t || 0) - (epzC(b).t || 0))[0];
+  if (!A.length) return old(H.filter(c => c !== last).length ? H.filter(c => c !== last) : H) || pick(cats);
+  // un seul principe en jeu : la réponse serait connue d'avance, une autre donne se glisse donc de temps en temps
+  if (A.length === 1 && H.length && last === A[0] && Math.random() < .5) return old(H);
+  const B = A.length > 1 ? A.filter(c => c !== last) : A, W = B.flatMap(c => { const m = epzC(c); return Array(!m ? 2 : m.w ? (m.l === 0 ? 6 : 4) : 2).fill(c); }); return pick(W);
+}
+{ const _g = epGen; epGen = function (cats) { if (cats.length < 2) return _g.apply(this, arguments); const c = epzPick(cats), keep = EP_LC.slice(); EP_LC = []; const q = _g.call(this, [c]); EP_LC = keep.concat(c).slice(-3); return q; }; }
+T2_BATS.ent.gen = () => epGen(EP_SA.concat(EP_C));
+{ const _q = epQ; epQ = function (e) { const q = _q.apply(this, arguments); q.p = q.p.replace('class="ctap eptap"', `class="ctap eptap" data-ep="${e[0]}"`); return q; }; }
+// l'échauffement aussi laisse de côté ce qui est acquis
+{ const _g = epwGen; epwGen = function () { if (!EPW.q.length) { const all = EPW.m === 'X' ? EP_SA.concat(EP_C) : EPW_M[EPW.m], A = all.filter(c => !epzOk(c) && !epzRest(c)); EPW.q = shuffle((A.length ? A : all.filter(c => !EP_EASY.includes(c))).slice()); if (EPW.m === 'X' && A.length > 8) { const s = EPW.q.filter(c => EP_SA.includes(c)).slice(0, 4), k = EPW.q.filter(c => EP_C.includes(c)).slice(0, 4); EPW.q = shuffle(s.concat(k)); } } return _g.apply(this, arguments); };
+  T2_BATS.entw.gen = function () { const q = epwGen(); if (q) q.p = q.p.replace("Vous avez l'entame. Quelle carte ?", "<span class=\"epq1\">D'abord : mon partenaire a-t-il nommé une couleur ?</span>"); return q; }; }
+
+// ---------- le jeu express lit ces compteurs ----------
+{ const _s = xpState; xpState = function (S) { const b = _s.apply(this, arguments), C = epzCats(S); if (!C) return b; const R = C.filter(epzC); if (!R.length) return b; const T = xpTest(S); if (T && T.d > Math.max(...R.map(c => epzC(c).t))) return b;
+  return C.some(epzWk) ? 'weak' : C.every(epzOk) ? 'ok' : (xpST().s[S.id] || {}).w ? 'weak' : 'unk'; }; }
+{ const _p = xpPick; xpPick = function () { let S = _p.apply(this, arguments); for (let k = 0; k < 12; k++) { const C = epzCats(S); if (!C || C.some(c => !epzOk(c) && !epzRest(c)) || !C.some(epzRest)) break; S = _p.apply(this, arguments); } return S; }; }
+let EPM_NOW = null;
+{ const _r = xpRec; xpRec = function (S, r) { const C = epzCats(S); if (!C || !EPM_NOW || !C.includes(EPM_NOW.c)) return _r.apply(this, arguments);
+  const X = xpST(), m = X.s[S.id] = X.s[S.id] || { h: [], w: 0, run: 0, ds: [], t: 0 }; m.h.push(r); if (m.h.length > 5) m.h.shift(); m.t = Date.now(); m.run = 0; m.ds = []; delete m.x;
+  if (C.some(epzWk)) { m.w = 1; m.ep = 1; } else if (C.every(epzOk) || m.ep) { m.w = 0; delete m.ep; }
+  const st = xpState(S), pr = EPM_NOW.prev; if (st === 'weak' && pr !== 'weak') return 'new'; if (st === 'ok' && pr !== 'ok') { m.ok = Date.now(); try { const B = bilST(); if (B.sk[S.id] && B.sk[S.id] !== 'a') B.sk[S.id] = 'a'; marST().les[S.id] = Date.now(); marSync(); } catch (e) { } return 'out'; } return null; }; }
+{ const _a = t2Answer; t2Answer = function (i) {
+  const T = T2, q = T && !T.done && T.q, o = q && q.o[i], c = o && T.id !== 'entw' && (String(q.p).match(/data-ep="([^"]+)"/) || [])[1]; if (!c) return _a.apply(this, arguments);
+  const S = BIL_ALL.find(x => epzCats(x) && epzCats(x).includes(c)), res = o.ok || o[1] ? (XP_NSP ? 0 : CONF.hes ? .5 : 1) : 0, good = !!(o.ok || o[1]), g = q.o.find(x => x.ok || x[1]), su = x => ctNorm(x.t || x[0]).split(' ').pop(), w = String(o.why || o[2] || ''), x = (w.match(/epnx" data-x="(\d)"/) || [])[1];
+  const f = good ? null : x !== undefined ? (EP_SA.includes(c) ? 'SA' : 'C') + x : su(o) === su(g) ? 'c' : 's'; let z = null, r;
+  try { EPM_NOW = { c, prev: S && xpState(S) }; z = epzRec(c, res, f); } catch (e) { console.log('v392', e); }
+  try { r = _a.apply(this, arguments); } finally { EPM_NOW = null; }
+  try { const k = app.querySelector('.t2 .card.win, .t2 .card.lose'), m = epzC(c), tu = PTU(), N = epzNeed(c), left = N - (m.r || 0); if (k && z) { k.querySelectorAll('.xpn').forEach(x => x.remove());
+    k.insertAdjacentHTML('beforeend', `<p class="xpn epzn">${z.ev === 'ok' ? `🎉 <b>Principe acquis : ${EPP[c]}.</b> ${tu ? 'Tu ne referas plus' : 'Vous ne referez plus'} ces donnes-là.` : z.was && res ? `✅ <b>${EPP[c]}</b> : déjà acquis. Cette donne évite que la réponse soit connue d'avance.` : `🎯 <b>${EPP[c]}</b> ${epzDots(c)} ${res === 1 ? (left > 0 ? `Encore ${left === 1 ? 'une réussite sûre' : `${left} réussites sûres`}, et ce principe est acquis.` : 'Encore une réussite un autre jour, et ce principe est acquis.') : res ? 'Juste, mais hésitant : cela ne compte pas encore.' : good ? 'Deviné : ce principe va revenir.' : `${z.was ? 'Il n\'était pas si sûr : il' : 'Il'} va revenir, jusqu'à trois réussites sûres, sur deux jours au moins.`}`}</p>`); } save(); } catch (e) { console.log('v392', e); }
+  return r; }; }
+// ---------- mes principes, et mes fautes ----------
+const epfT = k => EPF[k] || (EPN[k.startsWith('SA') ? 'SA' : 'C'][+k.slice(-1)] || [''])[0] + (k.startsWith('SA') ? ' (à Sans-Atout)' : ' (contre une couleur)');
+function epzCard() {
+  const all = EP_SA.concat(EP_C), ok = all.filter(epzOk).length, F = {}; epzST().f.forEach(x => { F[x.k] = (F[x.k] || 0) + 1; }); const top = Object.keys(F).sort((a, b) => F[b] - F[a]).slice(0, 4);
+  const li = c => { const m = epzC(c), o = epzOk(c); return `<li class="${o ? 'ok' : epzWk(c) ? 'wk' : ''}"><span class="epzi">${o ? '✅' : epzWk(c) ? '🎯' : '○'}</span><span><b>${EPP[c]}</b><small>${o ? 'acquis : il ne revient plus' : epzRest(c) ? 'réussi aujourd\'hui : à confirmer un autre jour' : epzWk(c) ? 'à travailler' : m ? 'en bonne voie' : 'pas encore vu'}</small></span>${o ? `<button type="button" class="epzr" data-epzr="${c}" aria-label="Revoir : ${EPP[c]}">↺ Revoir</button>` : m ? epzDots(c) : ''}</li>`; };
+  return `<div class="card epzc"><h2>🎯 Mes principes : ${ok} sur 11</h2><p class="small">Deux réussites sûres, et un principe est acquis. Après une erreur, il en faut trois, sur deux jours. Les donnes portent sur ce qui n'est pas acquis.</p><h3>Contre Sans-Atout</h3><ul class="epzl">${EP_SA.map(li).join('')}</ul><h3>Contre une couleur</h3><ul class="epzl">${EP_C.map(li).join('')}</ul>${top.length ? `<h3>Mes fautes les plus fréquentes</h3><ul class="epzf">${top.map(k => `<li><b>${F[k]} fois</b> <span>${epfT(k)}</span></li>`).join('')}</ul>` : ''}${ok < 11 ? `<div class="acts"><button class="btn" data-epw="go">▶ Travailler ce qui n'est pas acquis</button></div>` : '<p>🎉 <b>Tout est acquis.</b></p>'}</div>`;
+}
+{ const _h = epHub; epHub = function () { const r = _h.apply(this, arguments); try { const c = app.querySelector('.wrap.ephub > .card'); if (c) c.insertAdjacentHTML(Object.keys(epzST().c).length ? 'beforebegin' : 'afterend', epzCard()); } catch (e) { console.log('v392', e); } return r; }; }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-epzr]'); if (!t) return; e.stopPropagation(); e.preventDefault(); delete epzST().c[t.dataset.epzr]; save(); const y = scrollY; epHub(); window.scrollTo(0, y); }, true);
+try { SR_TOP.unshift({ k: 'entame principe acquis faute type erreur entames mes principes suivi singleton doubleton', t: 'Mes principes d\'entame, acquis ou à travailler', a: 'Onze principes, chacun avec son compteur. Ce qui est acquis ne revient plus.', th: [['cch', 'ent2']], ex: [['t2', 'ent']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
