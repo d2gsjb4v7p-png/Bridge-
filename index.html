@@ -7610,7 +7610,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v407';
+const APP_V = 'v408';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29992,7 +29992,7 @@ function elGen() {
     return bidQ('elM5', 'N', C, h, g, ctOl([`<b>Ma forme d'abord.</b> 5 ${NOMS[M]} : une majeure 5e. <b>Les Sans-Atout sont interdits pour l'instant.</b>`, `<b>Je montre mes ${NOMS[M]}</b> par le Texas, la couleur juste en dessous → <b>${B(g)}</b>.`, `<b>Et mes ${v + H} ?</b> Je les dirai au tour suivant : ${nt === '2N' ? '2SA pour proposer' : '3SA pour laisser le choix entre 3SA et 4 de la majeure'}.`]) + elNo(0) + EL_WHY,
       { [nt]: `Non : avec 5 ${NOMS[M]}, c'est interdit. Si Nord en a 3, vous perdez un fit de 8 cartes, et il n'en saura rien.`, '2C': 'Non : le Stayman cherche une majeure de <b>4</b> cartes. Avec 5, c\'est le Texas.', [ot]: M === 'H' ? 'Non : 2♥ est un Texas, il montre 5 <b>piques</b>.' : 'Non : 2♠ est un Texas mineur, il montre 6 trèfles.', P: `Non : le Texas se fait dès 0 point, et vous en avez ${v}.` }, I, ask); }
   if (k === 'M4') { const M = pick(['H', 'S']), O = other(M), h = chGen({ hcp: [8, 13], shape: { [M]: [4, 4], [O]: [2, 3], C: [2, 5], D: [2, 5] } }, regular); if (!h) return null; const v = hcp(h), nt = v <= 9 ? '2N' : '3N', tx = M === 'H' ? '2D' : '2H';
-    return bidQ('elM4', 'N', C, h, '2C', ctOl([`<b>Ma forme d'abord.</b> 4 ${NOMS[M]} et ${v + H} (8 ou plus). <b>Les Sans-Atout sont interdits pour l'instant.</b>`, '<b>Je pose la question</b> : « as-tu une majeure de 4 cartes ? » → <b>2♣</b>, le Stayman.', `<b>Ensuite ?</b> S'il a 4 ${NOMS[M]}, nous avons un fit. Sinon, je reviens à Sans-Atout : <b>${nt === '2N' ? '2SA' : '3SA'}</b>.`]) + elNo(1) + EL_WHY,
+    return bidQ('elM4', 'N', C, h, '2C', ctOl([`<b>Ma forme d'abord.</b> 4 ${NOMS[M]} et ${v + H} (8 ou plus). <b>Les Sans-Atout sont interdits pour l'instant.</b>`, '<b>Je pose la question</b> : « as-tu une majeure de 4 cartes ? » → <b>2♣</b>, le Stayman.', nt === '2N' ? `<b>Ensuite ?</b> S'il a 4 ${NOMS[M]}, nous avons un fit. Sinon, je reviens à Sans-Atout : <b>2SA</b>.` : `<b>Ensuite ?</b> S'il a 4 ${NOMS[M]}, nous avons un fit. S'il ne montre que des ${NOMS[O]}, je dis <b>3SA</b>. S'il n'a aucune majeure (2♦), je dis <b>3${SYM[M]}</b> : avec 3 cartes il choisit 4${SYM[M]}, sinon 3SA.`]) + elNo(1) + EL_WHY,
       { [nt]: `Non : le compte est bon, mais trop tôt. Vous cachez 4 ${NOMS[M]} : Nord croira que vous n'avez pas de majeure.`, [tx]: `Non : le Texas promet <b>5</b> ${NOMS[M]}. Vous en avez 4.`, P: `Non : avec ${v + H}, la manche est ${v >= 10 ? 'sûre' : 'possible'}.` }, I, ask); }
   if (k === 'p4') { const M = pick(['H', 'S']), O = other(M), h = chGen({ hcp: [5, 7], shape: { [M]: [4, 4], [O]: [2, 4], C: [2, 5], D: [2, 5] } }, regular); if (!h) return null; const v = hcp(h);
     return bidQ('elp4', 'N', C, h, 'P', ctOl([`<b>Ma forme d'abord.</b> Une majeure de 4 cartes. Mais le Stayman demande <b>8${H}</b>, et j'en ai ${v}.`, `<b>J'additionne.</b> ${v} + 17 = ${v + 17} au mieux : pas de manche.`, '<b>Je décide.</b> Ni Stayman, ni Sans-Atout → <b>je passe</b>.']) + elNo(3),
