@@ -2809,6 +2809,10 @@ html.lxopen{overflow:hidden}
 .fopath{display:grid;gap:8px;margin-top:10px}.fopath .btn{width:100%;text-align:left}
 
 .card.pqc{padding:0}.card.pqc>summary{display:flex!important;align-items:center;gap:11px;padding:13px 14px!important;margin:0;cursor:pointer;list-style:none}.pqc>summary::-webkit-details-marker{display:none}.pqc>:not(summary){margin-left:16px;margin-right:16px}.pqc>:last-child{margin-bottom:16px}.pqt{flex:1;min-width:0}.pqt b{display:block;line-height:1.3}.pqt small{display:block;margin-top:3px;opacity:.78;line-height:1.35}.pqc:not([open]) .pqt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pqd{flex:none;font-size:13px}.card .pqq{font-weight:700;font-size:17px;line-height:1.4}.pqe{padding:10px 12px;border-radius:12px;font-size:14.5px;line-height:1.4;background:color-mix(in srgb,var(--ink) 6%,transparent)}.pqe.ad{background:color-mix(in srgb,#e08a1e 16%,transparent)}.pqe.ok{background:color-mix(in srgb,#2f8f5b 14%,transparent)}.pqb{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.pqx{width:calc(100% - 32px);margin-top:9px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}.pqseg button{font-size:14px;padding:4px 2px;line-height:1.2}.pqseg small{display:block;font-weight:600;opacity:.7}.pqban{margin:0 0 10px;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,#e08a1e 18%,var(--paper));color:var(--ink);line-height:1.4}.pql{border:0;background:none;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline}.pqw a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* v412 — les illustrations animées dans le menu */
+.xpmenu{display:grid;gap:12px;margin:16px 0 14px}.xpmenu>.xptile.xpimg{margin:0!important;width:100%}.xpmenu>.xpimg .xpart{aspect-ratio:2.25/1}.xpmenu>.xpimg>.xpart+span{padding:10px 16px 13px}.xpmenu>.xpimg b{font-size:22px}.xpmenu>.xpimg small{font-size:15px}.wrap .phero.dayc{gap:0}
+@media (min-width:700px){.xpmenu>.xptile.xpimg .xpart,.xpmenu>.mitile>.miart{aspect-ratio:2/1;height:auto;min-height:0}.xpmenu>.xpimg b,.xpmenu>.mitile b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -7614,7 +7618,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v411';
+const APP_V = 'v412';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29389,7 +29393,7 @@ const TRAIN = (() => {
   function tick(now) { run = 0; list = list.filter(c => c.isConnected); if (!list.length || document.hidden || calm.matches) return; run = requestAnimationFrame(tick); if (now - last < Math.max(30, Math.min(160, cost * 2.6))) return; last = now; const t0 = performance.now(); for (const c of list) { if (io && !c._vu) continue; if (draw(c.getContext('2d'), now / 1000)) c.style.opacity = 1; } cost = cost * .85 + (performance.now() - t0) * .15; }
   const go = () => { if (!run && list.length && !calm.matches) run = requestAnimationFrame(tick); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
-  function scan() { document.querySelectorAll('.xpart').forEach(p => { if (p._tr) return; p._tr = 1; if (calm.matches) return; const c = document.createElement('canvas'), w = Math.min(1440, Math.round((p.clientWidth || 353) * Math.min(3, devicePixelRatio || 1))); c.width = w; c.height = Math.round(w / 2); c.setAttribute('aria-hidden', 'true'); p.appendChild(c); if (io) io.observe(c); list.push(c); }); go(); }
+  function scan() { document.querySelectorAll('.xpart:not(.miart)').forEach(p => { if (p._tr) return; p._tr = 1; if (calm.matches) return; const c = document.createElement('canvas'), w = Math.min(1440, Math.round((p.clientWidth || Math.min(700, innerWidth - 40)) * Math.min(3, devicePixelRatio || 1))); c.width = w; c.height = Math.round(w / 2); c.setAttribute('aria-hidden', 'true'); p.appendChild(c); if (io) io.observe(c); list.push(c); }); go(); }
   return { scan, draw };
 })();
 { const _ax = agExpress; agExpress = function () { const T = document.createElement('div'); T.innerHTML = _ax.apply(this, arguments); const b = T.querySelector('.xptile'); if (b) { b.classList.add('xpimg'); const i = b.querySelector('.pbic'); if (i) i.remove(); b.insertAdjacentHTML('afterbegin', `<span class="xpart" aria-hidden="true"><img src="${XPA.bg}" alt=""><img src="${XPA.tr}" alt=""></span>`); } return T.innerHTML; }; }
@@ -29833,7 +29837,7 @@ const MIRAGE = (() => {
   function tick(now) { run = 0; list = list.filter(c => c.isConnected); if (!list.length || document.hidden || calm.matches) return; run = requestAnimationFrame(tick); if (now - last < Math.max(30, Math.min(160, cost * 2.6))) return; last = now; const t0 = performance.now(); for (const c of list) { if (io && !c._vu) continue; if (draw(c.getContext('2d'), now / 1000 + 2)) c.style.opacity = 1; } cost = cost * .85 + (performance.now() - t0) * .15; }
   const go = () => { if (!run && list.length && !calm.matches) run = requestAnimationFrame(tick); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
-  function scan() { document.querySelectorAll('.miart').forEach(p => { if (p._mi) return; p._mi = 1; if (calm.matches) return; const c = document.createElement('canvas'), w = Math.min(1440, Math.round((p.clientWidth || 353) * Math.min(3, devicePixelRatio || 1))); c.width = w; c.height = Math.round(w / 2); c.setAttribute('aria-hidden', 'true'); p.appendChild(c); if (io) io.observe(c); list.push(c); }); go(); }
+  function scan() { document.querySelectorAll('.miart').forEach(p => { if (p._mi) return; p._mi = 1; if (calm.matches) return; const c = document.createElement('canvas'), w = Math.min(1440, Math.round((p.clientWidth || Math.min(700, innerWidth - 40)) * Math.min(3, devicePixelRatio || 1))); c.width = w; c.height = Math.round(w / 2); c.setAttribute('aria-hidden', 'true'); p.appendChild(c); if (io) io.observe(c); list.push(c); }); go(); }
   return { scan, draw, at };
 })();
 { const _ax = agExpress; agExpress = function () { const T = document.createElement('div'); T.innerHTML = _ax.apply(this, arguments); const b = T.querySelector('.epgo'); if (b) { const s = b.querySelector('small'), t = s ? s.textContent.trim() : ''; b.className = 'card pbtop xptile xpimg mitile'; b.innerHTML = `<span class="xpart miart" aria-hidden="true"><img src="${MIA.fixe}" alt=""></span><span><b>Seulement les entames</b><small>Leur contrat : oasis ou mirage ?${t ? `<br>${t.charAt(0).toUpperCase() + t.slice(1)}.` : ''}</small></span>`; } return T.innerHTML; }; }
@@ -30215,6 +30219,16 @@ const PQ_CARD = '<button class="card pbtop noprof" data-pq="home"><span class="p
 // dans une série qui suit encore une autre réponse que celle du professeur : on le dit
 { const _r = t2Render; t2Render = function () { const r = _r.apply(this, arguments); try { if (T2 && pqAdult()) { const L = PQ.filter(q => (q.b || []).includes(T2.id) && pqS().a[q.n] && (pqDone(q) || pqA(q.n) !== 0) && pqEt(q) === 'ad'), w = app.querySelector('.wrap'); if (L.length && w && !app.querySelector('.pqban')) w.insertAdjacentHTML('afterbegin', `<div class="pqban noprof">🟠 Votre professeur enseigne autre chose sur ${L.length > 1 ? 'des points de cette série' : 'un point de cette série'} : ${L.map(q => `<button data-pqa0="${q.n}" class="pql">question ${q.n}</button>`).join(', ')}. Elle reste à adapter.</div>`); } } catch (e) { console.log('v411', e); } return r; }; }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-pqa0]'); if (!t) return; e.preventDefault(); e.stopPropagation(); const S = pqS(); S.open = +t.dataset.pqa0; S.f = 't'; save(); pqHome(); setTimeout(() => { const x = document.getElementById('pq-' + S.open); if (x) x.scrollIntoView({ block: 'start' }); }, 60); }, true);
+
+
+// ====================================================================
+//  v412 — LES DEUX ILLUSTRATIONS ANIMÉES AUSSI DANS LE MENU (Aujourd'hui, Jouer)
+// ====================================================================
+{ const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try {
+  app.querySelectorAll('[data-tabv="reviser"],[data-tabv="jouer"]').forEach(v => { const a = v.querySelector('.xptile[data-xp="go"]:not(.xpimg)'), b = v.querySelector('.epgo'); if (!a || !b) return;
+    const D = document.createElement('div'); D.innerHTML = agExpress(); const E = D.firstElementChild || D; E.classList.add('xpmenu'); E.classList.remove('agxp'); a.replaceWith(E); b.remove(); });
+  TRAIN.scan(); MIRAGE.scan();
+} catch (e) { console.log('v412', e); } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
