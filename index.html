@@ -2803,7 +2803,9 @@ html.lxopen{overflow:hidden}
 /* v395 — le baiser */
 .agepage[data-w="adult"] .porsel{position:relative;grid-template-columns:repeat(2,minmax(0,calc(var(--hub,142px) + 34px)));justify-content:center}
 .porsel.bisou .hubi>img,.porsel.bisou .hubi>canvas,.porsel.bisou .livex{visibility:hidden!important}.porsel.bisou .porme .hub{filter:none!important}
-.xpgate>.mitile{margin-top:10px!important}.aghome .xpgate>.mitile{grid-column:1/-1;margin:0!important}.miart>img{object-position:50% 50%}@media (min-width:700px){.xpgate>.mitile b{font-size:25px}.mitile>.xpart+span{padding:12px 20px}.mitile>.miart{height:100%;min-height:170px;aspect-ratio:auto}}.epbis{border:1.5px solid var(--cgold,#c9972f);padding:12px 16px;margin-bottom:10px}.epbis p{margin:0}.epbis p+p{margin-top:4px}.r11d{margin-top:10px;border-top:1px solid rgba(201,151,47,.45);padding-top:10px}.r11d>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}@media (max-width:400px){body[data-th=ado] .wrap table.mini th,body[data-th=ado] .wrap table.mini td{padding:6px 5px;font-size:.84em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}@media (prefers-color-scheme:dark){.gdacc .gdacc-k{color:#e0b84a}.gdacc.done .gdacc-k{color:#7fd08a}}</style>
+.xpgate>.mitile{margin-top:10px!important}.aghome .xpgate>.mitile{grid-column:1/-1;margin:0!important}.miart>img{object-position:50% 50%}@media (min-width:700px){.xpgate>.mitile b{font-size:25px}.mitile>.xpart+span{padding:12px 20px}.mitile>.miart{height:100%;min-height:170px;aspect-ratio:auto}}.epbis{border:1.5px solid var(--cgold,#c9972f);padding:12px 16px;margin-bottom:10px}.epbis p{margin:0}.epbis p+p{margin-top:4px}.r11d{margin-top:10px;border-top:1px solid rgba(201,151,47,.45);padding-top:10px}.r11d>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}@media (max-width:400px){body[data-th=ado] .wrap table.mini th,body[data-th=ado] .wrap table.mini td{padding:6px 5px;font-size:.84em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}@media (prefers-color-scheme:dark){.gdacc .gdacc-k{color:#e0b84a}.gdacc.done .gdacc-k{color:#7fd08a}}
+.qobox table.elt{width:100%;table-layout:auto}.qobox table.elt td,.qobox table.elt th{white-space:normal!important;vertical-align:top;overflow-wrap:break-word}.qobox.elno table.elt td:first-child{width:46%}.qobox:not(.elno) table.elt td:first-child{white-space:nowrap!important}.qobox.elno{border-color:#b3261e}.qobox.elno .qoh{color:#b3261e}@media (prefers-color-scheme:dark){.qobox.elno{border-color:#e8877f}.qobox.elno .qoh{color:#f0a19a}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -5249,7 +5251,7 @@ ${KEEP('Majeure 5e d\'abord, puis 1SA (15-17 régulier), puis 1♦ (4 carreaux),
 <p>Une <b>nouvelle couleur</b> du répondant est <b>forcing</b> : l'ouvreur doit reparler. Une réponse en SA ou un soutien est <b>limité</b> : l'ouvreur devient capitaine.</p>
 ${KEEP('Sur une majeure : fit d\'abord. Sur une mineure : la majeure 4e d\'abord (dès 5 H, 1♥ avec 4-4). Monter au palier 2 sans fit : 11 H.')}` },
   { id: 'sa', t: 'Répondre à 1SA et 2SA', d: 'Texas, Stayman, les points', cases: ['sa1', 'texas', 'stayman'], html: `
-<h3>Sur 1SA (15-17 régulier) : 4 questions</h3>${TBL(['Ma main', 'Je dis'], SA_ROWS)}
+<h3>Sur 1SA (15-17 régulier) : 4 questions</h3>${TBL(['Ma main', 'Je dis'], SA_ROWS)}<p>⛔ <b>Jamais de Sans-Atout tout de suite</b> avec 5 cartes en majeure, avec 4 cartes en majeure et 8 H ou plus, avec 6 cartes en mineure et 0 à 9 H, ou avec 0 à 7 H.</p>
 <h3>Le Texas : la couleur juste en dessous</h3><p>2♦ = 5 cœurs, 2♥ = 5 piques, dès 0 point. L'ouvreur complète obligatoirement. Ensuite :</p>${TBL(['Points', '5 cartes', '6 cartes'], TEXAS_ROWS)}
 <h3>Le Stayman 2♣ : as-tu 4 cartes en majeure ?</h3><p>Il faut une majeure 4e et 8 H. Réponses : 2♦ aucune, 2♥ 4 cœurs (pas 4 piques), 2♠ 4 piques (pas 4 cœurs), <b>2SA les deux</b>.</p>${TBL(['Il a répondu…', 'Moi 8-9', 'Moi 10-15'], STAY_ROWS)}
 <h3>Sur 2SA (20-21)</h3><p>Mêmes outils un palier plus haut : <b>Texas 3♦/3♥ dès 0 point</b> (avec 0 à 4, on passe après la complétion), <b>Stayman 3♣ dès 5 H</b> (réponses 3♦ aucune, 3♥, 3♠, <b>3SA les deux majeures</b>). 5-5 en majeures : pas de 4♦, Texas dans la plus solide. Sinon : passe 0-4, 3SA 5-10.</p>
@@ -7608,7 +7610,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v406';
+const APP_V = 'v407';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29955,6 +29957,60 @@ THEME_BATS.d9 = uq((THEME_BATS.d9 || []).concat(['r11'])); LES_T2.d9 = uq((LES_T
 { const _o = openSection; openSection = function (id) { const r = _o.apply(this, arguments); try { if (id === 'donnes') { let k = 0; app.querySelectorAll('.card > h2').forEach(h => { const t = h.firstChild; if (t && t.nodeType === 3 && /^\s*\d+ · /.test(t.data)) t.data = t.data.replace(/^\s*\d+/, ++k); }); } } catch (e) { console.log('v404', e); } return r; }; }
 // 3. « leçon » pour le parcours, « chapitre » pour le cours : deux comptes, deux mots
 { const _m = menu; menu = function () { const r = _m.apply(this, arguments); try { if (tone() === 'adulte') { app.querySelectorAll('.moistats small').forEach(x => { x.innerHTML = x.innerHTML.replace(/leçons validées/, 'chapitres validés').replace(/leçon validée/, 'chapitre validé'); }); app.querySelectorAll('.pbtop small').forEach(x => { if (/leçons? lues? sur \d+/.test(x.textContent)) x.innerHTML = x.innerHTML.replace(/leçons lues sur/, 'chapitres lus sur').replace(/leçon lue sur/, 'chapitre lu sur'); }); } } catch (e) { console.log('v404', e); } return r; }; }
+
+// ====================================================================
+//  v407 — 1SA : À QUEL PALIER DE SANS-ATOUT ? (la donne de Funbridge : 1SA – 3SA)
+//  Le tableau des paliers, et les quatre mains qui interdisent de répondre à Sans-Atout.
+// ====================================================================
+const EL_H = '\u00a0H', EL_RULE = 'Mon partenaire ouvre de 1SA. <b>D\'abord ma forme</b> : majeure 5e, majeure 4e ou mineure 6e ? <b>Ensuite seulement mes points</b> : 0 à 7 passe, 8 à 9 → 2SA, 10 à 15 → 3SA, 16 à 17 → 4SA, 18 à 19 → 6SA, 20 et plus → 5SA.';
+const EL_ROWS = [['0 à 7', '24 au mieux : pas de manche', 'Passe'], ['8 à 9', '23 à 26 : manche possible', '2SA, je propose'], ['10 à 15', '25 à 32 : manche sûre, pas de chelem', '3SA, je conclus'], ['16 à 17', '31 à 34 : chelem possible', '4SA, je propose'], ['18 à 19', '33 à 36 : petit chelem sûr', '6SA, je conclus'], ['20 et plus', '37 possible : grand chelem en vue', '5SA, je propose']];
+const elT = r => `<div class="qobox"><p class="qoh">🪜 <b>L'échelle des Sans-Atout sur 1SA</b></p><table class="mini qot mlt elt"><tr><th>Mes H</th><th>Avec ses 15 à 17</th><th>Je dis</th></tr>${EL_ROWS.map((x, i) => `<tr class="${i === r ? 'lon' : ''}"><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')}</table></div>`;
+const EL_NO = [['5 cartes en majeure', 'le <b>Texas</b>, dès 0 point'], ['4 cartes en majeure et 8 H ou plus', 'le <b>Stayman</b> 2♣'], ['6 cartes en mineure et 0 à 9 H', 'le <b>Texas mineur</b> : 2♠ (trèfles) ou 3♣ (carreaux)'], ['0 à 7 H', '<b>passe</b> (sauf Texas)']];
+const elNo = r => `<div class="qobox elno"><p class="qoh">⛔ <b>Jamais de Sans-Atout tout de suite avec…</b></p><table class="mini qot mlt elt"><tr><th>Ma main</th><th>Je dis plutôt</th></tr>${EL_NO.map((x, i) => `<tr class="${i === r ? 'lon' : ''}"><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table></div>`;
+const EL_WHY = '<p><b>Pourquoi cet interdit ?</b> Répondre 2SA ou 3SA, c\'est dire à Nord : « je n\'ai <b>pas de majeure à montrer</b> ». Il ne la cherchera plus, et un fit de 8 cartes à cœur ou à pique serait perdu. Après le Texas ou le Stayman, si le fit n\'existe pas, vous pourrez revenir à Sans-Atout.</p>';
+const elLev = v => (v <= 7 ? 0 : v <= 9 ? 1 : v <= 15 ? 2 : v <= 17 ? 3 : v <= 19 ? 4 : 5), EL_B = ['P', '2N', '3N', '4N', '6N', '5N'];
+const elBad = (b, v) => { const lo = v + 15, hi = v + 17, a = `${v} + 15 = ${lo}`, z = `${v} + 17 = ${hi}`;
+  return { P: lo >= 25 ? `Non : ${a}. La manche est sûre, et vous l'arrêtez à 1SA.` : `Non : ${z}. Si Nord est maximum, la manche vous échappe.`,
+    '2N': hi < 25 ? `Non : ${z} au mieux. Il en faut 25 : proposer ne sert à rien.` : `Non : ${a} au moins. La manche est sûre : avec 2SA, Nord passerait avec 15.`,
+    '3N': hi < 25 ? `Non : ${z} au mieux. Il en faut 25.` : lo < 25 ? `Non : si Nord n'a que 15, cela fait ${lo}. Proposez, il décidera.` : `Non : 3SA conclut, et Nord passera. Or ${z} : le chelem vous échappe.`,
+    '4N': hi < 33 ? `Non : ${z} au mieux. Le petit chelem en demande 33.` : `Non : ${a} au moins. Le petit chelem est sûr : ne le proposez pas, dites-le.`,
+    '6N': hi < 33 ? `Non : ${z} au mieux. Il en faut 33.` : lo < 33 ? `Non : si Nord n'a que 15, cela fait ${lo}. Proposez avec 4SA, il décidera.` : `Non : ${z}. Le grand chelem est possible : 5SA le propose.`,
+    '5N': `Non : 5SA propose le <b>grand</b> chelem, qui demande 37. ${z} au mieux.`, '2C': 'Non : le Stayman cherche une majeure de 4 cartes, et vous n\'en avez pas.' }[b]; };
+let EL_O = [];
+function elGen() {
+  if (!EL_O.length) { let L; do L = shuffle(['p', '2', '3a', '3b', '4', Math.random() < .7 ? '6' : '5', 'M5', 'M4', 'm6', 'p4']); while (L.some((x, i) => i && L[i - 1][0] === '3' && x[0] === '3') || L.some((x, i) => i && L[i - 1][0] === 'p' && x[0] === 'p')); EL_O = L; }
+  const k = EL_O.pop(), H = EL_H, C = ['1N', 'P'], I = 'Votre partenaire ouvre de <b>1SA</b> (15 à 17). ', ask = 'Que répondez-vous ?';
+  const lv = { p: [5, 7], '2': [8, 9], '3a': [10, 11], '3b': [14, 15], '4': [16, 17], '6': [18, 19], '5': [20, 21] }[k];
+  if (lv) {
+    const his = k === '3a' && Math.random() < .5, h = his ? ph('T74.T2.AQJ83.A93') : chGen({ hcp: lv, shape: { S: [2, 3], H: [2, 3], C: [2, 5], D: [2, 5] } }, regular); if (!h) return null;
+    const v = hcp(h), L = elLev(v), g = EL_B[L], m5 = ['C', 'D'].find(s => n(h, s) === 5), lo = v + 15, hi = v + 17, means = {};
+    ({ 0: ['2N', '3N', '2C'], 1: ['P', '3N', '2C'], 2: v <= 11 ? ['2N', 'P', '2C', '4N'] : ['4N', '2N', '6N', '2C'], 3: ['3N', '6N', '2C', '5N'], 4: ['4N', '3N', '5N', '2C'], 5: ['6N', '4N', '3N', '2C'] })[L].forEach(b => { means[b] = elBad(b, v); });
+    const dec = [`${hi} au mieux, il en faut 25 : la manche est impossible → <b>je passe</b>.`, `25 est possible, si Nord est maximum → <b>2SA</b>, je propose. Il dira 3SA avec 16 ou 17.`, `Au moins 25, jamais 33 : la manche, et rien de plus → <b>3SA</b>, je conclus.`, `33 est possible, si Nord est maximum → <b>4SA</b>, je propose le petit chelem.`, `Au moins 33, jamais 37 → <b>6SA</b>, je conclus.`, `Le petit chelem est sûr, et 37 est possible → <b>5SA</b>. Nord dira 6SA, ou 7SA s'il est maximum.`][L];
+    return bidQ('el' + k, 'N', C, h, g, ctOl([`<b>Ma forme d'abord.</b> Majeure 5e ? Non. Majeure 4e ? Non. Mineure 6e ? Non. ${v > 7 ? 'Les Sans-Atout sont permis.' : 'Rien à montrer.'}`, `<b>J'additionne.</b> ${v} + 15 = ${lo}, ${v} + 17 = ${hi}.`, `<b>Je décide.</b> ${dec}`, m5 && L >= 1 ? `<b>Mes 5 ${NOMS[m5]} ?</b> Je n'en parle pas : ils feront des levées à Sans-Atout.` : '']) + elT(L), means, I, ask);
+  }
+  if (k === 'M5') { const M = pick(['H', 'S']), O = other(M), h = chGen({ hcp: [8, 13], shape: { [M]: [5, 5], [O]: [2, 3], C: [2, 4], D: [2, 4] } }, regular); if (!h) return null; const v = hcp(h), g = M === 'H' ? '2D' : '2H', nt = v <= 9 ? '2N' : '3N', ot = M === 'H' ? '2H' : '2S';
+    return bidQ('elM5', 'N', C, h, g, ctOl([`<b>Ma forme d'abord.</b> 5 ${NOMS[M]} : une majeure 5e. <b>Les Sans-Atout sont interdits pour l'instant.</b>`, `<b>Je montre mes ${NOMS[M]}</b> par le Texas, la couleur juste en dessous → <b>${B(g)}</b>.`, `<b>Et mes ${v + H} ?</b> Je les dirai au tour suivant : ${nt === '2N' ? '2SA pour proposer' : '3SA pour laisser le choix entre 3SA et 4 de la majeure'}.`]) + elNo(0) + EL_WHY,
+      { [nt]: `Non : avec 5 ${NOMS[M]}, c'est interdit. Si Nord en a 3, vous perdez un fit de 8 cartes, et il n'en saura rien.`, '2C': 'Non : le Stayman cherche une majeure de <b>4</b> cartes. Avec 5, c\'est le Texas.', [ot]: M === 'H' ? 'Non : 2♥ est un Texas, il montre 5 <b>piques</b>.' : 'Non : 2♠ est un Texas mineur, il montre 6 trèfles.', P: `Non : le Texas se fait dès 0 point, et vous en avez ${v}.` }, I, ask); }
+  if (k === 'M4') { const M = pick(['H', 'S']), O = other(M), h = chGen({ hcp: [8, 13], shape: { [M]: [4, 4], [O]: [2, 3], C: [2, 5], D: [2, 5] } }, regular); if (!h) return null; const v = hcp(h), nt = v <= 9 ? '2N' : '3N', tx = M === 'H' ? '2D' : '2H';
+    return bidQ('elM4', 'N', C, h, '2C', ctOl([`<b>Ma forme d'abord.</b> 4 ${NOMS[M]} et ${v + H} (8 ou plus). <b>Les Sans-Atout sont interdits pour l'instant.</b>`, '<b>Je pose la question</b> : « as-tu une majeure de 4 cartes ? » → <b>2♣</b>, le Stayman.', `<b>Ensuite ?</b> S'il a 4 ${NOMS[M]}, nous avons un fit. Sinon, je reviens à Sans-Atout : <b>${nt === '2N' ? '2SA' : '3SA'}</b>.`]) + elNo(1) + EL_WHY,
+      { [nt]: `Non : le compte est bon, mais trop tôt. Vous cachez 4 ${NOMS[M]} : Nord croira que vous n'avez pas de majeure.`, [tx]: `Non : le Texas promet <b>5</b> ${NOMS[M]}. Vous en avez 4.`, P: `Non : avec ${v + H}, la manche est ${v >= 10 ? 'sûre' : 'possible'}.` }, I, ask); }
+  if (k === 'p4') { const M = pick(['H', 'S']), O = other(M), h = chGen({ hcp: [5, 7], shape: { [M]: [4, 4], [O]: [2, 4], C: [2, 5], D: [2, 5] } }, regular); if (!h) return null; const v = hcp(h);
+    return bidQ('elp4', 'N', C, h, 'P', ctOl([`<b>Ma forme d'abord.</b> Une majeure de 4 cartes. Mais le Stayman demande <b>8${H}</b>, et j'en ai ${v}.`, `<b>J'additionne.</b> ${v} + 17 = ${v + 17} au mieux : pas de manche.`, '<b>Je décide.</b> Ni Stayman, ni Sans-Atout → <b>je passe</b>.']) + elNo(3),
+      { '2C': `Non : si Nord n'a pas votre majeure, vous serez obligé de monter à 2SA, avec ${v + H} seulement.`, '2N': elBad('2N', v), '3N': elBad('3N', v) }, I, ask); }
+  const m = pick(['C', 'D']), h = chGen({ hcp: [7, 9], shape: { [m]: [6, 6], S: [1, 3], H: [1, 3], [m === 'C' ? 'D' : 'C']: [1, 3] } }); if (!h) return null; const v = hcp(h), g = m === 'C' ? '2S' : '3C';
+  return bidQ('elm6', 'N', C, h, g, ctOl([`<b>Ma forme d'abord.</b> 6 ${NOMS[m]} et ${v + H} (moins de 10). <b>Pas de Sans-Atout.</b>`, `<b>Je montre ma longue</b> par le Texas mineur → <b>${B(g)}</b>, qui montre 6 ${NOMS[m]}.`, `<b>Ensuite ?</b> Nord dit 3${SYM[m]}, et je passe. Avec 10${H} ou plus, j'aurais dit 3SA.`]) + elNo(2),
+    { '2N': `Non : 2SA montre 8 à 9${H} <b>sans</b> mineure de 6 cartes.`, P: `Non : avec 6 ${NOMS[m]}, un contrat à ${NOM[m]} est plus sûr que 1SA.`, '3N': `Non : 3SA demande 10${H}. Vous en avez ${v}.`, [m === 'C' ? '3C' : '2S']: m === 'C' ? 'Non : 3♣ est un Texas, il montre 6 <b>carreaux</b>.' : 'Non : 2♠ est un Texas, il montre 6 <b>trèfles</b>.' }, I, ask);
+}
+T2_BATS.echsa = { ic: '🪜', t: '1SA : à quel palier de Sans-Atout ?', d: 'Passe, 2SA, 3SA, 4SA, 5SA ou 6SA ? Et les mains où les Sans-Atout sont interdits', n: 10, gen: gen10(elGen) };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'echsa') EL_O = []; return _s.apply(this, arguments); }; }
+{ const c = (cFind('d2') || [])[1], D = c && Object.getOwnPropertyDescriptor(c, 'th'), sec = () => `<h3>4 · Sinon, je compte mes points</h3><p>Trois fois non aux trois premières questions ? Alors, et <b>alors seulement</b>, je réponds à Sans-Atout. J'ajoute mes points à ceux de l'ouvreur : <b>25</b> pour la manche, <b>33</b> pour le petit chelem, <b>37</b> pour le grand.</p>${elT(-1)}<p class="note">À partir de 16 H, c'est rare : ces paliers sont repris dans la leçon sur les chelems.</p>${elNo(-1)}${EL_WHY}<div class="ex">${cH('T74.T2.AQJ83.A93', 'Votre main')}<br>Nord ouvre <b>1SA</b>. Pas de majeure de 4 cartes, pas de mineure de 6 cartes : les Sans-Atout sont permis.<br>11 + 15 = 26, 11 + 17 = 28 : la manche est sûre, le chelem impossible → <b>3SA</b>. Vos 5 carreaux feront des levées, sans qu'on en parle.</div>`,
+  add = th => { const i = th.indexOf('<h3>4 · Sinon, je compte mes points</h3>'), j = i > 0 ? th.indexOf('<div class="ex">', i) : -1; return j > 0 ? th.slice(0, i) + sec() + th.slice(j) : th; };
+  try { if (D && D.get) Object.defineProperty(c, 'th', { configurable: true, enumerable: true, get() { return add(D.get.call(this)); }, set: D.set }); else if (D) c.th = add(c.th); } catch (e) { console.log('v407', e); } }
+THEME_BATS.d2 = uq((THEME_BATS.d2 || []).concat(['echsa'])); { const L = LES_T2.d2 || []; LES_T2.d2 = uq(L.slice(0, 1).concat([['t2', 'echsa']], L.slice(1))); } T2_LES.echsa = ['d2'];
+{ const X = bibFind('sa'); if (X && X.b) X.b = uq([X.b[0], 'echsa'].concat(X.b.slice(1))); }
+{ const S = BIL_ALL.find(x => x.id === 'e3'); if (S) S.src = uq(S.src.concat(['echsa'])); }
+{ const _x = xpRule; xpRule = function () { if (XP && XP.cur && XP.cur.src === 'echsa') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${EL_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+SR_TOP.unshift({ k: 'repondre 1sa sans atout palier paliers niveau 2sa 3sa 4sa 5sa 6sa passe points tableau echelle interdit jamais 1 sans atout', t: 'Mon partenaire ouvre 1SA : quel palier de Sans-Atout ?', a: '0 à 7 passe, 8-9 : 2SA, 10-15 : 3SA, 16-17 : 4SA, 18-19 : 6SA, 20 et plus : 5SA. Jamais de Sans-Atout avec une majeure 5e, une majeure 4e et 8 H, ou une mineure 6e et moins de 10 H.', th: [['cch', 'd2']], ex: [['t2', 'echsa']] });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
