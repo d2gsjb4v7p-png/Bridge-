@@ -7610,7 +7610,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v408';
+const APP_V = 'v409';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -9129,7 +9129,7 @@ ${KEEP('Partenaire ouvre, ils interviennent, je contre = Spoutnik : 6 H et plus,
 { const F = THEORY.find(t => t.id === 'fortes'); if (F) { F.html = F.html.replace('2♣ (22-23)', '2♣ (forcing un tour : les 4 cas)').replace('Après le relais, l\'ouvreur décrit sa main : 2SA s\'il est régulier, sinon sa couleur longue.', `Après le relais, l'ouvreur dit lequel des 4 cas il a. <button class="btn sec small" data-chap="deuxtr">Fiche : les 4 cas du 2♣</button>`); F.cases = (F.cases || []).concat(['deuxt']); } }
 { const O = THEORY.find(t => t.id === 'ouvrir'); if (O && !/unicolore fort/.test(O.html)) O.html += `<p class="small">Le 2♣ ne montre pas seulement 22-23 H : un unicolore fort (8 levées en majeure, 9 en mineure, dès 17 H) ou 20-23 H avec une majeure superbe s'ouvrent aussi de 2♣. <button class="btn sec small" data-chap="deuxtr">Les 4 cas du 2♣</button></p>`; }
 { const I = THEORY.find(t => t.id === 'intervenir'); if (I) I.html += `<p class="small">Deux couleurs de 5 cartes ? <button class="btn sec small" data-chap="bicolores">Les bicolores (Michaels, 2SA)</button> · Votre partenaire a ouvert et ils interviennent ? <button class="btn sec small" data-chap="spoutnik">Le contre Spoutnik</button></p>`; }
-{ const S = THEORY.find(t => t.id === 'sa'); if (S && !/la Stayman, 2♦/.test(S.html)) S.html += `<h3>Après la réponse 2♦ au Stayman</h3><p>2♦ = pas de majeure 4e. Mais l'ouvreur a 15-17 régulier : il a donc presque toujours <b>3 cartes</b> dans au moins une majeure. Si vous avez une majeure de <b>5 cartes</b> et les points de la manche (10+), nommez-la au <b>palier de 3</b> (3♥ / 3♠ = 5 cartes, forcing) : l'ouvreur dit 4 avec 3 cartes, sinon 3SA. Sans majeure 5e : 2SA (8-9) ou 3SA (10-15).</p><h3>Le 5-5 en majeures</h3><p>0 à 9 H : Texas dans la plus solide. 10 H et plus : <b>4♦</b>, l'ouvreur choisit sa meilleure majeure au palier de 4.</p>`; }
+{ const S = THEORY.find(t => t.id === 'sa'); if (S && !/la Stayman, 2♦/.test(S.html)) S.html += `<h3>Après la réponse 2♦ au Stayman</h3><p>2♦ = pas de majeure 4e. Mais l'ouvreur a 15-17 régulier : il a donc presque toujours <b>3 cartes</b> dans au moins une majeure. Avec 10 H et plus, nommez votre <b>meilleure majeure</b> (ou votre 5e) au <b>palier de 3</b> : l'ouvreur dit 4 avec 3 cartes, sinon 3SA. Avec 8 à 9 H : 2SA, ou 2 de votre majeure 5e.</p><h3>Le 5-5 en majeures</h3><p>0 à 9 H : Texas dans la plus solide. 10 H et plus : <b>4♦</b>, l'ouvreur choisit sa meilleure majeure au palier de 4.</p>`; }
 { const C = THEORY.find(t => t.id === 'conventions'); if (C) C.html = C.html.replace(/Texas sud-africain — 1SA – 4♣ = « dis 4♥ » ; 4♦ = « dis 4♠ »\. Pour jouer la manche en majeure 6e par la main forte\./, 'Texas sud-africain — 1SA – 4♣ = « dis 4♥ » ; 4♦ = « dis 4♠ ». Attention : dans le système du cours, 1SA – 4♦ montre le 5-5 en majeures (10 H et plus) ; on ne peut pas jouer les deux.'); }
 if (typeof THEO_AGE !== 'undefined') {
   const fix = t => t.replace(/\['22-23 H', '2♣[^\]]*\]/, "['22-23 H, ou une main avec énormément de plis (une couleur très longue et très belle)', '2♣ (ton partenaire répond 2♦)']");
