@@ -2813,6 +2813,9 @@ html.lxopen{overflow:hidden}
 /* v412 — les illustrations animées dans le menu */
 .xpmenu{display:grid;gap:12px;margin:16px 0 14px}.xpmenu>.xptile.xpimg{margin:0!important;width:100%}.xpmenu>.xpimg .xpart{aspect-ratio:2.25/1}.xpmenu>.xpimg>.xpart+span{padding:10px 16px 13px}.xpmenu>.xpimg b{font-size:22px}.xpmenu>.xpimg small{font-size:15px}.wrap .phero.dayc{gap:0}
 @media (min-width:700px){.xpmenu>.xptile.xpimg .xpart,.xpmenu>.mitile>.miart{aspect-ratio:2/1;height:auto;min-height:0}.xpmenu>.xpimg b,.xpmenu>.mitile b{font-size:26px}}
+
+/* v414 — la carte choisie, en grand */
+.surev.surcv{display:flex;justify-content:center;padding:4px 0}.surc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:104px;height:146px;border-radius:13px;background:#fffdf6;border:3px solid #ffd25a;box-shadow:0 6px 16px rgba(0,0,0,.35)}.surc b{font-size:58px;line-height:1;letter-spacing:-.03em}.surc i{font-style:normal;font-size:62px;line-height:1}.scS{color:#0b0b0b}.scH{color:#a8071a}.scD{color:#d06a00}.scC{color:#4c5560}
 </style>
 </head>
 <body>
@@ -7618,7 +7621,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v413';
+const APP_V = 'v414';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -30229,6 +30232,17 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
     const D = document.createElement('div'); D.innerHTML = agExpress(); const E = D.firstElementChild || D; E.classList.add('xpmenu'); E.classList.remove('agxp'); a.replaceWith(E); b.remove(); });
   TRAIN.scan(); MIRAGE.scan();
 } catch (e) { console.log('v412', e); } return r; }; }
+
+
+// ====================================================================
+//  v414 — LA CARTE CHOISIE S'AFFICHE EN GRAND, COMME DANS LE JEU (plutôt que son nom)
+// ====================================================================
+const CARTE_NOM = t => { const x = String(t || '').replace(/[\uFE0E\u2019]/g, m => m === '\u2019' ? '\'' : '').replace(/\s+/g, ' ').trim().toLowerCase();
+  let m = x.match(/^(?:l'|le |la )(as|roi|dame|valet|10|[2-9])(?: de |\s*)(piques?|c(?:œ|oe)urs?|carreaux?|trèfles?|[♠♥♦♣])$/) || x.match(/^(?:le |la |l')?(as|10|[ardv2-9]) ?([♠♥♦♣])$/); if (!m) return null;
+  const r = { as: 'A', a: 'A', roi: 'R', r: 'R', dame: 'D', d: 'D', valet: 'V', v: 'V' }[m[1]] || m[1], c = m[2], s = /^p|♠/.test(c) ? 'S' : /^c(œ|oe)|♥/.test(c) ? 'H' : /^ca|♦/.test(c) ? 'D' : 'C'; return [r, s]; };
+{ const _o = sureOpen; sureOpen = function (el) { const r = _o.apply(this, arguments); try { const v = r && SURE && SURE.card.querySelector('.sure .surev'), cs = v && [...SURE.card.querySelectorAll('.ctap .ctok.ctsel')].pop(), nm = cs && /autre couleur/i.test(v.textContent) ? cs.getAttribute('aria-label') : v && v.textContent, k = v && !el.closest('.bb, .bb2') && !el.dataset.mysbid && CARTE_NOM(nm);
+  if (k) { const t = nm.trim(); v.classList.add('surcv'); v.innerHTML = `<span class="surc sc${k[1]}" role="img" aria-label="${t.replace(/"/g, '')}"><b>${k[0]}</b><i>${TP_SYM[k[1]]}</i></span>`; const s = v.closest('.sure'), q = s.getBoundingClientRect(); if (q.bottom > innerHeight - 10) s.scrollIntoView({ block: 'center' }); }
+} catch (e) { console.log('v414', e); } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
