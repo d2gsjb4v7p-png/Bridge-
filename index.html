@@ -2829,6 +2829,9 @@ html.lxopen{overflow:hidden}
 
 /* v423 — le professeur à votre place */
 .sdk{margin:10px 0 4px}.sdk summary,.sdauc summary{cursor:pointer;font-weight:700}.sdk ul{margin:8px 0}.sdauc{margin-top:12px}.sdprog{opacity:.75;font-variant-numeric:tabular-nums}
+
+/* v424 — donnes Funbridge */
+.rdodds{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.rdodds th,.rdodds td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}.rdodds tr:first-child th{font-size:13px}.rdline{margin-top:12px}.rdline summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -7634,7 +7637,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v423';
+const APP_V = 'v424';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -25020,29 +25023,30 @@ function rdOwner(s, r) { for (const p of SEATS4) if (RD.H[p][s].includes(r)) ret
 const rdCount = p => SU.reduce((a, s) => a + RD.H[p][s].length, 0);
 function realHome() {
   RD = null; RD_LAST = null; const L = realList(), tu = PTU();
-  show(`${topBar('📝 Mes donnes réelles', 'Les donnes du club, analysées', 'menu')}<div class="wrap rd">
-   <div class="card"><p>Une donne vécue se retient beaucoup mieux qu'une donne inventée. Entrez une donne du club qui vous a posé problème : l'application vous montre la séquence de votre système, le meilleur contrat cartes sur table, la meilleure entame et l'avis de l'expert.</p><p class="small">Le plus simple : la feuille des diagrammes distribuée après le tournoi. Comptez environ deux minutes par donne.</p><button class="btn" data-rd="new">➕ Entrer une nouvelle donne</button></div>
+  show(`${topBar('📝 Mes donnes réelles', 'Funbridge et le club, expliqués', 'menu')}<div class="wrap rd">
+   <div class="card"><p>Une donne vécue se retient beaucoup mieux qu'une donne inventée. Entrez une donne de <b>Funbridge</b> ou du club qui vous intrigue. L'application répond à trois questions :</p><ul class="nsl"><li><b>Fallait-il annoncer ce chelem</b>, ou les autres ont-ils eu de la chance ?</li><li><b>D'où vient la levée de plus</b> que les autres ont faite ?</li><li><b>Et si vous la rejouiez</b>, avec le professeur ?</li></ul><p class="small">Vous ne voyez pas les quatre mains ? <b>Votre main et celle du partenaire suffisent</b> pour un contrat de votre camp : une minute de saisie.</p><button class="btn" data-rd="new">➕ Entrer une nouvelle donne</button></div>
    ${L.length ? `<div class="card"><div class="label">Mes donnes (${L.length})</div><ul class="notes rdlist">${L.slice().reverse().map(x => `<li><button class="pmhb" data-rd="open" data-v="${x.id}"><b>${x.num ? `Donne n°${x.num}` : 'Donne'} · ${new Date(x.ts).toLocaleDateString('fr-BE')}</b><span>${x.c ? `${cTxt(x.c)} par ${SEATNAME[x.c.decl]}${x.tricks != null ? ` · ${x.tricks} levées` : ''}` : 'Passe général'}${x.note ? ` · ${escA(x.note).slice(0, 60)}` : ''}</span></button></li>`).join('')}</ul></div>` : ''}
   </div>`);
 }
-function rdNew() { RD = { step: 'setup', seat: 'S', dealer: 'N', vul: 'none', num: '', H: { N: { S: [], H: [], D: [], C: [] }, E: { S: [], H: [], D: [], C: [] }, S: { S: [], H: [], D: [], C: [] }, O: { S: [], H: [], D: [], C: [] } }, cur: 'S', ev: [], c: null, lead: null, tricks: null, note: '', skipAuc: false }; rdRender(); }
+function rdNew() { RD = { step: 'setup', two: true, seat: 'S', dealer: 'N', vul: 'none', num: '', H: { N: { S: [], H: [], D: [], C: [] }, E: { S: [], H: [], D: [], C: [] }, S: { S: [], H: [], D: [], C: [] }, O: { S: [], H: [], D: [], C: [] } }, cur: 'S', ev: [], c: null, lead: null, tricks: null, note: '', skipAuc: false }; rdRender(); }
 function rdSeg(attr, val, list) { return `<div class="rdseg">${list.map(([v, t]) => `<button class="${v === val ? 'on' : ''}" data-rd="${attr}" data-v="${v}">${t}</button>`).join('')}</div>`; }
 function rdRender() {
   const R = RD, tu = PTU(); let body = '', sub = '';
   if (R.step === 'setup') { sub = '1. La table';
-    body = `<div class="card"><div class="label">Le numéro de la donne (facultatif)</div><input class="duoin rdin" id="rdnum" type="number" min="1" max="99" value="${R.num}" placeholder="ex. 7"><p class="small">Le numéro donne tout seul le donneur et la vulnérabilité.</p>
+    body = `<div class="card"><div class="label">Quelles mains connaissez-vous ?</div>${rdSeg('two', R.two ? '1' : '0', [['1', 'Nos deux mains'], ['0', 'Les quatre']])}<p class="small">${R.two ? 'La vôtre et celle du partenaire. Pour analyser votre défense, il faut les quatre.' : 'Toute la donne : l\'analyse est plus complète.'}</p>
+      <div class="label" style="margin-top:12px">Le numéro de la donne (facultatif)</div><input class="duoin rdin" id="rdnum" type="number" min="1" max="99" value="${R.num}" placeholder="ex. 7"><p class="small">Le numéro donne tout seul le donneur et la vulnérabilité.</p>
       <div class="label" style="margin-top:12px">Le donneur</div>${rdSeg('dealer', R.dealer, SEATS4.map(s => [s, SEATNAME[s]]))}
       <div class="label" style="margin-top:12px">La vulnérabilité</div>${rdSeg('vul', R.vul, [['none', 'Personne'], ['ns', 'Nord-Sud'], ['ew', 'Est-Ouest'], ['both', 'Tous']])}
       <div class="label" style="margin-top:12px">${tu ? 'Où étais-tu assis ?' : 'Où étiez-vous assis ?'}</div>${rdSeg('seat', R.seat, SEATS4.map(s => [s, SEATNAME[s]]))}
       <p class="small">À l'analyse, ${tu ? 'tu seras' : 'vous serez'} toujours affiché${tu ? '' : ''} en Sud, comme dans le reste de l'application.</p></div>
       <div class="acts"><button class="btn" data-rd="go" data-v="cards">Les cartes ›</button></div>`; }
-  else if (R.step === 'cards') { const n = SEATS4.reduce((a, p) => a + rdCount(p), 0); sub = `2. Les cartes · ${n} / 52`;
-    body = `<div class="card"><div class="label">La main à remplir</div><div class="rdseg rdhands">${[R.seat, ...SEATS4.filter(s => s !== R.seat)].map(p => `<button class="${p === R.cur ? 'on' : ''}" data-rd="cur" data-v="${p}">${SEATNAME[p]}${p === R.seat ? ' (vous)' : ''}<small>${rdCount(p)}/13</small></button>`).join('')}</div>
+  else if (R.step === 'cards') { const QS = R.two ? [R.seat, partnerOf(R.seat)] : [R.seat, ...SEATS4.filter(s => s !== R.seat)], nT = R.two ? 26 : 52, n = QS.reduce((a, p) => a + rdCount(p), 0); if (!QS.includes(R.cur)) R.cur = R.seat; sub = `2. Les cartes · ${n} / ${nT}`;
+    body = `<div class="card"><div class="label">La main à remplir</div><div class="rdseg rdhands">${QS.map(p => `<button class="${p === R.cur ? 'on' : ''}" data-rd="cur" data-v="${p}">${SEATNAME[p]}${p === R.seat ? ' (vous)' : ''}<small>${rdCount(p)}/13</small></button>`).join('')}</div>
       <p class="small">Touchez les 13 cartes de <b>${SEATNAME[R.cur]}</b>. Touchez une carte déjà prise pour la lui donner, ou pour la reprendre.</p>
       <div class="rdgrid">${SU.map(s => `<div class="rdrow ${s === 'H' || s === 'D' ? 'r' : ''}"><span class="hs">${SYM[s]}</span>${RD_RK.map(r => { const o = rdOwner(s, r); return `<button class="rdc ${o ? (o === R.cur ? 'mine' : 'other') : ''}" data-rd="card" data-v="${s}${r}">${rk(r)}${o && o !== R.cur ? `<small>${o}</small>` : ''}</button>`; }).join('')}</div>`).join('')}</div>
-      ${SEATS4.filter(p => rdCount(p) === 13).length === 3 && n === 39 ? '<button class="btn sec" style="margin-top:10px" data-rd="fill">Compléter la 4e main avec les 13 cartes restantes</button>' : ''}</div>
+      ${!R.two && SEATS4.filter(p => rdCount(p) === 13).length === 3 && n === 39 ? '<button class="btn sec" style="margin-top:10px" data-rd="fill">Compléter la 4e main avec les 13 cartes restantes</button>' : ''}</div>
       <div class="card"><div class="label">${SEATNAME[R.cur]}</div>${cardsHand(R.H[R.cur])}</div>
-      <div class="acts"><button class="btn sec" data-rd="go" data-v="setup">‹ La table</button><button class="btn" data-rd="go" data-v="auction" ${n === 52 ? '' : 'disabled'}>Les enchères ›</button></div>`; }
+      <div class="acts"><button class="btn sec" data-rd="go" data-v="setup">‹ La table</button><button class="btn" data-rd="go" data-v="auction" ${n === nT ? '' : 'disabled'}>Les enchères ›</button></div>`; }
   else if (R.step === 'auction') { sub = '3. Les enchères'; const over = auctionOver(R.ev.map((b, i) => ({ s: SEATS4[(SEATS4.indexOf(R.dealer) + i) % 4], b }))), t = SEATS4[(SEATS4.indexOf(R.dealer) + R.ev.length) % 4];
     body = `<div class="card"><div class="label">Les enchères, telles qu'elles ont eu lieu</div>${aucSimple(R.dealer, R.ev, R.seat, !over)}
       ${over ? '<p class="small">Les enchères sont finies.</p>' : `<div class="q">${SEATNAME[t]}${t === R.seat ? ' (vous)' : ''} :</div>${bidGrid(legalFromCalls(R.dealer, R.ev, t), 'data-rdb')}`}
@@ -25052,7 +25056,7 @@ function rdRender() {
     if (!R.skipAuc) { const ev = R.ev.map((b, i) => ({ s: SEATS4[(SEATS4.indexOf(R.dealer) + i) % 4], b })); R.c = contractOf(ev); }
     const c = R.c, lead = c ? nxt(c.decl) : null;
     body = `<div class="card">${R.skipAuc ? `<div class="label">Le contrat joué</div>${rdSeg('lvl', c ? String(c.level) : '', ['1', '2', '3', '4', '5', '6', '7'].map(x => [x, x]))}${rdSeg('st', c ? c.st : '', STR.map(x => [x, x === 'N' ? 'SA' : SYM[x]]))}${rdSeg('decl', c ? c.decl : '', SEATS4.map(s => [s, 'par ' + SEATNAME[s]]))}${rdSeg('dbl', c ? String(c.dbl) : '0', [['0', 'Non contré'], ['1', 'Contré'], ['2', 'Surcontré']])}` : `<div class="sit">Contrat : <b>${c ? `${cTxt(c)} par ${SEATNAME[c.decl]}` : 'Passe général'}</b></div>`}</div>
-      ${c && c.decl && c.level ? `<div class="card"><div class="label">L'entame de ${SEATNAME[lead]} (facultatif)</div><div class="duohand rdlead">${SU.map(s => `<div class="hrow ${s === 'H' || s === 'D' ? 'r' : ''}"><span class="hs">${SYM[s]}</span><div class="cards">${R.H[lead][s].map(r => `<button class="cbtn ${R.lead === s + r ? 'on' : ''}" data-rd="lead" data-v="${s}${r}">${rk(r)}</button>`).join('') || '<span class="small">—</span>'}</div></div>`).join('')}</div></div>
+      ${c && c.decl && c.level ? `<div class="card"><div class="label">L'entame ${/^[EO]/.test(SEATNAME[lead]) ? 'd\'' : 'de '}${SEATNAME[lead]} (facultatif)</div><div class="duohand rdlead">${SU.map(s => `<div class="hrow ${s === 'H' || s === 'D' ? 'r' : ''}"><span class="hs">${SYM[s]}</span><div class="cards">${(R.two && pairOf(lead) !== pairOf(R.seat) ? RD_RK.filter(r => !rdOwner(s, r)) : R.H[lead][s]).map(r => `<button class="cbtn ${R.lead === s + r ? 'on' : ''}" data-rd="lead" data-v="${s}${r}">${rk(r)}</button>`).join('') || '<span class="small">—</span>'}</div></div>`).join('')}</div></div>
       <div class="card"><div class="label">Les levées du déclarant (facultatif)</div><div class="bb rdtr">${Array.from({ length: 14 }, (_, i) => `<button class="bid ${R.tricks === i ? 'on' : ''}" data-rd="tricks" data-v="${i}">${i}</button>`).join('')}</div></div>` : ''}
       <div class="card"><div class="label">Une note pour vous (facultatif)</div><input class="duoin" id="rdnote" maxlength="80" value="${escA(R.note)}" placeholder="Par exemple : on a raté le chelem"></div>
       <div class="acts"><button class="btn sec" data-rd="go" data-v="auction">‹ Les enchères</button><button class="btn" data-rd="save" ${!R.skipAuc || (c && c.level && c.st && c.decl) ? '' : 'disabled'}>Analyser la donne ›</button></div>`; }
@@ -25067,15 +25071,16 @@ function rdAct(a, v) {
   if (a === 'new') return rdNew();
   if (a === 'open') { const x = realList().find(y => String(y.id) === String(v)); if (x) return realView(x); return; }
   if (a === 'del') { const L = realList(), k = L.findIndex(y => String(y.id) === String(v)); if (k >= 0) { L.splice(k, 1); save(); } return realHome(); }
-  if (a === 'edit') { const x = realList().find(y => String(y.id) === String(v)); if (!x) return; RD = { step: 'cards', id: x.id, seat: x.seat, dealer: x.dealer, vul: x.vul, num: x.num || '', H: {}, cur: x.seat, ev: x.ev.slice(), c: x.c ? Object.assign({}, x.c) : null, lead: x.lead, tricks: x.tricks, note: x.note || '', skipAuc: !!x.skipAuc }; SEATS4.forEach((p, i) => { RD.H[p] = panelHand(x.h[i]); }); return rdRender(); }
+  if (a === 'edit') { const x = realList().find(y => String(y.id) === String(v)); if (!x) return; RD = { step: 'cards', two: !!x.two, id: x.id, seat: x.seat, dealer: x.dealer, vul: x.vul, num: x.num || '', H: {}, cur: x.seat, ev: x.ev.slice(), c: x.c ? Object.assign({}, x.c) : null, lead: x.lead, tricks: x.tricks, note: x.note || '', skipAuc: !!x.skipAuc }; SEATS4.forEach((p, i) => { RD.H[p] = panelHand(x.h[i]); }); return rdRender(); }
   if (!R) return;
-  if (a === 'dealer' || a === 'vul' || a === 'seat') { R[a] = v; if (a === 'seat') R.cur = v; return rdRender(); }
+  if (a === 'two') { R.two = v === '1'; if (R.two) SEATS4.forEach(p => { if (pairOf(p) !== pairOf(R.seat)) R.H[p] = rdVide(); }); R.lead = null; return rdRender(); }
+  if (a === 'dealer' || a === 'vul' || a === 'seat') { R[a] = v; if (a === 'seat') { R.cur = v; if (R.two) SEATS4.forEach(p => { if (pairOf(p) !== pairOf(v)) R.H[p] = rdVide(); }); } return rdRender(); }
   if (a === 'go') { R.step = v; return rdRender(); }
   if (a === 'cur') { R.cur = v; return rdRender(); }
   if (a === 'card') { const s = v[0], r = +v.slice(1), o = rdOwner(s, r);
     if (o === R.cur) R.H[o][s] = R.H[o][s].filter(x => x !== r);
     else { if (rdCount(R.cur) >= 13) return toast(`${SEATNAME[R.cur]} a déjà 13 cartes : touchez une de ses cartes pour la retirer.`); if (o) R.H[o][s] = R.H[o][s].filter(x => x !== r); R.H[R.cur][s].push(r); R.H[R.cur][s].sort((a, b) => b - a);
-      if (rdCount(R.cur) === 13) { const nx = [R.seat, ...SEATS4.filter(x => x !== R.seat)].find(p => rdCount(p) < 13); if (nx) R.cur = nx; } }
+      if (rdCount(R.cur) === 13) { const nx = (R.two ? [R.seat, partnerOf(R.seat)] : [R.seat, ...SEATS4.filter(x => x !== R.seat)]).find(p => rdCount(p) < 13); if (nx) R.cur = nx; } }
     return rdRender(); }
   if (a === 'fill') { const p = SEATS4.find(x => rdCount(x) < 13); if (!p) return; SU.forEach(s => RD_RK.forEach(r => { if (!rdOwner(s, r)) R.H[p][s].push(r); })); SU.forEach(s => R.H[p][s].sort((a, b) => b - a)); return rdRender(); }
   if (a === 'bid') { R.ev.push(v); R.skipAuc = false; return rdRender(); }
@@ -25085,7 +25090,7 @@ function rdAct(a, v) {
   if (a === 'lead') { R.lead = R.lead === v ? null : v; return rdRender(); }
   if (a === 'tricks') { R.tricks = R.tricks === +v ? null : +v; return rdRender(); }
   if (a === 'save') {
-    const L = realList(), x = { id: R.id || Date.now(), ts: Date.now(), seat: R.seat, dealer: R.dealer, vul: R.vul, num: R.num ? +R.num : null, h: SEATS4.map(p => rdStr(R.H[p])), ev: R.ev.slice(), skipAuc: R.skipAuc, c: R.c && R.c.level ? Object.assign({}, R.c) : null, lead: R.lead, tricks: R.tricks, note: (R.note || '').trim() };
+    const L = realList(), x = { id: R.id || Date.now(), ts: Date.now(), two: R.two ? 1 : 0, seat: R.seat, dealer: R.dealer, vul: R.vul, num: R.num ? +R.num : null, h: SEATS4.map(p => rdStr(R.H[p])), ev: R.ev.slice(), skipAuc: R.skipAuc, c: R.c && R.c.level ? Object.assign({}, R.c) : null, lead: R.lead, tricks: R.tricks, note: (R.note || '').trim() };
     const k = L.findIndex(y => y.id === x.id); if (k >= 0) L[k] = x; else L.push(x); while (L.length > 60) L.shift(); save(); RD = null; return realView(x, true);
   }
 }
@@ -25105,16 +25110,16 @@ function realView(x, fresh) {
   ddsReady().then(() => setTimeout(() => realAnalyse(x, Z, fresh), 30)).catch(() => realAnalyse(x, Z, fresh));
 }
 function realAnalyse(x, Z, fresh) {
-  const tu = PTU(), H = Z.H, dealer = Z.dealer;
-  const ideal = duoRun(H, dealer) || [];
+  const tu = PTU(), H = Z.H, dealer = Z.dealer, M2 = x.two ? rdMeans(H, dealer, Z.ev) : null;
+  const ideal = x.two ? rdIdeal(H, dealer, []) : duoRun(H, dealer) || [];
   // les enchères de votre camp, comparées au système
   const log = [], evS = [];
-  if (!x.skipAuc) Z.ev.forEach((e, i) => { if (pairOf(e.s) === 'NS') { const sys = robotDecide(e.s, { hands: H, ev: evS, dealer }), ok = sys.bid === e.b || (sys.accept && sys.accept.includes(e.b)); log.push({ i, s: e.s, b: e.b, sys: sys.bid, why: sys.why || '', ctx: sys.ctx || '', ok: ok ? 1 : 0 }); evS.push(Object.assign({}, e, { mean: ok ? sys.mean : (userMean({ hands: H, ev: evS, dealer }, e.s, e.b).mean || null) })); } else { const sys = robotDecide(e.s, { hands: H, ev: evS, dealer }); evS.push(Object.assign({}, e, { mean: sys.bid === e.b ? sys.mean : null })); } });
-  const dd = DDM ? duoDD(H) : null;
+  if (!x.skipAuc) Z.ev.forEach((e, i) => { if (pairOf(e.s) === 'NS') { const sys = robotDecide(e.s, { hands: H, ev: evS, dealer }), ok = sys.bid === e.b || (sys.accept && sys.accept.includes(e.b)); log.push({ i, s: e.s, b: e.b, sys: sys.bid, why: sys.why || '', ctx: sys.ctx || '', ok: ok ? 1 : 0 }); evS.push(Object.assign({}, e, { mean: ok ? sys.mean : (userMean({ hands: H, ev: evS, dealer }, e.s, e.b).mean || null) })); } else if (M2) evS.push(M2[i]); else { const sys = robotDecide(e.s, { hands: H, ev: evS, dealer }); evS.push(Object.assign({}, e, { mean: sys.bid === e.b ? sys.mean : null })); } });
+  const dd = DDM && !x.two ? duoDD(H) : null;
   const D = { H, vul: Z.vul, dealer, ev: x.skipAuc ? [] : evS, ideal, log, checks: [], names: { S: tu ? 'Toi' : 'Vous' }, res: { c: Z.c, ci: contractOf(ideal), dd }, dd };
   const meOld = DUO.me; DUO.me = 'S';
   let html = `<div class="card"><p class="small">${x.seat !== 'S' ? `Au club, ${tu ? 'tu étais' : 'vous étiez'} <b>${SEATNAME[x.seat]}</b> : la donne est tournée pour ${tu ? 'te' : 'vous'} montrer en Sud. ` : ''}Donneur : ${SEATNAME[dealer]} · Vulnérable : <b>${vulTxt(Z.vul)}</b>${x.note ? `<br>📝 ${escA(x.note)}` : ''}</p></div>
-    <div class="card"><div class="label">La donne</div>${duoGrid(D)}</div>`;
+    <div class="card"><div class="label">${x.two ? 'Vos deux mains' : 'La donne'}</div>${x.two ? `<div class="label">Nord · votre partenaire · ${hcp(H.N)} H</div>${cardsHand(H.N)}<div class="label" style="margin-top:8px">Sud · vous · ${hcp(H.S)} H</div>${cardsHand(H.S)}${Z.c ? `<p>Le contrat joué : <b>${cTxt(Z.c)} par ${SEATNAME[Z.c.decl]}</b>${x.tricks != null ? `, ${x.tricks} levées` : ''}.</p>` : ''}` : duoGrid(D)}</div>${rdBox(x, Z)}`;
   // le contrat joué, cartes sur table
   if (dd) {
     const c = Z.c, best = duoBest(D);
@@ -25128,7 +25133,7 @@ function realAnalyse(x, Z, fresh) {
     html += `<div class="card"><div class="label">🧐 Le résultat, cartes sur table</div>${r}</div>`;
   }
   // l'entame
-  if (DDM && Z.c) {
+  if (DDM && Z.c && !x.two) {
     const c = Z.c, tr = c.st === 'N' ? null : c.st, leader = nxt(c.decl), G = gNew(H, tr, c.decl), sol = ddsSolve(G);
     if (sol) {
       const goods = sol.list.filter(y => y.v === sol.best), Dx = { ev: evS, H, P: { decl: c.decl, dummy: partnerOf(c.decl) } };
@@ -25149,13 +25154,14 @@ function realAnalyse(x, Z, fresh) {
   if (fresh && !x.added) { try { log.filter(l => !l.ok && l.s === 'S').forEach(l => errAddQ({ p: `<p><b>📝 Une donne réelle${x.num ? ` (n°${x.num})` : ''}.</b> Vous êtes Sud ; vulnérable : ${vulTxt(Z.vul)}.</p>${cardsHand(H.S)}${aucSimple(dealer, Z.ev.slice(0, l.i).map(e => e.b), 'S', true)}<p>Quelle est l'enchère du système ?</p>`, o: shuffle([{ t: BC(l.sys), ok: true, why: `Oui. ${l.why}` }, { t: BC(l.b), ok: false, why: `C'était votre choix à la table. Le système dit ${BC(l.sys)} : ${l.why}` }]) }, 'real')); x.added = 1; save(); } catch (e) { } }
   html += `<div class="acts"><button class="btn" data-rd="new">➕ Une autre donne</button><button class="btn sec" data-rd="edit" data-v="${x.id}">Modifier</button><button class="btn sec" data-rd="home">Mes donnes</button><button class="btn sec small" data-rd="del" data-v="${x.id}">Supprimer</button></div>`;
   show(`${topBar('📝 Une donne réelle', x.num ? `Donne n°${x.num}` : 'L\'analyse', 'menu')}<div class="wrap rd duo">${html}</div>`);
+  rdDeep(x, Z, x.skipAuc ? [] : evS, ideal);
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-rd],[data-rdb]'); if (!t || t.disabled) return; e.stopPropagation(); e.preventDefault(); const d = t.dataset;
   if (d.rdb) return rdAct('bid', d.rdb); if (d.rd === 'home') return realHome(); if (d.rd === 'real') return realHome(); return rdAct(d.rd, d.v); }, true);
 
 // ---------- les entrées : « Jouer » pour les donnes réelles, « Réviser » pour le panel ----------
 { const _mnR = menu; menu = function () { const r = _mnR.apply(this, arguments); try { if (tone() === 'adulte') {
-  const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-rd="real"]')) { const du = j.querySelector('[data-duo="home"]'); const h = `<button class="card pbtop" data-rd="real"><span class="pbic">📝</span><span><b>Mes donnes réelles</b><small>Entrez une donne du club : la séquence du système, le meilleur contrat cartes sur table, l'entame et l'avis de l'expert.</small></span></button>`; if (du) du.insertAdjacentHTML('afterend', h); else j.insertAdjacentHTML('afterbegin', h); }
+  const j = app.querySelector('[data-tabv="jouer"]'); if (j && !j.querySelector('[data-rd="real"]')) { const du = j.querySelector('[data-duo="home"]'); const h = `<button class="card pbtop" data-rd="real"><span class="pbic">📝</span><span><b>Mes donnes réelles</b><small>Une donne de Funbridge ou du club, même avec deux mains seulement : fallait-il ce chelem, d'où vient la levée de plus, et la rejouer.</small></span></button>`; if (du) du.insertAdjacentHTML('afterend', h); else j.insertAdjacentHTML('afterbegin', h); }
   const v = app.querySelector('[data-tabv="reviser"]'); if (v && !v.querySelector('[data-pnlgo]')) { const S = panelST(), avg = S.n ? String(Math.round(10 * S.pts / S.n) / 10).replace('.', ',') : null; const h = `<button class="card pbtop" data-pnlgo="1"><span class="pbic">🧐</span><span><b>Le panel d'experts</b><small>Des situations difficiles, plusieurs réponses défendables, notées 10, 7, 3 ou 0 avec l'avis de chacune. ${avg ? `Votre moyenne : ${avg}/10.` : 'Pour entraîner le jugement, au-delà des règles.'}</small></span></button>`; const td = v.querySelector('.srcard.today'); if (td) td.insertAdjacentHTML('afterend', h); else v.insertAdjacentHTML('afterbegin', h); }
 } } catch (e) { } return r; }; }
 
@@ -30798,6 +30804,74 @@ duoLeadInfo = function (D, G, p, c) { if (!DDM) return null; const R = sdSync({ 
 proPick = function (G, p) { const D = PRO && PRO.G === G ? (PRO.sdD = PRO.sdD || sdCtx(G, null, PRO.th.level)) : sdCtx(G, null, null), R = sdSync(D, G, p, 20); if (!R.n) { const c = gLegal(G, p)[0]; return { c, goods: [{ s: c[0], r: c[1] }], sol: { best: 0, list: [{ s: c[0], r: c[1], v: 0 }] } }; } const goods = R.list.filter(x => x.m >= R.best - .1); let C;
   if (!G.cur.length) { const ma = goods.filter(x => gMaster(G, x.s, x.r, p)); C = (ma.length && goods.length === ma.length ? ma : goods).slice().sort((a, b) => (G.live[p][b.s].length - G.live[p][a.s].length) || (a.r - b.r))[0]; } else { const L = G.cur[0][1][0], f = goods.filter(x => x.s === L); C = (f.length ? f : goods).slice().sort((a, b) => a.r - b.r)[0]; }
   return { c: [C.s, C.r], goods, sol: { best: R.best, list: R.list.map(x => ({ s: x.s, r: x.r, v: x.m })) }, R }; };
+
+
+// ====================================================================
+//  v424 — « MES DONNES RÉELLES » POUR FUNBRIDGE
+//  Deux mains suffisent ; trois réponses : fallait-il l'annoncer ? d'où vient la levée de plus ? et rejouer avec le professeur.
+// ====================================================================
+let RDO = null;
+const rdVide = () => ({ S: [], H: [], D: [], C: [] });
+// les mains adverses possibles : celles que les enchères et l'entame permettent
+function rdOpp(H, ev, K, lead, leader) { const I = infer(ev || []), pool = [], out = [], t0 = Date.now(); let good = 0; SU.forEach(s => RD_RK.forEach(r => { if (!H.N[s].includes(r) && !H.S[s].includes(r)) pool.push([s, r]); }));
+  for (let k = 0; k < 9000 && good < K * 3; k++) { if (k % 64 === 63 && Date.now() - t0 > 400 && out.length >= K) break; const P = shuffle(pool), h = { E: rdVide(), O: rdVide() }; if (lead) { const i = P.findIndex(c => c[0] === lead[0] && c[1] === lead[1]), j = leader === 'E' ? 0 : 13; if (i >= 0) { const z = P[j]; P[j] = P[i]; P[i] = z; } }
+    P.forEach((c, i) => h[i < 13 ? 'E' : 'O'][c[0]].push(c[1])); let w = 1; ['E', 'O'].forEach(q => { SU.forEach(s => h[q][s].sort((a, b) => b - a)); const i = I[q], v = hcp(h[q]), e = Math.max(i.lo - v, v - i.hi, 0); if (e) w *= e <= 1 ? .35 : e <= 2 ? .06 : .004; SU.forEach(s => { const m = (i.len[s] || 0) - h[q][s].length; if (m > 0) w *= m === 1 ? .04 : .002; }); if (i.bal && SU.some(s => h[q][s].length < 2)) w *= .05; });
+    if (lead && w > 1e-6) { w *= sdPlayW(null, { tr: RDO ? RDO.tr : null, decl: 'S', sigSeat: null }, [leader], { [leader]: h[leader] }, [[[leader, lead]]]); }
+    if (w > .2) good++; out.push({ h, w }); }
+  return out.map(o => ({ o, k: Math.log(Math.random() || 1e-9) / (o.w || 1e-9) })).sort((a, b) => b.k - a.k).slice(0, K).map(({ o }) => ({ N: H.N, S: H.S, E: o.h.E, O: o.h.O })); }
+// ce que promettent les enchères adverses quand on ne voit pas leurs mains : on cherche une main pour laquelle le système dirait la même chose
+function rdMeans(H, dealer, E) { const ev = []; E.forEach(e => { let mean = null; try { if (pairOf(e.s) === 'NS') mean = userMean({ hands: H, ev, dealer }, e.s, e.b).mean; else { let L = rdOpp(H, ev, 60); for (const h of L) { const y = robotDecide(e.s, { hands: h, ev, dealer }); if (y.bid === e.b) { mean = y.mean; break; } } if (!mean && e.b !== 'P') { if (+e.b[0] === 1 && e.b[1] !== 'N' && !ev.some(x => x.b !== 'P')) mean = MM(12, 21, { [e.b[1]]: 'SH'.includes(e.b[1]) ? 5 : 3 }); else mean = userMean({ hands: L[0], ev, dealer }, e.s, e.b).mean; } } } catch (x) { } ev.push(Object.assign({}, e, { mean: mean || null })); }); return ev; }
+// la séquence du système la plus fréquente, sur des mains adverses possibles
+function rdIdeal(H, dealer, ev) { const C = {}; let b = null; rdOpp(H, ev, 20).forEach(h => { let r = null; try { r = duoRun(h, dealer); } catch (e) { } if (!r) return; const k = r.map(x => x.b).join(' '); (C[k] = C[k] || { n: 0, r }).n++; if (!b || C[k].n > b.n) b = C[k]; }); return b ? b.r : []; }
+const rdPc = x => Math.round(x * 20) * 5;
+const rdFq = x => (rdPc(x) >= 100 ? 'presque toujours' : rdPc(x) <= 0 ? 'presque jamais' : `environ ${rdPc(x)} fois sur 100`);
+const rdRe = (x, b) => { const f = rdFq(x), B = b ? `<b>${f}</b>` : f; return f === 'presque jamais' ? `ne réussit ${B}` : `réussit ${B}`; }, rdLv = n => `${n} levée${n > 1 ? 's' : ''}`;
+const rdC = (l, s) => `<b>${l}${s === 'N' ? 'SA' : SYM[s]}</b>`;
+// ---------- 1 · fallait-il l'annoncer ? ----------
+function rdOdds(X, done, prog) { const { H, ev, c, ideal } = X, ci = contractOf(ideal || []), ST3 = [], add = (s, d) => { if (!ST3.some(x => x.s === s)) ST3.push({ s, d: 'NS'.includes(d) ? d : 'S' }); }; if (c && pairOf(c.decl) === 'NS') add(c.st, c.decl); if (ci && pairOf(ci.decl) === 'NS') add(ci.st, ci.decl);
+  const fit = SU.map(s => [s, H.N[s].length + H.S[s].length]).filter(x => x[1] >= 8).sort((a, b) => ('SH'.includes(b[0]) ? 1 : 0) - ('SH'.includes(a[0]) ? 1 : 0) || b[1] - a[1]); if (fit[0]) add(fit[0][0], H.S[fit[0][0]].length >= H.N[fit[0][0]].length ? 'S' : 'N'); if (ST3.length < 3) add('N', 'S');
+  const L = rdOpp(H, ev, 60); ST3.forEach(x => { x.t = []; }); let i = 0, tot = L.length * ST3.length; const T1 = Date.now(), step = () => { const t0 = Date.now(); while (i < tot && Date.now() - t0 < 60) { const x = ST3[i % ST3.length], h = L[Math.floor(i / ST3.length)], s = ddsSolve(gNew(h, x.s === 'N' ? null : x.s, x.d)); if (s) x.t.push(13 - s.best); i++; } if (Date.now() - T1 > 7000 && i >= 24 * ST3.length) tot = i; prog(i / tot); if (i < tot) return setTimeout(step, 0); ST3.forEach(x => { x.p = n => x.t.filter(t => t >= n).length / (x.t.length || 1); x.a = x.t.reduce((a, t) => a + t, 0) / (x.t.length || 1); }); done(ST3.filter(x => x.t.length)); }; step(); }
+const rdGame = s => (s === 'N' ? 9 : 'SH'.includes(s) ? 10 : 11);
+// les indices qui font penser au chelem
+function rdSigns(H, s) { const t = s === 'N' ? null : s, pts = hcp(H.N) + hcp(H.S), L = [], o = [], who = { N: 'le partenaire', S: 'vous' }; L.push(`<b>${pts} H</b> à vous deux.${pts >= 33 ? ' À 33 H et plus, le petit chelem se cherche toujours.' : t ? ` Sans la distribution, on vise 33 H pour un chelem : ici, ${pts < 30 ? 'seules les couleurs courtes et les cartes bien placées peuvent compenser' : 'un bon fit peut compenser'}.` : ''}`);
+  if (t) { const n = H.N[t].length + H.S[t].length, sh = []; L.push(`Un fit de <b>${n} cartes</b> à ${SNAME(t)}${n >= 10 ? ' : chaque atout en plus est souvent une levée de coupe' : ''}.`);
+    SU.filter(x => x !== t).forEach(x => ['N', 'S'].forEach(p => { const l = H[p][x].length, q = PPART(p), w = H[q][x].filter(r => r >= 11 && r <= 13); if (l <= 1 && H[q][x].length > l && !sh.includes(x)) { sh.push(x); L.push(`${p === 'S' ? 'Votre' : 'Son'} ${l ? 'singleton' : 'chicane'} à ${SNAME(x)}, en face de ${H[q][x].map(r => rk(r)).join(' ')} : ${w.length ? 'une partie des points d\'en face est <b>perdue</b>' : '<b>aucun honneur perdu</b>, c\'est le signe le plus fort'}.`); } }));
+    const keys = SU.filter(x => !H.N[x].includes(14) && !H.S[x].includes(14)).map(x => 'l\'As de ' + SNAME(x)).concat(H.N[t].includes(13) || H.S[t].includes(13) ? [] : ['le Roi d\'atout']); L.push(keys.length ? `Il manque <b>${keys.length} clé${keys.length > 1 ? 's' : ''} sur 5</b> : ${keys.join(', ')}.${keys.length >= 2 ? ' Avec deux clés dehors, le Blackwood aurait arrêté le chelem.' : ''}` : 'Vous avez <b>les 5 clés</b>.'); }
+  else { const a = SU.filter(x => !H.N[x].includes(14) && !H.S[x].includes(14)).length, lg = SU.find(x => Math.max(H.N[x].length, H.S[x].length) >= 6) || SU.find(x => Math.max(H.N[x].length, H.S[x].length) >= 5 && H.N[x].length + H.S[x].length >= 7); L.push(a ? `Il manque <b>${a} As</b>.` : 'Vous avez <b>les 4 As</b>.'); if (lg) L.push(`Une couleur longue à ${SNAME(lg)} : c'est elle qui fournit les levées en plus.`); }
+  return L; }
+function rdOddsHtml(X, O) { const c = X.c, ours = c && pairOf(c.decl) === 'NS', H = X.H, ci = contractOf(X.ideal || []), vis = 6; let T = null; O.forEach(x => { const g = rdGame(x.s), lv = x.p(13) >= .65 ? 7 : x.p(12) >= .5 ? 6 : x.p(g) >= .45 ? g - 6 : 0; x.lv = lv; x.sc = lv ? dupScore(lv, x.s, 0, isVul(X.vul, 'S'), lv + 6) * x.p(lv + 6) : 0; }); O.slice().sort((a, b) => b.sc - a.sc).forEach(x => { if (!T && x.lv) T = x; });
+  const P = ours ? O.find(x => x.s === c.st) : null, need = ours ? c.level + 6 : 0, pc = P ? P.p(need) : null, slam = ours && c.level >= 6, tS = T && T.lv >= 6; let h = '';
+  if (ours) { const gm = c.level + 6 >= rdGame(c.st), lim = c.level === 7 ? .65 : slam ? .5 : gm ? .45 : .5, good = pc >= lim; h += `<p>Votre contrat, ${rdC(c.level, c.st)}, ${rdRe(pc, 1)}, avec un bon jeu. ${slam ? (good ? '<b>Un bon chelem</b> : il fallait l\'annoncer.' : pc >= .35 ? '<b>Un chelem tendu</b> : un peu en dessous de ce qu\'il faut.' : '<b>Un chelem chanceux</b> s\'il a réussi : à la longue, il coûte.') : gm ? (good ? '<b>Une bonne manche.</b>' : pc >= .35 ? 'Une manche <b>tendue</b>, défendable si vous êtes vulnérables.' : 'Une manche <b>trop ambitieuse</b>.') : ''}</p>`;
+    if (!slam) { const s12 = O.slice().sort((a, b) => b.p(12) - a.p(12))[0], q = s12.p(12); h += q >= .5 ? `<p>🎯 <b>Le chelem était bon</b> : ${rdC(6, s12.s)} ${rdRe(q)}.${s12.p(13) >= .65 ? ` Et même le grand chelem, ${rdC(7, s12.s)}, ${rdRe(s12.p(13))}.` : ''} Ceux qui l'ont annoncé n'ont pas eu de la chance, ils l'ont vu.</p>` : q >= .1 ? `<p>Le petit chelem, ${rdC(6, s12.s)}, ne réussit qu'${rdFq(q)}. ${q >= .35 ? 'C\'est presque un pari à pile ou face : ne pas l\'annoncer est raisonnable.' : 'Ceux qui l\'ont annoncé ont pris un mauvais risque, même si les cartes leur ont souri.'}</p>` : ''; if (!gm && T && T.lv < 6) h += `<p>🎯 <b>Il y avait une manche</b> : ${rdC(T.lv, T.s)} réussit ${rdFq(T.p(T.lv + 6))}.</p>`; }
+    else if (!good && T && T.lv < 6) h += `<p>Le bon contrat était ${rdC(T.lv, T.s)}, qui réussit ${rdFq(T.p(T.lv + 6))}.</p>`; if (T && T.s !== c.st && (T.lv + 6 >= rdGame(c.st)) && T.p(T.lv + 6) - pc >= .15 && c.level === T.lv) h += `<p>Mieux encore : ${rdC(T.lv, T.s)}, ${rdFq(T.p(T.lv + 6))}.</p>`; }
+  else h += T ? `<p>🎯 Votre camp avait mieux à faire : ${rdC(T.lv, T.s)} réussit <b>${rdFq(T.p(T.lv + 6))}</b>.</p>` : '<p>Votre camp n\'avait pas de manche : laisser jouer les adversaires était normal.</p>';
+  h += `<table class="rdodds"><tr><th></th><th>Manche</th><th>Petit chelem</th><th>Grand chelem</th></tr>${O.map(x => `<tr><th>${x.s === 'N' ? 'SA' : SYM[x.s]}</th>${[rdGame(x.s), 12, 13].map(n => `<td>${rdPc(x.p(n))}&nbsp;%</td>`).join('')}</tr>`).join('')}</table><p class="small">J'ai réparti les 26 cartes adverses de ${O[0].t.length} façons compatibles avec les enchères, sans regarder les vraies. Repères : on annonce une manche à partir d'environ 45 %, un petit chelem à partir de 50 %, un grand chelem à partir de 65 %. Ces chances sont un peu flatteuses : le calcul devine toujours le bon côté d'une impasse.</p>`;
+  const q = O.slice().sort((a, b) => b.p(12) - a.p(12))[0]; if (slam || q.p(12) >= .3) { const S = slam ? c.st : q.s; h += `<div class="label" style="margin-top:12px">Les indices dans vos deux mains</div><ul class="nsl">${rdSigns(H, S).map(x => `<li>${x}</li>`).join('')}</ul>`;
+    if (q.p(12) >= .5) { const isS = y => y && y.level >= 6 && pairOf(y.decl) === 'NS', why = r => r.filter(e => pairOf(e.s) === 'NS' && e.b !== 'P').slice(1).find(e => +e.b[0] >= 4 || /chelem|cuebid|jacoby|splinter/.test(e.ctx || '')); let R = null, tx = '';
+      if (isS(ci)) { const w = why(X.ideal); tx = `<p><b>Votre système y arrive.</b>${w ? ` L'enchère qui lance le chelem : <b>${BC(w.b)}</b> de ${SEATNAME[w.s]}${w.why ? `. « ${w.why} »` : '.'}` : ''} La séquence complète est plus bas.</p>`; }
+      else { if (!convOn('jacoby')) { const o = JSON.stringify(ST.opt.conv || {}); try { nsConv('jacoby', true); R = X.two ? rdIdeal(H, X.dealer, X.ev0) : duoRun(H, X.dealer); } catch (e) { } ST.opt.conv = JSON.parse(o); } tx = isS(contractOf(R || [])) ? `<p><b>Votre système actuel ne le trouve pas, le 2SA fitté oui :</b></p>${sdAuc(R)}<p class="small">C'est l'accord que je vous propose d'apprendre dans « Notre système à deux ».</p>` : `<p><b>Votre système s'arrête avant</b>${ci ? `, à ${rdC(ci.level, ci.st)}` : ''}. Ce chelem se voit surtout aux couleurs courtes et aux contrôles, que vos enchères ne montrent pas encore. Le rater n'est pas une faute à votre stade.</p>`; } h += tx; } }
+  return h; }
+// ---------- 2 · d'où vient la levée de plus ? ----------
+function rdKind(G0, H, tr, tk) { const cs = tk.cards, w = tk.win, c = cs.find(x => x[0] === w)[1], L = cs[0][1][0], op = PPART(w), up = []; for (let r = c[1] + 1; r <= 14; r++) up.push(r); if (tr && c[0] === tr && L !== tr) return H[w][tr].length <= H[op][tr].length ? 'coupe' : 'coupeL'; if (up.every(r => H[w][c[0]].includes(r) || H[op][c[0]].includes(r))) return 'top'; const foe = ORD.filter(q => PSIDE(q) !== PSIDE(w)); if (up.some(r => foe.some(q => G0[q][c[0]].includes(r)))) return 'imp'; return c[1] >= 11 ? 'hon' : 'long'; }
+const RD_KT = { top: ['carte maîtresse', 'cartes maîtresses', 'Vos As, vos Rois et les honneurs qui les suivent.'], coupe: ['coupe dans la main courte', 'coupes dans la main courte', 'Chaque coupe du côté le plus court en atout ajoute une levée.'], coupeL: ['coupe dans la main longue', 'coupes dans la main longue', 'Utile pour reprendre la main, mais elle ajoute rarement une levée.'], imp: ['levée par le placement (impasse)', 'levées par le placement (impasse)', 'Une carte qui gagne alors qu\'il reste plus fort chez eux : on a joué vers la main forte.'], hon: ['honneur affranchi', 'honneurs affranchis', 'On a d\'abord fait tomber leur carte maîtresse.'], long: ['petite carte devenue maîtresse', 'petites cartes devenues maîtresses', 'La longueur : quand ils n\'ont plus de cartes dans la couleur, vos petites gagnent.'] };
+function rdLine(X, done, prog) { const { H, c } = X, tr = c.st === 'N' ? null : c.st, G = gNew(H, tr, c.decl), D = sdCtx(G, X.ev, c.level), T = [], ours = pairOf(c.decl) === 'NS'; if (!ours) G.sigSeat = null; const T1 = Date.now();
+  const step = () => { const t0 = Date.now(); while (G.tricks.length < 13 && Date.now() - t0 < 50) { const p = gTurn(G), L = gLegal(G, p), first = !G.cur.length; let x, why = ''; if (first) T.push({ k: G.tricks.length, live: JSON.parse(JSON.stringify(G.live)), W: [] });
+      if (!G.tricks.length && first && X.lead && L.some(y => y[0] === X.lead[0] && y[1] === X.lead[1])) x = X.lead; else if (L.length === 1) x = L[0]; else if (pairOf(p) === 'NS') { const R = sdSync(D, G, p, Date.now() - T1 > 8000 ? 8 : 18); let N = R.list.filter(y => y.m >= R.best - .1); if (!G.tricks.length && first) { const J = sdJudge(R, L[0]); x = J ? [J.B.s, J.B.r] : L[0]; } else { const m = first ? N.filter(y => gMaster(G, y.s, y.r, p)) : []; N = (m.length === N.length ? m : N).slice().sort((a, b) => a.r - b.r); x = [N[0].s, N[0].r]; } const o = R.list.filter(y => y.s !== x[0] || Math.abs(y.r - x[1]) > 1); if (first || (o.length && Math.max(...o.map(y => y.m)) < R.best - .25)) { try { why = ours ? proSay(G, p, x) : duoExplain(G, p, x); } catch (e) { } } } else { const s = ddsSolve(G), b = gBot0(G, p); x = s ? profPick(s, b) : b; }
+      if (why) T[T.length - 1].W.push([p, x, why]); gPlay(G, p, x); const t = T[T.length - 1]; if (!G.cur.length) { const k = G.tricks[G.tricks.length - 1]; t.cards = k.cards; t.win = k.win; t.kind = PSIDE(k.win) === 'NS' ? rdKind(t.live, H, tr, t) : null; delete t.live; } } prog(G.tricks.length / 13); if (G.tricks.length < 13) return setTimeout(step, 0); done({ T, n: T.filter(t => PSIDE(t.win) === 'NS').length, ours }); }; step(); }
+function rdLineHtml(X, R) { const c = X.c, ours = R.ours, need = ours ? c.level + 6 : 8 - c.level, me = X.tricks == null ? null : ours ? X.tricks : 13 - X.tricks, K = {}, pl = (n, a, b) => `<b>${n}</b> ${n > 1 ? b : a}`; R.T.forEach(t => { if (t.kind) (K[t.kind] = K[t.kind] || []).push(t.k + 1); }); const ks = ['top', 'coupe', 'imp', 'hon', 'long', 'coupeL'].filter(k => K[k]);
+  let h = `<p>${X.two ? 'Sur une répartition typique des cartes adverses, l' : 'Sans voir les mains cachées, l'}'expert fait <b>${rdLv(R.n)}</b>${ours ? (R.n >= need ? ' : le contrat est gagné' : ` : il chute de ${need - R.n}`) : R.n >= need ? ' en défense : le contrat chute' : ' en défense : le contrat passe'}.${me != null ? ` Vous en avez fait <b>${me}</b>.` : ''}</p>`;
+  if (me != null) h += me < R.n ? `<p>🔎 <b>${R.n - me > 1 ? `Les ${R.n - me} levées` : 'La levée'} de plus.</b> Comparez surtout les lignes en gras ci-dessous, celles qui demandent un plan : c'est presque toujours là qu'elle se perd.</p>` : `<p>👏 ${me > R.n ? 'Vous avez fait mieux que lui' : 'Vous avez fait aussi bien que lui'}${X.two ? ', sur vos propres cartes adverses' : ''}.</p>`;
+  if (ks.length) h += `<div class="label" style="margin-top:12px">D'où ${R.n > 1 ? 'viennent ses' : 'vient sa'} ${rdLv(R.n)}</div><ul class="nsl">${ks.map(k => `<li>${k === 'top' ? pl(K[k].length, RD_KT[k][0], RD_KT[k][1]) : `<b>${K[k].length} ${RD_KT[k][K[k].length > 1 ? 1 : 0]}</b>`} (pli${K[k].length > 1 ? 's' : ''} ${K[k].join(', ')}). <span class="small">${RD_KT[k][2]}</span></li>`).join('')}</ul>`;
+  h += `<details class="rdline"><summary><b>🎬 Sa ligne de jeu, pli par pli</b></summary>${R.T.map(t => pliRow(t.k, t.cards.map(([q, x]) => ({ seat: SEATNAME[q], card: cardTxt(x[0], x[1]), w: q === t.win })), SEATNAME[t.win], false, `${t.kind && t.kind !== 'top' ? `<div class="pn2"><b>${RD_KT[t.kind][0][0].toUpperCase() + RD_KT[t.kind][0].slice(1)}</b></div>` : ''}${t.W.map(([q, , w]) => `<div class="pn2">${SEATNAME[q]} : ${w}</div>`).join('')}`)).join('')}</details>`; return h; }
+// ---------- la page : les deux réponses se remplissent, puis « rejouer » ----------
+const rdBox = (x, Z) => { const c = Z.c, ours = c && pairOf(c.decl) === 'NS', ln = c && (ours || !x.two); return `${DDM ? `<div class="card"><div class="label">🎯 ${c && ours && c.level >= 6 ? 'Ce chelem était-il bon, ou chanceux ?' : 'Fallait-il annoncer plus haut ?'}</div><div id="rdodds"><p class="small">L'expert imagine les mains adverses… <span class="sdprog"></span></p></div></div>${ln ? `<div class="card"><div class="label">🔎 ${ours ? 'D\'où viennent les levées ?' : 'Ce que la défense pouvait faire'}</div><div id="rdline"><p class="small">L'expert joue la donne, sans voir les mains cachées… <span class="sdprog"></span></p></div></div><div class="card"><div class="label">🎓 ${ours ? 'À vous de la rejouer' : 'À vous de la défendre à nouveau'}</div><p>Le professeur vous accompagne et ne voit que ce que vous voyez.${x.two ? ' Les mains adverses sont tirées au sort, compatibles avec les enchères et l\'entame : elles changent à chaque fois.' : ''}</p><button class="btn" data-rd="replay">▶ Rejouer avec le professeur</button></div>` : ''}` : ''}`; };
+function rdDeep(x, Z, ev, ideal) { const X = RDO = { x, two: !!x.two, H: Z.H, vul: Z.vul, dealer: Z.dealer, ev, ev0: ev, ideal, c: Z.c, lead: Z.lead, tricks: x.tricks, tr: Z.c && Z.c.st !== 'N' ? Z.c.st : null }; if (!DDM || !document.getElementById('rdodds')) return; const el = id => (RDO === X ? document.getElementById(id) : null), pr = id => f => { const e = el(id), s = e && e.querySelector('.sdprog'); if (s) s.textContent = Math.round(100 * f) + ' %'; };
+  const fill = (id, h) => { const e = el(id); if (e) e.innerHTML = colorize(h); };
+  rdOdds(X, O => { if (RDO !== X) return; try { fill('rdodds', rdOddsHtml(X, O)); } catch (e) { console.log('v424', e); fill('rdodds', '<p class="small">Ce calcul n\'a pas abouti.</p>'); }
+    if (!el('rdline')) return; let Y = X; if (X.two) { const leader = nxt(X.c.decl), L = rdOpp(X.H, ev, 15, X.lead, leader).map(h => { const s = ddsSolve(gNew(h, X.tr, X.c.decl)); return { h, t: s ? 13 - s.best : 0 }; }).sort((a, b) => a.t - b.t); Y = Object.assign({}, X, { H: L[Math.floor(L.length / 2)].h }); }
+    rdLine(Y, R => { try { fill('rdline', rdLineHtml(Y, R)); } catch (e) { console.log('v424', e); } }, pr('rdline')); }, pr('rdodds')); }
+function rdReplay() { const X = RDO; if (!X || !X.c) return; const c = X.c, ours = pairOf(c.decl) === 'NS', ld = nxt(c.decl); let H = X.H; if (X.two) H = rdOpp(X.H, X.ev, 1, X.lead, ld)[0]; ST.opt.prof = true; save(); playStart({ H, tr: X.tr, level: c.level, decl: c.decl, mode: ours ? 'decl' : 'def', teach: true, rejouer: true, back: 'real', ev: X.ev.length ? X.ev : null, lead: ours && X.lead ? X.lead[0] + X.lead[1] : null, title: `${X.x.num ? `Donne n° ${X.x.num}` : 'Votre donne'} · ${cS(c)}`, note: `<b>Votre donne : ${cS(c)}.</b> Le professeur est activé.` }); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-nav="real"],[data-rd="replay"]'); if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); if (t.dataset.rd) return rdReplay(); const x = RDO && realList().find(y => y.id === RDO.x.id); return x ? realView(x) : realHome(); }, true);
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
