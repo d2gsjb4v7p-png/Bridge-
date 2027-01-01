@@ -2826,6 +2826,9 @@ html.lxopen{overflow:hidden}
 /* v422 — QR du système */
 .sxq{display:flex;justify-content:center;margin:12px 0}.sxq svg{width:min(250px,70vw);height:auto;background:#fff;border-radius:14px}.sxc{text-align:center;font:700 21px ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:8px 0;user-select:all;-webkit-user-select:all;white-space:nowrap}.sxm{justify-content:center}.sxb .krow{margin:12px 0}.kin2{flex:1;min-width:0;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .sxv{position:fixed;inset:0;z-index:99999;background:#07120e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}.sxvi{position:relative;width:min(86vw,440px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#000}.sxvi video{width:100%;height:100%;object-fit:cover}.sxvi i{position:absolute;inset:14%;border:3px solid #e9c46a;border-radius:18px}.sxv p{margin:0;text-align:center;max-width:420px;color:#fff}.sxv .acts{justify-content:center}.sxv label.btn{cursor:pointer;color:#fff;border-color:#9fc4b3;background:transparent}.sxv.nocam .sxvi{display:none}
+
+/* v423 — le professeur à votre place */
+.sdk{margin:10px 0 4px}.sdk summary,.sdauc summary{cursor:pointer;font-weight:700}.sdk ul{margin:8px 0}.sdauc{margin-top:12px}.sdprog{opacity:.75;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -6695,7 +6698,7 @@ function playEnd() {
   const ctr = `${PG.level}${PG.tr ? SYM[PG.tr] : 'SA'}`, declT = def ? 13 - ns : ns, sc0 = dupScore(PG.level, PG.tr || 'N', 0, false, declT), sc = def ? -sc0 : sc0, ddMine = PG.dd == null ? null : def ? 13 - PG.dd : PG.dd;
   const head = diff >= 0 ? pick(praise(diff > 0 ? 'big' : 'ok')) : pick(oops());
   let ddTxt = '';
-  if (ddMine != null) ddTxt = ns > ddMine ? `Avec un jeu parfait des deux côtés, votre camp fait ${ddMine} levées : ${def ? 'le déclarant' : 'les défenseurs'} vous ${ns - ddMine > 1 ? 'ont' : 'a'} offert ${ns - ddMine} levée${ns - ddMine > 1 ? 's' : ''}. Merci qui ?` : ns === ddMine ? `Avec un jeu parfait des deux côtés, votre camp fait ${ddMine} levées : vous avez joué <b>comme un ordinateur</b>. Un peu inquiétant, mais bravo.` : `Avec un jeu parfait, votre camp pouvait faire ${ddMine} levées : ${ddMine - ns} vous ${ddMine - ns > 1 ? 'ont échappé' : 'a échappé'}. ${PG.open ? 'Rejouez-la : les quatre mains sont visibles, cherchez le meilleur plan.' : 'Rejouez la donne mentalement : où était le meilleur plan ?'}`;
+  if (ddMine != null) ddTxt = tone() === 'adulte' ? `Cartes sur table, ce que personne ne voit en jouant, votre camp pouvait faire ${ddMine} levées.${ns < ddMine ? ' L\'analyse vous dira si vous pouviez le trouver.' : ''}` : ns > ddMine ? `Avec un jeu parfait des deux côtés, votre camp fait ${ddMine} levées : ${def ? 'le déclarant' : 'les défenseurs'} vous ${ns - ddMine > 1 ? 'ont' : 'a'} offert ${ns - ddMine} levée${ns - ddMine > 1 ? 's' : ''}. Merci qui ?` : ns === ddMine ? `Avec un jeu parfait des deux côtés, votre camp fait ${ddMine} levées : vous avez joué <b>comme un ordinateur</b>. Un peu inquiétant, mais bravo.` : `Avec un jeu parfait, votre camp pouvait faire ${ddMine} levées : ${ddMine - ns} vous ${ddMine - ns > 1 ? 'ont échappé' : 'a échappé'}. ${PG.open ? 'Rejouez-la : les quatre mains sont visibles, cherchez le meilleur plan.' : 'Rejouez la donne mentalement : où était le meilleur plan ?'}`;
   if (diff >= 0) celebrate();
   show._play = true; show(`${topBar(PG.title, 'Résultat', PG.back)}<div class="wrap rep">
   <div class="card ${diff >= 0 ? 'win' : ''}"><div class="label">${ctr} · ${ns} levées</div><div class="big2">${def ? (diff >= 0 ? `Chuté de ${diff + 1} !` : declT - PG.level - 6 > 0 ? `Réussi +${declT - PG.level - 6} par le déclarant` : 'Contrat réussi par le déclarant') : diff === 0 ? 'Contrat réussi' : diff > 0 ? `Réussi, +${diff}` : `Chute de ${-diff}`}</div><p><b>${head}</b></p><p class="small">${sc > 0 ? `Marque : +${sc} (non vulnérable).` : `Marque : ${sc} pour les adversaires (non vulnérable).`} ${ddTxt}</p></div>
@@ -6722,7 +6725,7 @@ app.addEventListener('click', e => {
   if (d.pgo === 'speed') { const k = Object.keys(SPEED), i = k.indexOf(ST.opt.speed || 'lent'); ST.opt.speed = k[(i + 1) % k.length]; save(); return playRender(); }
   if (d.pgo === 'lastt') { const old = document.querySelector('.ltover'); if (old) return old.remove(); const o = document.createElement('div'); o.className = 'ltover'; o.innerHTML = colorize(lastTrickBox(true) + '<div class="small" style="text-align:center;color:#fff;margin-top:8px">Touchez pour fermer</div>'); o.addEventListener('click', () => o.remove()); return document.body.appendChild(o); }
   if (d.pgo === 'hint') return profOn() ? profHint() : playHint();
-  if (d.pgo === 'prof') { ST.opt.prof = !ST.opt.prof; save(); PG.profMsg = ST.opt.prof ? '🎓 Le professeur s\'assied à côté de vous : à chaque carte qui coûte une levée, il vous arrêtera et vous expliquera pourquoi.' : ''; PG.profAsk = null; if (ST.opt.prof) ddsReady().catch(() => { }); return playRender(); }
+  if (d.pgo === 'prof') { ST.opt.prof = !ST.opt.prof; save(); PG.profMsg = ST.opt.prof ? '🎓 Le professeur s\'assied à côté de vous : il ne voit que ce que vous voyez. Si une autre carte avait nettement plus de chances, il vous arrêtera et vous expliquera pourquoi.' : ''; PG.profAsk = null; if (ST.opt.prof) ddsReady().catch(() => { }); return playRender(); }
   if (d.pgo === 'profbest' && PG.profAsk) return playCard(PG.profAsk.best, true);
   if (d.pgo === 'profother') { PG.profAsk = null; return playRender(); }
   if (d.pgo === 'profmine' && PG.profAsk) return playCard(PG.profAsk.code, true);
@@ -6803,7 +6806,7 @@ function profWhy(G, p, mine, best, lost, sol) {
     else if (declSide && tr && mine[0] === tr && best[0] !== tr) why = 'Ne tirez pas atout maintenant : vous avez besoin des atouts du mort pour couper vos perdantes, ou vous devez d\'abord développer une autre couleur.';
     else if (!declSide && !G.tricks.length) why = `Meilleure entame : <b>${B}</b>. Rappel : tête de séquence, 4e meilleure de la couleur longue à Sans-Atout, singleton pour couper à la couleur, et jamais sous un As.`;
     else if (!declSide && G.ledBy[part] && G.ledBy[part][best[0]]) why = `<b>Rejouez la couleur de votre partenaire</b> (${SNAME(best[0])}) : c'est là qu'il a ses levées.`;
-    else why = `Changer de couleur : jouer ${SNAME(best[0])} ${declSide ? 'vous permet d\'affranchir ou d\'encaisser vos levées au bon moment' : 'est la seule façon de faire vos levées avant le déclarant'}.`;
+    else why = `Changer de couleur : jouer ${SNAME(best[0])} ${declSide ? 'vous permet d\'affranchir ou d\'encaisser vos levées au bon moment' : 'donne plus de chances de faire vos levées avant le déclarant'}.`;
   }
   return `${lostTxt} ${why}`.trim();
 }
@@ -7631,7 +7634,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v422';
+const APP_V = 'v423';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -8432,7 +8435,7 @@ function tourVerdicts(r, b) {
   else if (nBad === 1 && loss <= 3) { vb = 1; tb = `une enchère hors système, qui coûte environ ${loss} IMP.`; }
   else { vb = 2; tb = `${nBad} enchère${nBad > 1 ? 's' : ''} hors système, et un contrat qui coûte environ ${loss} IMP par rapport au système.`; }
   let vp = null, tp = '';
-  if (r.play) { const lost = r.play.mode === 'decl' ? r.play.dd - r.play.tr : r.play.tr - r.play.dd; vp = lost <= 0 ? 0 : lost === 1 ? 1 : 2; tp = lost < 0 ? `${-lost} levée${lost < -1 ? 's' : ''} de mieux que le jeu parfait !` : !lost ? 'autant de levées que le jeu parfait (le professeur peut quand même détailler chaque carte plus bas).' : `${lost} levée${lost > 1 ? 's' : ''} perdue${lost > 1 ? 's' : ''} par rapport au jeu parfait.`; }
+  if (r.play) { const lost = r.play.mode === 'decl' ? r.play.dd - r.play.tr : r.play.tr - r.play.dd; vp = lost <= 0 ? 0 : lost === 1 ? 1 : 2; tp = lost < 0 ? `${-lost} levée${lost < -1 ? 's' : ''} de mieux que le jeu parfait !` : !lost ? 'autant de levées que le jeu parfait (le professeur peut quand même détailler chaque carte plus bas).' : `${lost} levée${lost > 1 ? 's' : ''} de moins que cartes sur table : l'analyse dira si c'était évitable.`; }
   return { vb, tb, vp, tp };
 }
 function verdictCard(r, b) {
@@ -8441,7 +8444,7 @@ function verdictCard(r, b) {
 }
 function replayOpt(r, b, c, back) {
   const ns = pairOf(c.decl) === 'NS';
-  return { H: parseHands(b), tr: c.st === 'N' ? null : c.st, level: c.level, decl: c.decl, dd: b.dd[ddIdx(c.st, c.decl)], mode: ns ? 'decl' : 'def', teach: true, rejouer: true, back: back || 'tournoi', title: `Donne n° ${b.id} · ${cS(c)} · à rejouer`, note: `<b>On rejoue la donne n° ${b.id} : ${cS(c)}.</b> ${ST.opt.prof ? 'Le professeur est activé : il vous arrêtera à chaque carte qui coûte une levée.' : 'Activez le professeur avec le bouton 🎓 pour être guidé.'}` };
+  return { H: parseHands(b), tr: c.st === 'N' ? null : c.st, level: c.level, decl: c.decl, dd: b.dd[ddIdx(c.st, c.decl)], mode: ns ? 'decl' : 'def', teach: true, rejouer: true, back: back || 'tournoi', title: `Donne n° ${b.id} · ${cS(c)} · à rejouer`, note: `<b>On rejoue la donne n° ${b.id} : ${cS(c)}.</b> ${ST.opt.prof ? 'Le professeur est activé : il voit ce que vous voyez, et vous arrête quand une autre carte a nettement plus de chances.' : 'Activez le professeur avec le bouton 🎓 pour être guidé.'}` };
 }
 function playAvis(r, b, c) {
   const P = r.play, decl = P.mode === 'decl', need = c.level + 6, dd = P.dd, tr = P.tr, made = tr >= need;
@@ -8538,8 +8541,8 @@ app.addEventListener('click', e => {
   if (d.tstart) return tourStart(+d.tstart);
   if (d.tplay) return tourFinishBoard();
   if (d.tres) return tourBoard();
-  if (d.treplay && TRR && TRR.c) { ST.opt.prof = d.treplay === '1'; save(); const o = replayOpt(TRR.r, TRR.b, TRR.c, TRR.T.belle ? 'donnes' : 'tournoi'); return playStart(o); }
-  if (d.tanal && TRR && TRR.r.play) { const box = document.getElementById('panal'); box.innerHTML = '<p>🎓 Le professeur analyse chaque carte, un instant…</p>'; return profAnalyse(TRR.r.play, parseHands(TRR.b), TRR.c, out => { const b2 = document.getElementById('panal'); if (b2) b2.innerHTML = colorize(profAnalyseHtml(out, TRR.r.play)); }); }
+  if (d.treplay && TRR && TRR.c) { ST.opt.prof = d.treplay === '1'; save(); const o = replayOpt(TRR.r, TRR.b, TRR.c, TRR.T.belle ? 'donnes' : 'tournoi'); try { o.ev = sdMeans(o.H, DEALER_OF(TRR.b.n), TRR.r.ev.map(e => e[1])); } catch (x) { } return playStart(o); }
+  if (d.tanal && TRR && TRR.r.play) { const box = document.getElementById('panal'); box.innerHTML = '<p>🎓 Le professeur analyse chaque carte, un instant…</p>'; let pv = TRR.r.play; try { pv = Object.assign({}, pv, { ev: sdMeans(parseHands(TRR.b), DEALER_OF(TRR.b.n), TRR.r.ev.map(e => e[1])) }); } catch (x) { } return profAnalyse(pv, parseHands(TRR.b), TRR.c, out => { const b2 = document.getElementById('panal'); if (b2) b2.innerHTML = colorize(profAnalyseHtml(out, TRR.r.play)); }); }
   if (d.tabandon) { if (confirmReset()) { ST.tour = null; save(); openSection('tournoi'); } return; }
   if (d.tb) return tourBid(d.tb);
   if (d.tnext) return tourBoard();
@@ -10109,15 +10112,15 @@ function bilanHtml(out, ctx) {
   const tricks = []; (out || []).forEach(x => (tricks[x.k] = tricks[x.k] || []).push([x.p, [x.s, x.r]]));
   const good = [], bad = [];
   if (ctx.made) good.push(ctx.mode === 'decl' ? T3(`Contrat gagné : ${ctx.ns} plis pour ${ctx.need} promis !`, `Quête réussie : ${ctx.ns} plis pour ${ctx.need}.`, `Contrat réussi : ${ctx.ns} levées pour ${ctx.need}.`) : T3('Contrat chuté : bravo l\'équipe !', 'Contrat chuté : la défense a tenu bon.', 'Le contrat a chuté : défense réussie.'));
-  if (out) { const mine = out.filter(x => x.mine).length; const ok = mine - errs.length; if (mine) good.push(errs.length ? `${ok} carte${ok > 1 ? 's' : ''} sur ${mine} jouée${mine > 1 ? 's' : ''} parfaitement.` : T3(`Toutes tes cartes étaient parfaites : un vrai sorcier ! 🧙`, 'Aucune carte coûteuse : jeu parfait.', `Aucune carte coûteuse : chacune de vos ${mine} cartes était la meilleure.`)); }
+  if (out) { const mine = out.filter(x => x.mine).length; const ok = mine - errs.length; if (mine) good.push(errs.length ? `${ok} carte${ok > 1 ? 's' : ''} sur ${mine} bien jouée${mine > 1 ? 's' : ''}.` : T3(`Toutes tes cartes étaient parfaites : un vrai sorcier ! 🧙`, 'Aucune carte à revoir : très bien joué.', `Aucune carte à revoir : avec ce que vous saviez, chacune de vos ${mine} cartes était bonne.`)); }
   const cats0 = new Set(errs.map(x => bCat(x.note.why)));
   bTech(tricks.filter(Boolean), tr, ctx.mode).filter(([L]) => !(L === 'A' && tr && cats0.has('drawTrump')) && !(L === 'C' && (cats0.has('keepTrump') || cats0.has('ruff'))) && !(L === 'A' && !tr && cats0.has('develop'))).forEach(([L, txt]) => good.push(`<b>${L === 'C' ? 'C de C-D-I' : L === 'D' ? 'D de C-D-I' : tr ? 'Les atouts' : 'A de A-L-C'}</b> : ${txt}`));
   const seen = {};
   errs.forEach(x => { const k = bCat(x.note.why); if (seen[k]) { seen[k].n++; return; } seen[k] = { k, n: 1, x }; });
   Object.values(seen).slice(0, 4).forEach(({ k, n, x }) => {
     const C0 = BCAT[k], kid = themeOf() === 'enfant'; const C = C0 && Object.assign({}, C0, { rule: !tr && C0.ruleSA ? C0.ruleSA : C0.rule, chap: ctx.mode === 'decl' && C0.chap === 'cartedef' ? 'regles' : C0.chap });
-    const head = C ? (kid ? C.kid : `<b>${C.t}</b>`) : '<b>Une carte coûteuse</b>';
-    bad.push({ k, html: `${head}${n > 1 ? ` <span class="small">(${n} fois)</span>` : ''} — pli ${x.k + 1} : ${T3('tu as joué', 'tu as joué', 'vous avez joué')} le <b>${cardTxt(x.s, x.r)}</b>, ${T3('il fallait', 'il fallait', 'il fallait')} le <b>${x.note.best}</b> (${x.note.lost} levée${x.note.lost > 1 ? 's' : ''} perdue${x.note.lost > 1 ? 's' : ''}).<div class="small">${C && !kid ? C.rule : x.note.why}</div>${C ? `<div class="acts">${C.chap ? `<button class="btn sec small" data-chap="${C.chap}">📖 ${THEORY.find(t => t.id === C.chap) ? (typeof theoAge === 'function' && theoAge(C.chap) ? theoAge(C.chap).t : THEORY.find(t => t.id === C.chap).t) : 'La fiche'}</button>` : ''}${C.ec ? `<button class="btn sec small" data-ecm="${C.ec}">🎯 ${T3('Entraîne ce sort', 'S\'entraîner', 'S\'entraîner')}</button>` : ''}</div>` : ''}` });
+    const head = C ? (kid ? C.kid : `<b>${C.t}</b>`) : '<b>Une carte à revoir</b>';
+    bad.push({ k, html: `${head}${n > 1 ? ` <span class="small">(${n} fois)</span>` : ''} — pli ${x.k + 1} : ${T3('tu as joué', 'tu as joué', 'vous avez joué')} le <b>${cardTxt(x.s, x.r)}</b>, ${T3('il fallait', 'il fallait', 'mieux valait')} le <b>${x.note.best}</b> · ${kid ? '' : x.note.cost || ''}<div class="small">${C && !kid ? C.rule : x.note.why}</div>${C ? `<div class="acts">${C.chap ? `<button class="btn sec small" data-chap="${C.chap}">📖 ${THEORY.find(t => t.id === C.chap) ? (typeof theoAge === 'function' && theoAge(C.chap) ? theoAge(C.chap).t : THEORY.find(t => t.id === C.chap).t) : 'La fiche'}</button>` : ''}${C.ec ? `<button class="btn sec small" data-ecm="${C.ec}">🎯 ${T3('Entraîne ce sort', 'S\'entraîner', 'S\'entraîner')}</button>` : ''}</div>` : ''}` });
   });
   if (ctx.dd != null && ctx.ns < ctx.dd && !errs.length && out) bad.push({ k: 'other', html: `Une levée s'est échappée sans carte vraiment fautive (le professeur compte ${ctx.dd} levées avec un jeu parfait).` });
   // erreurs répétées (sur plusieurs donnes)
@@ -10222,7 +10225,7 @@ app.addEventListener('click', e => {
   if (d.brstart) { const [id, p] = d.brstart.split(':'); return brStart(id, p === '1'); }
   if (d.brb) return brBid(d.brb);
   if (d.brk) { const s = BR.stop; if (!s) return; return brBid(d.brk === 'sys' ? s.sys.accept[0] : s.user, true); }
-  if (d.brplay != null) { const c = contractOf(BR.A.ev); if (!c) return; ST.opt.prof = d.brplay === '1'; save(); const o = replayOpt({}, BR.b, c, BR.back); o.title = `Donne n° ${BR.b.id} · ${cS(c)}`; return playStart(o); }
+  if (d.brplay != null) { const c = contractOf(BR.A.ev); if (!c) return; ST.opt.prof = d.brplay === '1'; save(); const o = replayOpt({}, BR.b, c, BR.back); o.ev = BR.A.ev; o.title = `Donne n° ${BR.b.id} · ${cS(c)}`; return playStart(o); }
 });
 
 // ---------------- pas de zoom quand on touche deux fois une carte (iPhone) ----------------
@@ -15175,7 +15178,7 @@ function casToPlay() {
   ddsReady().then(() => {
     const Hp = mode === 'decl' && c.decl === 'N' ? rot180(CAS.H) : CAS.H, declP = mode === 'decl' ? 'S' : c.decl;
     const sol = ddsSolve(gNew(Hp, tr, declP)); const dd = sol ? 13 - sol.best : null; CAS.dd = dd;
-    playStart({ H: CAS.H, tr, level: c.level, decl: c.decl, dd, mode, teach: false, back: 'cours', title: `🔁 ${CAS.th.t} · ${cS(c)}`, note: `Les enchères : ${CAS.A.ev.map(e => BC(e.b)).join(' – ')}`, onEnd: (v, pg) => casEnd(v, pg) });
+    playStart({ H: CAS.H, tr, level: c.level, decl: c.decl, dd, mode, teach: false, back: 'cours', title: `🔁 ${CAS.th.t} · ${cS(c)}`, note: `Les enchères : ${CAS.A.ev.map(e => BC(e.b)).join(' – ')}`, ev: CAS.A.ev, onEnd: (v, pg) => casEnd(v, pg) });
   }).catch(() => casEnd(null, null));
 }
 function casLeadCheck(pg) {
@@ -15208,7 +15211,7 @@ function casEnd(v, pg) {
     s.n = (s.n || 0) + 1; save();
     const box = document.getElementById('casnext'); if (!box) return;
     const nx = CAS_T[s.i % CAS_T.length];
-    box.innerHTML = errs ? `<h2>🔁 On recommence : même situation, nouvelle donne</h2><p>${[CAS.res.bad ? `${CAS.res.bad} enchère${CAS.res.bad > 1 ? 's' : ''} hors système` : '', CAS.res.lead ? 'l\'entame' : '', lost ? `${lost} levée${lost > 1 ? 's' : ''} perdue${lost > 1 ? 's' : ''} au jeu de la carte` : ''].filter(Boolean).join(', ')}. Relisez les commentaires, puis rejouez une donne du même type.</p><div class="acts"><button class="btn" data-cas="again">🔁 Même situation, nouvelle donne</button><button class="btn sec" data-cas="skip">Passer à la situation suivante ›</button></div>`
+    box.innerHTML = errs ? `<h2>🔁 On recommence : même situation, nouvelle donne</h2><p>${[CAS.res.bad ? `${CAS.res.bad} enchère${CAS.res.bad > 1 ? 's' : ''} hors système` : '', CAS.res.lead ? 'l\'entame' : '', lost ? `${lost} carte${lost > 1 ? 's' : ''} à revoir au jeu de la carte` : ''].filter(Boolean).join(', ')}. Relisez les commentaires, puis rejouez une donne du même type.</p><div class="acts"><button class="btn" data-cas="again">🔁 Même situation, nouvelle donne</button><button class="btn sec" data-cas="skip">Passer à la situation suivante ›</button></div>`
       : `<h2>✅ Compris !</h2><p>Situation suivante : <b>${nx.ic} ${nx.t}</b>.</p><div class="acts"><button class="btn" data-cas="next">Donne suivante ›</button><button class="btn sec" data-cas="list">Choisir une situation</button></div>`;
   };
   if (!pg) return fin(0);
@@ -16265,7 +16268,7 @@ function pbEnd(v, pg) {
     if (okDeal) { r.streak++; if (r.streak >= 2) r.acq = true; } else r.streak = 0; save();
     const box = document.getElementById('pbnext'); if (!box) return;
     const nx = PB_CASC && typeof cascNextPlay === 'function' ? cascNextPlay(th.id) : PB_T[(PB_T.indexOf(th) + 1) % PB_T.length];
-    box.innerHTML = !okDeal ? `<h2>🔁 Pas encore : on recommence</h2><p>${mode === 'decl' && !made ? 'Le contrat a chuté. ' : ''}${lost ? `${lost} levée${lost > 1 ? 's' : ''} perdue${lost > 1 ? 's' : ''} par des cartes coûteuses (expliquées ci-dessus). ` : ''}Relisez l'explication, puis <b>une autre donne du même genre</b>.</p><div class="acts"><button class="btn" data-pb="${th.id}">🔁 Une autre donne du même genre</button><button class="btn sec" data-cch="${th.les}">📖 Relire la leçon</button><button class="btn sec" data-pbh="1">${PB_CASC ? 'La cascade' : 'Les thèmes'}</button></div>`
+    box.innerHTML = !okDeal ? `<h2>🔁 Pas encore : on recommence</h2><p>${mode === 'decl' && !made ? 'Le contrat a chuté. ' : ''}${lost ? `${lost} carte${lost > 1 ? 's' : ''} à revoir (expliquée${lost > 1 ? 's' : ''} ci-dessus). ` : ''}Relisez l'explication, puis <b>une autre donne du même genre</b>.</p><div class="acts"><button class="btn" data-pb="${th.id}">🔁 Une autre donne du même genre</button><button class="btn sec" data-cch="${th.les}">📖 Relire la leçon</button><button class="btn sec" data-pbh="1">${PB_CASC ? 'La cascade' : 'Les thèmes'}</button></div>`
       : r.acq ? `<h2>✅ Acquis !</h2><p>Deux donnes réussies d'affilée : ce ${PB_CASC ? 'niveau' : 'thème'} est maîtrisé.</p><div class="acts">${PB_CASC ? `<button class="btn" data-casc="carte">🪜 Le niveau suivant de la cascade ›</button>` : nx ? `<button class="btn" data-pb="${nx.id}">Thème suivant : ${nx.ic} ${nx.t}</button>` : ''}<button class="btn sec" data-pb="${th.id}">Encore une pour le plaisir</button><button class="btn sec" data-pbh="1">${PB_CASC ? 'La cascade' : 'Les thèmes'}</button></div>`
       : `<h2>👍 Réussi : encore une pour confirmer</h2><p>Une deuxième donne réussie d'affilée, et le thème est acquis.</p><div class="acts"><button class="btn" data-pb="${th.id}">Donne suivante ›</button><button class="btn sec" data-pbh="1">${PB_CASC ? 'La cascade' : 'Les thèmes'}</button></div>`;
     try { if (!okDeal) errAddPb(th.id); else errPbOk(th.id); } catch (e) { }
@@ -18239,13 +18242,13 @@ function pb4(out, mode, tr) {
   if (!out) return '';
   const tricks = {}; out.forEach(x => { (tricks[x.k] = tricks[x.k] || []).push(x); });
   const errs = out.filter(x => x.note && x.mine).slice(0, 6); if (!errs.length) return '';
-  return `<div class="pb4"><h3>🔍 Chaque carte coûteuse, en 4 temps</h3>${errs.map(x => {
+  return `<div class="pb4"><h3>🔍 Chaque carte à revoir, en 4 temps</h3>${errs.map(x => {
     const T = tricks[x.k], pos = T.indexOf(x), ctx = { pos, led: T[0].s, leader: T[0].p, tr, mode, k: x.k };
     const said = cardSaid(x, ctx), why = x.note.why || '', cat = typeof bCat === 'function' ? bCat(why) : null, C = cat && BCAT[cat], rule = C ? (!tr && C.ruleSA ? C.ruleSA : C.rule) : null;
     const before = T.slice(0, pos).map(y => `${SEATNAME[y.p]} ${cardTxt(y.s, y.r)}`).join(', ');
     return `<div class="fb bad cfb"><h3>✗ Pli ${x.k + 1} : vous avez joué le ${cardTxt(x.s, x.r)}</h3>${before ? `<p class="small">Sur la table : ${before}.</p>` : `<p class="small">Vous jouiez en premier dans ce pli.</p>`}
       <div class="cfb-r"><span class="cfb-l">🔎 Ce que votre carte disait</span><p>${said}</p></div>
-      <div class="cfb-r"><span class="cfb-l">⚠️ Pourquoi elle coûte</span><p>Avec le meilleur jeu ensuite, elle fait perdre <b>${x.note.lost} levée${x.note.lost > 1 ? 's' : ''}</b> à votre camp.</p></div>
+      <div class="cfb-r"><span class="cfb-l">⚠️ Ce qu'elle coûte</span><p>${x.note.cost || ''}</p></div>
       <div class="cfb-r cfb-ok"><span class="cfb-l">✅ La bonne carte : le ${x.note.best}</span><p>${why}</p></div>
       ${rule ? `<div class="cfb-m"><span class="cfb-l">🧠 À retenir</span><p>${rule}</p></div>` : ''}</div>`; }).join('')}</div>`;
 }
@@ -24718,10 +24721,7 @@ function duoAnalyse(D) {
         if (i >= cards.length) { phase = 2; break; }
         const [p, s, r] = cards[i], c = [s, r];
         if (pairOf(p) === 'NS' && !sigSeen[p]) { const sg = duoSigNote(G, p, c); if (sg) { sigSeen[p] = 1; sigs.push(sg); } }
-        if (pairOf(p) === 'NS' && gLegal(G, p).length > 1) { const sol = ddsSolve(G), me = sol && sol.list.find(x => x.s === s && x.r === r);
-          if (me && me.v < sol.best) { const b = profPick(sol, c), lost = sol.best - me.v; const ex = duoExpertChoice(D, G, p, 10), ma = ex.avg[duoCode(c)], ea = ex.avg[duoCode(ex.best)];
-            const guess = ma != null && ea != null && ma >= ea - 0.15;
-            errs.push({ k: G.tricks.length, p, c, lost, best: cardTxt(b[0], b[1]), exp: cardTxt(ex.best[0], ex.best[1]), guess, why: guess ? '' : profWhy(G, p, c, b, lost, sol).replace(/^.*?restent\.\s*/, '') }); } }
+        if (pairOf(p) === 'NS' && gLegal(G, p).length > 1) { const Q = sdSync(sdDuo(D), G, p, 18), J = sdJudge(Q, c); if (J && J.bad) errs.push({ k: G.tricks.length, p, c, lost: 1, best: cardTxt(J.B.s, J.B.r), exp: cardTxt(J.B.s, J.B.r), guess: false, cost: sdCost(Q, J), why: sdWhy(Q, J, true) }); }
         gPlay(G, p, c); i++; P.an = { st: 'run', k: Math.round(50 * i / cards.length) };
       } else {
         if (E.tricks.length === 13) { phase = 3; break; }
@@ -24768,7 +24768,7 @@ function duoPlayBilan(D, me) {
   const verdict = diff > 0 ? `<p>🧐 <b>L'expert fait ${pl(diff)} de mieux.</b> Voici comment.</p>` : diff < 0 ? `<p>🎉 <b>Vous faites mieux que l'expert</b> (${pl(-diff)} de plus) : bien joué${maxT != null && ourT >= maxT ? ', et c\'est le maximum possible' : ''}.</p>` : `<p>✅ <b>Autant que l'expert.</b>${maxT != null && ourT >= maxT ? ' C\'est le maximum possible.' : ''}</p>`;
   const coach = (P.leadInfo ? `<p class="small"><b>L'entame</b> (${P.leadInfo.mine}) : ${P.leadInfo.ok ? '✓ bonne' : `✗ l'expert entamait le ${P.leadInfo.exp}`}.</p>` : '') + (P.plan ? `<p class="small"><b>Le plan</b> : ${P.plan.ok ? '✓ bon compte' : `✗ ${P.plan.said} compté${P.plan.said > 1 ? 's' : ''} au lieu de ${P.plan.n}`}.</p>` : '');
   const real = A.errs.filter(e => !e.guess), gs = A.errs.filter(e => e.guess);
-  const errs = A.errs.length ? `<div class="label" style="margin-top:12px">Les cartes qui ont coûté</div><ul class="notes">${real.map(e => `<li>✗ <b>Pli ${e.k + 1}, ${e.p === P.dummy && pairOf(P.decl) === 'NS' ? 'le mort' : duoWho(e.p, D)}, le ${cardTxt(e.c[0], e.c[1])}</b> : ${pl(e.lost)} perdue${e.lost > 1 ? 's' : ''}. L'expert jouait le <b>${e.exp}</b>. ${e.why}</li>`).join('')}${gs.map(e => `<li>🎲 <b>Pli ${e.k + 1}, le ${cardTxt(e.c[0], e.c[1])}</b> : cartes sur table, le ${e.best} faisait mieux, mais il fallait deviner. L'expert aurait joué comme vous : <b>pas une faute</b>.</li>`).join('')}</ul>` : '<p class="small">Aucune carte coûteuse : votre camp a joué parfaitement, même cartes sur table.</p>';
+  const errs = A.errs.length ? `<div class="label" style="margin-top:12px">Les cartes à revoir</div><ul class="notes">${real.map(e => `<li>✗ <b>Pli ${e.k + 1}, ${e.p === P.dummy && pairOf(P.decl) === 'NS' ? 'le mort' : duoWho(e.p, D)}, le ${cardTxt(e.c[0], e.c[1])}</b> : l'expert, à cette place, jouait le <b>${e.exp}</b>. ${e.cost} ${e.why}</li>`).join('')}${gs.map(e => `<li>🎲 <b>Pli ${e.k + 1}, le ${cardTxt(e.c[0], e.c[1])}</b> : cartes sur table, le ${e.best} faisait mieux, mais il fallait deviner. L'expert aurait joué comme vous : <b>pas une faute</b>.</li>`).join('')}</ul>` : '<p class="small">Aucune carte à revoir : avec ce que l\'on pouvait savoir, votre camp a bien joué.</p>';
   const sig = (A.sigs || []).length ? `<div class="label" style="margin-top:12px">Vos signaux</div><ul class="notes">${A.sigs.map(g => `<li>${g.ok ? '✓' : '✗'} <b>Pli ${g.k + 1}, ${duoWho(g.p, D)} défausse le ${g.c}</b> : il dit ${g.says}.${g.ok ? '' : ` Avec un honneur à ${SNAME(g.want)}, il fallait plutôt appeler les ${NOMS[g.want]} : une carte impaire à ${SNAME(g.want)}, ou une carte paire qui désigne cette couleur.`}</li>`).join('')}</ul>` : '';
   const tr = []; A.demo.forEach(x => (tr[x.k] = tr[x.k] || []).push(x));
   const demo = `<details class="duodemo" ${diff > 0 ? 'open' : ''}><summary><b>🎬 La démonstration de l'expert, pli par pli</b></summary>${tr.map((t, k) => `<div class="pli"><div class="plh">Pli ${k + 1} <span>→ ${SEATNAME[A.wins[k]]}</span></div><div class="plc">${t.map(x => `<span class="pc2${x.p === A.wins[k] ? ' w' : ''}"><small>${SEATNAME[x.p]}</small>${cardTxt(x.c[0], x.c[1])}</span>`).join('')}</div>${t.filter(x => x.why).map(x => `<div class="pn2">${SEATNAME[x.p]} : ${x.why}</div>`).join('')}</div>`).join('')}</details>`;
@@ -27354,7 +27354,7 @@ function mysMid(bad, same) { const C = MY.c, decl = MY.mode === 'decl', need = C
    <div class="card"><div class="label">Le contrat</div><div class="big2">${colorize(cTxt(C))}</div><p>${decl ? `Vous jouez en Sud, il faut <b>${need} levées</b>.` : `${C.decl === 'E' ? 'Est' : 'Ouest'} joue. Vous défendez en Sud${C.decl === 'E' ? ', et c\'est vous qui entamez' : ' ; votre partenaire entame'}.`}</p>${same ? '' : `<p class="small">Votre séquence menait à ${MY.mine ? `<b>${colorize(cTxt(MY.mine))}</b> par ${SEATNAME[MY.mine.decl]}` : 'un passe général'}. On joue le contrat du système.</p>`}
    ${decl ? `<p>Entame d'Ouest : <b>${colorize(cardTxt(MY.lead[0], MY.lead[1]))}</b></p><div class="label">Le mort · Nord</div>${drawHand(MY.HP.N)}` : ''}<div class="label" style="margin-top:8px">Votre main · Sud</div>${drawHand(MY.HP.S)}${decl && C.decl === 'N' ? '<p class="small">Nord devait jouer : on a tourné la table, vous prenez sa place.</p>' : ''}</div>
    <div class="card"><p><b>${decl ? (nt ? 'Combien de levées sûres avez-vous ?' : 'Combien de perdantes avez-vous, dans la main la plus longue à l\'atout ?') : 'Combien de levées vous faut-il pour le faire chuter ?'}</b></p>${MY.cnt == null ? keypad('data-myscnt', decl ? 13 : 7) : `<p>${MY.cnt === MY.n ? '✅' : '❌'} <b>${MY.n}</b>${MY.cnt === MY.n ? '' : ` (vous avez dit ${MY.cnt})`}. ${decl ? `Couleur par couleur : ${colorize(MY.per.filter(x => x[1]).map(x => `${SYM[x[0]]} ${x[1]}`).join(', ') || 'aucune')}. ${nt ? `Il en faut ${need}.` : `Vous pouvez en perdre ${13 - need}.`}` : `8 moins le palier : 8 − ${C.level}.`}</p><button class="btn big" data-mys="play">▶ Jouer la donne</button>`}</div></div>`); }
-function mysPlay() { const C = MY.c; MY.st = 'play'; playStart({ H: MY.HP, tr: C.st === 'N' ? null : C.st, level: C.level, decl: MY.mode === 'decl' ? 'S' : C.decl, dd: MY.dd, mode: MY.mode, teach: false, back: 'mys', title: '🎭 La donne mystère', note: MY.mode === 'decl' ? 'Quel est votre plan ?' : 'Regardez le mort, puis choisissez votre défense.', lead: MY.lead ? MY.lead[0] + MY.lead[1] : null, onEnd: (v, pg) => mysEnd(v, pg) }); }
+function mysPlay() { const C = MY.c; MY.st = 'play'; playStart({ ev: MY.HP === MY.H ? MY.ev : MY.ev.map(e => Object.assign({}, e, { s: SD_ROT[e.s] })), H: MY.HP, tr: C.st === 'N' ? null : C.st, level: C.level, decl: MY.mode === 'decl' ? 'S' : C.decl, dd: MY.dd, mode: MY.mode, teach: false, back: 'mys', title: '🎭 La donne mystère', note: MY.mode === 'decl' ? 'Quel est votre plan ?' : 'Regardez le mort, puis choisissez votre défense.', lead: MY.lead ? MY.lead[0] + MY.lead[1] : null, onEnd: (v, pg) => mysEnd(v, pg) }); }
 function mysEnd(v, pg) {
   if (!MY || MY.st !== 'play') return; MY.st = 'end'; const M = marST(), C = MY.c, need = C.level + 6, decl = MY.mode === 'decl', bad = MY.log.filter(x => !x.ok), good = decl ? v >= Math.min(need, MY.dd) : v < need || v <= MY.dd, ok = good && bad.length <= 1; M.my.n++; if (ok) M.my.ok++; marAct();
   // ce qui a tenu, ce qui a lâché
@@ -30680,6 +30680,124 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) sxSto
 function sxFromUrl() { try { if (!/[#&?]sys=/.test(location.hash)) return; const o = sxParse(location.hash); history.replaceState(null, '', location.pathname); if (!o) return; let z = 0; const T = setInterval(() => { if (++z > 1200) return clearInterval(T); if (document.getElementById('gate')) return; clearInterval(T); sxRecv(o, true); }, 400); } catch (e) { } }
 window.addEventListener('hashchange', sxFromUrl); sxFromUrl();
 try { RUBR.push(['data-nsp="qr"', '📲', 'Copier notre système sur un autre appareil', 'qr code scanner scan autre appareil telephone ipad ordinateur synchroniser partager systeme transfert Valérie']); } catch (e) { }
+
+
+// ====================================================================
+//  v423 — LE PROFESSEUR NE VOIT PLUS LES MAINS CACHÉES
+//  Il connaît ce que vous connaissez : votre main, le mort, les enchères (selon le système choisi) et les cartes tombées.
+//  Il imagine des dizaines de répartitions compatibles, élimine les invraisemblables (déductions), puis compare vos cartes sur toutes.
+// ====================================================================
+const sdKey = G => G.tricks.map(t => t.cards.map(x => x[0] + x[1][0] + x[1][1]).join('')).join('|') + '/' + G.cur.map(x => x[0] + x[1][0] + x[1][1]).join('');
+const SD_ROT = { N: 'S', S: 'N', E: 'O', O: 'E' };
+// les enchères, avec ce que chaque annonce promet dans le système
+function sdMeans(H, dealer, bids) { const ev = []; let s = dealer; bids.forEach(b => { let mean = null; try { const A = { hands: H, ev, dealer }, y = robotDecide(s, A); mean = y.bid === b || (y.accept && y.accept.includes(b)) ? y.mean : pairOf(s) === 'NS' ? userMean(A, s, b).mean : null; } catch (e) { } ev.push({ s, b, mean: mean || null }); s = nextSeat(s); }); return ev; }
+// une donne sans enchères jouées : celles du système, si elles mènent bien à ce contrat
+function sdAuction(H, decl, level, st) { for (const d of [decl, PPART(decl), nxt(decl), PPART(nxt(decl))]) { let ev = null; try { ev = duoRun(H, d); } catch (e) { } const c = ev && contractOf(ev); if (c && c.st === st && c.level === level && PSIDE(c.decl) === PSIDE(decl)) return ev; } return null; }
+const sdCtx = (G, ev, level) => ({ ev: ev || [], level, P: { decl: G.decl, dummy: PPART(G.decl) } });
+function sdHist(G) { const L = G.tricks.filter(t => !t.claim && t.cards.length).map(t => t.cards); return G.cur.length ? L.concat([G.cur]) : L; }
+// ---------- ce qu'une carte jouée laisse deviner ----------
+function sdPlayW(D, G, hid, full, hist) { let w = 1; const tr = G.tr, left = {}; hid.forEach(q => { left[q] = { S: full[q].S.slice(), H: full[q].H.slice(), D: full[q].D.slice(), C: full[q].C.slice() }; });
+  hist.forEach((cs, k) => { const L = cs[0][1][0]; cs.forEach(([q, c], i) => { if (!hid.includes(q)) return; const my = left[q][c[0]], def = PSIDE(q) !== PSIDE(G.decl);
+    if (!i) { if (def && !k) { // l'entame
+        const n = my.length, a = my[0], h = my.filter(r => r > c[1]).length;
+        if (c[1] >= 12 && !(tr && c[1] === 14)) { if (!my.includes(c[1] - 1) && n > 1) w *= .12; } else if (tr && c[1] === 14) { if (!my.includes(13) && n > 1) w *= .3; } else if (c[1] === 11 || c[1] === 10) { if (!my.includes(c[1] - 1) && n > 2) w *= .5; if (h && n > 2 && a >= 13 && !(my.includes(a - 1))) w *= .8; }
+        else if (n > 1) { if (a >= 12 && my[1] === a - 1) w *= .15; if (tr && a === 14 && c[0] !== tr) w *= .4; if (n === 2 && h) w *= .2; if (!tr && n >= 4 && h !== 3) w *= .2; if (tr && n === 3 && h !== 2) w *= .5; }
+        if (c[0] !== tr) { const mx = Math.max(...SU.filter(s => s !== tr && s !== c[0]).map(s => left[q][s].length)); if (!tr && mx > n) w *= .3; if (!tr && n < 3) w *= .5; } } }
+    else { const bt = cs.slice(0, i), wi = gWinIdx(G, bt), wc = bt[wi][1], part = bt[wi][0] === PPART(q);
+      if (c[0] === L) { const over = wc[0] === L ? my.filter(r => r > wc[1]) : [], beat = wc[0] === L && c[1] > wc[1];
+        if (i === 3 && !part) { if (!beat && over.length) w *= def ? .15 : .4; if (beat && over.some(r => r < c[1])) w *= .3; }
+        else if (i === 2 && !part && def) { if (!beat && over.length && over[0] >= 10) w *= .25; if (beat && over.some(r => r < c[1] && r === c[1] - 1)) w *= .4; }
+        else if (i === 1 && def && bt[0][1][1] >= 11 && !beat && over.some(r => r >= 11) && wc[0] === L) w *= .45;
+        // la parité du partenaire qui suit nos accords
+        if (q === G.sigSeat && !beat) { const sp = my.filter(r => r <= 10), want = my.length % 2 === 0 && sp.length ? sp[0] : my[my.length - 1]; if (my.length > 1 && want !== c[1]) w *= .25; } }
+      else if (tr && c[0] !== tr && !part && def && left[q][tr].some(r => wc[0] !== tr || r > wc[1])) w *= .35;
+      else if (q === G.sigSeat && c[0] !== tr && c[1] <= 9 && c[1] % 2 && !my.some(r => r >= 13)) w *= .35; } });
+    cs.forEach(([q, c]) => { if (left[q]) left[q][c[0]] = left[q][c[0]].filter(r => r !== c[1]); }); });
+  return w; }
+// ---------- les répartitions possibles ----------
+function sdDeals(D, G, p, K) { const vis = duoVis(D, G, p), hid = ORD.filter(q => !vis.includes(q)), I0 = infer(D.ev), hist = sdHist(G), pool = [], cap = {}, vd = {}, pl = {};
+  hid.forEach(q => { cap[q] = 0; vd[q] = {}; pl[q] = []; SU.forEach(s => G.live[q][s].forEach(r => { pool.push([s, r]); cap[q]++; })); });
+  hist.forEach(cs => { const L = cs[0][1][0]; cs.forEach(([q, c]) => { if (pl[q]) { pl[q].push(c); if (c[0] !== L) vd[q][L] = 1; } }); });
+  const can = {}; SU.forEach(s => { can[s] = hid.filter(q => !vd[q][s]); }); const out = [], t0 = Date.now(); let good = 0;
+  for (let k = 0; k < 6000 && good < K * 3; k++) { if (k % 64 === 63 && Date.now() - t0 > 220 && out.length >= K) break; const L = {}, left = Object.assign({}, cap); hid.forEach(q => { L[q] = { S: [], H: [], D: [], C: [] }; }); let ok = true;
+    for (const c of shuffle(pool).sort((a, b) => can[a[0]].length - can[b[0]].length)) { const Q = can[c[0]].filter(q => left[q] > 0); if (!Q.length) { ok = false; break; } let z = Math.random() * Q.reduce((a, q) => a + left[q], 0), q = Q[0]; for (const y of Q) { z -= left[y]; if (z <= 0) { q = y; break; } } L[q][c[0]].push(c[1]); left[q]--; }
+    if (!ok) continue; const F = {}; hid.forEach(q => { F[q] = { S: L[q].S.slice(), H: L[q].H.slice(), D: L[q].D.slice(), C: L[q].C.slice() }; pl[q].forEach(c => F[q][c[0]].push(c[1])); SU.forEach(s => F[q][s].sort((a, b) => b - a)); });
+    let w = 1; hid.forEach(q => { const I = I0[q], v = hcp(F[q]), e = Math.max(I.lo - v, v - I.hi, 0); if (e) w *= e <= 1 ? .35 : e <= 2 ? .06 : .004; SU.forEach(s => { const m = (I.len[s] || 0) - F[q][s].length; if (m > 0) w *= m === 1 ? .04 : .002; }); if (I.bal && SU.some(s => F[q][s].length < 2)) w *= .05; });
+    if (w < 1e-6 && out.length > 200) continue; w *= sdPlayW(D, G, hid, F, hist); if (w > .2) good++; out.push({ L, w }); }
+  if (!out.length) return []; const pick1 = out.map(o => ({ o, k: Math.log(Math.random() || 1e-9) / o.w })).sort((a, b) => b.k - a.k).slice(0, K);
+  return pick1.map(({ o }) => { const live = {}; ORD.forEach(q => { live[q] = {}; SU.forEach(s => { live[q][s] = (o.L[q] ? o.L[q][s] : G.live[q][s]).slice().sort((a, b) => b - a); }); }); return live; }); }
+// ---------- comparer les cartes ----------
+function sdNew(D, G, p, K) { const ds = PSIDE(p) === PSIDE(G.decl), got = G.tricks.filter(t => PSIDE(t.win) === PSIDE(p)).length; return { D, G, p, key: sdKey(G), ds, legal: gLegal(G, p), deals: sdDeals(D, G, p, K), i: 0, n: 0, V: {}, lay: [], need: D.level ? (ds ? D.level + 6 : 8 - D.level) - got : null, base: { tr: G.tr, leader: G.leader, cur: G.cur.slice() } }; }
+function sdOne(R) { const live = R.deals[R.i++]; if (!live) return false; const sol = ddsSolve(Object.assign({}, R.base, { live })); if (!sol) return true; R.n++; R.lay.push(live); sol.list.forEach(x => { (R.V[x.s + x.r] = R.V[x.s + x.r] || []).push(x.v); }); return true; }
+function sdEnd(R) { if (R.done) return R; R.done = true; const U = v => v + (R.need != null && v >= R.need ? 6 : 0); R.list = R.legal.map(c => { const v = R.V[c[0] + c[1]] || []; return { s: c[0], r: c[1], v, u: v.map(U), m: v.reduce((a, x) => a + U(x), 0) / (v.length || 1), a: v.reduce((a, x) => a + x, 0) / (v.length || 1), ok: R.need == null || !v.length ? null : v.filter(x => x >= R.need).length / v.length }; }); R.best = Math.max(...R.list.map(x => x.m)); return R; }
+function sdSync(D, G, p, K) { const R = sdNew(D, G, p, R1(G, p, K)); while (sdOne(R)); return sdEnd(R); }
+const R1 = (G, p, K) => (gLegal(G, p).length === 1 ? 0 : K);
+// l'entame : le professeur suit d'abord le cours (tête de séquence, 4e meilleure, parité…), les répartitions ne font que départager
+function sdLead(R) { if (R.lead !== undefined) return R.lead; R.lead = null; const G = R.G, p = R.p; if (R.ds || R.key !== '/') return null;
+  try { const h = G.live[p], st = G.tr || 'N', e = (R.D.ev || []).find(x => x.s === PPART(p) && /^[1-3][CDHS]$/.test(x.b) && !x.cue), q = e ? e.b[1] : null, x = st === 'N' ? C_ENTSA.solve(h, { A: { p: q, calls: [], notes: [] } }) : C_ENTC.solve(h, { A: { T: st, p: q, calls: [], notes: [] } }), a = x && x.steps[0], k = a && (a.card || (a.accept && a.accept[0]));
+    if (k && R.list.some(y => y.s + y.r === k)) R.lead = { k, ok: [k].concat(a.accept || []), why: a.why || '' }; } catch (e) { } return R.lead; }
+// hors des cas d'école : dans chaque couleur, la seule carte conforme à nos accords
+function sdConv(R) { const G = R.G, p = R.p, tr = G.tr, o = []; if (R.ds || R.key !== '/') return null; SU.forEach(s => { const c = G.live[p][s], n = c.length; if (!n) return; if (s === tr) { if (c[0] <= 10) o.push(s + c[n - 1]); return; } if (n === 1) return void o.push(s + c[0]); if (c[0] >= 11 && c[1] === c[0] - 1 && (tr || n === 2 || c[1] - c[2] <= 2)) return void o.push(s + c[0]); if (tr && c[0] === 14) return; if (n === 2) return void o.push(s + c[0]); o.push(s + (!tr && n >= 4 ? c[3] : n % 2 ? c[n - 1] : c[n - 2])); }); const L = R.list.filter(x => o.includes(x.s + x.r)); return L.length ? L : null; }
+function sdJudge(R, c) { const me = R.list.find(x => x.s === c[0] && x.r === c[1]); if (!me || R.n < 6 || R.list.length < 2) return null; const LD = sdLead(R), CV = LD ? null : sdConv(R), PL = CV || R.list, top = Math.max(...PL.map(x => x.m)), near = PL.filter(x => x.m >= top - .12), same = near.filter(x => x.s === c[0]), B = LD ? R.list.find(x => x.s + x.r === LD.k) : same.length ? same.slice().sort((a, b) => b.m - a.m || Math.abs(a.r - c[1]) - Math.abs(b.r - c[1]))[0] : near.slice().sort((a, b) => b.m - a.m || a.r - b.r)[0];
+  const d = B.u.map((x, i) => x - me.u[i]), n = d.length, m = d.reduce((a, x) => a + x, 0) / n, se = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, n - 1) / n), dOk = B.ok == null ? 0 : B.ok - me.ok, dA = B.a - me.a; const bad = !(LD && LD.ok.includes(c[0] + c[1])) && m / (se || 1e-9) >= 2.2 && (dOk >= .08 || dA >= .35);
+  // à valeur égale, la plus petite des cartes qui se suivent
+  return { bad, me, B, dOk, dA, n, LD }; }
+// ---------- dire pourquoi, sans rien dévoiler ----------
+const sdPc = x => Math.max(0, Math.min(100, Math.round(x * 20) * 5)), sdNb = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+function sdCost(R, J) { const M = cardTxt(J.me.s, J.me.r), Bt = cardTxt(J.B.s, J.B.r), t = tone(), f = (c, o, k) => (sdPc(o) >= 100 ? `<b>presque toujours</b> avec le ${c}` : sdPc(o) <= 0 ? `<b>presque jamais</b> avec le ${c}` : `${k ? 'environ ' : ''}<b>${sdPc(o)}</b> fois sur 100 avec le ${c}`); if (J.dOk >= .08) { const a = sdPc(J.B.ok), b = sdPc(J.me.ok); return `${R.ds ? 'Le contrat réussit' : 'Le contrat chute'} ${f(Bt, J.B.ok, 1)}, ${a === b ? 'un peu moins avec le ' + M : f(M, J.me.ok, 1)}.`; } return `En moyenne, le ${Bt} rapporte <b>${sdNb(Math.max(.3, J.dA))} levée</b> de plus que le ${M}.`; }
+function sdWhy(R, J, short) { if (J.LD) return `${short ? '' : sdCost(R, J) + ' '}<b>L'entame du cours.</b> ${J.LD.why}<i class="noprof pcat" data-c="lead" hidden></i>`; const G = R.G, p = R.p, mine = [J.me.s, J.me.r], best = [J.B.s, J.B.r]; let k = 0, mx = -99; J.B.v.forEach((x, i) => { const d = x - J.me.v[i]; if (d > mx) { mx = d; k = i; } }); const g = Object.assign({}, G, { live: R.lay[k] || G.live });
+  let w = ''; try { w = profWhy(g, p, mine, best, 1, { best: 1, list: [] }); } catch (e) { } const tag = (/<i class="noprof pcat"[^>]*><\/i>/.exec(w) || [''])[0], t = themeOf(); let core = w.replace(tag, '');
+  if (t === 'adulte') core = core.replace(/^.*?restent\. ?/, ''); else core = core.replace(/^.*?(Essaie plutôt le|Le bon coup : le) <b>[^<]*<\/b>\. ?/, '');
+  return `${short ? '' : t === 'enfant' ? `Le <b>${cardTxt(best[0], best[1])}</b> a plus de chances. ` : sdCost(R, J) + ' '}${core}${tag}`; }
+// ce qu'un bon joueur sait à ce moment-là
+function sdKnow(D, G, p, R) { const vis = duoVis(D, G, p), hid = ORD.filter(q => !vis.includes(q)), I = infer(D.ev), hist = sdHist(G), L = [], pts = {}, pc = {}, vd = {}; hid.forEach(q => { pts[q] = 0; pc[q] = { S: 0, H: 0, D: 0, C: 0 }; vd[q] = []; });
+  hist.forEach(cs => cs.forEach(([q, c]) => { if (!pts.hasOwnProperty(q)) return; pts[q] += Math.max(0, c[1] - 10); pc[q][c[0]]++; if (c[0] !== cs[0][1][0] && !vd[q].includes(cs[0][1][0])) vd[q].push(cs[0][1][0]); }));
+  const tot = hid.reduce((a, q) => a + pts[q] + SU.reduce((b, s) => b + G.live[q][s].reduce((x, r) => x + Math.max(0, r - 10), 0), 0), 0); L.push(`Les mains cachées ont <b>${tot} H</b> en tout.`);
+  hid.forEach(q => { const i = I[q], oth = hid.filter(x => x !== q), lo = Math.max(i.lo, tot - oth.reduce((a, x) => a + I[x].hi, 0), pts[q], 0), hi = Math.min(i.hi, tot - oth.reduce((a, x) => a + Math.max(I[x].lo, pts[x]), 0)), ln = SU.filter(s => i.len[s] >= 4).map(s => `au moins ${i.len[s]} ${NOMS[s]}`), b = []; if (lo <= hi && (lo > 0 || hi < tot)) b.push(lo === hi ? `<b>${lo} H</b>` : lo > 0 && hi < tot ? `<b>${lo} à ${hi} H</b>` : lo > 0 ? `<b>${lo} H ou plus</b>` : `<b>${hi} H au plus</b>`); if (ln.length) b.push(ln.join(', ')); if (b.length) L.push(`<b>${SEATNAME[q]}</b>, d'après les enchères et les points qui restent : ${b.join(', ')}.`); if (pts[q]) L.push(`<b>${SEATNAME[q]}</b> a déjà montré ${pts[q]} H.`); vd[q].forEach(s => L.push(`<b>${SEATNAME[q]}</b> n'a plus de ${SNAME(s)}.`)); });
+  if (R && R.n >= 20) { const W = []; SU.forEach(s => [14, 13, 12].forEach(r => { if (!hid.some(q => G.live[q][s].includes(r))) return; hid.forEach(q => { const f = R.lay.filter(l => l[q][s].includes(r)).length / R.n; if (f >= (hid.length > 2 ? .6 : .68) && f < .999) W.push([f, `le ${cardTxt(s, r)} est chez ${SEATNAME[q]}, ${sdPc(f) >= 100 ? 'presque à coup sûr' : `environ ${sdPc(f)} fois sur 100`}`]); }); })); W.sort((a, b) => b[0] - a[0]); if (W.length) L.push(`<b>Probable</b> : ${W.slice(0, 3).map(x => x[1]).join(' ; ')}.`); }
+  return L; }
+const sdKnowBox = (L, n) => `<details class="sdk"><summary>🧠 Ce que l'on peut savoir sans voir les mains</summary><ul class="nsl">${L.map(x => `<li>${x}</li>`).join('')}</ul>${n ? `<p class="small">Le professeur a comparé vos cartes sur ${n} répartitions qui respectent tout cela.</p>` : ''}</details>`;
+// ---------- pendant le jeu : il réfléchit déjà quand c'est à vous ----------
+function sdPG() { if (!PG.sdD) { const G = PG.G; let ev = PG.ev || null; if (!ev && !PG.ecole && tone() === 'adulte' && PG.level) { ev = sdAuction(G.H, PG.decl, PG.level, PG.tr || 'N'); PG.ev = ev; } PG.sdD = sdCtx(G, ev, PG.level); } return PG.sdD; }
+const sdK = G => (G.tricks.length < 2 ? 32 : 40);
+function sdThink(then) { const pg = PG, G = PG.G, p = gTurn(G), key = sdKey(G); PG.sdC = PG.sdC || {}; const go = R => { if (then && PG === pg && sdKey(PG.G) === key) then(R); };
+  if (PG.sdC[key] && PG.sdC[key].done) return go(PG.sdC[key]); if (PG.sdC[key]) { if (then) PG.sdC[key].then = then; return; }
+  const D = sdPG(), R = PG.sdC[key] = sdNew(D, G, p, R1(G, p, sdK(G))); R.then = then || null; let used = 0;
+  const step = () => { if (PG !== pg) return; if (sdKey(PG.G) !== key) { delete pg.sdC[key]; return; } const t0 = Date.now(); let more = true; while (more && Date.now() - t0 < 28) more = sdOne(R); used += Date.now() - t0; if (more && !(used > 3200 && R.n >= 16)) return setTimeout(step, R.then ? 0 : 12); sdEnd(R); if (R.then && PG === pg && sdKey(PG.G) === key) { const f = R.then; R.then = null; f(R); } }; step(); }
+profCheck = function (code) { const pg = PG, G = PG.G, t = gTurn(G), c = [code[0], +code.slice(1)], fail = () => { if (PG !== pg) return; PG.busy = false; PG.hint = 'Le professeur n\'a pas pu démarrer sur cet appareil.'; playCard(code, true); };
+  if (gLegal(G, t).length === 1) return playCard(code, true);
+  const judge = R => { PG.busy = false; PG.hint = ''; const J = sdJudge(R, c); if (!J) return playCard(code, true); PG.plog = PG.plog || [];
+    if (!J.bad) { PG.profOk = (PG.profOk || 0) + 1; PG.profAsk = null; PG.profMsg = (J.LD && !J.LD.ok.includes(c[0] + c[1]) ? `🎓 Cette entame se défend. Le cours préfère le <b>${cardTxt(J.B.s, J.B.r)}</b>. ${J.LD.why}` : '') || techOfCard(G, t, c) || pick(['🎓 Bonne carte.', '🎓 Exactement ce que j\'aurais joué.', '🎓 Bien vu.', '🎓 Bien joué, avec ce que l\'on sait.']); return playCard(code, true); }
+    PG.profAsk = { code, best: J.B.s + J.B.r, why: sdWhy(R, J) + (tone() === 'adulte' ? sdKnowBox(sdKnow(sdPG(), G, t, R), R.n) : ''), mine: cardTxt(c[0], c[1]), bestT: cardTxt(J.B.s, J.B.r) }; PG.plog.push({ k: G.tricks.length, mine: PG.profAsk.mine, best: PG.profAsk.bestT, lost: 1 }); PG.profMsg = ''; playRender(); };
+  const key = sdKey(G), C = (PG.sdC || {})[key]; if (DDM && C && C.done) return judge(C);
+  PG.busy = true; PG.hint = '🎓 Le professeur réfléchit, avec vos yeux…'; playRender(); ddsReady().then(() => { if (PG === pg && sdKey(PG.G) === key) sdThink(judge); }).catch(fail); };
+profHint = function () { const pg = PG, G = PG.G, t = gTurn(G); if (PG.busy || !PG.ctrl.includes(t)) return; if (gLegal(G, t).length === 1) { PG.hint = '🎓 Une seule carte possible : jouez-la.'; return playRender(); } PG.hint = '🎓 Le professeur réfléchit, avec vos yeux…'; playRender();
+  ddsReady().then(() => { if (PG === pg) sdThink(R => { const LD = sdLead(R), N = LD ? R.list.filter(x => x.s + x.r === LD.k) : (Z => Z.filter(x => x.m >= Math.max(...Z.map(y => y.m)) - .12))(sdConv(R) || R.list), all = N.length === R.list.length, suits = [...new Set(N.map(x => x.s))], top = LD ? N[0] : N.slice().sort((a, b) => b.m - a.m)[0]; PG.hint = `🎓 <b>Le professeur</b> : ${all ? 'toutes vos cartes se valent ici, jouez la plus petite.' : `à votre place, je jouerais <b>${suits.map(s => N.filter(x => x.s === s).sort((a, z) => z.r - a.r).map(x => cardTxt(x.s, x.r)).join(' ou ')).join(' ou ')}</b>.`}${top.ok != null && !all ? ` ${R.ds ? 'Le contrat réussit' : 'Le contrat chute'} alors ${sdPc(top.ok) >= 100 ? 'presque toujours' : sdPc(top.ok) <= 0 ? 'rarement, mais c\'est la meilleure chance' : `environ ${sdPc(top.ok)} fois sur 100`}.` : ''}${LD ? ' ' + LD.why : ''}${tone() === 'adulte' ? sdKnowBox(sdKnow(sdPG(), G, t, R), R.n) : ''}`; playRender(); }); }).catch(() => { PG.hint = 'Le professeur n\'a pas pu démarrer sur cet appareil.'; playRender(); }); };
+{ const _pa = playAuto; playAuto = function () { const r = _pa.apply(this, arguments); try { if (profOn() && DDM && !PG.done && !PG.busy && PG.ctrl.includes(gTurn(PG.G))) { const pg = PG; setTimeout(() => { if (PG === pg && !PG.busy && !PG.done) sdThink(); }, 60); } } catch (e) { } return r; }; }
+// les enchères de la donne : vous les avez sous les yeux, comme le professeur
+{ const _ps = playStart; playStart = function (opt) { _ps.apply(this, arguments); if (PG && opt && opt.ev) { const rot = PG.mode === 'decl' && opt.decl === 'N'; PG.ev = opt.ev.map(e => (rot ? Object.assign({}, e, { s: SD_ROT[e.s] }) : e)); PG.sdD = null; } }; }
+{ const _pr = playRender; playRender = function () { const r = _pr.apply(this, arguments); try { if (PG && !PG.done && tone() === 'adulte' && !PG.ecole && PG.level) { if (PG.evTry == null) { PG.evTry = 1; sdPG(); } if (PG.ev && PG.ev.length) { const a = app.querySelector('[data-pgo="hint"]'), w = a && a.closest('.acts'); if (w && !app.querySelector('.sdauc')) { w.insertAdjacentHTML('afterend', colorize(`<details class="card sdauc"${PG.evOpen ? ' open' : ''}><summary><b>🗣️ Les enchères de cette donne</b></summary>${sdAuc(PG.ev)}</details>`)); app.querySelector('.sdauc').addEventListener('toggle', e => { PG.evOpen = e.target.open; }); } } } } catch (e) { console.log('v423', e); } return r; }; }
+const sdAuc = ev => { const f = ev[0].s; return aucSimple(f, ev.map(e => e.b), 'S', false); };
+// ---------- après la donne : chaque carte jugée au moment où elle a été jouée ----------
+profAnalyse = function (play, H0, c, done) { ddsReady().then(() => { const H = play.rot ? rot180(H0) : H0, decl = play.mode === 'decl' ? 'S' : c.decl, G = gNew(H, c.st === 'N' ? null : c.st, decl), ctrl = play.mode === 'decl' ? ['N', 'S'] : ['S'], mine = PG && PG.G && PG.G.H === H, lvl = c.level || (mine && PG.level) || null; if (play.mode === 'def') G.sigSeat = 'N';
+    let ev = play.ev || (mine && PG.ev) || null; if (ev && play.ev && play.rot) ev = ev.map(e => Object.assign({}, e, { s: SD_ROT[e.s] })); if (!ev && !(mine && PG.ecole) && tone() === 'adulte' && lvl) ev = sdAuction(H, decl, lvl, c.st);
+    const D = sdCtx(G, ev, lvl), cards = []; (play.tricks || []).filter(t => t && t.split('>')[0].trim()).forEach(t => t.split('>')[0].split(' ').forEach(x => cards.push([x[0], x[1], +x.slice(2)]))); const C = (mine && PG.sdC) || {}, out = [], nT = cards.filter(x => ctrl.includes(x[0])).length; let i = 0, R = null, nD = 0, used = 0;
+    const tell = () => { ['panal', 'casbil', 'pbbil', 'mysbil', 'plnan'].forEach(id => { const p = document.querySelector('#' + id + ' p'); if (p) { let s = p.querySelector('.sdprog'); if (!s) { p.insertAdjacentHTML('beforeend', ' <span class="sdprog"></span>'); s = p.querySelector('.sdprog'); } s.textContent = `${nD} / ${nT}`; } }); };
+    const step = () => { const t0 = Date.now(); while (i < cards.length && Date.now() - t0 < 60) { const [p, s, r] = cards[i]; let note = null;
+        if (ctrl.includes(p)) { if (!R) { const k = sdKey(G); R = C[k] && C[k].done && C[k].n ? Object.assign({}, C[k], { G }) : sdNew(D, G, p, R1(G, p, 24)); used = Date.now(); } if (!R.done) { if (sdOne(R) && !(Date.now() - used > 1500 && R.n >= 14)) continue; sdEnd(R); } const J = sdJudge(R, [s, r]); if (J && J.bad) note = { lost: 1, b: [J.B.s, J.B.r], best: cardTxt(J.B.s, J.B.r), cost: sdCost(R, J), why: sdWhy(R, J, true) }; R = null; nD++; tell(); }
+        out.push({ p, s, r, note, k: G.tricks.length }); gPlay(G, p, [s, r]); i++; } if (i < cards.length) setTimeout(step, 0); else done(out); }; step(); }).catch(e => { console.log('v423', e); done(null); }); };
+profAnalyseHtml = function (out, play) { if (!out) return '<p class="small">Le professeur n\'a pas pu analyser cette donne sur cet appareil.</p>'; const sn = q => SEATNAME[play.rot ? SD_ROT[q] : q], E = out.filter(x => x.note), wins = (play.tricks || []).map(t => t.split('>')[1]), T = []; out.forEach(x => (T[x.k] = T[x.k] || []).push(x));
+  return `<p>${E.length ? `Le professeur aurait joué autrement <b>${E.length} fois</b>.` : '<b>Aucune carte à revoir</b> : à votre place, le professeur aurait joué aussi bien, pas mieux. 🎩'}</p><p class="small">Il juge chaque carte au moment où vous l'avez jouée, avec vos yeux : votre main, le mort, les enchères et les cartes déjà tombées. Une bonne carte qui échoue par malchance n'est pas une faute.</p>${T.map((t, k) => pliRow(k, t.map(x => ({ seat: sn(x.p), card: cardTxt(x.s, x.r), bad: !!x.note, w: x.p === wins[k] })), wins[k] ? sn(wins[k]) : null, t.some(x => x.note), t.filter(x => x.note).map(x => `<div class="pn2">✗ ${sn(x.p)}, le <b>${cardTxt(x.s, x.r)}</b> : mieux valait le <b>${x.note.best}</b>. ${x.note.cost} ${x.note.why}</div>`).join(''))).join('')}`; };
+// ---------- à deux, et « Jouer avec le pro » : le même regard ----------
+const SD_WM = new WeakMap();
+duoSample = function (D, G, p) { const k = sdKey(G) + p, S = SD_WM.get(D); if (S && S.k === k && S.L.length) return S.L.pop(); const L = sdDeals(D, G, p, 24); SD_WM.set(D, { k, L }); return L.pop() || null; };
+const sdDuo = D => ({ ev: D.ev, level: D.P.level, P: D.P });
+duoLeadInfo = function (D, G, p, c) { if (!DDM) return null; const R = sdSync({ ev: D.ev, level: D.P.level || (D.c && D.c.level) || null, P: D.P }, G, p, 24), J = sdJudge(R, c); if (!J) return null; const ec = [J.B.s, J.B.r], same = ec[0] === c[0] && ec[1] === c[1], ok = !J.bad, M = cardTxt(c[0], c[1]);
+  const html = ok ? `<h3>🎓 ✓ Bonne entame : le ${M}</h3><p>C'est ${duoLeadKind(D, G, p, c)}. ${same ? 'À votre place, l\'expert entamait comme vous.' : `L'expert, sans voir les mains, préférait le ${cardTxt(ec[0], ec[1])}, mais la vôtre se défend.`}</p>` : `<h3>🎓 ✗ Entame à revoir : le ${M}</h3><p>Votre entame, c'est ${duoLeadKind(D, G, p, c)}. L'expert, sans voir les mains, entame le <b>${cardTxt(ec[0], ec[1])}</b> : ${duoLeadKind(D, G, p, ec)}.</p><p class="small">${sdCost(R, J)} Il a comparé les entames sur ${R.n} répartitions compatibles avec les enchères.</p>`;
+  return { html, ok, lost: ok ? 0 : 1, mine: M, exp: cardTxt(ec[0], ec[1]) }; };
+proPick = function (G, p) { const D = PRO && PRO.G === G ? (PRO.sdD = PRO.sdD || sdCtx(G, null, PRO.th.level)) : sdCtx(G, null, null), R = sdSync(D, G, p, 20); if (!R.n) { const c = gLegal(G, p)[0]; return { c, goods: [{ s: c[0], r: c[1] }], sol: { best: 0, list: [{ s: c[0], r: c[1], v: 0 }] } }; } const goods = R.list.filter(x => x.m >= R.best - .1); let C;
+  if (!G.cur.length) { const ma = goods.filter(x => gMaster(G, x.s, x.r, p)); C = (ma.length && goods.length === ma.length ? ma : goods).slice().sort((a, b) => (G.live[p][b.s].length - G.live[p][a.s].length) || (a.r - b.r))[0]; } else { const L = G.cur[0][1][0], f = goods.filter(x => x.s === L); C = (f.length ? f : goods).slice().sort((a, b) => a.r - b.r)[0]; }
+  return { c: [C.s, C.r], goods, sol: { best: R.best, list: R.list.map(x => ({ s: x.s, r: x.r, v: x.m })) }, R }; };
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
