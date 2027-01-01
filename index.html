@@ -7642,7 +7642,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v445';
+const APP_V = 'v446';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -15939,7 +15939,7 @@ T2_BATS.niveau = { ic: '🎓', t: 'Le test de niveau', d: 'Deux questions par é
   if (id !== 'niveau') return _s.apply(this, arguments);
   const one = (bank, k) => shuffle(bank.slice()).slice(0, k); const tag = (q, st) => Object.assign({}, q, { st });
   const g = f => { for (let t = 0; t < 5; t++) { const q = f(); if (q) return q; } return null; };
-  const L = [tag(g(genGagn), 0), tag(g(genPerd), 0), tag(g(T2_BATS.alc.gen), 1), tag(g(T2_BATS.plan.gen), 1), ...one(SQ_ENT, 2).map(q => tag(q, 2)), tag(pick(SQ_RELANCE), 3), tag(pick(SQ_SIGN.filter(q => !/italienne/.test(q.p))), 3),
+  const L = [tag(g(genGagn), 0), tag(g(genPerd), 0), tag(g(T2_BATS.alc.gen), 1), tag(g(T2_BATS.plan.gen), 1), ...one(SQ_ENT, 2).map(q => tag(q, 2)), tag(g(T2_BATS.relance.gen), 3), tag(g(T2_BATS.sign.gen), 3),
     ...SQ_PART.filter((q, i) => [0, 1, 2, 3, 4, 5].includes(i)).sort(() => Math.random() - .5).slice(0, 2).map(q => tag(q, 4)), tag(SQ_PART[6], 5), tag(pick(SQ_REDINT), 5), tag(g(genBWrep), 6), tag(g(genBWdec), 6), ...one(SQ_LIRE, 2).map(q => tag(q, 7))].filter(q => q && q.p);
   T2 = { id, i: 0, n: L.length, ok: 0, q: null, order: L, res: {} }; t2Next(); }; }
 { const _a = t2Answer; t2Answer = function (i) { const was = T2 && T2.done; const r = _a.apply(this, arguments); try { if (!was && T2.id === 'niveau') { const q = T2.order[T2.i - 1], o = T2.q.o[i]; (T2.res[q.st] = T2.res[q.st] || []).push(!!o.ok); } } catch (e) { } return r; }; }
@@ -31501,6 +31501,95 @@ function v445Auc(q) {
   return Object.assign(q, { p: i > 0 ? q.p.slice(0, i) + T + q.p.slice(i) : q.p + T }); }
 ['ch4c', 'chctl'].forEach(k => { const b = T2_BATS[k], g = b.gen; b.gen = function () { return v445Auc(g.apply(this, arguments)); }; });
 (T2_BATS.redint.bank || []).forEach(q => { const m = /^Votre partenaire ouvre 1♠, Est intervient 2♥\./.exec(plainQ(q.p)); if (m && !/class="auc|<table/.test(q.p)) q.p = q.p.replace(/Vous avez la main ci-dessous/, aucSimple('N', ['1S', '2H'], 'S', true) + 'Vous avez la main ci-dessous'); });
+
+
+// ====================================================================
+//  v446 — SIGNAUX ET DÉFAUSSES, SUR LE TAPIS
+//  Lire la défausse du partenaire, puis rejouer ; choisir sa propre défausse ; donner la parité quand le déclarant joue.
+// ====================================================================
+const sgPar = c => c.length % 2 ? ctLow(c) : c[0];
+// le premier pli : l'entame de p, le mort, le partenaire, le déclarant qui gagne ; null si l'entame n'est pas naturelle
+function sgLead(d, p, T, no) {
+  const o = ctPart[p], dl = { N: 'O', S: 'E' }[p], m = ctPart[dl]; let L, c, tx;
+  if (!T) { L = SU.find(s => s !== no && n(d[p], s) >= 4 && SU.every(t => t === s || n(d[p], t) < n(d[p], s))); if (!L) return null; const q = saSeq(d[p][L]); c = q ? q.r : d[p][L][3]; tx = q ? ', en tête de séquence' : ', sa quatrième meilleure'; }
+  else { L = SU.find(s => s !== T && s !== no && n(d[p], s) >= 3 && n(d[p], s) <= 5 && d[p][s][0] <= 13 && d[p][s][0] >= 10 && d[p][s][1] === d[p][s][0] - 1); if (!L) return null; c = d[p][L][0]; tx = ', la plus haute de ses cartes qui se suivent'; }
+  const M = d[m][L], H = d[o][L], W = d[dl][L]; if (!M.length || !H.length || !W.length || (T && H[0] > c)) return null;
+  const a = ctLow(M), b = Math.max(c, a), h = H[0] > b ? ctThird(H, b) : sgPar(H), w = ctDesc(W).filter(r => r > Math.max(b, h)); if (!w.length || (T && n(d[o], L) < 2)) return null; const e = ctLow(w);
+  const me = p === 'S'; if (me) tx = tx.replace('sa ', 'votre ').replace('ses ', 'vos ');
+  return { L, c: { [p]: c, [m]: a, [o]: h, [dl]: e }, seq: [[p, L, c, `${me ? 'Vous entamez' : 'Votre partenaire entame'} ${CTN(L, c)}${tx}.`], [m, L, a, 'Le mort fournit.'], [o, L, h, me ? `Votre partenaire joue ${CTN(L, h)}.` : `Vous jouez ${CTN(L, h)}.`], [dl, L, e, `Le déclarant prend : ${CTN(L, e)}.`]] };
+}
+// une défausse qui dégarnit un honneur coûte une levée
+const sgHurt = (c, r) => { const k = c.length - 1; return [[13, 2], [12, 3], [11, 4]].some(([h, m]) => c.includes(h) && !c.includes(14) && c.length >= m && k < m) || (r === 10 && c[0] >= 11); };
+const sgLong = c => c.length >= 4 && hon4(c) >= 2 && (c.includes(14) || c.includes(13));
+// la donne : le défenseur « p » n'a qu'une carte dans la couleur P du déclarant, l'autre y a l'As troisième
+function sgDeal(p, test) {
+  const o = ctPart[p], dl = p === 'S' ? 'O' : 'E', m = ctPart[dl]; // celui qui défausse est le partenaire de l'entameur
+  for (let t = 0; t < 14; t++) {
+    const T = Math.random() < .45 ? pick(['S', 'H']) : null, P = T || pick(['C', 'D']); let R = null;
+    const D = ctDeal(() => { const q = shuffle([10, 9, 8, 7, 6, 5, 4, 3, 2]), k = T ? pick([5, 5, 6]) : pick([4, 5]), a = {}; a[p] = q.splice(0, 1); if (a[p][0] === 10) { q.push(a[p][0]); a[p] = q.splice(0, 1); } a[o] = ctDesc([14].concat(q.splice(0, 2))); a[dl] = ctDesc([13, 12].concat(q.splice(0, k - 2))); a[m] = ctDesc([11].concat(q)); return { [P]: a }; },
+      d => T ? ctAucM(d, dl, T) : ctAucSA(d, dl), d => {
+        const C = SU.find(s => s !== P && sgLong(d[p][s])); if (!C || n(d[o], C) < 1 || hon4(d[m][C]) > 1 || SU.some(s => s !== C && s !== P && (d[p][s].includes(14) || d[p][s].includes(13)))) return false;
+        const E = sgLead(d, o, T, P); if (!E || E.L === C) return false; const h = {}; SU.forEach(s => { h[s] = d[p][s].filter(r => !(s === P) && !(s === E.L && r === E.c[p])); });
+        const V = []; SU.forEach(s => h[s].forEach(r => { if (r > 10 || r === 6) return; const M = itMeaning(s, r, P, T); if (M.call === C || M.pref === C) V.push([s, r]); })); if (!V.length || V.some(([s, r]) => sgHurt(h[s], r))) return false;
+        R = { T, P, C, E, h, V, o, dl, m, p }; return !test || test(R, d); }, 1500);
+    if (D) return Object.assign(R, { D });
+  }
+  return null;
+}
+// les plis déjà joués sont résumés en une phrase, et leurs cartes retirées : l'animation va droit à la défausse
+const sgFirst = (E, me) => `${me ? 'Vous avez entamé' : 'Votre partenaire a entamé'} ${CTN(E.L, E.c[me ? 'S' : 'N'])}, pris par le déclarant.`;
+function sgCut(D, x) { const H = {}; ['S', 'E', 'O'].forEach(p => { H[p] = {}; SU.forEach(s => { H[p][s] = D[p][s].filter(r => !x.some(y => y[0] === p && y[1] === s && y[2] === r)); }); }); return H; }
+const sgGone = E => CT_P.map(p => [p, E.L, E.c[p]]);
+const sgPast = R => sgGone(R.E).concat([[R.dl, R.P, 13], [R.o, R.P, ctLow(R.D[R.o][R.P])], [R.m, R.P, ctLow(R.D[R.m][R.P])], [R.p, R.P, R.D[R.p][R.P][0]]]);
+function sgRounds(R) { const { D, P, p, o, dl, m } = R, mm = D[m][P], me = o === 'S';
+  return [['-', null, null, sgFirst(R.E, me)], ['-', null, null, `Il a déjà joué le Roi ${R.T ? 'd\'atout' : `de ${NOM[P]}`} : ${me ? 'vous avez' : 'votre partenaire a'} laissé passer.`], [dl, P, 12, `Il continue : ${CTN(P, 12)}.`], [o, P, 14, me ? 'Vous prenez de l\'As.' : 'Votre partenaire prend de l\'As.'], [m, P, mm[mm.length - 2], 'Le mort fournit.']]; }
+const sgCt = R => R.T ? `4${SYM[R.T]}` : '3SA';
+const sgRule = (s, r, P, T, C) => { const a = itRest(s, P, T); return r % 2 ? `<b>Impaire</b> : « j'aime cette couleur », ${NOM[s]}.` : `<b>Paire</b> : « pas de ${NOM[s]} ». On retire ${T ? 'l\'atout' : NOM[P]} et ${NOM[s]} : il reste ${NOM[a[0]]} et ${NOM[a[1]]}. <b>${r <= 4 ? 'Petite' : 'Grosse'}</b> paire → la <b>${r <= 4 ? 'moins' : 'plus'} chère</b>, ${NOM[C]}.`; };
+const sgHands = (R, S) => ctRow(R.D, S);
+
+// 1 · LIRE : mon partenaire défausse, j'ai la main
+function genSignL() {
+  const want = pick(['i', 'p', 'p']); let X = null;
+  const R = sgDeal('N', r => { const i = r.V.filter(([s]) => s === r.C), q = r.V.filter(([s]) => s !== r.C), l = want === 'i' ? i : q; if (!l.length) return false; X = pick(l); return true; }); if (!R) return null;
+  const { D, P, T, C, E } = R, [xs, xr] = X, odd = xr % 2, led = (s, r) => (s === E.L && r === E.c.S) || (s === P && (r === 14 || r === ctLow(D.S[P])));
+  const why = ctOl([`<b>Sa première défausse est ${CTN(xs, xr)}.</b> Il n'a plus de ${NOM[P]} : sa carte me parle.`, sgRule(xs, xr, P, T, C), `<b>Je rejoue ${NOM[C]}.</b> Ici, c'est la couleur qui compte : toutes mes cartes à ${NOM[C]} sont acceptées.`]) + sgHands(R, C), rest = itRest(xs, P, T);
+  const no = s => s === P ? 'Non : c\'est la couleur du déclarant.' : odd ? `Non : sa carte impaire demande ${NOM[C]}.` : s === xs ? `Non : une carte paire dit « pas de ${NOM[s]} ».` : `Non : il reste ${NOM[rest[0]]} et ${NOM[rest[1]]}, et une ${xr <= 4 ? 'petite' : 'grosse'} paire désigne la ${xr <= 4 ? 'moins' : 'plus'} chère.`;
+  const o = []; SU.forEach(s => D.S[s].forEach(r => { if (!led(s, r)) o.push([CTL(s, r), s === C ? 1 : 0, s === C ? why : no(s)]); }));
+  return { key: 'sgl' + C + xs + xr + D.S[C], p: ctQ(D, { ct: sgCt(R), decl: 'E', dummy: 'O', tap: '*', H: sgCut(D, sgPast(R)), seq: sgRounds(R).concat([['N', xs, xr, `Votre partenaire défausse ${CTN(xs, xr)}. Vous avez la main.`]]), ask: `Votre partenaire n'a plus de ${NOM[P]}. Sa <b>première défausse</b> : ${CTN(xs, xr)}. Vous avez la main : que rejouez-vous ?` }), o };
+}
+// 2 · FAIRE : mon partenaire a pris, je défausse
+function genSignF() {
+  const want = pick(['i', 'p', 'p']), R = sgDeal('S', r => r.V.length <= 3 && (want === 'i' ? r.V.some(([s]) => s === r.C) : r.V.every(([s]) => s !== r.C))); if (!R) return null;
+  const { D, P, T, C, E, h, V } = R, ho = h[C].filter(r => r >= 11), iC = V.filter(([s]) => s === C), pr = V.filter(([s]) => s !== C);
+  const why = ctOl([`<b>Ce que je veux.</b> ${v239Cap(NOM[C])} : j'ai ${cardsTxt(ho)}.`, iC.length ? `<b>Une impaire à ${NOM[C]}</b> dit « j'aime » : ${iC.map(([s, r]) => CTN(s, r)).join(' ou ')}.` : `<b>Je n'ai pas d'impaire à ${NOM[C]}.</b> Je refuse donc une autre couleur, avec une paire.`,
+    ...pr.map(([s, r]) => `<b>${v239Cap(CTN(s, r))}.</b> ${sgRule(s, r, P, T, C)}`)]) + sgHands(R, C);
+  const o = []; SU.forEach(s => h[s].forEach(r => { const ok = V.some(v => v[0] === s && v[1] === r), a = itRest(s, P, T);
+    o.push([CTL(s, r), ok ? 1 : 0, ok ? why : r >= 11 ? 'Non : on ne jette pas un honneur pour parler.' : r === 6 ? 'Non : le 6 n\'est ni petit ni gros, le message serait flou.' : r % 2 ? `Non : une impaire dit « j'aime » ${NOM[s]}. Votre partenaire jouerait ${NOM[s]}.` : s === C ? `Non : une paire dit « pas de ${NOM[C]} », le contraire de ce que vous voulez.` : `Non : une ${r <= 4 ? 'petite' : 'grosse'} paire désigne la ${r <= 4 ? 'moins' : 'plus'} chère des deux autres, ${NOM[a[r <= 4 ? 0 : 1]]}.`]); }));
+  return { key: 'sgf' + C + D.S[C], p: ctQ(D, { ct: sgCt(R), decl: 'O', dummy: 'E', tap: '*', H: sgCut(D, sgPast(R)), seq: sgRounds(R).concat([['S', C, '?', 'À vous de défausser.']]), ask: `Votre partenaire vient de prendre, et vous n'avez plus de ${NOM[P]}. Vous voulez qu'il rejoue <b>${NOM[C]}</b>. Quelle est votre première défausse ?` }), o };
+}
+// 3 · LA PARITÉ quand le déclarant joue sa couleur
+function genSignP() {
+  const S = pick(['C', 'D']), k = pick([2, 2, 3, 3, 4]); let E = null;
+  const D = ctDeal(() => { let a; do { const p = shuffle([10, 9, 8, 7, 6, 5, 4, 3, 2]), e = pick([4, 5]); a = { E: ctDesc([13, 12, 11].concat(p.splice(0, e - 3))), S: ctDesc(p.splice(0, k)), N: ctDesc([14].concat(p.splice(0, pick([1, 2])))) }; a.O = ctDesc(p); } while (a.O.length < 2 || a.O.length > 4); return { [S]: a }; }, d => ctAucSA(d, 'O'), d => { E = sgLead(d, 'N', null, S); return !!E; }); if (!D) return null;
+  const me = D.S[S], ev = k % 2 === 0, good = sgPar(me), bad = ev ? ctLow(me) : me[0];
+  const why = ctOl([`<b>Qui a l'As ?</b> Ni le mort, ni moi. Mon partenaire l'a peut-être, et il a laissé passer.`, `<b>Je parle.</b> J'ai ${k} ${NOMS[S]}, un nombre <b>${ev ? 'pair' : 'impair'}</b> → ${ev ? 'la <b>plus grosse</b> d\'abord, puis je descends' : 'la <b>plus petite</b> d\'abord, puis je monte'} : ${CTN(S, good)}.`, '<b>À quoi cela sert ?</b> Il compte les cartes du déclarant, et prend son As au bon tour : celui où le déclarant joue sa dernière. Sans autre reprise, le mort ne peut plus encaisser sa couleur.']) + ctRow(D, S);
+  return { key: 'sgp' + S + me, p: ctQ(D, { ct: '3SA', decl: 'O', dummy: 'E', tap: S, H: sgCut(D, sgGone(E)), seq: [['-', null, null, sgFirst(E, 0)]].concat([['O', S, ctLow(D.O[S]), `Il joue ${CTN(S, ctLow(D.O[S]))} vers le mort.`], ['N', S, ctLow(D.N[S]), 'Votre partenaire fournit petit.'], ['E', S, 13, `Le mort met ${CTN(S, 13)}.`], ['S', S, '?', 'À vous.']]), ask: `Le déclarant joue ${NOM[S]}, et le mort met le Roi. Quelle carte fournissez-vous ?` }),
+    o: ctOpts(S, me, good, r => r === bad ? `Non : cette carte dirait « ${ev ? 'impair' : 'pair'} ». Votre partenaire prendrait son As au mauvais tour.` : 'Non : une carte du milieu brouille le message.', why) };
+}
+let SG_K = [];
+const genSign = () => { if (!SG_K.length) SG_K = shuffle(['l', 'l', 'f', 'f', 'p', 'p', 'e', 'e']); return { l: genSignL, f: genSignF, p: genSignP, e: genParite }[SG_K.pop()](); };
+delete T2_BATS.sign.bank; Object.assign(T2_BATS.sign, { d: 'Sur le tapis : la parité, lire une défausse, choisir la sienne', n: 8, gen: ctG(genSign) });
+T2_BATS.signL = { ic: '👀', t: 'Lire la défausse du partenaire', d: 'Il défausse, vous avez la main : que rejouer ?', n: 8, gen: ctG(genSignL) };
+T2_BATS.signF = { ic: '✋', t: 'Faire la bonne défausse', d: 'Votre partenaire a pris : dites-lui quoi rejouer', n: 8, gen: ctG(genSignF) };
+T2_LES.signL = T2_LES.signF = ['e8i'];
+{ const S = BIL_ALL.find(z => z.id === 'd7'); if (S) S.src = ['signL', 'signF']; }
+// chez les adultes, les deux petits jeux ouvrent leur version sur le tapis, et le résultat compte pour les deux
+const SG_MINI = { italLire: 'signL', italFaire: 'signF' };
+{ const _m = miniStart; miniStart = function (type) { return SG_MINI[type] && tone() === 'adulte' ? t2Start(SG_MINI[type]) : _m.apply(this, arguments); }; }
+{ const _e = t2End; t2End = function () { const T = T2, k = T && Object.keys(SG_MINI).find(x => SG_MINI[x] === T.id); if (k && T.n) { const d = ST.drills = ST.drills || {}, o = d['m_' + k] = d['m_' + k] || {}; o.best = Math.max(o.best || 0, Math.round(100 * T.ok / T.n)); } return _e.apply(this, arguments); }; }
+const V446_RULE = '<b>Impaire</b> (3, 5, 7, 9) : « j\'aime cette couleur ».<br><b>Paire</b> : « je n\'aime pas ». Je retire la couleur jouée et la couleur jetée : il en reste deux.<br><b>Petite paire</b> (2, 4) → la moins chère des deux.<br><b>Grosse paire</b> (8, 10) → la plus chère.';
+{ const _x = xpRule; xpRule = function () { const k = XP && XP.cur && XP.cur.src; if (k === 'signL' || k === 'signF') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${V446_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+SR_TOP.unshift({ k: 'defausse italienne sur le tapis lire faire signal defausser', t: 'La défausse italienne, sur le tapis', a: 'Impaire : j\'aime. Petite paire : la moins chère des deux autres. Grosse paire : la plus chère.', th: [['cch', 'e8i']], ex: [['t2', 'signL'], ['t2', 'signF']] });
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
