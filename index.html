@@ -7638,7 +7638,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v432';
+const APP_V = 'v433';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31140,6 +31140,86 @@ THEME_BATS.rm2 = uq((THEME_BATS.rm2 || []).concat(['ap1sa'])); LES_T2.rm2 = uq((
 { const S = BIL_ALL.find(x => x.id === 'e8'); if (S && S.src) S.src = uq(S.src.concat(['ap1sa'])); }
 { const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'ap1sa') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${A1_RULE()}</p></details>`; return _x.apply(this, arguments); }; }
 SR_TOP.unshift({ k: 'apres 1sa redemande ouvreur 3sa manche 4 cartes majeure passe proposer 1 carreau 1 pique 1sa 15 points 1♦ 1♠ 1SA', t: 'Il redit 1SA : passer, proposer, ou 3SA ?', a: 'Avec 4 cartes en majeure, pas de fit : j\'additionne avec 12 à 14. 13 H et plus : 3SA. 11 à 12 : je propose. 6 à 10 : passe.', th: [['cch', 'rm2']], ex: [['t2', 'ap1sa']] });
+
+
+// ====================================================================
+//  v433 — LA SIMPLE PRÉFÉRENCE : 1♥ – 1SA – 2♦ – 2♥, revenir à la majeure avec 2 cartes
+//  Une règle unique (pfRule), pour la série de 8, la leçon et les robots.
+// ====================================================================
+const PF_H = '\u00a0H', PF_RULE = 'Il ouvre d\'une majeure, je réponds <b>1SA</b>, il nomme une <b>deuxième couleur</b>. Avec <b>2 cartes</b> dans sa majeure et 3 au plus dans l\'autre couleur, je <b>reviens à la majeure</b> au palier de 2. Je ne montre ni fit ni force : c\'est une simple préférence.';
+// la 2e enchère du répondant après 1M – 1SA – 2x ; null = main de jugement, jamais posée en exercice
+function pfRule(h, M, x) {
+  const a = n(h, M), b = n(h, x), v = hcp(h); if (a > 2 || v < 6 || v > 10) return null;
+  if (x === 'H' && b >= 4) { const d = SU.filter(s => s !== 'H').reduce((t, s) => t + Math.max(0, 3 - n(h, s)), 0), p = v + d; return p <= 8 ? { k: 'fitP', b: 'P', p } : p >= 11 && p <= 12 ? { k: 'fit3', b: '3H', p } : null; }
+  if (a === 2 && b <= 3) return { k: 'pref', b: '2' + M };
+  if (a <= 1 && M === 'S' && x !== 'H' && n(h, 'H') >= 6 && b <= 3 && v <= 9) return { k: 'long', b: '2H' };
+  if (a <= 1 && x !== 'H' && b >= 5 && v >= 9) return { k: 'sout', b: '3' + x };
+  if (a <= 1 && b >= 3 && v <= 8) return { k: 'passe', b: 'P' };
+  return null;
+}
+const pfCt = (k, s) => `${k === 0 ? 'aucun' : k} ${k > 1 ? NOMS[s] : SNAME(s)}`;
+function pfWhy(h, M, x, r) {
+  const a = n(h, M), b = n(h, x), v = hcp(h);
+  if (r.k === 'pref') return `Nord a 5 ${NOMS[M]} au moins, et souvent 4 ${NOMS[x]} seulement.<br>À ${SNAME(M)} : 5 + 2 = <b>7 atouts</b>, c'est sûr.<br>À ${SNAME(x)} : 4 + ${b} = <b>${4 + b} atouts</b>, peut-être pas plus.<br>À nombre de levées égal, la majeure rapporte ${x === 'H' ? 'autant' : 'davantage'}${x === 'H' ? ', et sa première couleur est la plus longue' : ''} → <b>${B(r.b)}</b>, sans rien promettre de plus.`;
+  if (r.k === 'passe') return `${a ? 'Un seul' : 'Aucun'} ${SNAME(M)} : revenir à ${B('2' + M)} donnerait ${5 + a} atouts.<br>À ${SNAME(x)}, vous avez ${b} cartes : 4 + ${b} = <b>${4 + b} atouts</b> au moins.<br>${v}${PF_H} + 17 = ${v + 17} ${v === 8 ? 'au mieux, et seulement si Nord a son maximum : la manche est très improbable' : 'au mieux : pas de manche'} → <b>passe</b>.`;
+  if (r.k === 'sout') return `${b} ${NOMS[x]} et au moins 4 chez Nord : <b>9 atouts</b>.<br>${v}${PF_H}, le haut de votre réponse de 1SA (6 à 10) → <b>${B(r.b)}</b>, une proposition.<br>Nord passe avec un minimum, et va à la manche avec 16 ou 17${PF_H}.`;
+  if (r.k === 'long') return `${n(h, 'H')} cœurs, et ${a ? 'un seul pique' : 'aucun pique'}.<br>Vous n'aviez pas les 11${PF_H} pour dire 2♥ au premier tour.<br>Après 1SA, votre force est limitée : <b>2♥</b> dit « j'ai une longue couleur faible, laisse-moi jouer ».`;
+  return `Nord montre 4 cœurs, vous en avez ${b} : le <b>fit</b> est trouvé. Vous recomptez avec les couleurs courtes : <b>${r.p} points</b>.<br>${r.k === 'fit3' ? '11 ou 12 points : vous proposez la manche → <b>3♥</b>.' : `${r.p} + 17 = ${r.p + 17} au mieux : la manche est très improbable → <b>passe</b>.`.replace('très improbable', r.p + 17 >= 25 ? 'très improbable' : 'impossible')}`;
+}
+let PF_BAG = [];
+const PF_REEL = 'K95.T7.986.KJ873', pfHand = t => { const o = {}; t.split('.').forEach((g, i) => { o[SU[i]] = g.split('').map(c => ({ A: 14, K: 13, Q: 12, J: 11, T: 10 })[c] || +c); }); return o; };
+function pfGen() {
+  if (!PF_BAG.length) PF_BAG = shuffle(['reel', 'pref', 'pref', 'passe', 'sout', pick(['long', 'fit']), 'ouv', pick(['stop', 'sens'])]);
+  const T = PF_BAG[PF_BAG.length - 1], done = q => { if (q) PF_BAG.pop(); return q; };
+  const M = T === 'reel' ? 'H' : T === 'long' || T === 'fit' ? 'S' : pick(['H', 'S']), x = T === 'reel' ? 'D' : T === 'fit' ? 'H' : T === 'long' || T === 'sout' || M === 'H' ? pick(['C', 'D']) : pick(['C', 'D', 'H']);
+  const A = ['1' + M, 'P', '1N', 'P', '2' + x, 'P'], Ms = B('2' + M);
+  if (T === 'ouv') {
+    const h = chGen({ shape: { [M]: [5, 5], [x]: [4, 5] }, hcp: [12, 15] }, h => SU.every(s => s === M || s === x || n(h, s) <= 3)); if (!h) return null;
+    const w = `${n(h, M)} ${NOMS[M]} et ${n(h, x)} ${NOMS[x]}, une main irrégulière : vous montrez votre deuxième couleur → <b>${B('2' + x)}</b>.<br>Nord choisira : il passe s'il préfère les ${NOMS[x]}, il dit ${Ms} s'il préfère les ${NOMS[M]}.`;
+    return done(bidQ('pfouv', 'S', ['1' + M, 'P', '1N', 'P'], h, '2' + x, w, { P: `Non : avec une main irrégulière, un contrat à la couleur vaut mieux que 1SA. ${w}`, ['2' + M]: `Non : répéter la majeure promet 6 cartes, vous en avez 5. ${w}`, ['3' + x]: `Non : ce saut demande 18${PF_H} et plus, vous en avez ${hcp(h)}. ${w}`, '2N': `Non : 2SA promet une main régulière de 18 à 19${PF_H}. ${w}` }, '', 'Que redemandez-vous ?'));
+  }
+  if (T === 'stop' || T === 'sens') {
+    const h = chGen({ shape: { [M]: [5, 5], [x]: [4, 5] }, hcp: [12, 14] }, h => SU.every(s => s === M || s === x || n(h, s) <= 3)); if (!h) return null;
+    const C = ['1' + M, 'P', '1N', 'P', '2' + x, 'P', '2' + M, 'P'], w = `${Ms} est une <b>simple préférence</b> : 2 ${NOMS[M]} en général, et 6 à 10${PF_H}. Avec 3 ${NOMS[M]}, Nord aurait soutenu tout de suite.`;
+    if (T === 'sens') return done({ key: 'pfsens' + M + x, p: `${aucSimple('S', C, 'S', true)}${chHand(h)}<b>Que montre Nord avec ${Ms} ?</b>`, o: [[`2 ${NOMS[M]} et une main limitée`, 1, w], [`3 ${NOMS[M]} et une main limitée`, 0, 'Non. ' + w], [`3 ${NOMS[M]}, et il propose la manche`, 0, 'Non. ' + w], [`6 ${NOMS[M]}, pour jouer`, 0, `Non : vous en avez 5, c'est impossible. ${w}`]] });
+    const t = `${w}<br>${hcp(h)} + 10 = ${hcp(h) + 10} au mieux : pas de manche → <b>passe</b>.`;
+    return done(bidQ('pfstop', 'S', C, h, 'P', t, { ['3' + M]: `Non : vous n'avez que 7 atouts à deux, et un minimum. ${t}`, ['4' + M]: `Non : Nord n'a montré ni fit ni force. ${t}`, '2N': `Non : Nord est limité, et vous êtes minimum. ${t}`, ['3' + x]: `Non : Nord vient de choisir entre vos deux couleurs. ${t}` }, ''));
+  }
+  const OK = { reel: ['pref'], pref: ['pref'], passe: ['passe'], sout: ['sout'], long: ['long'], fit: ['fitP', 'fit3'] }[T], O = OM(M);
+  const spec = { pref: { shape: { [M]: [2, 2], [x]: [2, 3] }, hcp: [6, 9] }, passe: { shape: { [M]: [0, 1], [x]: [4, 5] }, hcp: [6, 8] }, sout: { shape: { [M]: [0, 1], [x]: [5, 5] }, hcp: [9, 10] }, long: { shape: { S: [0, 1], H: [6, 6], [x]: [1, 3] }, hcp: [6, 9] }, fit: { shape: { S: [1, 2], H: [4, 4] }, hcp: [6, 10] } }[T];
+  const h = T === 'reel' ? pfHand(PF_REEL) : chGen(spec, h => { const r = pfRule(h, M, x); return r && OK.includes(r.k) && (M === 'S' || n(h, 'S') <= 3) && (T === 'long' || T === 'fit' || M === 'H' || n(h, 'H') <= 4) && SU.every(s => s === x || n(h, s) <= (T === 'long' ? 6 : 5)); }); if (!h) return null;
+  const r = pfRule(h, M, x), g = r.b, v = hcp(h), a = n(h, M), b = n(h, x), w = pfWhy(h, M, x, r), N = {};
+  const fit = T === 'fit';
+  N.P = `Non : passer laisse Nord jouer à ${SNAME(x)}${r.k === 'pref' ? `, où vous n'avez que ${b} cartes` : ''}. ${w}`;
+  N['2' + M] = `Non : la préférence demande <b>2 cartes</b>${a < 2 ? `. Vous avez ${pfCt(a, M)}` : ', mais ici le fit à cœur passe avant'}. ${w}`;
+  N['2N'] = `Non : 2SA demande le haut de votre zone et les deux autres couleurs tenues${fit ? ', sans fit' : ''}. ${w}`;
+  N['3' + x] = `Non : ${B('3' + x)} propose la manche${x === 'H' ? ', avec 11 ou 12 points et le fit' : `, avec 9 ou 10${PF_H} et 5 ${NOMS[x]}`}. ${w}`;
+  N['3' + M] = `Non : sauter annonce une force que vous n'avez pas. ${w}`;
+  if (T === 'reel') { N['3C'] = `Non : 3♣ demande 6 trèfles, et monte d'un palier. Vous en avez 5. ${w}`; delete N['3H']; }
+  if (fit) { N['4H'] = `Non : Nord peut n'avoir que 12${PF_H}. ${w}`; delete N['3S']; }
+  if (r.k === 'sout') delete N['3' + M];
+  const real = T === 'reel' ? '<p>🃏 <b>Une donne jouée sur Funbridge.</b></p>' : '';
+  return done(bidQ('pf' + T, 'N', A, h, g, w + (T === 'reel' ? '<br><br>Sur cette donne, Nord avait <b>5 carreaux</b> : 2♦ aurait donné 8 atouts. Vous ne pouviez pas le savoir, et 2♥ reste la bonne enchère.' : ''), N, real, 'Que dites-vous maintenant ?'));
+}
+T2_BATS.prefm = { ic: '↩️', t: '1♥ – 1SA – 2♦ : revenir à la majeure ?', d: 'Il montre deux couleurs : préférence, passe, soutien ou ma longue', n: 8, gen: gen10(pfGen) };
+{ const _s = t2Start; t2Start = function (id) { if (id === 'prefm') PF_BAG = []; return _s.apply(this, arguments); }; }
+{ const c = (cFind('rM2') || [])[1], D = c && Object.getOwnPropertyDescriptor(c, 'th'), sec = () => `<h3>6. 1♥ – 1SA – 2♦ : la simple préférence</h3><p>L'ouvreur a montré deux couleurs. Le répondant, limité à 6-10${PF_H}, <b>choisit</b>.</p>${TBL(['J\'ai', 'Je dis'], [['2 cartes dans sa majeure, 3 au plus dans l\'autre', '<b>2 de sa majeure</b> : 5 + 2 = 7 atouts'], [`0 ou 1 carte dans sa majeure, 6 à 8${PF_H}, au moins 3 dans l'autre`, '<b>passe</b>'], [`0 ou 1 carte dans sa majeure, 5 dans sa mineure, 9 ou 10${PF_H}`, '<b>3 de sa mineure</b>, une proposition'], ['sur 1♠, 6 cœurs et une main faible', '<b>2♥</b>, pour jouer'], ['sur 1♠ – 1SA – 2♥, 4 cœurs : fit', 'passe jusqu\'à 8 points, <b>3♥</b> avec 11-12']])}<p>Avec 2 cartes dans sa majeure et 4 dans sa mineure, les deux choix se défendent : c'est une affaire de jugement.</p><div class="ex">${cH(PF_REEL, 'Votre main')}1♥ – 1SA – 2♦ – ?<br>2 cœurs, 3 carreaux, 7${PF_H} → <b>2♥</b>. Ce n'est pas un soutien : l'ouvreur passe avec une main minimum.</div>`, add = th => { const i = th.lastIndexOf('<div class="keep'); return i > 0 ? th.slice(0, i) + sec() + th.slice(i) : th + sec(); }; try { if (D && D.get) Object.defineProperty(c, 'th', { configurable: true, enumerable: true, get() { return add(D.get.call(this)); }, set: D.set }); else if (D) c.th = add(c.th); } catch (e) { console.log('v433', e); } }
+THEME_BATS.rM2 = uq((THEME_BATS.rM2 || []).concat(['prefm'])); LES_T2.rM2 = uq((LES_T2.rM2 || []).concat([['t2', 'prefm']])); T2_LES.prefm = ['rM2'];
+{ const Y = bibFind('repmaj'); if (Y && Y.b) Y.b = uq(Y.b.concat(['prefm'])); }
+{ const S = BIL_ALL.find(x => x.id === 'e8'); if (S) S.src = uq(S.src.concat(['prefm'])); }
+{ const _x = xpRule; xpRule = function (S) { if (XP && XP.cur && XP.cur.src === 'prefm') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${PF_RULE}</p></details>`; return _x.apply(this, arguments); }; }
+SR_TOP.unshift({ k: 'simple preference fausse preference 1 coeur 1sa 2 carreau 2 coeur 1 pique 1sa 2 trefle 2 pique retour majeure deuxieme couleur repondant 1♥ 1SA 2♦ 2♥', t: '1♥ – 1SA – 2♦ : la simple préférence', a: '2 cartes dans sa majeure, 3 au plus dans l\'autre couleur : je reviens à <b>2 de la majeure</b>. Ni fit ni force, et l\'ouvreur passe avec un minimum.', th: [['cch', 'rM2']], ex: [['t2', 'prefm']] });
+// les robots appliquent la même règle
+{ const _rdP = robotDecide0; robotDecide0 = function (seat, A) { try {
+  const ev = A.ev, side = pairOf(seat), pa = partnerOf(seat), ours = ev.filter(e => pairOf(e.s) === side && e.b !== 'P');
+  if (ours.length === 3 && ours[0].s === pa && ours[1].s === seat && ours[1].b === '1N' && /^1[HS]$/.test(ours[0].b) && /^2[CDH]$/.test(ours[2].b) && ours[2].b[1] !== ours[0].b[1] && ev.every(e => pairOf(e.s) === side || e.b === 'P')) {
+    const M = ours[0].b[1], x = ours[2].b[1], hh = A.hands[seat], r = pfRule(hh, M, x) || (x !== 'H' && n(hh, M) === 2 && n(hh, x) >= 4 && hcp(hh) >= 6 && hcp(hh) <= 10 ? (hcp(hh) <= 8 ? { k: 'passe', b: 'P' } : { k: 'pref', b: '2' + M }) : null);
+    if (r && legalCalls(ev, seat).includes(r.b)) { const a = n(A.hands[seat], M), b = n(A.hands[seat], x);
+      const why = { pref: `Simple préférence : 2 ${NOMS[M]} et ${b} ${NOMS[x]} → ${B(r.b)}, sans promettre de fit.`, passe: `${pfCt(a, M)}, ${b} ${NOMS[x]} et une main limitée : passe.`, sout: `${b} ${NOMS[x]} et le haut de ma zone → ${B(r.b)}, une proposition.`, long: 'Une longue à cœur et une main faible → 2♥, pour jouer.', fitP: `Fit à cœur, ${r.p} points : passe.`, fit3: `Fit à cœur, ${r.p} points → 3♥, une proposition.` }[r.k];
+      const mean = { pref: MM(6, 10, { [M]: 2 }), passe: null, sout: MM(9, 10, { [x]: 5 }, { inv: 1 }), long: MM(6, 9, { H: 6 }), fitP: null, fit3: MM(11, 12, { H: 4 }, { inv: 1 }) }[r.k];
+      return { bid: r.b, why, ctx: 'capitaine', mean }; } }
+  } catch (e) { ROBOT_ERRS.push('v433 ' + e.message); } return _rdP(seat, A); }; }
+
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
