@@ -7638,7 +7638,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v428';
+const APP_V = 'v429';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11083,7 +11083,7 @@ app.addEventListener('click', e => {
 // sur la page « Mon système » : s'entraîner sur ses conventions
 { const _sh = sysHome; sysHome = function (open) { _sh(open); try {
   const ids = Object.entries(CONV_CASES).filter(([, k]) => convOn(k)).map(([id]) => caseById(id)).filter(Boolean);
-  const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<h2>Mes conventions, en pratique</h2>${ids.length ? `<p class="small">Des donnes tirées au hasard où la convention sert. Votre partenaire et vos adversaires jouent le même système que vous, dans toute l'application.</p><ul class="cases">${ids.map(cc => `<li data-case="${cc.id}"><span class="num">${cc.num}</span><span class="t">${cc.title}</span></li>`).join('')}</ul>` : '<p class="small">Votre système ne joue ni Spoutnik ni les bicolores : vos donnes sont celles du système de base. Activez une convention « jouée par les robots » pour vous y entraîner.</p>'}<div class="acts"><button class="btn sec" data-sec="libres">Donnes complètes ›</button><button class="btn sec" data-sec="tournoi">Tournoi ›</button></div>`;
+  const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<h2>Mes conventions, en pratique</h2>${ids.length ? `<p class="small">Des donnes tirées au hasard où la convention sert. Votre partenaire joue le même système que vous, dans toute l'application. Les adversaires jouent le leur${isConf() ? ', choisi dans « Chez nous, chez eux »' : ''}.</p><ul class="cases">${ids.map(cc => `<li data-case="${cc.id}"><span class="num">${cc.num}</span><span class="t">${cc.title}</span></li>`).join('')}</ul>` : '<p class="small">Votre système ne joue ni Spoutnik ni les bicolores : vos donnes sont celles du système de base. Activez une convention « jouée par les robots » pour vous y entraîner.</p>'}<div class="acts"><button class="btn sec" data-sec="libres">Donnes complètes ›</button><button class="btn sec" data-sec="tournoi">Tournoi ›</button></div>`;
   const a = app.querySelector('.sysw > .acts'); if (a) a.before(c);
 } catch (e) { } }; }
 
@@ -23258,7 +23258,7 @@ const CONV_WHY = {
   ch4c: ['Après trois couleurs nommées, avec une main de manche sans enchère claire, il faut deviner : 3SA sans l\'arrêt dans la 4e couleur, ou un saut qui ne décrit rien.', 'Nommer la 4e couleur ne promet rien : elle demande à l\'ouvreur de se décrire (l\'arrêt, 3 cartes dans votre couleur, une 6e carte).', 'On choisit la bonne manche (3SA, la majeure 5-3 ou la mineure) au lieu de la deviner.'],
   chjac: ['Enchères françaises : avec le fit et 13 à 15 points, on saute directement à 4 de la majeure ; avec 16 et plus, on passe par une nouvelle couleur. Le chelem est rarement exploré, et le partenaire ne décrit jamais sa main.', '2SA dit tout de suite « fit de 4 cartes et manche » ; l\'ouvreur décrit sa courte ou sa force, sous la manche.', 'Les chelems à 30-31 points avec des honneurs qui se complètent sont trouvés. Le prix : le 2SA naturel (11-12 H) passe par une autre couleur.'],
   chctl: ['Avec le fit et l\'envie du chelem, on pose directement le Blackwood : il compte les clés, mais ne dit pas si une couleur est sans contrôle.', 'On montre ses As, Rois, singletons et chicanes, du moins cher au plus cher, avant de demander les clés.', 'On évite le chelem avec deux perdantes rapides dans une couleur, même quand il ne manque qu\'une clé.'],
-  chspl: ['Avec 4 atouts, un singleton et 13 H, on dit 2SA fitté ou la manche : le partenaire ne sait rien de la courte.', 'Le double saut dans la couleur courte montre le fit, la manche et le singleton, en une seule enchère.', 'Le partenaire voit tout de suite si ses honneurs sont utiles (rien en face du singleton) : les chelems serrés à peu de points sont trouvés.'],
+  chspl: ['Avec 4 atouts, un singleton et 13 H, on dit directement la manche : le partenaire ne sait rien de la courte.', 'Le double saut dans la couleur courte montre le fit, la manche et le singleton, en une seule enchère.', 'Le partenaire voit tout de suite si ses honneurs sont utiles (rien en face du singleton) : les chelems serrés à peu de points sont trouvés.'],
   chberg: ['Avec 4 atouts, on soutient comme avec 3 : 2 ou 3 de la majeure. Le partenaire ignore le 9e atout.', '3♣ (7-10) et 3♦ (11-12) promettent 4 atouts ; 3 de la majeure devient un barrage.', 'Avec 9 atouts, on peut monter plus haut en compétition (loi des levées), et le partenaire évalue mieux la manche.'],
   chcsout: ['Après leur intervention, soutenir avec 3 cartes fait croire à 4 cartes ; alors on se tait souvent, et le fit 5-3 est perdu.', 'Le contre promet exactement 3 cartes, le soutien direct 4.', 'Le partenaire sait si le fit fait 8 ou 9 cartes : il choisit le bon palier, en partielle comme en manche.'],
   chmland: ['Sur leur 1SA, on ne parle qu\'avec une couleur de 6 cartes ou par un contre punitif : toutes les mains à deux couleurs restent muettes.', '2♣, 2♦, 2♥, 2♠ et 2SA montrent des bicolores et les majeures 6e, dès 8 H.', 'On dispute les partielles, on trouve nos fits majeurs, et l\'ouvreur de 1SA ne joue plus tranquillement.'],
@@ -24136,7 +24136,7 @@ function duoUndo(D) {
   D.pend = null; D.chk = null; D.fb = { S: null, N: null }; D.ann = null; D.done = false; D.res = null; D.think = false;
   toast('Dernière enchère de votre camp effacée : on reprend.'); duoStep();
 }
-function duoSig() { const c = Object.keys(CONV).filter(k => { try { return convOn(k); } catch (e) { return false; } }).join(',') + '|' + Object.keys(SYS_CH).map(k => { try { return sysOpt(k); } catch (e) { return ''; } }).join(',') + '|' + APP_V; const h = duoHash(c); return DUO_AL[h % 32] + DUO_AL[(h >>> 5) % 32]; }
+function duoSig() { const c = Object.keys(CONV).filter(k => { try { return convOn(k); } catch (e) { return false; } }).join(',') + '|' + Object.keys(SYS_CH).map(k => { try { return sysOpt(k); } catch (e) { return ''; } }).join(',') + '|' + advMode() + '|' + APP_V; const h = duoHash(c); return DUO_AL[h % 32] + DUO_AL[(h >>> 5) % 32]; }
 function duoMakeCode(seed, th, coach, play) { const t = Math.max(0, DUO_THEMES.findIndex(x => x.id === th)) * 4 + (coach ? 2 : 0) + (play ? 1 : 0); let c = ''; for (let i = 0; i < 4; i++) c += DUO_AL[(seed >>> (5 * i)) & 31]; return c + '-' + DUO_AL[t] + duoSig(); }
 function duoParse(code) {
   const c = String(code || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); if (c.length !== 7 || [...c].some(x => !DUO_AL.includes(x))) return null;
@@ -30567,7 +30567,7 @@ function nsRow(x) { const S = nsS(), [ic, tx, c] = nsEt(x), me = S.me, mv = nsV(
    ${c === 'c' ? `<p class="small">${sc ? `Votre meilleur résultat : ${sc} %. ` : ''}Visez 80 % chacun, puis ajoutez-la à la carte.</p><button class="btn" data-nsj="${x.k}">✅ Nous la maîtrisons : sur la carte</button>` : c === 'j' && !x.now ? `<button class="btn sec small" data-nsq="${x.k}">Retirer de la carte, la retravailler</button>` : ''}</details>`; }
 function nsHome(keep) { const S = nsS(), y = window.scrollY, cur = NSX.find(x => S.st[x.k] === 'c'), j = NSX.filter(x => S.st[x.k] === 'j').length, L = NSX.filter(x => !x.late && x.k !== 'jac'), T = NSX.filter(x => x.late);
   show(`${topBar('💑 Notre système à deux', cur ? `En cours : ${cur.t}` : 'Choisir ensemble, apprendre une chose à la fois', 'menu')}<div class="wrap nsw noprof">
-   <div class="card"><p>Vous jouez la <b>majeure cinquième</b>, avec Stayman, Texas, Blackwood 5 clés et vos autres conventions du cours. Voici ce que je vous conseille d'y ajouter, <b>dans cet ordre</b>. Chacun donne son avis ; rien n'est activé sans l'accord des deux.</p>
+   <div class="card"><p>Vous jouez la <b>majeure cinquième</b>, avec Stayman, Texas, Blackwood 5 clés et vos autres conventions du cours. <b>Consolidez d'abord cette méthode.</b> Ensuite, voici ce que je vous conseille d'y ajouter, <b>dans cet ordre</b>. Chacun donne son avis ; rien n'est activé sans l'accord des deux.</p>
    <div class="nsn"><label>Joueur 1<input data-nsn="0" maxlength="22" placeholder="Prénom" value="${escA(S.n[0])}"></label><label>Joueur 2<input data-nsn="1" maxlength="22" placeholder="Prénom" value="${escA(S.n[1])}"></label></div>
    <p class="small"><b>Qui répond en ce moment ?</b></p><div class="npseg">${[0, 1].map(i => `<button class="${S.me === i ? 'on' : ''}" data-nsm="${i}">${escA(nsNm(i))}</button>`).join('')}</div></div>
    ${cur ? `<div class="card nscur"><b>📖 À apprendre maintenant : ${cur.t}</b><p class="small">Elle est active dans l'application. Les suivantes attendent leur tour.</p><div class="acts">${cur.b.filter(b => T2_BATS[b]).map(b => `<button class="btn small" data-t2="${b}">S'entraîner</button>`).join('')}</div></div>` : ''}
@@ -30879,7 +30879,7 @@ function rdOddsHtml(X, O) { const c = X.c, ours = c && pairOf(c.decl) === 'NS', 
   const q = O.slice().sort((a, b) => b.p(12) - a.p(12))[0]; if (slam || q.p(12) >= .3) { const S = slam ? c.st : q.s; h += `<div class="label" style="margin-top:12px">Les indices dans vos deux mains</div><ul class="nsl">${rdSigns(H, S).map(x => `<li>${x}</li>`).join('')}</ul>`;
     if (q.p(12) >= .5) { const isS = y => y && y.level >= 6 && pairOf(y.decl) === 'NS', why = r => r.filter(e => pairOf(e.s) === 'NS' && e.b !== 'P').slice(1).find(e => +e.b[0] >= 4 || /chelem|cuebid|jacoby|splinter/.test(e.ctx || '')); let R = null, tx = '';
       if (isS(ci)) { const w = why(X.ideal); tx = `<p><b>Votre système y arrive.</b>${w ? ` L'enchère qui lance le chelem : <b>${BC(w.b)}</b> de ${SEATNAME[w.s]}${w.why ? `. « ${w.why} »` : '.'}` : ''} La séquence complète est plus bas.</p>`; }
-      else { if (!convOn('jacoby')) { const o = JSON.stringify(ST.opt.conv || {}); try { nsConv('jacoby', true); R = X.two ? rdIdeal(H, X.dealer, X.ev0) : duoRun(H, X.dealer); } catch (e) { } ST.opt.conv = JSON.parse(o); } tx = isS(contractOf(R || [])) ? `<p><b>Votre système actuel ne le trouve pas, le 2SA fitté oui :</b></p>${sdAuc(R)}<p class="small">C'est l'accord que je vous propose d'apprendre dans « Notre système à deux ».</p>` : `<p><b>Votre système s'arrête avant</b>${ci ? `, à ${rdC(ci.level, ci.st)}` : ''}. Ce chelem se voit surtout aux couleurs courtes et aux contrôles, que vos enchères ne montrent pas encore. Le rater n'est pas une faute à votre stade.</p>`; } h += tx; } }
+      else { if (!convOn('jacoby')) { const o = JSON.stringify(ST.opt.conv || {}); try { nsConv('jacoby', true); R = X.two ? rdIdeal(H, X.dealer, X.ev0) : duoRun(H, X.dealer); } catch (e) { } ST.opt.conv = JSON.parse(o); } tx = isS(contractOf(R || [])) ? `<p><b>Votre système actuel ne le trouve pas, le 2SA fitté oui :</b></p>${sdAuc(R)}<p class="small">C'est une raison de suivre le parcours du 2SA fitté, quand la méthode du cours sera acquise. Le rater n'est pas une faute aujourd'hui.</p>` : `<p><b>Votre système s'arrête avant</b>${ci ? `, à ${rdC(ci.level, ci.st)}` : ''}. Ce chelem se voit surtout aux couleurs courtes et aux contrôles, que vos enchères ne montrent pas encore. Le rater n'est pas une faute à votre stade.</p>`; } h += tx; } }
   return h; }
 // ---------- 2 · d'où vient la levée de plus ? ----------
 function rdKind(G0, H, tr, tk) { const cs = tk.cards, w = tk.win, c = cs.find(x => x[0] === w)[1], L = cs[0][1][0], op = PPART(w), up = []; for (let r = c[1] + 1; r <= 14; r++) up.push(r); if (tr && c[0] === tr && L !== tr) return H[w][tr].length <= H[op][tr].length ? 'coupe' : 'coupeL'; if (up.every(r => H[w][c[0]].includes(r) || H[op][c[0]].includes(r))) return 'top'; const foe = ORD.filter(q => PSIDE(q) !== PSIDE(w)); if (up.some(r => foe.some(q => G0[q][c[0]].includes(r)))) return 'imp'; return c[1] >= 11 ? 'hon' : 'long'; }
@@ -30961,7 +30961,7 @@ try { RUBR.push(['data-nsp="adv"', '⚖️', 'Chez nous, chez eux', 'adversaires
 //  v428 — LE PARCOURS DU 2SA FITTÉ : seulement quand la méthode du cours est maîtrisée
 // ====================================================================
 // la version 426 l'avait activé d'office : on revient à la méthode du cours
-function adv426() { try { if (!isConf() || ST.opt.m426 !== 1) return; ST.opt.m426 = 2; const S = nsS(); if (S.st.jac === 'c') { delete S.st.jac; nsConv('jacoby', false); applyFitMode(); } save(); } catch (e) { console.log('v428', e); } }
+function adv426() { try { if (!isConf() || nsS().st.jac !== 'c') return; ST.opt.m426 = 2; const S = nsS(); if (S.st.jac === 'c') { delete S.st.jac; nsConv('jacoby', false); applyFitMode(); } save(); } catch (e) { console.log('v428', e); } }
 const JF_BASE = ['e4', 'e5', 'e6', 'e8'], JF_ST = ['jf1', 'jf2', 'jf3', 'jf4'];
 const jfSk = id => BIL_ALL.find(x => x.id === id), jfOk = id => { try { const S = jfSk(id); return bilST().sk[id] === 'a' || xpState(S) === 'ok' || S.src.every(b => ((ST.t2 || {})[b] || 0) >= 80); } catch (e) { return false; } };
 const jfReady = () => JF_BASE.every(jfOk), jfOpen = () => jfReady() || !!ST.opt.jfgo || convOn('jacoby'), jfSc = b => (ST.t2 || {})[b] || 0, jfStep = () => { const i = JF_ST.findIndex(b => jfSc(b) < 80); return i < 0 ? 4 : i; };
@@ -31012,6 +31012,15 @@ const jfTile = () => `<button class="card pbtop" data-jf="page"><span class="pbi
 // une seule annonce, le jour où la base est acquise
 { const _m = menu; menu = function () { const r = _m.apply(this, arguments); try { if (isConf() && !ST.opt.jfsay && !convOn('jacoby') && !jfSc('jf1') && jfReady()) { const w = app.querySelector('.wrap'); if (w) { w.insertAdjacentHTML('afterbegin', jfTile()); ST.opt.jfsay = 1; save(); } } } catch (e) { } return r; }; }
 try { RUBR.push(['data-jf="page"', '🎯', 'Le parcours du 2SA fitté', '2sa fitte jacoby parcours apprendre etapes fit 4 atouts 13 h']); } catch (e) { }
+
+
+// ====================================================================
+//  v429 — COHÉRENCE : tout ce qui s'appuie sur le 2SA fitté l'attend
+// ====================================================================
+{ const _t = t2Start; t2Start = function (id) { if (id === 'ser3' && !convOn('jacoby')) { toast('Le 3SA « sérieux » s\'appuie sur le 2SA fitté : il viendra après'); return isConf() ? jfPage() : undefined; } return _t.apply(this, arguments); }; }
+{ const _g = T2_BATS.ser3.gen; T2_BATS.ser3.gen = () => convOn('jacoby') ? _g() : null; }
+{ const _m = myConvBats; myConvBats = function () { return _m.apply(this, arguments).filter(b => b !== 'ser3' || convOn('jacoby')); }; }
+{ const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'chser3' && !convOn('jacoby')) { const w = app.querySelector('.wrap.cours'); if (w) w.insertAdjacentHTML('afterbegin', '<div class="card"><p>⏳ <b>Pour plus tard.</b> Cette convention s\'appuie sur le 2SA fitté, qui n\'est pas encore dans votre système.</p></div>'); } } catch (e) { } return r; }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
