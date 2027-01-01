@@ -7638,7 +7638,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v429';
+const APP_V = 'v430';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -22961,7 +22961,10 @@ ${TBL(['La main', 'Dites plutôt'], [['13 à 15 H', 'une intervention simple dan
 <h3>🤝 Comprendre le partenaire</h3>
 ${TBL(['Mes points', 'Je dis'], [['0 à 7', 'la couleur choisie au plus bas'], ['8 à 10', 'un saut : proposition'], ['11 et plus avec le fit', 'la manche']])}
 <p>On choisit la couleur où l'on a <b>le plus de cartes</b>, même avec 0 point. Michaels sur une majeure (1♥ – 2♥) montre les piques et une mineure inconnue : sans fit pique, <b>3♣</b> = « passe ou corrige ».</p>
-<p class="small">Pour que vos robots le jouent, activez-le dans <b>Mon système</b>.</p>
+<h3>⏰ Le 2SA de réveil : il avait d'abord passé</h3>
+<p>1♥ – passe – 2♥ – passe – passe – <b>2SA</b>. Il montre toujours les deux mineures, parfois seulement 5-4, mais <b>jamais une main forte</b> : sinon, il aurait parlé au premier tour. Il ne veut pas les laisser jouer 2♥ tranquillement.</p>
+<p>Répondez <b>3♣ ou 3♦</b>, la plus longue ; à égalité, 3♣. S'ils montent à 3♥, le réveil a réussi : passez, sauf avec une main très spéciale.</p>
+<p class="small">Pour que vos robots jouent Michaels et le 2SA bicolore, activez-les dans <b>Mon système</b>.</p>
 ${KEEP('Leur couleur au palier de 2 = Michaels ; 2SA = les deux moins chères. 8-12 H ou 16 et plus. Le partenaire choisit sa plus longue.')}`,
   qs: [['Est ouvre 1♣. Votre 2♣ (Michaels) montre :', ['Les deux majeures', 'Des trèfles', 'Une main forte'], 0, 'Sur une mineure, Michaels = les deux majeures.'],
     ['Est ouvre 1♥. Votre 2SA bicolore montre :', ['Les deux mineures', '20-21 H régulier', 'Les piques et les trèfles'], 0, '2SA = les deux couleurs les moins chères restantes.'],
@@ -31021,6 +31024,30 @@ try { RUBR.push(['data-jf="page"', '🎯', 'Le parcours du 2SA fitté', '2sa fit
 { const _g = T2_BATS.ser3.gen; T2_BATS.ser3.gen = () => convOn('jacoby') ? _g() : null; }
 { const _m = myConvBats; myConvBats = function () { return _m.apply(this, arguments).filter(b => b !== 'ser3' || convOn('jacoby')); }; }
 { const _c = coursChap; coursChap = function (id) { const r = _c.apply(this, arguments); try { if (id === 'chser3' && !convOn('jacoby')) { const w = app.querySelector('.wrap.cours'); if (w) w.insertAdjacentHTML('afterbegin', '<div class="card"><p>⏳ <b>Pour plus tard.</b> Cette convention s\'appuie sur le 2SA fitté, qui n\'est pas encore dans votre système.</p></div>'); } } catch (e) { } return r; }; }
+
+
+// ====================================================================
+//  v430 — LE 2SA DE RÉVEIL : il a d'abord passé, puis il montre les deux mineures
+// ====================================================================
+let R2_BAG = [];
+function rev2nGen() { if (!R2_BAG.length) R2_BAG = shuffle(['sens', 'long', 'long', 'egal', 'laid', 'stop', 'moi', 'rien', 'compte', 'direct']); const T = R2_BAG.pop(), M = pick(['H', 'S']), O = OM(M), Ms = SYM[M], A = ['1' + M, 'P', '2' + M, 'P', 'P', '2N', 'P'], LIM = 'Nord avait <b>passé</b> au premier tour. Son 2SA vient en réveil : il montre les deux mineures, avec une main limitée.';
+  const txt = (key, calls, dealer, h, ask, o, pre) => ({ key: 'r2' + key + M + (h ? chStr(h).slice(0, 10) : ''), p: `${pre ? `<p>${pre}</p>` : ''}${aucSimple(dealer, calls, 'S', key !== 'compte')}${h ? chHand(h) : ''}${ask}`, o });
+  const no = (g, w) => { const r = { P: `Non : 2SA n'est pas proposé pour être joué. Nord vous demande de choisir. ${w}`, '3C': `Non : vos carreaux sont plus longs. ${w}`, '3D': `Non : vos trèfles conviennent mieux. ${w}`, '3N': `Non : Nord est limité, et les adversaires ont la majorité des points. ${w}`, '4C': `Non : sauter annonce une main que vous n'avez pas. Nord a déjà compté vos points en réveillant. ${w}` }; if (M === 'H') r['3S'] = `Non : Nord est court à pique. Il vous demande une mineure. ${w}`; delete r[g]; return r; };
+  if (T === 'sens' || T === 'direct') { const d = T === 'direct', h = chGen({ shape: { [M]: [2, 4] }, hcp: [3, 9] }); if (!h) return null; const w = d ? `Nord parle <b>tout de suite</b> : 2SA montre 5 trèfles et 5 carreaux, avec 8 à 12 H, ou 16 H et plus. S'il est fort, il reparlera au tour suivant.` : `${LIM} Avec un vrai 5-5 et 8 H, il aurait dit 2SA tout de suite. Il parle surtout pour ne pas laisser jouer 2${Ms}.`;
+    return txt(T, d ? ['1' + M, '2N', 'P'] : A, 'O', h, '<b>Que montre Nord ?</b>', [['Les deux mineures, 8 à 12 H ou 16 et plus', d ? 1 : 0, (d ? '' : 'Non : ce serait le sens de 2SA au premier tour. ') + w], ['Les deux mineures, avec une main limitée', d ? 0 : 1, (d ? 'Non : ce serait le sens de 2SA en réveil. ' : '') + w], ['Une main régulière de 20 à 21 H, sans fit', 0, 'Non : c\'est le sens de 2SA à l\'ouverture. ' + w], [`Un arrêt à ${SNAME(M)} et envie de jouer 3SA`, 0, 'Non : sur une majeure, 2SA est artificiel. ' + w]]); }
+  if (T === 'long' || T === 'egal' || T === 'laid') { const a = pick(['C', 'D']), b = a === 'C' ? 'D' : 'C', h = T === 'long' ? chGen({ shape: { [a]: [3, 5], [O]: [2, 4] }, hcp: [5, 10] }, h => n(h, a) > n(h, b)) : T === 'egal' ? chGen({ shape: { C: [3, 3], D: [3, 3] }, hcp: [4, 10] }) : chGen({ shape: { [O]: [5, 6] }, hcp: [0, 7] }, h => Math.max(n(h, 'C'), n(h, 'D')) <= 3 && Math.max(n(h, 'C'), n(h, 'D')) >= 2); if (!h) return null; const c = n(h, 'C'), d = n(h, 'D'), g = d > c ? '3D' : '3C';
+    const w = c === d ? `${c} trèfles et ${d} carreaux : à égalité, on dit la moins chère → <b>3♣</b>.` : `${Math.max(c, d)} ${NOMS[g[1]]} contre ${Math.min(c, d)} ${NOMS[g[1] === 'C' ? 'D' : 'C']} : on choisit la plus longue, avec n'importe quel nombre de points → <b>${B(g)}</b>.`, N = no(g, w); if (c === d) N['3D'] = `Non : à égalité, on choisit la moins chère. ${w}`;
+    return bidQ('r2' + T, 'O', A, h, g, w, N, LIM + ' '); }
+  if (T === 'stop') { const h = chGen({ shape: { C: [3, 4], [M]: [2, 4], [O]: [2, 4] }, hcp: [5, 9] }, h => n(h, 'C') >= n(h, 'D')); if (!h) return null; const w = `Le réveil a réussi : les adversaires jouent un palier plus haut. Vous avez tout dit avec 3♣ → <b>passe</b>, et défendez.`; return bidQ('r2stop', 'O', A.concat(['3C', 'P', 'P', '3' + M]), h, 'P', w, { '4C': `Non : avec ${n(h, 'C')} trèfles et ${hcp(h)} H, vous iriez chuter au palier de 4. ${w}`, X: `Non : vous n'avez pas de quoi faire chuter seul, et Nord est limité. ${w}`, '4D': `Non : vous avez déjà choisi les trèfles. ${w}`, '3N': `Non : les adversaires ont la majorité des points. ${w}` }, ''); }
+  if (T === 'moi' || T === 'rien') { const m = T === 'moi', h = m ? chGen({ shape: { C: [4, 5], D: [4, 5], [M]: [2, 2], [O]: [2, 2] }, hcp: [8, 10] }) : chGen({ reg: true, shape: { [M]: [4, 4], [O]: [3, 3] }, hcp: [5, 9] }); if (!h) return null; const g = m ? '2N' : 'P';
+    const w = m ? `${n(h, 'C')} trèfles et ${n(h, 'D')} carreaux, ${hcp(h)} H. Pas assez pour parler au premier tour. Mais les adversaires s'arrêtent bas : Nord a des points → <b>2SA</b>, « choisis ta mineure ».` : `${hcp(h)} H, une main plate et 4 cartes à ${SNAME(M)} : vous n'avez aucune couleur à proposer. Vous défendrez bien contre 2${Ms} → <b>passe</b>.`;
+    const N = m ? { P: `Non : ils ont trouvé leur fit et ils s'arrêtent à 2${Ms}. C'est le moment de les gêner. ${w}`, '3C': `Non : 3♣ promet une longue couleur, et cache vos carreaux. ${w}`, '3D': `Non : 3♦ promet une longue couleur, et cache vos trèfles. ${w}`, X: `Non : le contre promet du soutien à ${SNAME(O)}. Vous n'y avez que 2 cartes. ${w}` } : { '2N': `Non : 2SA promet les deux mineures. ${w}`, X: `Non : le contre promet une main courte à ${SNAME(M)}. ${w}`, '3C': `Non : 3♣ promet une longue couleur. ${w}` };
+    return bidQ('r2' + T, 'E', ['1' + M, 'P', '2' + M, 'P', 'P'], h, g, w, N, 'Personne n\'est vulnérable. '); }
+  const h = chGen({ shape: { C: [3, 4], [M]: [2, 4] }, hcp: [5, 9] }, h => n(h, 'C') >= n(h, 'D')); if (!h) return null; const w = `Nord a au moins <b>9 cartes</b> en mineures (5-4 au minimum). Il lui en reste 13 − 9 = <b>4 au plus</b> à ♥ et ♠ réunis. Il est souvent court dans une majeure : il pourra peut-être y couper.`;
+  return txt('compte', A.concat(['3C', 'P', 'P', '3' + M, 'P', 'P', 'P']), 'O', h, '<b>Combien de cartes à ♥ et ♠ réunis Nord a-t-il, au plus ?</b>', [['4 cartes au plus', 1, w], ['6 cartes au plus', 0, 'Non. ' + w], ['8 cartes au plus', 0, 'Non. ' + w], ['2 cartes au plus', 0, 'Non : avec un 5-4 en mineures, il en a 4. ' + w]], 'Ils jouent 3' + Ms + ', vous êtes en défense.'); }
+T2_BATS.rev2n = { ic: '⏰', t: 'Le 2SA de réveil : les deux mineures', d: 'Il a passé, puis dit 2SA : comprendre, choisir, défendre', n: 10, gen: gen10(rev2nGen) };
+THEME_BATS.chbico = (THEME_BATS.chbico || []).concat(['rev2n']); LES_T2.chbico = (LES_T2.chbico || []).concat([['t2', 'rev2n']]);
+try { SR_TOP.push({ k: '2sa reveil bicolore mineures argine passe puis 2sa intervention flanc', t: 'Le 2SA de réveil', a: 'Il a passé, puis dit <b>2SA</b> sur 1♥ – 2♥ ou 1♠ – 2♠ : les deux mineures, une main <b>limitée</b>. Répondez 3♣ ou 3♦, la plus longue ; à égalité, 3♣.', th: [['cch', 'chbico']], ex: [['t2', 'rev2n'], ['t2', 'bicor']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
