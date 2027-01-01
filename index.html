@@ -4841,6 +4841,7 @@ function bwCaptain(seat, A, c) {
   const ok = reads.filter(x => mine + x <= 5); const pk = ok.length ? (ok.length > 1 && I[pa].lo >= 12 ? ok[1] : ok[0]) : 1;
   const tot = mine + pk, dameKnown = h[T].includes(12) || ans.b === '5S', dameNo = ans.b === '5H' && !h[T].includes(12);
   if (after.length === 1) {
+    if (ans.b === '5' + T && (tot <= 3 || (tot === 4 && dameNo))) return D('P', `${tot <= 3 ? 'Il manque 2 clés' : 'Il manque une clé et la Dame d\'atout'} : ${B('5' + T)} est déjà notre atout → je passe.`, 'chelem');
     if (tot <= 3) { const b = can('5' + T) ? '5' + T : '6' + T; return D(b, `Il manque 2 clés (${tot} à nous deux) → on s'arrête : ${B(b)}.`, 'chelem'); }
     if (tot === 4) return D(dameNo && can('5' + T) ? '5' + T : '6' + T, `4 clés à nous deux${dameNo ? ', pas la Dame d\'atout → on s\'arrête' : ' → petit chelem'}.`, 'chelem');
     if (dameKnown && lo >= 35 && can('5N')) return D('5N', 'Les 5 clés et la Dame : je demande les Rois (5SA).', 'chelem');
@@ -7638,7 +7639,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v434';
+const APP_V = 'v435';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31220,6 +31221,60 @@ SR_TOP.unshift({ k: 'simple preference fausse preference 1 coeur 1sa 2 carreau 2
       return { bid: r.b, why, ctx: 'capitaine', mean }; } }
   } catch (e) { ROBOT_ERRS.push('v433 ' + e.message); } return _rdP(seat, A); }; }
 
+
+
+// ====================================================================
+//  v435 — LES ROBOTS SUIVENT LA LEÇON : les séquences où ils s'en écartaient
+// ====================================================================
+const alRK = { C: 0, D: 1, H: 2, S: 3 };
+// je suis intervenu d'une majeure, ils ont trouvé leur fit, mon partenaire se tait : la règle de la leçon
+function irRule(h, M, x, lv, stop) {
+  const v = hcp(h), RK = alRK, O = SU.filter(s => s !== M && s !== x), R = (bid, why, mean) => ({ bid, why, ctx: 'intervenir', mean });
+  if (v >= 15 && n(h, x) <= 1 && O.every(s => n(h, s) >= 3)) return R('X', `${v} H, court dans leur couleur, et 3 cartes au moins ailleurs → contre : mon partenaire choisit.`, MM(15, 37, { [O[0]]: 3, [O[1]]: 3, [M]: 5 }, { al: 'Contre d\'appel : 15 H et plus, court chez eux' }));
+  const y = O.filter(s => n(h, s) >= 4).sort((a, b) => n(h, b) - n(h, a))[0];
+  if (y && irPts(h, [M, y]) >= v - 2 && n(h, x) <= 2) { const l = RK[y] > RK[x] ? lv : lv + 1; if (l <= 3 && RK[M] > RK[y] && v >= (l === 3 ? 14 : 12)) return R(l + y, `${v} H et une 2e couleur de ${n(h, y)} cartes : mon partenaire peut revenir à ${SNAME(M)} au même palier → ${B(l + y)}.`, MM(l === 3 ? 14 : 12, 18, { [M]: 5, [y]: 4 }, { al: '2e couleur, du jeu en plus' })); }
+  if (stop && n(h, M) >= 6 && v >= 12 && lv === 2 && RK[M] > RK[x]) return R('2' + M, `${v} H et ${n(h, M)} ${NOMS[M]} : je répète ma couleur → 2${SYM[M]}.`, MM(12, 17, { [M]: 6 }, { al: '6 cartes et 12 H' }));
+  return null; }
+function alDecide(seat, A) {
+  const ev = A.ev, h = A.hands[seat], pa = partnerOf(seat); if (!h || ev.length < 2) return null; const f = ev.findIndex(e => e.b !== 'P'); if (f < 0) return null;
+  const E = ev.slice(f), C = E.map(e => e.b), v = hcp(h), k = C.join(' '), me = i => E[i] && E[i].s === seat, mate = i => E[i] && E[i].s === pa, D = (bid, why, ctx, mean) => ({ bid, why, ctx, mean: mean || null }); let m;
+  // 2♣ – 2♦ – 2SA, ou 2♦ – 2♥ – 2SA : comme sur une ouverture de 2SA
+  if ((m = k.match(/^(2C P 2D|2D P 2H) P 2N P(.*)$/))) { const G = m[1][1] === 'D', T = m[2].trim().split(' ').filter(Boolean);
+    if (T.some((b, i) => i % 2 && b !== 'P')) return null;
+    if (!T.length && mate(0) && v <= (G ? 8 : 9) && (G || v >= 3)) { const s = ['S', 'H'].filter(z => n(h, z) >= 5).sort((a, b) => n(h, b) - n(h, a))[0]; if (s) return D(s === 'H' ? '3D' : '3H', `Comme sur 2SA : ${n(h, s)} ${NOMS[s]} → le Texas.`, 'fortes', MM(G ? 0 : 3, 37, { [s]: 5 }, { al: `Texas : 5 ${NOMS[s]} ou plus` })); if (n(h, 'S') === 4 || n(h, 'H') === 4) return D('3C', `Comme sur 2SA : une majeure de 4 cartes${G ? '' : ` et ${v} H`} → 3♣, le Stayman.`, 'fortes', MM(G ? 0 : 3, 37, {}, { al: 'Stayman : une majeure de 4 cartes' })); return null; }
+    if (T.length === 2 && me(0) && /^3[CDH]$/.test(T[0])) { const y = robotDecide(seat, { hands: A.hands, ev: E.slice(4), dealer: E[4].s }); return y && y.bid !== 'P' ? y : null; }
+    if (T.length === 4 && mate(0) && v <= (G ? 8 : 9)) { const t = T[0], r = T[2];
+      if (t === '3C') { const s = r === '3H' ? ['H'] : r === '3S' ? ['S'] : r === '3N' ? ['S', 'H'] : [], M = s.find(z => n(h, z) >= 4); return M ? D('4' + M, `Le fit 4-4 à ${SNAME(M)} est trouvé → la manche, 4${SYM[M]}.`, 'fortes', MM(3, 9, { [M]: 4 }, { sign: 1 })) : r === '3N' ? null : D('3N', 'Pas de fit en majeure → 3SA.', 'fortes', MM(3, 9, {}, { sign: 1 })); }
+      const M = t === '3D' ? 'H' : t === '3H' ? 'S' : null; if (M && r === '3' + M) return n(h, M) >= 6 ? D('4' + M, `${n(h, M)} ${NOMS[M]} : le fit est sûr → 4${SYM[M]}.`, 'fortes', MM(0, 9, { [M]: 6 }, { sign: 1 })) : D('3N', `5 ${NOMS[M]} : mon partenaire choisit entre 3SA et 4${SYM[M]}.`, 'fortes', MM(0, 9, { [M]: 5 }, { sign: 1 })); }
+    if (T.length === 6 && me(0) && T[4] === '3N') { const M = T[0] === '3D' ? 'H' : T[0] === '3H' ? 'S' : null; if (M) return n(h, M) >= 3 ? D('4' + M, `${n(h, M)} ${NOMS[M]} en face de 5 : le fit → 4${SYM[M]}.`, 'fortes', MM(22, 37, { [M]: 3 }, { sign: 1 })) : D('P', `2 ${NOMS[M]} seulement : je laisse 3SA.`, 'fortes'); }
+    return null; }
+  // 4SA juste après un Sans-Atout, sans fit : il demande les points, pas les As
+  if (me(0) && /^1[HS] P 2[CD] P 2N P 4N P$/.test(k)) { const c = SU.reduce((a, s) => a + h[s].filter(r => r === 14).length * 2 + h[s].filter(r => r === 13).length, 0), ok = v >= 14 || (v === 13 && c >= 5); return D(ok ? '6N' : 'P', `4SA après mon 2SA (12 à 14 H) demande si je suis maximum. ${v} H${v === 13 ? `, ${ok ? 'avec de beaux As et Rois' : 'avec trop de Dames et de Valets'}` : ''} → ${ok ? '6SA' : 'passe'}.`, 'chelem'); }
+  if (me(0) && (m = k.match(/^1N P 2([DH]) P 2([HS]) P 4N P$/)) && m[2] === (m[1] === 'D' ? 'H' : 'S') && v <= 17) { const M = m[2], g = v === 15 ? 'P' : n(h, M) >= 3 ? '6' + M : '6N'; return D(g, `Après un Texas simplement complété, 4SA demande si je suis maximum. ${v} H → ${g === 'P' ? 'le minimum : je passe' : `j'accepte, ${nmBid(g)}`}.`, 'chelem'); }
+  // après le cue-bid du répondant : l'ouvreur, puis le répondant
+  if ((m = k.match(/^1([HS]) ([12])([CDHS]) ([23])([CDHS]) P(?: 3([HS]) P)?$/)) && m[3] === m[5] && m[3] !== m[1] && +m[4] === +m[2] + 1) { const M = m[1];
+    if (!m[6] && me(0)) { const d = dist(h, M, null); if (v <= 17) return D((d.p <= 14 ? '3' : '4') + M, d.p <= 14 ? `Le cue-bid montre le fit et 11 points ou plus. J'ai ${d.txt} : minimum → ${B('3' + M)}.` : `Le cue-bid montre le fit et 11 points ou plus. J'ai ${d.txt} : avec ses 11, la manche → ${B('4' + M)}.`, 'redemande', d.p <= 14 ? MM(11, 14, { [M]: 5 }, { al: 'Minimum' }) : MM(13, 18, { [M]: 5 }, { sign: 1 })); }
+    if (m[6] === M && mate(0) && n(h, M) >= 3) { const d = dist(h, M, 3); if (d.p <= 16) return d.p >= 13 ? D('4' + M, `${d.txt} face à 12 à 14 : la manche → ${B('4' + M)}.`, 'soutien', MM(10, 16, { [M]: 3 }, { sign: 1 })) : D('P', `${d.txt} : mon cue-bid a tout dit, et mon partenaire est minimum → passe.`, 'soutien'); }
+    return null; }
+  // le partenaire a réveillé : il a déjà compté mes points
+  if (mate(3) && E.length === 5 && (m = k.match(/^1([CDHS]) P P 1([DHS]) P$/)) && v >= 10 && v <= 12 && n(h, m[2]) === 3) return D('2' + m[2], `Mon partenaire a réveillé : il a déjà compté mes points. 3 atouts et ${v} H → le soutien simple, ${B('2' + m[2])}.`, 'intervenir', MM(8, 12, { [m[2]]: 3 }));
+  // je suis intervenu, ils ont un fit : reparler ou passer ?
+  if ((m = k.match(/^1([CDH]) 1([HS]) 2([CDH]) P (P|3[CDH])(.*)$/)) && m[1] === m[3] && (m[4] === 'P' || m[4][1] === m[1]) && m[1] !== m[2]) { const x = m[1], M = m[2], stop = m[4] === 'P', R = m[5].trim();
+    if (!R && me(1)) return irRule(h, M, x, stop ? 2 : 3, stop);
+    const t = R.match(/^([23][CDHS]|X) P$/); if (t && mate(1)) { const y = t[1] === 'X' ? null : t[1][1]; if (y === M) return null; const L = SU.filter(s => s !== x && (!y || s === M || s === y)).map(s => [s, n(h, s) + (s === M ? 5 : y ? 4 : 3.5)]).sort((a, b) => b[1] - a[1] || (b[0] === M ? 1 : -1)), s = L[0][0]; if (s === y) return D('P', `Mon partenaire montre deux couleurs : je préfère ${SNAME(y)} → passe.`, 'intervenir'); const b = lowestIn(ev, s); return D(b, `${y ? 'Mon partenaire montre deux couleurs' : 'Mon partenaire me demande de choisir'} : je préfère ${SNAME(s)}, au plus bas → ${B(b)}.`, 'intervenir', MM(0, 7, { [s]: 2 }, { al: 'Simple préférence' })); } }
+  // six piques, rien dans sa couleur, une main faible : je répète
+  if (mate(0) && k === '1H P 1S P 2H P' && n(h, 'S') >= 6 && n(h, 'H') <= 1 && v <= 9) return D('2S', `${n(h, 'S')} piques, ${n(h, 'H') ? 'un seul cœur' : 'aucun cœur'} et ${v} H : mes piques sont plus sûrs, au plus bas → 2♠.`, 'troisieme', MM(5, 9, { S: 6 }, { sign: 1 }));
+  // leur manche, et des atouts sûrs derrière
+  if ((m = k.match(/^1([HS]) P 3\1 P 4\1 P P$/)) && pairOf(E[0].s) !== pairOf(seat) && n(h, m[1]) >= 4 && [12, 11, 10].every(r => h[m[1]].includes(r)) && SU.filter(s => s !== m[1] && h[s].includes(14)).length >= 2) return D('X', `${n(h, m[1])} atouts par D V 10 et deux As : ils chutent → contre, pour la marque.`, 'intervenir', MM(9, 15, { [m[1]]: 4 }, { al: 'Contre punitif' }));
+  // son contre d'appel, et leur couleur est la mienne : je le laisse
+  if (mate(1) && (m = k.match(/^1([DHS]) X P$/)) && n(h, m[1]) >= 5 && [12, 11, 10].every(r => h[m[1]].includes(r)) && SU.filter(isMaj).every(s => s === m[1] || n(h, s) <= 3)) return D('P', `Leur couleur, c'est la mienne : ${n(h, m[1])} ${NOMS[m[1]]} avec D V 10 → je passe, pour faire chuter.`, 'intervenir', MM(6, 12, { [m[1]]: 5 }, { al: 'Passe punitif' }));
+  return null; }
+{ const _r = robotDecide; robotDecide = function (seat, A) { try { const d = alDecide(seat, A); if (d && legalCalls(A.ev, seat).includes(d.bid)) return d; } catch (e) { } const y = _r.apply(this, arguments); try { const R = A.ev.slice(A.ev.findIndex(e => e.b !== 'P')), M = R.length === 6 && (R.map(e => e.b).join(' ').match(/^1([HS]) P 2[CD] P 2N P$/) || [])[1]; if (M && y.bid === '4N' && R[2].s === seat && n(A.hands[seat], M) >= 3) return { bid: '3' + M, why: `J'ai ${n(A.hands[seat], M)} ${NOMS[M]} et une main très forte : je montre d'abord le fit → ${B('3' + M)}, forcing. Ici, 4SA demanderait des points, pas les As.`, ctx: 'soutien', mean: MM(16, 37, { [M]: 3 }, { force: 1, al: 'Fit et 16 points ou plus : forcing' }) }; } catch (e) { } try { const z = alBw(seat, A, y); if (z && legalCalls(A.ev, seat).includes(z.bid)) return z; } catch (e) { } return y; }; }
+// j'ai posé le Blackwood sur un fit, mon partenaire a répondu : on ne passe jamais sur sa réponse, sauf si c'est notre atout
+function alBw(seat, A, y) { const pa = partnerOf(seat), ev = A.ev; if (!y || y.bid !== 'P' || ev.length < 6) return null; const L = ev.length, r = ev[L - 2], q = ev[L - 4]; if (!r || !q || r.s !== pa || q.s !== seat || q.b !== '4N' || !/^5[CDHS]$/.test(r.b) || ev[L - 1].b !== 'P' || ev[L - 3].b !== 'P') return null;
+  const mine = ev.slice(0, L - 4).filter(e => e.s === seat && /^\d[CDHS]$/.test(e.b)).map(e => e.b[1]), his = ev.slice(0, L - 4).filter(e => e.s === pa && /^\d[CDHS]$/.test(e.b)).map(e => e.b[1]), T = his.slice().reverse().find(s => mine.includes(s)); if (!T) return null;
+  const h = A.hands[seat], k = keysOf(h, T), R = (r.b === '5C' || r.b === '5D' ? BWR03(r.b) : [2, 5]).filter(x => x + k <= 5); if (!R.length) return null; const t = k + R[0], Q = h[T].includes(12) || r.b === '5S', stop = t <= 3 || (t === 4 && !Q && r.b === '5H'), b = stop ? '5' + T : '6' + T; if (stop && r.b === b) return null;
+  return { bid: legalCalls(ev, seat).includes(b) ? b : '6' + T, why: `${t} clés à nous deux${stop ? t <= 3 ? ' : il en manque 2, on s\'arrête' : ', sans la Dame d\'atout : on s\'arrête' : ' → le petit chelem'} → ${B(b)}.`, ctx: 'chelem', mean: null }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
