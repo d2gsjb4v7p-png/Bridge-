@@ -7624,7 +7624,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v419';
+const APP_V = 'v420';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11563,7 +11563,7 @@ THEORY.push({ id: 'entbonnes', t: 'Bonnes et mauvaises entames', d: 'Ce qu\'il f
 ${TBL(['Contre Sans-Atout', 'Contre une couleur'], [['1. La couleur du partenaire', '1. Une séquence (R D V, D V 10)'], ['2. Sa couleur la plus longue', '2. La couleur du partenaire'], ['3. Tête de séquence, sinon 4e meilleure', '3. Un singleton (pour couper)'], ['', '4. Sinon : l\'atout (entame passive)']])}
 <p>Dans la couleur du partenaire, la <b>parité</b> : avec un nombre pair de cartes, l'avant-dernière ; impair, la plus petite ; avec une séquence, le haut.</p>
 <h3>Les mauvaises entames, à éviter</h3>
-${TBL(['À éviter', 'Pourquoi'], [['Une petite <b>sous un As</b> contre une couleur (A x x)', 'Le Roi du déclarant fait un pli, et l\'As risque d\'être coupé ensuite'], ['<b>Dans une fourchette</b> : A D x, R V x', 'On offre un pli au déclarant, qui aurait dû faire l\'impasse lui-même'], ['<b>Sous un Roi</b> contre une couleur (R x x)', 'Si l\'As est chez le déclarant, le Roi est perdu'], ['Un <b>doubleton d\'honneur</b> : R x, D x', 'On dégarnit son honneur, souvent pour rien'], ['Un <b>As sec</b> sans le Roi contre Sans-Atout', 'On débloque la couleur pour le déclarant'], ['La couleur <b>annoncée par le déclarant</b>', 'C\'est sa force : on travaille pour lui'], ['Un <b>atout singleton</b>', 'Il peut ruiner l\'honneur d\'atout du partenaire (D x x)'], ['A x x dans une couleur <b>que personne n\'a annoncée</b>', 'Ni l\'As ni une petite (règle de Nathalie) : une autre couleur']])}
+${TBL(['À éviter', 'Pourquoi'], [['Une petite <b>sous un As</b> contre une couleur (A x x)', 'Le Roi du déclarant fait un pli, et l\'As risque d\'être coupé ensuite'], ['<b>Dans une fourchette</b> : A D x, R V x', 'On offre un pli au déclarant, qui aurait dû faire l\'impasse lui-même'], ['<b>Sous un Roi</b> contre une couleur (R x x)', 'Si l\'As est chez le déclarant, le Roi est perdu'], ['Un <b>doubleton d\'honneur</b> : R x, D x', 'On dégarnit son honneur, souvent pour rien'], ['Un <b>As sec</b> sans le Roi contre Sans-Atout', 'On débloque la couleur pour le déclarant'], ['La couleur <b>annoncée par le déclarant</b>', 'C\'est sa force : on travaille pour lui'], ['Un <b>atout singleton</b>', 'Il peut ruiner l\'honneur d\'atout du partenaire (D x x)'], ['A x x dans une couleur <b>que personne n\'a annoncée</b>', 'Ni l\'As ni une petite (la règle du cours) : une autre couleur']])}
 <h3>Écouter les enchères avant d'entamer</h3>
 ${TBL(['Les enchères', 'L\'entame'], [['1SA – 3SA', 'votre longue (4e meilleure ou tête de séquence)'], ['1SA – 2♣ – 2♦ – 3SA', 'une <b>majeure</b> : aucun des deux n\'en a 4 cartes'], ['Ils ont deux couleurs et le mort a choisi la seconde (1♠ – 1SA – 2♥ – passe)', '<b>l\'atout</b> : le mort est court à pique, le déclarant veut y couper'], ['Le partenaire a contré une enchère artificielle (Stayman, Texas)', 'la couleur qu\'il a contrée'], ['Ils sont au chelem', 'une entame <b>sûre</b> ; l\'As seulement si l\'on a un second pli à côté']])}
 ${KEEP('Bonnes : partenaire, séquence, longue (SA), singleton ou atout (couleur). Mauvaises : sous un As, dans une fourchette, sous un Roi, doubleton d\'honneur, As sec à SA, leur couleur, atout singleton.')}
@@ -16852,17 +16852,19 @@ const F4 = [
   { o1: 'D', r1: 'S', o2: 'C', f: 'H' }, { o1: 'H', r1: 'S', o2: 'C', f: 'D' }];
 const f4Seq = q => `Votre partenaire ouvre <b>1${SYM[q.o1]}</b>, vous répondez <b>1${SYM[q.r1]}</b>, il redemande <b>${q.o2 === 'S' ? '1' : '2'}${SYM[q.o2]}</b>. Les adversaires passent.`;
 function f4Fit(h, q) { if (q.o2 === 'S' && n(h, 'S') >= 4) return '4S'; if (q.o1 === 'H' && n(h, 'H') >= 3) return '4H'; return null; }
+// répéter sa couleur d'ouverture par-dessus la 4e couleur : au palier de 2 si elle est plus chère, sinon au palier de 3
+const f4Re = q => ('CDHS'.indexOf(q.o1) > 'CDHS'.indexOf(q.f) ? '2' : '3') + q.o1;
 function genF4() {
   const q = pick(F4), T = pick(['faire', 'faire', 'pas', 'lire']), f = q.f;
   if (T === 'lire') {
     // je suis l'ouvreur ; mon partenaire dit la 4e couleur
     const L = q.r1, h = chGen({ shape: { [q.o1]: [q.o1 === 'H' ? 5 : 4, 6], [q.o2]: q.o2 === 'S' ? [4, 4] : [4, 5], [L]: [0, 3] }, hcp: [12, 16] }, h => !(q.o1 === 'D' && q.o2 === 'C' && n(h, 'C') > n(h, 'D')) && !(q.o1 === 'C' && n(h, 'D') >= 4) && !(q.o1 !== 'H' && n(h, 'H') >= 5)); if (!h) return genF4();
     const fit3 = n(h, L) === 3, st = arret(h[f]);
-    const good = fit3 ? '2' + L : st ? '2N' : '2' + q.o1;
+    const good = fit3 ? '2' + L : st ? '2N' : f4Re(q);
     const aucs = `Vous ouvrez <b>1${SYM[q.o1]}</b>, votre partenaire répond <b>1${SYM[L]}</b>, vous redemandez <b>${q.o2 === 'S' ? '1' : '2'}${SYM[q.o2]}</b>. Il dit maintenant <b>2${SYM[f]}</b>, la 4e couleur.`;
     const rule = `Après la 4e couleur, l'ouvreur répond dans cet ordre : <b>1.</b> 3 cartes dans la majeure du répondant → je la soutiens ; <b>2.</b> un arrêt dans la 4e couleur → SA ; <b>3.</b> sinon, je décris : je répète ma couleur longue.`;
-    const why = fit3 ? `Vous avez <b>3 ${NOMS[L]}</b> : votre partenaire en a 5 peut-être, il cherche le fit 5-3. Soutenez : <b>2${SYM[L]}</b>.` : st ? `Pas 3 ${NOMS[L]}, mais un <b>arrêt à ${NOM[f]}</b> (${h[f].map(rk).join(' ')}) : c'est exactement ce qu'il cherche pour jouer à SA → <b>2SA</b>.` : `Ni 3 ${NOMS[L]}, ni arrêt à ${NOM[f]} : vous décrivez votre main en répétant votre couleur longue, <b>2${SYM[q.o1]}</b>. Votre partenaire en saura un peu plus.`;
-    const opts = [['2' + L, `2${SYM[L]} : 3 cartes dans sa majeure`], ['2N', '2SA : un arrêt à ' + NOM[f]], ['2' + q.o1, `2${SYM[q.o1]} : je répète ma couleur`], ['P', 'Passe : il a des ' + NOMS[f]]];
+    const why = fit3 ? `Vous avez <b>3 ${NOMS[L]}</b> : votre partenaire en a 5 peut-être, il cherche le fit 5-3. Soutenez : <b>2${SYM[L]}</b>.` : st ? `Pas 3 ${NOMS[L]}, mais un <b>arrêt à ${NOM[f]}</b> (${h[f].map(rk).join(' ')}) : c'est exactement ce qu'il cherche pour jouer à SA → <b>2SA</b>.` : `Ni 3 ${NOMS[L]}, ni arrêt à ${NOM[f]} : vous décrivez votre main en répétant votre couleur longue, <b>${B(f4Re(q))}</b>. Votre partenaire en saura un peu plus.`;
+    const opts = [['2' + L, `2${SYM[L]} : 3 cartes dans sa majeure`], ['2N', '2SA : un arrêt à ' + NOM[f]], [f4Re(q), `${B(f4Re(q))} : je répète ma couleur`], ['P', 'Passe : il a des ' + NOMS[f]]];
     return { p: `${chTag('lire')}${aucs}${chHand(h)}Que dites-vous ?`, o: opts.map(([b, t]) => [t, b === good ? 1 : 0, b === 'P' ? `La 4e couleur est <b>artificielle et forcing de manche</b> : elle ne promet pas de ${NOMS[f]}. On ne passe jamais. ${why}` : (b === good ? '' : 'Non. ') + why + ' ' + rule]) };
   }
   if (T === 'faire') {
@@ -19973,12 +19975,12 @@ function rep16Gen() {
     o = [[B(good), 1, why], [B('2' + shortm), 0, `Non : vous avez ${pl(n(h, shortm), 'carte')} à ${NOM[shortm]} et ${pl(n(h, longm), 'carte')} à ${NOM[longm]} : on nomme la mineure la plus longue.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
   } else if (sub === 'egal') {
     good = '2C'; key = 'egal' + M + lc; tag = 'Autant de trèfles que de carreaux';
-    const why = `${d.txt} : 16 et plus → une mineure d'abord, puis le fit. ${lc} trèfles et ${ld} carreaux : autant des deux. La règle de Nathalie : on annonce la plus longue ; à égalité, <b>trèfle</b> → <b>2♣</b>. Au fond, cela n'a pas beaucoup d'importance : la mineure n'est qu'une étape d'attente, c'est le soutien au tour suivant qui compte.`;
-    o = [[B(good), 1, why], [B('2D'), 0, `Non : à égalité de longueur, on annonce trèfle, la moins chère (règle de Nathalie). 2♦ n'est pas une faute grave : ce n'est qu'une étape d'attente.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
+    const why = `${d.txt} : 16 et plus → une mineure d'abord, puis le fit. ${lc} trèfles et ${ld} carreaux : autant des deux. La règle : on annonce la plus longue ; à égalité, <b>trèfle</b> → <b>2♣</b>. Au fond, cela n'a pas beaucoup d'importance : la mineure n'est qu'une étape d'attente, c'est le soutien au tour suivant qui compte.`;
+    o = [[B(good), 1, why], [B('2D'), 0, `Non : à égalité de longueur, on annonce trèfle, la moins chère. 2♦ n'est pas une faute grave : ce n'est qu'une étape d'attente.`], [B('4' + M), 0, no4], [B('3' + M), 0, no3]];
   } else if (sub === 'pique') {
     good = '1S'; key = 'pique'; tag = 'Le fit à cœur et 4 piques';
     const mm = Math.max(lc, ld) >= 4 ? '2' + longm : '2C';
-    const why = `${d.txt} : 16 et plus avec le fit à cœur… mais aussi 4 piques. <b>1♠</b> d'abord : c'est moins cher que 2♣ ou 2♦, forcing aussi, et vous ne perdez pas un fit 4-4 à pique. Vous soutiendrez les cœurs au tour suivant. (Réponse à confirmer avec Nathalie.)`;
+    const why = `${d.txt} : 16 et plus avec le fit à cœur… mais aussi 4 piques. <b>1♠</b> d'abord : c'est moins cher que 2♣ ou 2♦, forcing aussi, et vous ne perdez pas un fit 4-4 à pique. Vous soutiendrez les cœurs au tour suivant. (Réponse à confirmer avec <span class="noprof">votre professeur</span>.)`;
     o = [[B(good), 1, why], [B(mm), 0, `Non : avec 4 piques, on les montre d'abord au palier de 1, forcing. La mineure ne sert que sans 4 piques.`], [B('4H'), 0, no4], [B('3H'), 0, no3]];
   } else {
     good = '4' + M; key = 'manche' + M; tag = '13 à 15 ou 16 et plus ?';
@@ -22028,7 +22030,7 @@ document.addEventListener('click', e => {
 // v287 — C-D-I : l'ordre de préférence et l'ordre de jeu (8 questions)
 const CDIT_L = (n, s) => `<div class="cdil"><b>${n}</b> : ${s}</div>`;
 const SQ_CDIT = [
-  { p: `<b>La donne de chez Nathalie, recomposée.</b> Vous jouez <b>4♠</b> en Sud (25 H à deux). Est, qui a six trèfles, a encaissé le Roi et l'As de trèfle, puis rejoué trèfle : vous avez coupé de la Dame d'atout. Vous avez joué l'As de cœur, coupé un cœur au mort, puis vous êtes revenu en main par l'As d'atout. Il vous reste :${CDIT_L('Nord (le mort)', '♠ R 6 · ♦ A D V 7 6')}${CDIT_L('Sud (vous)', '♠ 7 4 · ♥ R 5 · ♦ 5 4 3')}Il vous faut encore 6 levées sur 7. Que jouez-vous ?`,
+  { p: `<b>Une donne jouée en club, recomposée.</b> Vous jouez <b>4♠</b> en Sud (25 H à deux). Est, qui a six trèfles, a encaissé le Roi et l'As de trèfle, puis rejoué trèfle : vous avez coupé de la Dame d'atout. Vous avez joué l'As de cœur, coupé un cœur au mort, puis vous êtes revenu en main par l'As d'atout. Il vous reste :${CDIT_L('Nord (le mort)', '♠ R 6 · ♦ A D V 7 6')}${CDIT_L('Sud (vous)', '♠ 7 4 · ♥ R 5 · ♦ 5 4 3')}Il vous faut encore 6 levées sur 7. Que jouez-vous ?`,
     o: [['Carreau vers le mort, et l\'impasse au Valet', 1, 'C\'est le moment : vous êtes <b>en main</b>, et l\'impasse doit partir de chez vous (vers A D V). Le Roi de carreau est chez Ouest : le Valet gagne. Ensuite, le Roi d\'atout et les carreaux : 10 levées, même contre la meilleure défense.<br>C\'est la leçon de la donne : <b>l\'impasse se fait entre les deux coupes</b>, tant que vous avez la main du bon côté.'],
       ['Le 5 de cœur, pour la 2e coupe au mort', 0, 'Non : c\'est la ligne qui chute d\'une levée. Après cette coupe, vous êtes au mort, et il vous manque une remontée en main pour faire l\'impasse et encaisser vos carreaux : 9 levées au mieux, même en jouant parfaitement ensuite. Couper d\'abord <b>toutes</b> les perdantes, c\'était appliquer C-D-I comme un ordre de jeu ; il fallait le lire comme un ordre de préférence.'],
       ['Carreau vers l\'As du mort, puis la Dame, sans impasse', 0, 'Non : avec A D V face à trois petites, le Roi manquant se prend par l\'impasse (il faut partir de la main d\'en face). En tirant l\'As, vous laissez le Roi d\'Ouest gagner une levée : 9 levées, une de chute.']] },
@@ -22560,8 +22562,8 @@ function sysBaseHtml() {
   try {
     const h1 = app.querySelector('.top h1'); if (h1) h1.textContent = 'Mon système';
     const intro = app.querySelector('.sysintro');
-    if (intro) intro.innerHTML = `Le système par défaut est <b>celui du cours de Nathalie</b>. Gardez-le pour apprendre ; adaptez-le si vous jouez avec d'autres conventions. Le cours, les exercices, les explications et vos robots (partenaire et adversaires) suivent vos réglages.`;
-    if (open === 'welcome' && intro) intro.insertAdjacentHTML('beforebegin', `<div class="card syswel"><h2>👋 Avant de commencer : votre système</h2><p>Au bridge, les deux partenaires s'entendent sur leurs <b>conventions</b>. L'application suit par défaut le <b>système du cours de Nathalie</b> : rien à régler pour apprendre.</p><p>Si vous jouez avec d'autres conventions, changez-les ici. Vous retrouverez cette page à tout moment dans <b>Mon système</b>.</p><div class="acts"><button class="btn" data-nav="menu">✓ C'est parfait, on commence</button></div></div>`);
+    if (intro) intro.innerHTML = `Le système par défaut est <b>celui du cours</b>. Gardez-le pour apprendre ; adaptez-le si vous jouez avec d'autres conventions. Le cours, les exercices, les explications et vos robots (partenaire et adversaires) suivent vos réglages.`;
+    if (open === 'welcome' && intro) intro.insertAdjacentHTML('beforebegin', `<div class="card syswel"><h2>👋 Avant de commencer : votre système</h2><p>Au bridge, les deux partenaires s'entendent sur leurs <b>conventions</b>. L'application suit par défaut le <b>système du cours</b> : rien à régler pour apprendre.</p><p>Si vous jouez avec d'autres conventions, changez-les ici. Vous retrouverez cette page à tout moment dans <b>Mon système</b>.</p><div class="acts"><button class="btn" data-nav="menu">✓ C'est parfait, on commence</button></div></div>`);
     const base = app.querySelector('.sysbase'); if (base) base.insertAdjacentHTML('afterend', sysBaseHtml());
     app.querySelectorAll('.fitopts').forEach(f => { const c = f.closest('.card'); if (c && !c.classList.contains('sysch')) c.remove(); });
     const g = [...app.querySelectorAll('.sysw .grp')].find(x => /conventions au choix/i.test(x.textContent)); if (g) g.textContent = 'Les conventions plus avancées';
@@ -24869,7 +24871,7 @@ const PANEL = [
     ['4♠', 0, 'Avec 13 H réguliers et un partenaire qui a fait un soutien simple, la manche est très improbable.']] },
   { id: 'p03', cat: 'L\'ouverture limite', vul: 'none', d: 'S', a: [], h: 'KQT97.AJ863.5.84', q: 'Vous êtes donneur. Que faites-vous ?', nat: 1, o: [
     ['1♠', 10, 'La règle des 20 : 10 H + 5 + 5 = 20. Deux couleurs de 5 cartes avec des honneurs dedans, c\'est une main qui fait beaucoup de levées : on ouvre, de la plus haute des deux 5es.'],
-    ['Passe', 7, 'Si le système exige 12 H pour ouvrir, c\'est la réponse « réglementaire » : les robots de l\'application passent ici. À trancher avec Nathalie.'],
+    ['Passe', 7, 'Si le système exige 12 H pour ouvrir, c\'est la réponse « réglementaire » : les robots de l\'application passent ici. À trancher avec <span class="noprof">votre professeur</span>.'],
     ['1♥', 0, 'Avec deux couleurs de 5 cartes, on ouvre de la plus haute : 1♠, puis on nomme les cœurs.'],
     ['2♠', 0, 'Le deux faible promet une 6e, et surtout pas une 5e majeure annexe.']] },
   { id: 'p04', cat: 'Les réponses à 1SA', vul: 'ew', d: 'N', a: ['1N', 'P'], h: 'J8642.Q973.52.86', q: 'Vous avez 3 H. Que répondez-vous ?', o: [
@@ -24977,7 +24979,7 @@ function panelRender() {
   const P = PNL, p = P.L[P.i], tu = PTU(), S = panelST();
   const auc = p.a.length || p.d ? (p.a.length ? aucSimple(p.d, p.a, 'S', !P.ans && !/entame|Vous entamez/i.test(p.q)) : '') : '';
   const opts = P.ans == null ? `<div class="pnlopts">${p.o.map((o, i) => `<button class="reason" data-pnl="${i}">${o[0]}</button>`).join('')}</div>`
-    : `<div class="pnlres">${p.o.map((o, i) => [o, i]).sort((a, b) => b[0][1] - a[0][1]).map(([o, i]) => `<div class="pnlrow s${o[1]}${i === P.ans ? ' me' : ''}"><div class="pnlsc">${o[1]}</div><div><b>${o[0]}</b>${i === P.ans ? ` <span class="small">· ${tu ? 'ton choix' : 'votre choix'}</span>` : ''}<p>${o[2]}</p></div></div>`).join('')}${p.nat ? '<p class="small">⚖️ Cas soumis à Nathalie : la note pourra changer après son avis.</p>' : ''}<div class="acts"><button class="btn" data-pnlnext="1">${P.i + 1 >= P.L.length ? 'Voir ma note' : 'Problème suivant ›'}</button></div></div>`;
+    : `<div class="pnlres">${p.o.map((o, i) => [o, i]).sort((a, b) => b[0][1] - a[0][1]).map(([o, i]) => `<div class="pnlrow s${o[1]}${i === P.ans ? ' me' : ''}"><div class="pnlsc">${o[1]}</div><div><b>${o[0]}</b>${i === P.ans ? ` <span class="small">· ${tu ? 'ton choix' : 'votre choix'}</span>` : ''}<p>${o[2]}</p></div></div>`).join('')}${p.nat ? '<p class="small">⚖️ Cas à soumettre à <span class="noprof">votre professeur</span> : la note pourra changer après son avis.</p>' : ''}<div class="acts"><button class="btn" data-pnlnext="1">${P.i + 1 >= P.L.length ? 'Voir ma note' : 'Problème suivant ›'}</button></div></div>`;
   show(`${topBar('🧐 Le panel d\'experts', `Problème ${P.i + 1} / ${P.L.length} · ${P.pts} pts`, 'menu')}<div class="wrap pnl">
    <div class="card"><div class="small pnlcat">${p.cat}${p.nat ? ' · ⚖️' : ''}</div><div class="sit">${p.a.length || !p.sit ? `Donneur : ${SEATNAME[p.d]} · Vulnérable : <b>${vulTxt(p.vul)}</b>${p.sit ? '<br>' : ''}` : ''}${p.sit || ''}</div>${auc}<div class="label" style="margin-top:8px">${tu ? 'Ta main' : 'Votre main'} · Sud · ${hcp(panelHand(p.h))} H</div>${cardsHand(panelHand(p.h))}<div class="q" style="margin-top:10px">${p.q}</div>${opts}</div>
    ${P.ans == null ? `<p class="small pnlhow">Plusieurs réponses se défendent. Le panel les note sur 10 : 10 pour la meilleure, 7 pour une bonne alternative, 3 pour une réponse discutable, 0 pour une erreur.</p>` : ''}</div>`);
@@ -25270,7 +25272,7 @@ function liveScreen(S) {
   if (!S || !S.it) return `<div class="lvwait"><div class="pw1">♣ <span class="r">♦</span> <span class="r">♥</span> ♠</div><h2>Le direct</h2><p>En attente de l'enseignant…</p></div>`;
   const it = S.it, k = S.step;
   if (it.kind === 'panel') {
-    return `<div class="lv"><div class="lvcat">${it.cat}</div><div class="lvgrid"><div><div class="lvsit">${it.sit}</div>${it.auc}<div class="lvlab">Sud · ${it.hcp} H</div>${it.hand}</div><div><div class="lvq">${it.q}</div>${k >= 1 ? liveOpts(it.o, S.votes, k >= 2) : '<p class="lvhint">Réfléchissez… le vote arrive.</p>'}${k === 1 ? '<p class="lvhint">✋ Levez la main pour votre réponse.</p>' : ''}${k >= 2 && it.nat ? '<p class="lvhint">⚖️ Cas encore soumis à l\'avis de Nathalie.</p>' : ''}</div></div></div>`;
+    return `<div class="lv"><div class="lvcat">${it.cat}</div><div class="lvgrid"><div><div class="lvsit">${it.sit}</div>${it.auc}<div class="lvlab">Sud · ${it.hcp} H</div>${it.hand}</div><div><div class="lvq">${it.q}</div>${k >= 1 ? liveOpts(it.o, S.votes, k >= 2) : '<p class="lvhint">Réfléchissez… le vote arrive.</p>'}${k === 1 ? '<p class="lvhint">✋ Levez la main pour votre réponse.</p>' : ''}${k >= 2 && it.nat ? '<p class="lvhint">⚖️ Cas à soumettre à <span class="noprof">votre professeur</span>.</p>' : ''}</div></div></div>`;
   }
   const sh = n => k >= n;
   let right = '';
@@ -25390,7 +25392,7 @@ try { const [, c] = cFind('e9'); if (c && !/Une donne complète/.test(c.th)) { c
 // ====================================================================
 const ECOLE = [
   { id: 's1', ic: '🧭', t: 'Le check-up', ch: ['o2r'], duel: ['niveau', 'pmhall'], panel: ['p03', 'p05'], table: { k: 'duo', th: 'libre' },
-    mot: 'Avant de vous apprendre quoi que ce soit, je veux savoir ce que vous savez déjà. Pas de panique : un check-up n\'a jamais fait de mal à personne, sauf au portefeuille du médecin. Ce soir, on révise les ouvertures du système de Nathalie, puis un premier duel pour voir qui des deux tient la corde.',
+    mot: 'Avant de vous apprendre quoi que ce soit, je veux savoir ce que vous savez déjà. Pas de panique : un check-up n\'a jamais fait de mal à personne, sauf au portefeuille du médecin. Ce soir, on révise les ouvertures de notre système, puis un premier duel pour voir qui des deux tient la corde.',
     keep: ['On ouvre à partir de 12 H (ou la règle des 20), 1SA = 15-17 régulier, la majeure promet 5 cartes.', 'Avant chaque enchère : combien de points, quelle forme, quelle couleur ?'] },
   { id: 's2', ic: '🔑', t: '1SA, la porte d\'entrée', ch: ['d2', 'd3'], duel: ['pmh6', 'msa6', 'rep6'], panel: ['p04', 'p13', 'p19'], table: { k: 'duo', th: 'sa' },
     mot: 'Quand votre partenaire ouvre de 1SA, il vous tend un plan de la maison : 15 à 17 points, une main régulière. À vous de choisir la pièce. Le Stayman cherche le fit 4-4, le Texas fait jouer la main forte. Ce soir, on ne laisse plus jamais un fit majeur dans le placard.',
@@ -25485,7 +25487,7 @@ function duelScreen(S) {
 function duelSay(q, a, b, N) {
   const okA = q.o[a] && q.o[a].sc >= 10, okB = q.o[b] && q.o[b].sc >= 10;
   if (q.panel) { const sa = q.o[a] ? q.o[a].sc : 0, sb = q.o[b] ? q.o[b].sc : 0; return sa === sb ? `Même note pour vous deux : ${sa}/10. Le panel aime quand le couple est d'accord.` : `${sa > sb ? escA(N.a) : escA(N.b)} prend l'avantage du panel : ${Math.max(sa, sb)} contre ${Math.min(sa, sb)}.`; }
-  if (okA && okB) return pick(['Duo parfait. Vous lisez dans les pensées l\'un de l\'autre ?', 'Tous les deux justes : le système de Nathalie rentre.', 'Parfait, et en stéréo.']);
+  if (okA && okB) return pick(['Duo parfait. Vous lisez dans les pensées l\'un de l\'autre ?', 'Tous les deux justes : le système rentre.', 'Parfait, et en stéréo.']);
   if (!okA && !okB) return pick(['Tous les deux à côté : c\'est le moment de lire l\'explication ensemble, sans se disputer.', 'Raté en duo : au moins, personne ne peut se moquer de l\'autre.', 'Zéro partout : relisez la bonne réponse, elle reviendra.']);
   return `${okA ? escA(N.a) : escA(N.b)} marque. ${okA ? escA(N.b) : escA(N.a)}, ${pick(['ce n\'est que partie remise.', 'on se rattrape à la suivante ?', 'lisez bien l\'explication : elle reviendra.'])}`;
 }
@@ -25735,7 +25737,7 @@ function crsAct(a, v) {
   if (a === 'ex') { const ex = ((S.html || '').match(/<div class="ex">([\s\S]*?)<\/div>/) || [])[1]; if (ex) voxSay('[[en:The example, once more.]] ' + ex, null, t => { C.sub = t; crsSend(); }); return; }
   if (a === 'find') { const q = (document.getElementById('crsq') || {}).value || C.q || ''; C.q = q; if (!q.trim()) return;
     const R = srSearch(q).slice(0, 3);
-    if (!R.length) { C.res = `<p>${MISS} : « Je n'ai rien dans mes notes sur ce point. Gardez la question : vous la poserez à Nathalie, ou à Claude. »</p>`; crsPaint(); voxSay('[[en:Oh dear.]] Je n\'ai rien dans mes notes sur ce point. Gardez la question pour plus tard.'); return; }
+    if (!R.length) { C.res = `<p>${MISS} : « Je n'ai rien dans mes notes sur ce point. Gardez la question : vous la poserez à <span class="noprof">votre professeur</span>, ou à Claude. »</p>`; crsPaint(); voxSay('[[en:Oh dear.]] Je n\'ai rien dans mes notes sur ce point. Gardez la question pour plus tard.'); return; }
     C.resR = R; C.res = R.map((r, k) => `<div class="csres"><b>${r.e.t}</b>${r.e.ty === 'top' && r.e.T && r.e.T.a ? `<p class="small">${r.e.T.a}</p>` : ''}<div class="acts"><button class="btn sec small" data-crs="say" data-v="${k}">🔊 Écouter la réponse</button><button class="btn sec small" data-crs="open" data-v="${k}">📖 Voir en détail</button></div></div>`).join('');
     crsPaint(); crsAct('say', 0); return; }
   if (a === 'say') { const r = (C.resR || [])[+v]; if (!r) return; const T = r.e.T || {}; const txt = T.a || (r.e.d || '') || r.e.t; voxSay(`[[en:${pick(['Excellent question.', 'Good question, my dear.', 'Ah, I was hoping someone would ask.'])}]] ${r.e.t}. ${txt}`, null, t => { C.sub = t; crsSend(); const el = document.getElementById('crssub'); if (el) el.textContent = '🎙️ ' + voxClean(t); }); return; }
@@ -25790,7 +25792,7 @@ ecoSess = function (id) {
   if (a === 'crs') return crsStart(ECS);
   if (a === 'tv') { const r = ecoST().s[ECS.id] = ecoST().s[ECS.id] || {}; r.table = 1; save(); return ecoTV(); }
   return _ea.apply(this, arguments); }; }
-{ const _eb = ecoBilan; ecoBilan = function () { _eb.apply(this, arguments); try { const E = ecoST(), qs = (E.qs || []).filter(q => q.s === ECS.id); if (qs.length) { const w = app.querySelector('.wrap.eco'); const c = w && w.querySelectorAll('.card')[1]; if (c) c.insertAdjacentHTML('afterend', `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(pendant « ${q.t} »)</span></li>`).join('')}</ul><p class="small">À poser à Nathalie, ou à Claude dans la conversation.</p></div>`); } } catch (e) { } }; }
+{ const _eb = ecoBilan; ecoBilan = function () { _eb.apply(this, arguments); try { const E = ecoST(), qs = (E.qs || []).filter(q => q.s === ECS.id); if (qs.length) { const w = app.querySelector('.wrap.eco'); const c = w && w.querySelectorAll('.card')[1]; if (c) c.insertAdjacentHTML('afterend', `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(pendant « ${q.t} »)</span></li>`).join('')}</ul><p class="small">À poser à <span class="noprof">votre professeur</span>, ou à Claude dans la conversation.</p></div>`); } } catch (e) { } }; }
 { const _eh = ecoHome; ecoHome = function () { voxStop(); _eh.apply(this, arguments); try { const h = app.querySelector('.ecohero'); if (h) { h.querySelector('h2').innerHTML = `${PROF_IC} ${MISS} vous attend à bord, ${escA(ecoNames().a)} et ${escA(ecoNames().b)}.`; const p = h.querySelector('p'); if (p) p.innerHTML = `Douze escales sur le Nil à bord du Vapeur Caroline, du Caire à Abou Simbel, de « je sais jouer » jusqu'au squeeze. À chaque escale : <b>le cours de ${MISS}</b>, donné à voix haute sur la TV (levez la main pour l'interrompre), <b>le duel</b>, <b>les donnes de la leçon</b>, puis <b>le bilan</b>.`; }
   app.querySelectorAll('.eco .menu .tile').forEach((t, k) => { const b = t.querySelector('.tt b'); if (b && ECOLE[k]) b.textContent = `${k + 1}. ${ESCALES[k]} · ${ECOLE[k].t}`; }); } catch (e) { } }; }
 
@@ -26209,7 +26211,7 @@ function progBilan() {
   show(`${topBar(`${X.ic} Séance ${i + 1} · Le bilan`, `${escA(N.a)} et ${escA(N.b)}`, 'prog')}<div class="wrap eco">
    <div class="card win"><h2>🏅 Séance ${i + 1} terminée</h2><p>🗣️ ${X.enc}<br>🃏 ${X.carte}</p></div>
    <div class="card"><div class="label">${PROF_IC} Ce qu'il faut retenir</div><ul class="notes">${X.keep.map(k => `<li>${k}</li>`).join('')}</ul></div>
-   ${qs.length ? `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(${escA(q.t || '')})</span></li>`).join('')}</ul><p class="small">À poser à Nathalie, ou à Claude.</p></div>` : ''}
+   ${qs.length ? `<div class="card"><div class="label">✋ Vos questions gardées</div><ul class="notes">${qs.map(q => `<li>${escA(q.q)} <span class="small">(${escA(q.t || '')})</span></li>`).join('')}</ul><p class="small">À poser à <span class="noprof">votre professeur</span>, ou à Claude.</p></div>` : ''}
    <div class="card"><div class="label">📅 D'ici la prochaine séance : 10 minutes par jour</div><p class="small">Chacun sur son téléphone : <b>« Aujourd'hui »</b> d'abord (ce que vous avez raté revient au bon moment), puis une de ces batteries. Peu, mais chaque jour : c'est ainsi que l'enchère devient un réflexe.</p><div class="acts">${dv}</div></div>
    <div class="acts">${next ? `<button class="btn" data-prog="sess" data-v="${next.id}">Séance ${i + 2} : ${next.t} ›</button>` : '<p><b>Les six premières séances sont faites. La suite s\'écrit avec vous.</b></p>'}<button class="btn sec" data-prog="home">Le Programme</button></div></div>`);
 }
@@ -30445,6 +30447,33 @@ T2_BATS.danger = { ic: '🎯', t: 'L\'adversaire dangereux', d: 'Qui peut me fai
 T2_BATS.plan = { ic: '🧭', t: 'Le bon plan', d: 'À la couleur : couper, purger, défausser, ou laisser l\'atout maître', n: 8, gen: gen10(jbGen('plan', ['coupe', 'purge', 'defa', 'huit', 'neuf', 'maitre'])) };
 // les fiches de théorie gardent leur exercice, désormais en vraie donne
 { const _p = pCardPool, K = { P1: 'debl', P3: 'coupe', P4: 'as', P5: 'defa' }; pCardPool = function (id) { const r = _p.apply(this, arguments); if (K[id]) { const q = jbQ(K[id]); if (q) r.push({ b: id === 'P1' || id === 'P4' ? 'alc' : 'plan', q: { p: q.p, o: q.o } }); } return r; }; }
+
+
+// ====================================================================
+//  v420 — LES ROBOTS JOUENT LA 4e COULEUR FORCING (si elle est activée dans « Mon système »)
+// ====================================================================
+CONV.quatrieme.eng = true;
+CONV.quatrieme.d = 'Quand les trois premières couleurs ont été nommées, la quatrième ne promet rien : elle montre 12 H et plus, et demande au partenaire de décrire sa main. Il répond dans cet ordre : 3 cartes dans ma majeure, un arrêt pour Sans-Atout, sinon il répète sa couleur.';
+const f4Dec = (h, q) => { const v = hcp(h); return v >= 12 && !arret(h[q.f]) && !f4Fit(h, q) && n(h, q.o1) <= 3 && n(h, q.o2) <= 3 && n(h, q.r1) <= 5; };
+const f4Op = (h, q) => n(h, q.r1) === 3 ? ['2' + q.r1, `3 ${NOMS[q.r1]} : je soutiens sa majeure → ${B('2' + q.r1)}.`] : arret(h[q.f]) ? ['2N', `Pas 3 ${NOMS[q.r1]}, mais un arrêt à ${NOM[q.f]} → 2SA.`] : [f4Re(q), `Ni 3 ${NOMS[q.r1]}, ni arrêt à ${NOM[q.f]} : je répète ma couleur → ${B(f4Re(q))}.`];
+// la décision finale du répondant
+const f4Fin = (h, q, b) => { const M = q.r1, k = n(h, M), v = hcp(h);
+  if (b === '2' + M) return ['4' + M, k >= 5 ? `Le fit 5-3 est trouvé → ${B('4' + M)}.` : `Il a 3 ${NOMS[M]} et personne n'a montré d'arrêt à ${NOM[q.f]} : mieux vaut le fit 4-3 que 3SA → ${B('4' + M)}.`];
+  if (b === '2N') return v >= 20 ? ['6N', `${v} H en face d'une ouverture, et l'arrêt est là → 6SA.`] : ['3N', `Il a l'arrêt à ${NOM[q.f]} → 3SA.`];
+  if (q.o1 === 'H' && n(h, 'H') === 2) return ['4H', 'Pas d\'arrêt chez nous : ses 5 cœurs et mes 2 font la manche → 4♥.'];
+  if (k >= 5) return ['4' + M, `Pas d'arrêt à ${NOM[q.f]} : mes ${k} ${NOMS[M]} seront l'atout → ${B('4' + M)}.`];
+  if (!isMaj(q.o1) && n(h, q.o1) >= 3) return ['5' + q.o1, `Pas d'arrêt à ${NOM[q.f]} : le fit à ${NOM[q.o1]}, et la manche → ${B('5' + q.o1)}.`];
+  return ['3N', 'Aucun fit : 3SA reste la manche la plus proche.']; };
+{ const _ca = convAnswer; convAnswer = function (seat, A, c) { try { if (convOn('quatrieme')) {
+  const { h, ours, can, D, side } = c, seq = ours.map(e => e.b), calme = !A.ev.some(e => pairOf(e.s) !== side && e.b !== 'P');
+  const q = calme && ours.length >= 3 && ours[0].s === ours[2].s && ours[1].s !== ours[0].s && F4.find(x => seq[0] === '1' + x.o1 && seq[1] === '1' + x.r1 && seq[2] === (x.o2 === 'S' ? '1' : '2') + x.o2);
+  if (q) { const op = ours[0].s, rp = ours[1].s, rest = seq.slice(3), R = (b, w, m) => can(b) ? D(b, w, 'conv', m || null) : null;
+    if (seat === rp && !rest.length && f4Dec(h, q)) return R('2' + q.f, `${hcp(h)} H, la manche est sûre, mais aucune enchère naturelle et pas d'arrêt à ${NOM[q.f]} → ${B('2' + q.f)}, la 4e couleur : « décris-toi ».`, MM(12, 37, {}, { al: '4e couleur forcing : artificielle, décris-toi' }));
+    if (rest[0] === '2' + q.f) {
+      if (seat === op && rest.length === 1) { const [b, w] = f4Op(h, q); return R(b, w, b === '2N' ? MM(12, 17, {}) : b === '2' + q.r1 ? MM(12, 17, { [q.r1]: 3 }) : MM(12, 17, {})); }
+      if (seat === rp && rest.length === 2) { const [b, w] = f4Fin(h, q, rest[1]); return R(b, w); }
+      if (rest.length >= 3) return R('P', 'La manche est choisie : je passe.'); } } } } catch (e) { console.log('v420', e); }
+  return _ca.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
