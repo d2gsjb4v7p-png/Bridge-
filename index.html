@@ -2819,6 +2819,9 @@ html.lxopen{overflow:hidden}
 
 /* v419 — les quatre jeux, Est et Ouest sur une seule ligne par couleur */
 .jb4 .mtgH{gap:8px 4px}.jb4 .mtr{gap:1px;flex-wrap:nowrap}.jb4 .mtO .mtc.sm,.jb4 .mtE .mtc.sm{min-width:18px;height:27px;font-size:12.5px;padding:0 1px;letter-spacing:-.04em}.jb4 .mtO .mtsy,.jb4 .mtE .mtsy{width:13px}.jb4 .mtm{width:46px;height:54px}.jb4 .mtapH{padding-left:9px;padding-right:9px}.jb4 .mto{display:none}
+
+/* v421 — notre système à deux */
+.card.nsc{padding:0}.card.nsc>summary{display:flex!important;align-items:center;gap:12px;padding:13px 14px!important;margin:0;cursor:pointer;list-style:none}.nsc>summary::-webkit-details-marker{display:none}.nsc>:not(summary){margin-left:16px;margin-right:16px}.nsc>:last-child{margin-bottom:16px}.nsi{font-size:26px;flex:none;width:34px;text-align:center}.ns-c{border:2px solid #c9971f!important}.ns-j{border-left:5px solid #2f8f5b!important}.ns-n{opacity:.72}.nsv{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.nsv p{margin:4px 0}.nsl{margin:0;padding-left:20px}.nsl li{margin:5px 0}.nsn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nsn label{font-size:14px;display:grid;gap:4px}.nsn input,#nsin{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}#nsin{margin:10px 0}.nscur{border:2px solid #c9971f!important}.nsfig{padding:8px!important;background:#dfe5e1!important}.nsfig img{display:block;width:100%;max-width:560px;margin:0 auto;box-shadow:0 3px 14px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -7624,7 +7627,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v420';
+const APP_V = 'v421';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -30474,6 +30477,146 @@ const f4Fin = (h, q, b) => { const M = q.r1, k = n(h, M), v = hcp(h);
       if (seat === rp && rest.length === 2) { const [b, w] = f4Fin(h, q, rest[1]); return R(b, w); }
       if (rest.length >= 3) return R('P', 'La manche est choisie : je passe.'); } } } } catch (e) { console.log('v420', e); }
   return _ca.apply(this, arguments); }; }
+
+
+// ====================================================================
+//  v421 — NOTRE SYSTÈME À DEUX : on vote chacun, on apprend une nouveauté à la fois, et la carte A5 suit
+// ====================================================================
+const NSX = [
+  { k: 'def', ic: '🛡️', t: 'Nos accords de défense', now: 1, cv: null, b: ['entcm', 'parite', 'sign'], les: 'd10', d: 'Comment nous nous parlons avec les cartes, quand ce sont eux qui jouent.',
+    ex: () => `<ul class="nsl"><li><b>L'entame :</b> la tête d'une séquence, sinon la 4e meilleure à Sans-Atout.</li><li><b>Sur l'entame du partenaire :</b> grosse puis petite = un nombre pair de cartes.</li><li><b>La défausse :</b> une carte impaire = j'aime cette couleur.</li></ul>`,
+    plus: 'Nous défendons environ une donne sur deux : aucun accord ne sert plus souvent. Et vous les connaissez déjà.', moins: 'Il faut regarder chaque carte du partenaire, à chaque pli. C\'est une habitude à prendre, pas une règle à retenir.' },
+  { k: 'jac', ic: '🎯', t: 'Le 2SA fitté', cv: 'jacoby', b: ['chjac'], les: 'chjac', d: 'Sur 1♥ ou 1♠ : « j\'ai 4 atouts et 13 H ou plus, décris-toi ».',
+    ex: () => nsEx('N', ['1H', 'P'], 'A74.KQ85.KJ62.83', '4 cœurs et 13 H → <b>2SA</b>. Nord dira s\'il a une couleur courte, ou s\'il est fort.'),
+    plus: 'En une seule enchère, le partenaire connaît le fit, la force et la manche. Il reste tout le palier de 3 pour chercher le chelem. Aujourd\'hui, vous sautez à 4 : la place est perdue.', moins: '2SA ne montre plus 11-12 H sans fit : avec cette main, on passe par une nouvelle couleur.' },
+  { k: 'spl', ic: '💥', t: 'Le splinter', cv: 'splinter', b: ['chspl'], les: 'chspl', d: 'Un double saut dans la couleur où je suis court, avec 4 atouts.',
+    ex: () => nsEx('N', ['1S', 'P'], 'KJ74.AQ95.6.KT83', '4 piques, un singleton à carreau, 13 H → <b>4♦</b>. Nord sait que ses petits carreaux ne perdront qu\'une levée.'),
+    plus: 'Il dit tout de suite si les honneurs du partenaire travaillent. Il trouve des chelems avec 26 ou 27 H, et il évite les mauvais.', moins: 'On ne peut plus dire 4♣ ou 4♦ naturellement sur 1♥ ou 1♠. C\'est rare. Les robots ne le jouent pas encore.' },
+  { k: 'csa', ic: '⚔️', t: 'Le Multi-Landy, contre leur 1SA', cv: 'mland', b: ['mland'], les: 'chmland', d: '2♣ = les deux majeures, 2♦ = une majeure de 6 cartes, 2♥ ou 2♠ = 5 cartes et une mineure.',
+    ex: () => nsEx('E', ['1N'], 'KQT84.AJ93.72.84', '5 piques et 4 cœurs, 10 H → <b>2♣</b>. Nord choisit sa meilleure majeure.'),
+    plus: 'Leur 1SA est fréquent, et il gagne souvent si on le laisse jouer. Avec une main distribuée, parler rapporte même quand on chute d\'une levée.', moins: 'Quatre enchères à retenir, et les réponses du partenaire.' },
+  { k: 'cso', ic: '🤝', t: 'Le contre de soutien', cv: 'csout', b: ['csout'], les: 'chcsout', d: 'L\'ouvreur a exactement 3 cartes dans la majeure du répondant : il contre.',
+    ex: () => nsEx('S', ['1D', 'P', '1H', '1S'], 'A74.K85.AQ963.72', 'Exactement 3 cœurs → <b>contre</b>. Avec 4 cœurs, vous auriez dit 2♥.'),
+    plus: 'Le répondant sait tout de suite si le fit est de 7 ou de 8 cartes. Il sait donc s\'il faut lutter ou s\'arrêter.', moins: 'L\'ouvreur ne peut plus contrer pour punir à bas niveau.' },
+  { k: 'dru', ic: '🛑', t: 'Le Drury', late: 1, cv: 'drury', b: ['drury'], les: 'chdrury', d: 'J\'ai passé, le partenaire ouvre 1♥ ou 1♠ en 3e ou 4e position : 2♣ montre le fit et 10 à 12 points.',
+    ex: () => nsEx('S', ['P', 'P', '1S', 'P'], 'K85.A972.KJ4.962', 'Vous avez passé. 3 piques et 11 H → <b>2♣</b>, le Drury. Si Nord a ouvert léger, il s\'arrête à 2♠.'),
+    plus: 'Il permet d\'ouvrir un peu léger en 3e position sans jamais monter trop haut.', moins: '2♣ n\'est plus naturel quand on a d\'abord passé.' },
+  { k: 'leb', ic: '🧭', t: 'Le Lebensohl', late: 1, cv: 'lebensohl', b: ['leb'], les: 'chleb', d: 'Ils interviennent sur notre 1SA : 2SA oblige l\'ouvreur à dire 3♣.',
+    ex: () => nsEx('N', ['1N', '2S'], '72.J6.KT9643.852', '6 carreaux et 4 H : vous voulez jouer 3♦, pas plus → <b>2SA</b>, Nord dit 3♣, vous dites <b>3♦</b>.'),
+    plus: 'On distingue enfin la main faible, qui veut juste jouer, de la main forte, qui veut la manche.', moins: 'C\'est la plus difficile de la liste. À garder pour plus tard.' },
+  { k: 'tru', ic: '🧱', t: 'Le 2SA Truscott', late: 1, cv: 'trusc', b: ['trusc'], les: 'chtrusc', d: 'Le partenaire ouvre 1♥ ou 1♠, l\'adversaire contre : 2SA montre 4 atouts et 10 points ou plus.',
+    ex: () => nsEx('N', ['1S', 'X'], 'KJ85.A7.K964.T83', '4 piques et 11 H, après leur contre → <b>2SA</b>. Avec une main faible et 4 piques, vous auriez dit 3♠ pour les gêner.'),
+    plus: 'Il libère 3♥ et 3♠ pour les mains faibles : on barre les adversaires sans tromper le partenaire.', moins: 'À ne pas confondre avec le 2SA fitté, qui vaut sans intervention.' }];
+function nsEx(d, calls, h, tx) { return `<div class="ex">${aucSimple(d, calls, 'S', true)}${cH(h, 'Votre main')}<p>${tx}</p></div>`; }
+const nsS = () => { const S = ST.ns = ST.ns || {}; S.n = S.n || [(ST.opt.name || '').trim(), '']; S.v = S.v || [{}, {}]; S.st = S.st || {}; if (S.me == null) S.me = 0; if (!S.l) S.l = 'fr'; return S; };
+const nsNm = i => nsS().n[i] || ['Joueur 1', 'Joueur 2'][i], nsG = k => NSX.find(x => x.k === k), nsV = (x, i) => nsS().v[i][x.k], nsOui = x => [0, 1].every(i => 'oe'.includes(nsV(x, i) || '-')), nsNon = x => [0, 1].some(i => nsV(x, i) === 'n');
+const nsConv = (k, on) => { const id = sysId(); ST.opt.conv = ST.opt.conv || {}; ST.opt.conv[id] = ST.opt.conv[id] || {}; ST.opt.conv[id][k] = !!on; };
+const nsSc = x => Math.max(0, ...(x.b || []).map(b => (ST.t2 || {})[b] || 0));
+// une nouveauté à la fois : la première acceptée par les deux, dans l'ordre conseillé
+function nsSync() { const S = nsS(); let neuf = null;
+  NSX.forEach(x => { if (nsNon(x) && S.st[x.k]) { delete S.st[x.k]; if (x.cv) nsConv(x.cv, false); } if (x.now && nsOui(x)) S.st[x.k] = 'j'; if (x.now && !nsOui(x)) delete S.st[x.k]; });
+  // déjà active dans « Mon système » avant cette page : on la considère comme jouée
+  NSX.forEach(x => { if (x.cv && !S.st[x.k] && nsOui(x) && convOn(x.cv)) S.st[x.k] = 'j'; });
+  if (!NSX.some(x => S.st[x.k] === 'c')) { const x = NSX.find(x => !S.st[x.k] && nsOui(x)); if (x) { S.st[x.k] = 'c'; if (x.cv) nsConv(x.cv, true); neuf = x; } } save(); return neuf; }
+const nsEt = x => { const S = nsS(), s = S.st[x.k], a = nsV(x, 0), b = nsV(x, 1); return s === 'j' ? ['✅', 'Sur notre carte', 'j'] : s === 'c' ? ['📖', 'En cours d\'apprentissage', 'c'] : nsNon(x) ? ['✖️', 'Écartée', 'n'] : nsOui(x) ? ['⏳', 'Acceptée, la suivante', 'f'] : a || b ? ['🗳️', `Il manque l'avis de ${escA(nsNm(a ? 1 : 0))}`, 'v'] : ['🗳️', 'À décider', 'v']; };
+function nsRow(x) { const S = nsS(), [ic, tx, c] = nsEt(x), me = S.me, mv = nsV(x, me), ov = nsV(x, 1 - me), sc = nsSc(x), A = { o: 'Oui', e: 'À essayer', n: 'Non' };
+  return `<details class="card nsc ns-${c}" id="ns-${x.k}"${S.open === x.k ? ' open' : ''}><summary><span class="nsi">${x.ic}</span><span class="pqt"><b>${x.t}</b><small>${ic} ${tx}</small></span></summary><p>${x.d}</p>${x.ex()}
+   <p><b>👍 Ce qu'on y gagne.</b> ${x.plus}</p><p><b>👎 Ce que cela coûte.</b> ${x.moins}</p>
+   <div class="nsv"><p class="small"><b>L'avis de ${escA(nsNm(me))}</b></p><div class="npseg">${Object.entries(A).map(([k, t]) => `<button class="${mv === k ? 'on' : ''}" data-nsv="${x.k}" data-v="${k}">${t}</button>`).join('')}</div><p class="small">${ov ? (mv ? `${escA(nsNm(1 - me))} a répondu : <b>${A[ov]}</b>` : `${escA(nsNm(1 - me))} a répondu. Donnez votre avis pour voir le sien.`) : `${escA(nsNm(1 - me))} n'a pas encore répondu.`}</p></div>
+   <div class="acts">${cFind(x.les) && cFind(x.les)[1] ? `<button class="btn sec small" data-cch="${x.les}">📖 La leçon</button>` : ''}${x.b.filter(b => T2_BATS[b]).map(b => `<button class="btn sec small" data-t2="${b}">${T2_BATS[b].ic} ${T2_BATS[b].t}</button>`).join('')}</div>
+   ${c === 'c' ? `<p class="small">${sc ? `Votre meilleur résultat : ${sc} %. ` : ''}Visez 80 % chacun, puis ajoutez-la à la carte.</p><button class="btn" data-nsj="${x.k}">✅ Nous la maîtrisons : sur la carte</button>` : c === 'j' && !x.now ? `<button class="btn sec small" data-nsq="${x.k}">Retirer de la carte, la retravailler</button>` : ''}</details>`; }
+function nsHome(keep) { const S = nsS(), y = window.scrollY, cur = NSX.find(x => S.st[x.k] === 'c'), j = NSX.filter(x => S.st[x.k] === 'j').length, L = NSX.filter(x => !x.late), T = NSX.filter(x => x.late);
+  show(`${topBar('💑 Notre système à deux', cur ? `En cours : ${cur.t}` : 'Choisir ensemble, apprendre une chose à la fois', 'menu')}<div class="wrap nsw noprof">
+   <div class="card"><p>Vous jouez la <b>majeure cinquième</b>, avec Stayman, Texas, Blackwood 5 clés et vos autres conventions du cours. Voici ce que je vous conseille d'y ajouter, <b>dans cet ordre</b>. Chacun donne son avis ; rien n'est activé sans l'accord des deux.</p>
+   <div class="nsn"><label>Joueur 1<input data-nsn="0" maxlength="22" placeholder="Prénom" value="${escA(S.n[0])}"></label><label>Joueur 2<input data-nsn="1" maxlength="22" placeholder="Prénom" value="${escA(S.n[1])}"></label></div>
+   <p class="small"><b>Qui répond en ce moment ?</b></p><div class="npseg">${[0, 1].map(i => `<button class="${S.me === i ? 'on' : ''}" data-nsm="${i}">${escA(nsNm(i))}</button>`).join('')}</div></div>
+   ${cur ? `<div class="card nscur"><b>📖 À apprendre maintenant : ${cur.t}</b><p class="small">Elle est active dans l'application. Les suivantes attendent leur tour.</p><div class="acts">${cur.b.filter(b => T2_BATS[b]).map(b => `<button class="btn small" data-t2="${b}">S'entraîner</button>`).join('')}</div></div>` : ''}
+   <button class="card pbtop" data-nsp="card"><span class="pbic">🪪</span><span><b>Notre carte de convention, format A5</b><small>À montrer aux adversaires. ${j ? 'Elle suit vos choix' : 'Elle est déjà prête'} : en français, néerlandais ou anglais.</small></span></button>
+   <div class="grp">Mes conseils, dans l'ordre</div>${L.map(nsRow).join('')}<div class="grp">Plus tard, quand le reste est acquis</div>${T.map(nsRow).join('')}
+   <div class="card"><h3>Deux téléphones ?</h3><p class="small">Chacun répond sur le sien, puis envoie ses réponses à l'autre. Il suffit de coller le message reçu ici.</p><div class="acts"><button class="btn" data-nsp="send">📤 Envoyer mes réponses</button></div><textarea id="nsin" rows="2" placeholder="Collez ici le message reçu"></textarea><button class="btn sec" data-nsp="get">Lire ses réponses</button></div>
+   <div class="card"><p class="small"><b>Pas dans la liste :</b> le « 2 sur 1 » forcing de manche. Il est très efficace, mais il change presque toutes vos réponses. À décider avec votre professeur.</p><div class="acts"><button class="btn sec small" data-sec="systeme">📜 Mon système et toutes ses options</button></div></div></div>`); if (keep) window.scrollTo(0, y); }
+// le message à envoyer : lisible, avec un code à la fin
+const nsCode = i => `NS1:${NSX.map(x => nsV(x, i) || '-').join('')}:${NSX.map(x => nsS().st[x.k] || '-').join('')}:${encodeURIComponent(nsNm(i))}`;
+const nsMsg = i => `Notre système à deux : l'avis de ${nsNm(i)}\n${NSX.filter(x => nsV(x, i)).map(x => `• ${x.t} : ${{ o: 'oui', e: 'à essayer', n: 'non' }[nsV(x, i)]}`).join('\n')}\n\nCollez tout ce message dans l'application, page « Notre système à deux » :\n${nsCode(i)}`;
+function nsRead(tx) { const m = String(tx || '').match(/NS1:([oen-]+):([jc-]+):([^\s:]*)/); if (!m || m[1].length !== NSX.length) return false; const S = nsS(); let nm = ''; try { nm = decodeURIComponent(m[3]).slice(0, 22); } catch (e) { } let i = 1 - S.me; if (nm && nm === S.n[S.me]) return 'moi'; if (nm && !/^Joueur [12]$/.test(nm)) S.n[i] = nm;
+  NSX.forEach((x, k) => { if (m[1][k] !== '-') S.v[i][x.k] = m[1][k]; else delete S.v[i][x.k]; const s = (m[2] || '')[k]; if (nsOui(x) && s === 'j' && !x.now) { S.st[x.k] = 'j'; if (x.cv) nsConv(x.cv, true); } }); save(); return true; }
+
+// ---------- la carte : son contenu suit les conventions réellement jouées ----------
+const nsRows = l => { const T = (f, n, e) => ({ fr: f, nl: n, en: e })[l], on = k => convOn(k) && !NSX.some(x => x.cv === k && nsS().st[x.k] === 'c'), D4 = sysOpt('d1') !== '3', SA = l === 'en' ? 'NT' : 'SA', bw14 = sysOpt('bw') === '14', two = sysId() === 'deuxsurun', out = [];
+  const sec = (t, L) => out.push([t, L.filter(Boolean)]);
+  sec(T('Ouvertures', 'Openingen', 'Openings'), [
+    ['1♣', D4 ? T('Naturel, parfois 2 cartes', 'Natuurlijk, soms 2 kaarten', 'Natural, may be 2 cards') : T('3 cartes et plus', '3+ kaarten', '3+ cards')],
+    ['1♦', D4 ? T('4 cartes et plus', '4+ kaarten', '4+ cards') : T('3 cartes et plus', '3+ kaarten', '3+ cards')],
+    ['1♥ 1♠', T('5 cartes et plus', '5+ kaarten', '5+ cards')], ['1' + SA, T('15-17 H, régulier', '15-17, evenwichtig', '15-17, balanced')],
+    ['2♣*', T('Fort : 22-23 H, ou main à levées', 'Sterk: 22-23, of veel speelslagen', 'Strong: 22-23, or many playing tricks')],
+    ['2♦*', on('multi') ? T('Multi : 6 cartes dans une majeure, faible', 'Multi: zwakke zeskaart hoog', 'Multi: weak six-card major') : T('24 H et plus, forcing de manche', '24+, mancheforcing', '24+, game forcing')],
+    on('multi') ? null : ['2♥ 2♠', T('Faible : 6 cartes, 6-10 H', 'Zwak: zeskaart, 6-10', 'Weak: six cards, 6-10')], ['2' + SA, T('20-21 H, régulier', '20-21, evenwichtig', '20-21, balanced')], [T('Palier 3', '3-niveau', '3 level'), T('Barrage, 7 cartes', 'Preëmptief, zevenkaart', 'Pre-emptive, seven cards')]]);
+  sec(T('Réponses et suite', 'Antwoorden en vervolg', 'Responses'), [
+    [T('Sur 1', 'Na 1', 'Over 1') + SA, T('Stayman*. Texas* : 2♦ → ♥, 2♥ → ♠', 'Stayman*. Transfers*: 2♦ → ♥, 2♥ → ♠', 'Stayman*. Transfers*: 2♦ → ♥, 2♥ → ♠') + (sysOpt('tm') === 'off' ? '' : ', 2♠ → ♣, 3♣ → ♦')],
+    [T('2 sur 1', '2-over-1', '2 over 1'), two ? T('Forcing de manche', 'Mancheforcing', 'Game forcing') : T('11 H et plus, forcing un tour', '11+, rondeforcing', '11+, forcing one round')],
+    ['1♥ 1♠ – 2' + SA + (on('jacoby') ? '*' : ''), on('jacoby') ? T('4 atouts, 13 H et plus, forcing de manche', '4 troeven, 13+, mancheforcing', '4-card support, 13+, game forcing') : T('Naturel, 11-12 H', 'Natuurlijk, 11-12', 'Natural, 11-12')],
+    on('splinter') && ['Splinters*', T('Double saut : 4 atouts et une courte', 'Dubbele sprong: 4 troeven en een korte kleur', 'Double jump: 4-card support and a shortage')],
+    on('quatrieme') && [T('4e couleur*', '4e kleur*', '4th suit*'), T('Forcing de manche, ne promet rien', 'Mancheforcing, belooft niets', 'Game forcing, artificial')],
+    on('roudi') && ['Roudi*', T('1♣/1♦ – 1♥/1♠ – 1SA : 2♣ relais, 2♦ forcing', '1♣/1♦ – 1♥/1♠ – 1SA: 2♣ relay, 2♦ forcing', 'After 1NT rebid: 2♣ relay, 2♦ game forcing')],
+    on('drury') && ['Drury*', T('Après un passe, 2♣ = fit et 10-12', 'Na een pas: 2♣ = steun en 10-12', 'Passed hand: 2♣ = support, 10-12')],
+    on('smolen') && ['Smolen*', T('Après Stayman : 5-4 majeur, forcing', 'Na Stayman: 5-4 hoog, forcing', 'After Stayman: 5-4 majors, forcing')], on('puppet') && ['Puppet*', T('3♣ sur 2SA : avez-vous 5 cartes ?', '3♣ na 2SA: vijfkaart hoog?', '3♣ over 2NT asks for a 5-card major')], on('satx') && [T('Texas sud-africain*', 'South African Texas*', 'South African Texas*'), '4♣ → ♥, 4♦ → ♠'], on('twalsh') && ['1♣ – 1♦/1♥*', T('Texas : ♥ / ♠', 'Transfer: ♥ / ♠', 'Transfer: ♥ / ♠')]]);
+  sec(T('Chelem', 'Slem', 'Slam'), [['Blackwood*', T(`5 clés : 5♣ = ${bw14 ? '1 ou 4, 5♦ = 0 ou 3' : '0 ou 3, 5♦ = 1 ou 4'}`, `5 keycards: 5♣ = ${bw14 ? '1 of 4, 5♦ = 0 of 3' : '0 of 3, 5♦ = 1 of 4'}`, `5 keycards: 5♣ = ${bw14 ? '1 or 4, 5♦ = 0 or 3' : '0 or 3, 5♦ = 1 or 4'}`)], ['Cue-bids*', T('1er et 2e contrôles mélangés', '1e en 2e controles door elkaar', '1st and 2nd round controls mixed')], on('exclu') && [T('Exclusion*', 'Exclusion*', 'Exclusion*'), T('Saut au palier de 5 : chicane', 'Sprong op 5-niveau: renonce', 'Jump to the 5 level: void')]]);
+  sec(T('Enchères disputées', 'Competitief bieden', 'Competitive bidding'), [
+    [T('Interventions', 'Volgbiedingen', 'Overcalls'), T('Palier 1 : 8 H et 5 cartes. Palier 2 : 11 H et 6 cartes, ou 14 H', '1-niveau: 8+ en vijfkaart. 2-niveau: 11+ en zeskaart, of 14+', '1 level: 8+, 5 cards. 2 level: 11+ and 6 cards, or 14+')],
+    [T('1SA en intervention', '1SA-volgbod', '1NT overcall'), T('16-18 H, avec l\'arrêt', '16-18, met stop', '16-18 with a stopper')],
+    on('spout') && [T('Contre Spoutnik*', 'Negatief doublet*', 'Negative double*'), T('Montre la majeure non nommée', 'Toont de ongeboden hoge kleur', 'Shows the unbid major')],
+    on('bico') && [T('Bicolores* 5-5', 'Tweekleuren* 5-5', 'Two-suiters* 5-5'), T('Michaels (leur couleur), 2SA = les deux moins chères', 'Michaels (hun kleur), 2SA = de twee laagste', 'Michaels cue-bid, 2NT = two lowest')],
+    [T('Contre leur 1SA', 'Tegen hun 1SA', 'Over their 1NT'), on('mland') ? T('2♣* les majeures, 2♦* une majeure 6e, 2♥/2♠* avec une mineure', '2♣* hoge kleuren, 2♦* één zeskaart hoog, 2♥/2♠* met een lage kleur', '2♣* majors, 2♦* one 6-card major, 2♥/2♠* and a minor') : T('Naturel. Contre punitif', 'Natuurlijk. Strafdoublet', 'Natural. Penalty double')],
+    on('csout') && [T('Contre de soutien*', 'Support double*', 'Support double*'), T('Exactement 3 cartes', 'Precies 3 kaarten', 'Exactly 3 cards')], on('lebensohl') && ['Lebensohl*', T('2SA → 3♣, après intervention sur 1SA', '2SA → 3♣, na tussenbod op 1SA', '2NT → 3♣ after interference over 1NT')], on('rubens') && ['Rubensohl*', T('Texas après intervention sur 1SA', 'Transfers na tussenbod op 1SA', 'Transfers after interference over 1NT')], on('trusc') && ['Truscott*', T('Après contre : 2SA = 4 atouts, 10 et plus', 'Na doublet: 2SA = 4 troeven, 10+', 'After a double: 2NT = 4-card support, 10+')], on('leap') && ['Leaping Michaels*', T('4♣/4♦ sur un deux faible : bicolore 5-5', '4♣/4♦ na zwakke twee: 5-5', '4♣/4♦ over a weak two: 5-5')]]);
+  sec(T('Entames et signaux', 'Uitkomsten en signalen', 'Leads and signals'), [
+    [T('À Sans-Atout', 'Tegen SA', 'Versus NT'), T('Tête de séquence, sinon 4e meilleure', 'Top van een serie, anders vierde van boven', 'Top of a sequence, otherwise 4th best')],
+    [T('À la couleur', 'Tegen troefcontract', 'Versus suits'), T('Tête de séquence, As avec As-Roi, singleton. Petites cartes : parité', 'Top van een serie, aas van aas-heer, singleton. Kleintjes: pariteit', 'Top of a sequence, ace from ace-king, singleton. Small cards: count')],
+    [T('Sur l\'entame', 'Op de uitkomst', 'On partner\'s lead'), T('Parité : grosse puis petite = pair', 'Lengte: hoog-laag = even', 'Count: high-low = even')],
+    [T('Défausse*', 'Afgooien*', 'Discards*'), T('Italienne : impaire = j\'aime', 'Italiaans: oneven = aan', 'Italian: odd = encouraging')]]);
+  return out; };
+const nsTit = { fr: ['Carte de convention', 'Majeure cinquième, style naturel', '* enchère ou signal conventionnel'], nl: ['Systeemkaart', 'Vijfkaart hoog, natuurlijk', '* conventionele bieding of signaal'], en: ['Convention card', 'Five-card majors, natural', '* conventional bid or signal'] };
+// le dessin : A5 à 300 points par pouce ; la taille du texte s'ajuste pour que tout tienne
+function nsDraw(l) { const W = 1748, H = 2480, M = 92, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), F = (w, s) => `${w} ${s}px "Nunito Sans","Helvetica Neue",Arial,sans-serif`, R = nsRows(l), SC = { '♠': '#0b0b0b', '♥': '#a8071a', '♦': '#d06a00', '♣': '#4c5560' };
+  const wrap = (t, w, f) => { c.font = f; const o = []; let L = ''; t.replace(/ ([:;?!])/g, '\u00a0$1').split(' ').forEach(x => { const n = L ? L + ' ' + x : x; if (c.measureText(n).width > w && L) { o.push(L); L = x; } else L = n; }); if (L) o.push(L); return o; };
+  const ink = (t, x, y, f, col) => { c.font = f; t.split(/([♠♥♦♣])/).forEach(p => { if (!p) return; c.fillStyle = SC[p] || col; const s = SC[p] ? p + '\uFE0E' : p; c.fillText(s, x, y); x += c.measureText(s).width; }); };
+  const lay = (s, go) => { const lh = Math.round(s * 1.27), lw = 430, x1 = M + lw + 22, w = W - M - x1; let y = 348; c.textBaseline = 'alphabetic';
+    R.forEach(([t, L]) => { y += Math.round(s * .62); if (go) { c.fillStyle = '#14533f'; c.fillRect(M, y, W - 2 * M, Math.round(s * 1.42)); ink(t.toUpperCase(), M + 18, y + Math.round(s * 1.05), F(800, Math.round(s * .92)), '#fff'); } y += Math.round(s * 1.42) + Math.round(s * .25);
+      L.forEach(([a, b], i) => { const A = wrap(a, lw, F(800, s)), B = wrap(b, w, F(500, s)), n = Math.max(A.length, B.length), h = n * lh + Math.round(s * .22); if (go) { if (i % 2) { c.fillStyle = '#f0f4f1'; c.fillRect(M, y, W - 2 * M, h); } A.forEach((z, k) => ink(z, M + 18, y + Math.round(s * 1.02) + k * lh, F(800, s), '#111')); B.forEach((z, k) => ink(z, x1, y + Math.round(s * 1.02) + k * lh, F(500, s), '#111')); } y += h; }); }); return y; };
+  let s = 46; while (s > 28 && lay(s, false) > H - 128) s--;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); const T = nsTit[l], nm = [0, 1].map(i => nsS().n[i]).filter(Boolean).join('  –  ');
+  c.textBaseline = 'alphabetic'; c.fillStyle = '#14533f'; c.font = F(800, 84); c.fillText(T[0], M, 168); c.fillStyle = '#111'; c.font = F(800, 52); c.fillText(nm || (l === 'nl' ? 'Paar:  ____________________' : l === 'en' ? 'Pair:  ____________________' : 'Paire :  ____________________'), M, 246); c.fillStyle = '#333'; c.font = F(500, 42); c.fillText(T[1], M, 312); c.textAlign = 'center'; ['♠', '♥', '♦', '♣'].forEach((z, i) => { c.fillStyle = SC[z]; c.font = F(500, 80); c.fillText(z + '\uFE0E', W - M - 40 - (3 - i) * 96, 164); }); c.textAlign = 'left';
+  lay(s, true); c.fillStyle = '#444'; c.font = F(500, 34); c.fillText(T[2], M, H - 62); c.textAlign = 'right'; c.fillText(new Date().toLocaleDateString(l === 'en' ? 'en-GB' : l === 'nl' ? 'nl-BE' : 'fr-BE'), W - M, H - 62); cv._s = s; return cv; }
+// un vrai fichier PDF, page A5 (un exemplaire) ou A4 paysage (deux exemplaires à découper)
+function nsPdf(cv, deux) { const jpg = atob(cv.toDataURL('image/jpeg', .93).split(',')[1]), PW = deux ? 841.89 : 419.53, PH = 595.28, w = 419.53; const body = (deux ? `q ${w} 0 0 ${PH} 0 0 cm /I Do Q\nq ${w} 0 0 ${PH} ${(PW - w).toFixed(2)} 0 cm /I Do Q\n0.6 G 0.4 w [4 4] 0 d ${(PW / 2).toFixed(2)} 0 m ${(PW / 2).toFixed(2)} ${PH} l S` : `q ${w} 0 0 ${PH} 0 0 cm /I Do Q`);
+  const O = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>', `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>`, `<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n${jpg}\nendstream`, `<< /Length ${body.length} >>\nstream\n${body}\nendstream`];
+  let s = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = []; O.forEach((o, i) => { at.push(s.length); s += `${i + 1} 0 obj\n${o}\nendobj\n`; }); const x = s.length; s += `xref\n0 6\n0000000000 65535 f \n${at.map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return new Blob([u], { type: 'application/pdf' }); }
+function nsOut(deux) { const b = nsPdf(nsDraw(nsS().l), deux), name = `carte-de-convention-${deux ? 'A4-deux-exemplaires' : 'A5'}.pdf`; let f = null; try { f = new File([b], name, { type: 'application/pdf' }); } catch (e) { }
+  const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) return void navigator.share({ files: [f], title: 'Carte de convention' }).catch(e => { if (e && e.name !== 'AbortError') dl(); }); dl(); }
+function nsCard() { const S = nsS(), cur = NSX.find(x => S.st[x.k] === 'c'); show(`${topBar('🪪 Notre carte de convention', 'Format A5, à montrer aux adversaires', 'menu')}<div class="wrap nsw noprof">
+   <div class="nplang" role="group" aria-label="Langue de la carte">${[['fr', 'Français'], ['nl', 'Nederlands'], ['en', 'English']].map(([k, t]) => `<button class="${S.l === k ? 'on' : ''}" data-nsl="${k}">${t}</button>`).join('')}</div>
+   <div class="card nsfig"><img alt="Aperçu de la carte de convention" src="${nsDraw(S.l).toDataURL('image/png')}"></div>
+   <div class="card"><div class="acts"><button class="btn" data-nsp="a4">🖨️ Deux exemplaires sur une feuille A4</button><button class="btn sec" data-nsp="a5">Un exemplaire, page A5</button></div><p class="small">Sur iPhone ou iPad : touchez le bouton, puis « Imprimer » dans la liste. À la taille réelle (100 %), sans ajuster à la page. Sur A4, il reste à couper au milieu : un exemplaire pour chacun.</p></div>
+   <div class="card"><p class="small">La carte suit vos réglages. ${cur ? `<b>${cur.t}</b> n'y figure pas encore : vous êtes en train de l'apprendre. ` : ''}Une nouvelle convention acquise ? Ajoutez-la, puis réimprimez. Certains clubs ou tournois demandent leur propre modèle de carte : celle-ci convient pour jouer et pour expliquer.</p><div class="acts"><button class="btn sec" data-nsp="home">💑 Notre système à deux</button><button class="btn sec" data-sec="systeme">📜 Mon système</button></div></div></div>`); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-nsp],[data-nsv],[data-nsm],[data-nsj],[data-nsq],[data-nsl]'); if (!t) return; e.preventDefault(); e.stopPropagation(); const d = t.dataset, S = nsS();
+  if (d.nsl) { S.l = d.nsl; save(); const y = window.scrollY; nsCard(); return window.scrollTo(0, y); }
+  if (d.nsm) { S.me = +d.nsm; save(); return nsHome(true); }
+  if (d.nsv) { const x = nsG(d.nsv); S.open = x.k; if (S.v[S.me][x.k] === d.v) delete S.v[S.me][x.k]; else S.v[S.me][x.k] = d.v; const n = nsSync(); toast(n ? `📖 À apprendre maintenant : ${n.t}` : x.now && nsOui(x) ? '✅ Accord confirmé' : 'Avis enregistré'); return nsHome(true); }
+  if (d.nsj) { S.st[d.nsj] = 'j'; const n = nsSync(); toast(n ? `✅ Ajoutée à la carte. Ensuite : ${n.t}` : '✅ Ajoutée à la carte'); return nsHome(true); }
+  if (d.nsq) { NSX.forEach(x => { if (S.st[x.k] === 'c') { delete S.st[x.k]; if (x.cv) nsConv(x.cv, false); } }); S.st[d.nsq] = 'c'; save(); return nsHome(true); }
+  if (d.nsp === 'card') return nsCard(); if (d.nsp === 'a4' || d.nsp === 'a5') return nsOut(d.nsp === 'a4');
+  if (d.nsp === 'send') { if (!Object.keys(S.v[S.me]).length) return toast('Donnez d\'abord votre avis sur une convention'); const tx = nsMsg(S.me); if (navigator.share) return void navigator.share({ title: 'Notre système à deux', text: tx }).catch(() => { }); return pqCopy(tx, '📋 Message copié : envoyez-le'); }
+  if (d.nsp === 'get') { const r = nsRead((document.getElementById('nsin') || {}).value); if (r === 'moi') return toast('Ce message contient vos propres réponses'); if (!r) return toast('Je ne trouve pas de réponses dans ce message'); const n = nsSync(); toast(n ? `📖 Vous êtes d'accord. À apprendre : ${n.t}` : `Réponses de ${nsNm(1 - S.me)} enregistrées`); return nsHome(true); }
+  nsHome(); }, true);
+document.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.nsn; if (i != null) { nsS().n[+i] = e.target.value.trim(); save(); } });
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.nsn != null) nsHome(true); });
+document.addEventListener('toggle', e => { const el = e.target; if (el.classList && el.classList.contains('nsc') && el.isConnected) { const k = el.id.slice(3), S = nsS(); if (el.open) S.open = k; else if (S.open === k) delete S.open; save(); } }, true);
+const NS_CARD = '<button class="card pbtop noprof" data-nsp="home"><span class="pbic">💑</span><span><b>Notre système à deux</b><small>Choisir ensemble nos conventions, les apprendre une à une, et imprimer notre carte A5.</small></span></button>';
+{ const _m = menu; menu = function () { const r = _m.apply(this, arguments); try { const c = pqAdult() && app.querySelector('[data-np="home"]'); if (c && !app.querySelector('[data-nsp]')) c.insertAdjacentHTML('beforebegin', NS_CARD); } catch (e) { console.log('v421', e); } return r; }; }
+{ const _s = sysHome; sysHome = function () { const r = _s.apply(this, arguments); try { const i = app.querySelector('.sysintro'); if (i && pqAdult()) i.insertAdjacentHTML('afterend', NS_CARD); } catch (e) { console.log('v421', e); } return r; }; }
+{ const _c = sysCardView; sysCardView = function () { return pqAdult() ? nsCard() : _c.apply(this, arguments); }; }
+try { RUBR.push(['data-nsp="home"', '💑', 'Notre système à deux', 'partenaire paire conventions choisir ensemble valider accords systeme deux Valérie'], ['data-nsp="card"', '🪪', 'Notre carte de convention (A5)', 'carte convention imprimer A5 adversaires fiche pdf systeemkaart convention card']); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
