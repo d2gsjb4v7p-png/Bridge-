@@ -7637,7 +7637,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v425';
+const APP_V = 'v426';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -11095,7 +11095,7 @@ delete CONV.faible2;
 SYSTEMS.nathalie.base.splice(4, 0, ['Deux faibles', '2♥ / 2♠ : 6 cartes avec deux gros honneurs, 6 à 10 H. Le partenaire : 2SA relais avec 15 H et plus ; sinon il prolonge le barrage avec le fit.']);
 SYSTEMS.sef.base.splice(3, 0, ['Deux faibles', '2♥ / 2♠ : 6 cartes, 6 à 10 H ; 2SA relais.']);
 Object.assign(CONV.multi, { eng: true, d: '2♦ montre un deux faible en majeure (6 cartes, 6 à 10 H), sans dire laquelle. Le partenaire répond 2♥ « passe ou corrige » (l\'ouvreur passe avec les cœurs, dit 2♠ avec les piques), ou 2SA (relais fort, 15 H et plus) : l\'ouvreur nomme alors sa majeure au palier de 3. Avec le Multi, l\'ouverture forte de 24 H passe par 2♣, et 2♥ / 2♠ ne sont plus utilisés.' });
-Object.assign(CONV.jacoby, { eng: true, d: 'Sur 1♥ ou 1♠, 2SA promet 4 cartes d\'atout et au moins 13 H : la manche est forcée. L\'ouvreur décrit : 3 dans une autre couleur = singleton ou chicane ; 4 de la majeure = minimum (12-13) ; 3SA = 14-15 ; 3 de la majeure = 16 et plus. Le répondant conclut à la manche, ou lance le Blackwood avec 33 points en vue.' });
+Object.assign(CONV.jacoby, { eng: true, d: 'Sur 1♥ ou 1♠, 2SA promet 4 cartes d\'atout et au moins 13 H : la manche est forcée. L\'ouvreur décrit : 3 dans une autre couleur = singleton ou chicane ; 4 de la majeure = minimum, sans courte ; 3 de la majeure = 15 H et plus, sans courte. Le répondant conclut à la manche, ou lance le Blackwood avec 33 points en vue.' });
 ['deuxsurun', 'moderne'].forEach(k => { SYSTEMS[k].base = SYSTEMS[k].base.map(([a, b]) => [a, b.replace('2♦, 2♥, 2♠ : deux faibles', '2♥ / 2♠ : deux faibles (ou 2♦ Multi s\'il est coché)').replace('2♦ Multi ; 2♥/2♠ : deux faibles', '2♦ Multi : deux faible en majeure (sans le Multi : 2♥ / 2♠ faibles)')]); });
 // ---------------- le cerveau des robots ----------------
 function modernDecide(seat, A) {
@@ -11149,12 +11149,11 @@ function modernDecide(seat, A) {
       if (first.s === seat && me.length === 1) { // l'ouvreur décrit
         const sh = SU.filter(s => s !== M && n(h, s) <= 1).sort((a, b) => n(h, a) - n(h, b))[0];
         if (sh) return D('3' + sh, `Jacoby : ${n(h, sh) ? 'singleton' : 'chicane'} à ${NOM[sh]} → 3${SYM[sh]}.`, 'jacoby');
-        if (v >= 16) return D('3' + M, `Jacoby : ${v} H, pas de courte → 3${SYM[M]}, je suis fort.`, 'jacoby');
-        if (v >= 14) return D('3N', `Jacoby : ${v} H, main régulière → 3SA.`, 'jacoby');
+        if (v >= 15) return D('3' + M, `Jacoby : ${v} H, pas de courte → 3${SYM[M]}, je suis fort.`, 'jacoby');
         return D('4' + M, `Jacoby : minimum (${v} H) → 4${SYM[M]}.`, 'jacoby');
       }
       if (first.s === pa && me.length === 1 && him.length === 2) { // le répondant conclut
-        const r = him[1].b, lo = r === '3' + M ? 16 : r === '3N' ? 14 : r === '4' + M ? 12 : 12, d = dist(h, M, 4).p;
+        const r = him[1].b, lo = r === '3' + M ? 15 : r === '4' + M ? 12 : 12, d = dist(h, M, 4).p;
         if (r === '4' + M) return D('P', 'Mon partenaire est minimum : la manche suffit.', 'jacoby');
         if (d + lo >= 33) return D('4N', `${d} points avec le fit + au moins ${lo} chez mon partenaire : 33 en vue → Blackwood.`, 'chelem', { bw: 1, fit: M });
         return D('4' + M, `Pas assez pour le chelem : 4${SYM[M]}.`, 'jacoby');
@@ -11189,7 +11188,7 @@ const JAC_Q = [
   ['Votre partenaire ouvre 1♥. Vous avez ♠ A 7 · ♥ R 9 4 · ♦ D V 8 5 · ♣ A 10 6 2 (14 H, 3 cœurs).', '', 'Pouvez-vous dire 2SA Jacoby ?', ['Non : il faut 4 cartes d\'atout', 'Oui', 'Oui, avec 3 cartes et 14 H'], 0, 'Le Jacoby promet <b>4 cartes</b> d\'atout. Avec 3 cartes : le chemin habituel (4♥ avec 13 à 15).'],
   ['Vous avez ouvert 1♠ ; le partenaire dit 2SA Jacoby. Vous avez ♠ A D 9 7 5 · ♥ R 8 4 2 · ♦ 6 · ♣ R 7 3.', '', 'Que dites-vous ?', ['3♦ (singleton)', '4♠', '3♠', '3SA'], 0, 'Une couleur courte se montre au palier de 3 : <b>3♦</b>. Le partenaire saura si ses honneurs travaillent.'],
   ['Vous avez ouvert 1♥ ; le partenaire dit 2SA Jacoby. Vous avez 12 H, aucune couleur courte.', '', 'Que dites-vous ?', ['4♥ (minimum)', '3♥', '3SA'], 0, '<b>4♥</b> montre la main minimum : la porte du chelem se ferme.'],
-  ['Vous avez ouvert 1♥ ; le partenaire dit 2SA Jacoby. Vous avez 17 H, sans couleur courte.', '', 'Que dites-vous ?', ['3♥ (16 et plus)', '4♥', '3SA'], 0, '<b>3♥</b> : la réponse la plus économique pour la main la plus forte, avec beaucoup de place pour explorer le chelem.'],
+  ['Vous avez ouvert 1♥ ; le partenaire dit 2SA Jacoby. Vous avez 17 H, sans couleur courte.', '', 'Que dites-vous ?', ['3♥ (15 H et plus)', '4♥', '3SA'], 0, '<b>3♥</b> : la réponse la plus économique pour la main la plus forte, avec beaucoup de place pour explorer le chelem.'],
 ];
 QZ_SETS.multiq = { t: 'Le 2♦ Multi', items: MULTI_Q, back: 'systeme', chap: 'conventions' };
 QZ_SETS.jacq = { t: 'Le 2SA Jacoby', items: JAC_Q, back: 'systeme', chap: 'conventions' };
@@ -17089,6 +17088,10 @@ ${TBL(['La main', 'Dites plutôt'], [['Un singleton (11-15 H)', 'le <b>splinter<
 <h3>🤝 Comprendre le partenaire : l'ouvreur décrit</h3>
 ${TBL(['J\'ai (l\'ouvreur)', 'Je dis'], [['Un singleton ou une chicane', '<b>3 de la courte</b>'], ['Pas de courte, 15 H et plus', '<b>3 de la majeure</b> : chelem possible'], ['Pas de courte, un minimum', '<b>4 de la majeure</b> : stop']])}
 <div class="ex">1♠ – 2SA. Vous avez ♠ A R 9 6 4 ♥ 7 ♦ R D 8 3 ♣ 10 5 2 → <b>3♥</b> (singleton cœur). Avec ♠ R D 8 6 4 ♥ D 7 ♦ R 8 3 ♣ D 5 2 (12 H) → <b>4♠</b>.</div>
+<h3>🏷️ Un même nom, deux conventions</h3>
+<p>En France, « 2SA fitté » désigne souvent autre chose : <b>3 atouts et 11-12 points</b>, une simple proposition. Le nôtre est le <b>2SA Jacoby</b> : 4 atouts, 13 H ou plus, manche forcée. À la table, dites « 2SA Jacoby » et montrez votre carte.</p>
+<h3>💥 2SA fitté ou splinter ?</h3>
+<p>Ce ne sont pas des synonymes. Après <b>2SA</b>, c'est <b>l'ouvreur</b> qui montre sa couleur courte. Avec le <b>splinter</b>, un double saut, c'est <b>le répondant</b> qui montre la sienne. Les deux se complètent.</p>
 ${KEEP('2SA fitté : 4 atouts, 13 H et plus, forcing de manche. L\'ouvreur : courte → 3 de la courte ; 15 H et plus → 3 de la majeure ; minimum → 4 de la majeure.')}`,
   qs: [['1♠ – 2SA (fitté) promet :', ['4 piques et 13 H ou plus', '11-12 H régulier', '3 piques'], 0, 'Forcing de manche.'],
     ['Après 1♥ – 2SA, l\'ouvreur a un singleton trèfle :', ['3♣', '4♥', '3♥'], 0, 'Il montre la courte.'],
@@ -19860,14 +19863,14 @@ app.addEventListener('click', e => {
 { const L = CH_LIST[0][2]; const it = L.find(x => x[0] === 'chjac'); if (it) Object.defineProperty(it, 1, { get() { return FIT2() ? '2SA fitté' : '2SA fitté (seulement si vous le jouez)'; } }); }
 // robots, 2SA fitté : le répondant qui a dit 2♣/2♦ d'attente (11-12 régulier, sans fit) dit 2SA ensuite
 { const _rd = robotDecide; robotDecide = function (seat, A) {
-    try { if (FIT2()) { const ev = A.ev, h = A.hands[seat], v = hcp(h), pa = partnerOf(seat), side = pairOf(seat);
+    try { if (FIT2() || ADVS === 'sef') { const ev = A.ev, h = A.hands[seat], v = hcp(h), pa = partnerOf(seat), side = pairOf(seat);
       const first = ev.find(e => e.b !== 'P'), mine = ev.filter(e => e.s === seat && e.b !== 'P'), his = ev.filter(e => e.s === pa && e.b !== 'P'), opp = ev.filter(e => pairOf(e.s) !== side && e.b !== 'P' );
-      if (first && first.s === pa && /^1[HS]$/.test(first.b) && !opp.length && mine.length === 1 && /^2[CD]$/.test(mine[0].b) && his.length === 2 && regular(h) && v >= 11 && v <= 12 && n(h, first.b[1]) <= 2 && n(h, mine[0].b[1]) < 6) {
+      if (first && first.s === pa && /^1[HS]$/.test(first.b) && !opp.length && mine.length === 1 && /^2[CD]$/.test(mine[0].b) && his.length === 2 && v >= 11 && v <= 12 && n(h, first.b[1]) <= 2 && n(h, mine[0].b[1]) < 6) {
         const L = legalCalls(ev, seat), pb = his[1].b, D = (bid, why) => ({ bid, why, ctx: 'general', mean: bid === '2N' ? MM(11, 12, {}, { inv: 1 }) : bid === '3N' ? MM(12, 12, {}, { sign: 1 }) : null });
-        if (pb === '2N') return D(v >= 12 ? '3N' : 'P', `Mon 2${SYM[mine[0].b[1]]} attendait (11-12 régulier) : ${v >= 12 ? 'avec 12 H, la manche → 3SA' : 'avec 11 H, je passe'}.`);
+        if (pb === '2N') return D(v >= 12 ? '3N' : 'P', `Mon 2${SYM[mine[0].b[1]]} attendait (11-12 H, sans fit) : ${v >= 12 ? 'avec 12 H, la manche → 3SA' : 'avec 11 H, je passe'}.`);
         if (pb === '3N' || pb[0] === '4') return D('P', 'Mon partenaire a conclu : je passe.');
-        if (L.includes('2N') && pb[0] === '2') return D('2N', `${v} H, régulier, sans fit : je le dis maintenant → 2SA (avec le 2SA fitté, je ne pouvais pas le dire tout de suite).`);
-        if (pb[0] === '3' && L.includes('3N')) return D('3N', `${v} H, régulier : 3SA.`);
+        if (L.includes('2N') && pb[0] === '2') return D('2N', `${v} H, sans fit : je le dis maintenant → 2SA (avec le 2SA fitté, je ne pouvais pas le dire tout de suite).`);
+        if (pb[0] === '3' && L.includes('3N')) return D('3N', `${v} H, sans fit : 3SA.`);
       }
       // la réponse d'attente elle-même : 11-12 H, pas 6 cartes
       if (first && first.s === pa && /^1[HS]$/.test(first.b) && !opp.length && !mine.length && regular(h) && v >= 11 && v <= 12 && n(h, first.b[1]) <= 2) {
@@ -30562,7 +30565,7 @@ function nsHome(keep) { const S = nsS(), y = window.scrollY, cur = NSX.find(x =>
    <p class="small"><b>Qui répond en ce moment ?</b></p><div class="npseg">${[0, 1].map(i => `<button class="${S.me === i ? 'on' : ''}" data-nsm="${i}">${escA(nsNm(i))}</button>`).join('')}</div></div>
    ${cur ? `<div class="card nscur"><b>📖 À apprendre maintenant : ${cur.t}</b><p class="small">Elle est active dans l'application. Les suivantes attendent leur tour.</p><div class="acts">${cur.b.filter(b => T2_BATS[b]).map(b => `<button class="btn small" data-t2="${b}">S'entraîner</button>`).join('')}</div></div>` : ''}
    <button class="card pbtop" data-nsp="card"><span class="pbic">🪪</span><span><b>Notre carte de convention, format A5</b><small>À montrer aux adversaires. ${j ? 'Elle suit vos choix' : 'Elle est déjà prête'} : en français, néerlandais ou anglais.</small></span></button>
-   <div class="grp">Mes conseils, dans l'ordre</div>${L.map(nsRow).join('')}<div class="grp">Plus tard, quand le reste est acquis</div>${T.map(nsRow).join('')}
+   <div class="grp">Mes conseils, dans l'ordre</div>${L.map(nsRow).join('')}<div id="nsadv">${typeof advCard === 'function' ? colorize(advCard()) : ''}</div><div class="grp">Plus tard, quand le reste est acquis</div>${T.map(nsRow).join('')}
    ${sxBox()}
    <details class="card"><summary><b>Voter chacun de son côté</b></summary><p class="small">Chacun donne son avis sur son appareil, puis l'envoie à l'autre par message. L'autre le colle ici.</p><div class="acts"><button class="btn sec" data-nsp="send">📤 Envoyer mes réponses</button></div><textarea id="nsin" rows="2" placeholder="Collez ici le message reçu"></textarea><button class="btn sec" data-nsp="get">Lire ses réponses</button></details>
    <div class="card"><p class="small"><b>Pas dans la liste :</b> le « 2 sur 1 » forcing de manche. Il est très efficace, mais il change presque toutes vos réponses. À décider avec votre professeur.</p><div class="acts"><button class="btn sec small" data-sec="systeme">📜 Mon système et toutes ses options</button></div></div></div>`); if (keep) window.scrollTo(0, y); }
@@ -30639,7 +30642,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   if (d.nsp === 'card') return nsCard(); if (d.nsp === 'a4' || d.nsp === 'a5') return nsOut(d.nsp === 'a4');
   if (d.nsp === 'send') { if (!Object.keys(S.v[S.me]).length) return toast('Donnez d\'abord votre avis sur une convention'); const tx = nsMsg(S.me); if (navigator.share) return void navigator.share({ title: 'Notre système à deux', text: tx }).catch(() => { }); return pqCopy(tx, '📋 Message copié : envoyez-le'); }
   if (d.nsp === 'get') { const r = nsRead((document.getElementById('nsin') || {}).value); if (r === 'moi') return toast('Ce message contient vos propres réponses'); if (!r) return toast('Je ne trouve pas de réponses dans ce message'); const n = nsSync(); toast(n ? `📖 Vous êtes d'accord. À apprendre : ${n.t}` : `Réponses de ${nsNm(1 - S.me)} enregistrées`); return nsHome(true); }
-  nsHome(); if (d.nsp === 'qr') { const b = document.getElementById('sxb'); if (b) b.scrollIntoView(); } }, true);
+  nsHome(); if (d.nsp === 'qr' || d.nsp === 'adv') { const b = document.getElementById(d.nsp === 'qr' ? 'sxb' : 'nsadv'); if (b) b.scrollIntoView(); } }, true);
 document.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.nsn; if (i != null) { nsS().n[+i] = e.target.value.trim(); save(); } });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.nsn != null) nsHome(true); });
 document.addEventListener('toggle', e => { const el = e.target; if (el.classList && el.classList.contains('nsc') && el.isConnected) { const k = el.id.slice(3), S = nsS(); if (el.open) S.open = k; else if (S.open === k) delete S.open; save(); } }, true);
@@ -30892,6 +30895,60 @@ function rdDeep(x, Z, ev, ideal) { const X = RDO = { x, two: !!x.two, H: Z.H, vu
     rdLine(Y, R => { try { fill('rdline', rdLineHtml(Y, R)); } catch (e) { console.log('v424', e); } }, pr('rdline')); }, pr('rdodds')); }
 function rdReplay() { const X = RDO; if (!X || !X.c) return; const c = X.c, ours = pairOf(c.decl) === 'NS', ld = nxt(c.decl); let H = X.H; if (X.two) H = rdOpp(X.H, X.ev, 1, X.lead, ld)[0]; ST.opt.prof = true; save(); playStart({ H, tr: X.tr, level: c.level, decl: c.decl, mode: ours ? 'decl' : 'def', teach: true, rejouer: true, back: 'real', ev: X.ev.length ? X.ev : null, lead: ours && X.lead ? X.lead[0] + X.lead[1] : null, title: `${X.x.num ? `Donne n° ${X.x.num}` : 'Votre donne'} · ${cS(c)}`, note: `<b>Votre donne : ${cS(c)}.</b> Le professeur est activé.` }); }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-nav="real"],[data-rd="replay"]'); if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); if (t.dataset.rd) return rdReplay(); const x = RDO && realList().find(y => y.id === RDO.x.id); return x ? realView(x) : realHome(); }, true);
+
+
+// ====================================================================
+//  v426 — CHEZ NOUS, CHEZ EUX : notre paire joue son système, les adversaires jouent le leur
+// ====================================================================
+let ADVS = null;
+const ADV_M = { cours: ['Le système classique du cours', '2SA sur 1♥ ou 1♠ : 11-12 H, main régulière, sans fit.'], sef: ['Le SEF, comme beaucoup de clubs français', '2SA sur 1♥ ou 1♠ : 3 atouts et 11-12 points, une proposition.'], same: ['Le même système que nous', 'Ils jouent aussi nos conventions.'] };
+const advMode = () => (isConf() ? (ADV_M[ST.opt.advs] ? ST.opt.advs : 'cours') : 'same');
+{ const _i = sysId; sysId = function () { return ADVS ? (ADVS === 'sef' ? 'sef' : 'nathalie') : _i.apply(this, arguments); }; }
+{ const _c = convOn; convOn = function (k) { return ADVS ? (k === 'jacoby' ? false : !!SYSTEMS[sysId()].def[k]) : _c.apply(this, arguments); }; }
+{ const _o = sysOpt; sysOpt = function (k) { return ADVS ? (k === 'fit' ? 'fr' : k === 'tm' ? (SYSTEMS[sysId()].def.texasmin ? 'on' : 'off') : SYS_CH[k].def[sysId()] || SYS_CH[k].def.nathalie) : _o.apply(this, arguments); }; }
+// le SEF : 2SA = 3 atouts et 11-12 points, puis l'ouvreur décide
+function sefDecide(seat, A) { const ev = A.ev, r = ev.filter(e => e.b !== 'P'), h = A.hands[seat], pa = partnerOf(seat); if (!h || !r.length || !/^1[HS]$/.test(r[0].b) || r.some(e => pairOf(e.s) !== pairOf(seat))) return null; const M = r[0].b[1], Ms = SYM[M];
+  if (r.length === 1 && r[0].s === pa && !ev.some(e => e.s === seat) && n(h, M) === 3) { if (M === 'H' && n(h, 'S') >= 4) return null; const d = dist(h, M, 3); if (d.p >= 11 && d.p <= 12) return { bid: '2N', why: `3 atouts et ${d.p} points : 2SA, le soutien limite du SEF. Avec 4 atouts, je dirais 3${Ms}.`, ctx: 'soutien', mean: MM(8, 12, { [M]: 3 }, { inv: 1 }) }; }
+  if (r.length === 2 && r[0].s === seat && r[1].b === '2N') { const v = hcp(h), g = v >= 14 || (v >= 13 && n(h, M) >= 6); return { bid: (g ? '4' : '3') + M, why: g ? `${v} H en face de 11-12 points : la manche, 4${Ms}.` : `${v} H, un minimum : je m'arrête à 3${Ms}.`, ctx: 'redemande', mean: g ? MM(13, 19, { [M]: 5 }, { sign: 1 }) : MM(11, 13, { [M]: 5 }, { sign: 1 }) }; }
+  if (r.length === 3 && r[1].s === seat && r[1].b === '2N' && /^[34][HS]$/.test(r[2].b)) return { bid: 'P', why: 'Mon partenaire a décidé du contrat : je passe.', ctx: 'soutien', mean: null };
+  return null; }
+const advRun = (seat, f) => { if (ADVS || pairOf(seat) !== 'EO') return f(); const m = advMode(); if (m === 'same') return f(); ADVS = m; try { return f(); } finally { ADVS = null; } };
+{ const _r = robotDecide; robotDecide = function (seat, A) { return advRun(seat, () => { if (ADVS === 'sef') { try { const d = sefDecide(seat, A); if (d && legalCalls(A.ev, seat).includes(d.bid)) return d; } catch (e) { } } return sansNat(seat, A, _r.call(this, seat, A)); }); }; }
+// quand 2SA promet un fit, il ne peut plus décrire une main sans fit : une mineure d'abord
+function sansNat(seat, A, d) { try { if (!d || d.bid !== '2N' || !(FIT2() || ADVS === 'sef')) return d; const r = A.ev.filter(e => e.b !== 'P'), h = A.hands[seat]; if (r.length !== 1 || r[0].s !== partnerOf(seat) || !/^1[HS]$/.test(r[0].b) || n(h, r[0].b[1]) >= 3) return d; const s = r[0].b === '1S' && n(h, 'H') >= 5 ? 'H' : n(h, 'D') > n(h, 'C') ? 'D' : 'C'; return { bid: '2' + s, why: `${hcp(h)} H, sans fit. 2SA promettrait un fit dans notre système : je nomme d'abord mes ${NOMS[s]} → 2${SYM[s]}, puis 2SA.`, ctx: 'sansfit', mean: MM(11, 37, { [s]: s === 'H' ? 5 : 4 }, { force: 1 }) }; } catch (e) { return d; } }
+{ const _u = userMean; userMean = function (A, seat, bid) { return advRun(seat, () => _u.call(this, A, seat, bid)); }; }
+// ---------- le tableau comparatif et le choix des adversaires ----------
+const ADV_T = () => { const j = convOn('jacoby'), m = advMode(), s = m === 'same' ? 'Comme nous' : null, sef = m === 'sef'; return TBL(['Après 1♠', 'Chez nous', 'Chez eux'], [
+  ['<b>2♠</b>', '3 atouts, 6-10 points', s || '3 atouts, 6-10 points'],
+  ['<b>2SA</b>', j ? '<b>4 atouts, 13 H ou plus.</b> Manche forcée' : '11-12 H, régulier, sans fit', s || (sef ? '<b>3 atouts, 11-12 points.</b> Une proposition' : '<b>11-12 H, régulier, sans fit.</b> Une proposition')],
+  ['<b>3♠</b>', 'Fit, 11-12 points', s || (sef ? '4 atouts, 11-12 points' : 'Fit, 11-12 points')],
+  ['<b>4♠</b>', j ? '3 atouts, 13-15 points (avec 4 atouts et 13 H : 2SA)' : 'Fit, 13-15 points', s || 'Fit, 13-15 points'],
+  ['<b>2♣, puis 3♠</b>', j ? '3 atouts, 16 points et plus' : 'Fit, 16 points et plus', s || 'Fit, 16 points et plus : leur chemin vers le chelem']]); };
+const advCard = () => { const m = advMode(); return `<div class="card advc"><h3>⚖️ Chez nous, chez eux</h3><p>Chaque paire joue son propre système. Nos robots adverses aussi : choisissez le leur.</p><div class="fitopts">${Object.entries(ADV_M).map(([k, [t, d]]) => `<button class="fito${m === k ? ' on' : ''}" data-advs="${k}"><b>${m === k ? '✓ ' : ''}${t}</b><small>${d}</small></button>`).join('')}</div>${ADV_T()}<p class="small"><b>À la table :</b> leur 2SA vous étonne ? Attendez votre tour, puis demandez son sens au <b>partenaire</b> de celui qui l'a dit, ou lisez leur carte de convention.</p>${T2_BATS.advx ? '<div class="acts"><button class="btn sec small" data-t2="advx">⚖️ S\'entraîner : chez nous, chez eux</button></div>' : ''}</div>`; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-advs]'); if (!b) return; e.preventDefault(); e.stopPropagation(); ST.opt.advs = b.dataset.advs; save(); toast(`Les adversaires jouent : ${ADV_M[b.dataset.advs][0].toLowerCase().replace('sef', 'SEF')}`); const y = window.scrollY; if (b.closest('.nsw')) return nsHome(true); sysHome(); window.scrollTo(0, y); }, true);
+{ const _s = sysHome; sysHome = function () { const r = _s.apply(this, arguments); try { if (isConf()) { const i = app.querySelector('.sysintro'), g = [...app.querySelectorAll('.sysw .grp')].find(x => /conventions au choix/.test(x.textContent)); if (i) i.textContent = 'Choisissez votre système : votre partenaire robot le joue avec vous, et le Duke of Blackwood commente vos donnes avec ses règles. Les adversaires jouent le leur, à choisir plus bas.'; if (g) g.insertAdjacentHTML('beforebegin', colorize(advCard())); } } catch (e) { console.log('v426', e); } return r; }; }
+// ---------- la série « Chez nous, chez eux » : toujours une vraie séquence ----------
+const AX = { nat: '11-12 H, main régulière, sans fit', lim: '3 atouts et 11-12 points, une proposition', jac: '4 atouts et 13 H ou plus, manche forcée', bar: '5 atouts et moins de 10 points, un barrage' };
+let AX_BAG = [];
+function advGen() { if (!AX_BAG.length) AX_BAG = shuffle(['nat', 'lim', 'jac', 'quand', 'courte', 'mini', 'compte', 'fort', 'sansfit', 'quatre']); const T = AX_BAG.pop(), M = pick(['H', 'S']), Ms = SYM[M], W = (a, b, c, d) => [a, b, c, d], mk = (key, calls, dealer, h, ask, o, pre) => ({ key: 'advx' + key + M + (h ? chStr(h).slice(0, 10) : ''), p: `${pre ? `<p>${pre}</p>` : ''}${aucSimple(dealer, calls, 'S', true)}${h ? chHand(h) : ''}${ask}`, o }), low = () => chGen({ shape: { [M]: [1, 3] }, hcp: [5, 9] });
+  const AS = { nat: ['« 2SA sur 1♥ ou 1♠ : naturel. »', 'C\'est le système classique du cours. Est propose la manche à Sans-Atout ; Ouest passe avec un minimum.'], lim: ['« 2SA sur 1♥ ou 1♠ : soutien limite. »', `C'est le 2SA « fitté » du SEF : même nom que le nôtre, sens bien différent. Avec 4 atouts, Est dirait 3${Ms}.`], jac: ['« 2SA sur 1♥ ou 1♠ : Jacoby. »', `C'est la même convention que la nôtre. Ils iront au moins à 4${Ms}, et peut-être au chelem.`] };
+  if (AS[T]) { const h = low(); if (!h) return null; return mk(T, ['1' + M, 'P', '2N'], 'O', h, '<b>Que montre Est ?</b>', ['nat', 'lim', 'jac', 'bar'].map(k => [AX[k], k === T ? 1 : 0, `${k === T ? '' : 'Non. '}Leur carte donne la réponse : ${AX[T]}. ${AS[T][1]}`]), `La carte de convention d'Est-Ouest indique : ${AS[T][0]}`); }
+  if (T === 'quand') { const h = low(); if (!h) return null; const w = `C'est votre tour : vous pouvez demander. On s'adresse toujours au <b>partenaire</b> de celui qui a parlé, donc à Ouest. Ainsi, Est n'entend pas sa propre explication. Vous pouvez aussi lire leur carte de convention.`; return mk(T, ['1' + M, 'P', '2N'], 'O', h, `Vous ne savez pas ce que veut dire ce 2SA. <b>Que faites-vous ?</b>`, [['Je demande à Ouest ce que promet ce 2SA', 1, w], ['Je demande à Est ce que promet son 2SA', 0, 'Non. ' + w], ['Je demande à Nord ce qu\'il en pense', 0, 'Non : on ne parle jamais de la donne avec son partenaire. ' + w], ['Je suppose qu\'ils jouent comme nous', 0, 'Non : 2SA a au moins trois sens selon les paires. ' + w]]); }
+  if (T === 'courte') { const s = pick(SU.filter(x => x !== M)), w = `Notre 2SA demande une description. Nord répond <b>3 dans sa couleur courte</b> : au plus une carte à ${SNAME(s)}. Ne confondez pas avec le <b>splinter</b>, où c'est le répondant qui montre sa courte, d'un double saut.`; return mk(T + s, ['1' + M, 'P', '2N', 'P', '3' + s, 'P'], 'N', null, `Vous avez dit 2SA, notre 2SA fitté. <b>Que montre Nord ?</b>`, [[`Une courte à ${SNAME(s)} : une carte ou aucune`, 1, w], [`Une deuxième couleur de 4 cartes à ${SNAME(s)}`, 0, 'Non : le fit est trouvé, il ne cherche plus d\'atout. ' + w], [`L'As de ${SNAME(s)}, pour aller au chelem`, 0, 'Non : les contrôles viennent plus tard. ' + w], ['Une main minimum, qui veut s\'arrêter', 0, `Non : avec un minimum sans courte, il dirait 4${Ms}. ` + w]]); }
+  if (T === 'mini') { const g = Math.random() < .5, w = `Sans couleur courte, Nord donne sa force : <b>3${Ms}</b> avec 15 H ou plus, <b>4${Ms}</b> avec un minimum. La manche étant forcée, l'enchère la plus haute est la plus faible : elle ferme la porte.`; return mk(T + g, ['1' + M, 'P', '2N', 'P', (g ? '4' : '3') + M, 'P'], 'N', null, `Vous avez dit 2SA, notre 2SA fitté. <b>Que montre Nord ?</b>`, [['Un minimum, sans couleur courte', g ? 1 : 0, (g ? '' : 'Non. ') + w], ['15 H ou plus, sans couleur courte', g ? 0 : 1, (g ? 'Non. ' : '') + w], [`6 cartes à ${SNAME(M)}, rien de plus`, 0, 'Non. ' + w], [`Une courte à ${SNAME(M === 'H' ? 'S' : 'D')}, sans point en plus`, 0, 'Non : il nommerait la couleur courte au palier de 3. ' + w]]); }
+  if (T === 'compte') { const h = chGen({ shape: { [M]: [2, 4] }, hcp: [6, 11] }); if (!h) return null; const v = hcp(h), mx = 40 - v - 13 - 11, w = `Ouest a accepté : au moins 13 H. Est a 11 ou 12 H. Ils ont donc au moins 24 H. Avec vos ${v} H, il reste 40 − 24 − ${v} = <b>${mx} H au plus</b> pour Nord.`; return mk(T, ['1' + M, 'P', '2N', 'P', '3N', 'P', 'P'], 'O', h, `<b>Combien de points Nord peut-il avoir, au plus ?</b>`, [[mx, 1], [mx + 4, 0], [mx + 7, 0], [Math.max(0, mx - 4), 0]].map(([x, k]) => [`${x} H au plus`, k, (k ? '' : 'Non. ') + w]), 'Leur 2SA est naturel : 11-12 H, main régulière, sans fit. Ouest accepte la manche avec 13 H ou plus.'); }
+  if (T === 'fort') { const w = `Eux n'ont pas notre 2SA fitté. Avec le fit et <b>16 points ou plus</b>, ils nomment d'abord une couleur, puis soutiennent au palier de 3 : c'est forcing, et le chelem est possible. Chez nous, avec 4 atouts et 13 H ou plus, 2SA dit le fit tout de suite.`; return mk(T, ['1' + M, 'P', '2C', 'P', '2' + M, 'P', '3' + M], 'O', null, `Ils jouent le système classique, sans 2SA fitté. <b>Que montre Est ?</b>`, [[`Le fit et 16 points ou plus`, 1, w], [`Le fit et 11-12 points seulement`, 0, `Non : il aurait dit 3${Ms} tout de suite. ` + w], [`Le fit et un barrage, 6 à 9 points`, 0, 'Non : 2♣ promettait déjà 11 H. ' + w], [`6 trèfles et 2 cartes à ${SNAME(M)}`, 0, 'Non : il répéterait ses trèfles. ' + w]]); }
+  if (T === 'sansfit') { const h = chGen({ shape: { [M]: [2, 2], [M === 'H' ? 'S' : 'H']: [2, 3], C: [4, 5], D: [3, 4] }, hcp: [11, 12] }, h => n(h, 'C') > n(h, 'D')); if (!h) return null; const w = `${hcp(h)} H, main régulière, 2 atouts seulement. Chez eux, ce serait <b>2SA</b>. Chez nous, 2SA promet 4 atouts et 13 H : on dit d'abord <b>2♣</b>, puis 2SA au tour suivant.`; return bidQ('advxsf', 'N', ['1' + M, 'P'], h, '2C', w, { '2N': 'Non : Nord croirait à 4 atouts et à la manche forcée. ' + w, '1N': 'Non : 1SA montre 6 à 10 H, vous êtes trop fort. ' + w, '3N': 'Non : 3SA montre 13 à 15 H. ' + w }, '<p>Nous jouons le 2SA fitté.</p>'); }
+  const w = `Avec <b>4 atouts et 13 H</b>, Nord aurait dit 2SA, notre 2SA fitté. Son 4${Ms} montre donc <b>3 atouts</b> et 13 à 15 points. Chez eux, sans cette convention, 4${Ms} peut cacher 4 atouts.`; return mk(T, ['1' + M, 'P', '4' + M, 'P'], 'S', null, `Nous jouons le 2SA fitté. <b>Que montre Nord ?</b>`, [['3 atouts et 13 à 15 points', 1, w], ['4 atouts et 13 H ou plus', 0, 'Non. ' + w], ['3 atouts et 11-12 points', 0, `Non : il aurait dit 3${Ms}, une proposition. ` + w], ['2 atouts et 16 points ou plus', 0, 'Non : sans fit, il nommerait une couleur. ' + w]]); }
+T2_BATS.advx = { ic: '⚖️', t: 'Chez nous, chez eux', d: 'Notre 2SA fitté, leur système classique : comprendre chaque enchère', n: 8, gen: gen10(advGen) };
+THEME_BATS.chjac = (THEME_BATS.chjac || []).concat(['advx']); LES_T2.chjac = (LES_T2.chjac || []).concat([['t2', 'advx']]);
+{ const x = nsG('jac'); x.b = ['chjac', 'advx']; x.t = 'Le 2SA fitté fort (Jacoby)'; x.moins = '2SA ne montre plus 11-12 H sans fit : avec cette main, on passe par une nouvelle couleur. Et le nom prête à confusion : en France, « 2SA fitté » désigne souvent 3 atouts et 11-12 points. À la table, dites « <b>2SA Jacoby</b> ».'; }
+CONV.jacoby.t = 'Le 2SA fitté fort (Jacoby)';
+// notre paire joue désormais le 2SA fitté : activé une fois, sans toucher aux avis
+function adv426() { try { if (!isConf() || ST.opt.m426) return; const S = nsS(); ST.opt.m426 = 1; if (!nsNon(nsG('jac'))) { nsConv('jacoby', true); if (!S.st.jac) { NSX.forEach(x => { if (S.st[x.k] === 'c') { delete S.st[x.k]; if (x.cv) nsConv(x.cv, false); } }); S.st.jac = 'c'; } } save(); } catch (e) { console.log('v426', e); } }
+{ const _m = menu; menu = function () { adv426(); return _m.apply(this, arguments); }; }
+{ const _h = nsHome; nsHome = function () { adv426(); return _h.apply(this, arguments); }; }
+try { RUBR.push(['data-nsp="adv"', '⚖️', 'Chez nous, chez eux', 'adversaires systeme classique robots 2sa fitte jacoby sef difference comparer']); SR_TOP.push({ k: '2sa splinter synonyme difference jacoby fitte courte', t: '2SA fitté ou splinter ?', a: 'Ce sont deux conventions. <b>2SA fitté</b> : 4 atouts, 13 H ou plus, et c\'est <b>l\'ouvreur</b> qui montre sa courte. <b>Splinter</b> : un double saut, et c\'est <b>le répondant</b> qui montre la sienne.', th: [['cch', 'chjac'], ['cch', 'chspl']], ex: [['t2', 'chjac'], ['t2', 'advx']] }); } catch (e) { }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
