@@ -7645,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v449';
+const APP_V = 'v450';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -15932,7 +15932,7 @@ function openStep(P, kid) { const o = ST.opt && ST.opt.t2open; if (o != null && 
 t2Path = function () {
   const conf = ST.prof === 'confirme', nv = ST.nivDone;
   return `<div class="card t2path"><h2>🪜 Le parcours d'entraînement, dans l'ordre</h2><p class="small">Huit étapes, dans l'ordre du cours : on joue d'abord (compter, le plan du déclarant, l'entame, la défense), puis on enchérit (les enchères, les enchères disputées, le chelem), et enfin tout ensemble. À chaque réponse : <b>juste</b>, on vous dit pourquoi ; <b>faux</b>, pourquoi ce choix ne va pas, ce qu'il fallait faire, et pourquoi.</p>
-  ${conf ? `<div class="nivc${nv ? ' done' : ''}"><b>🎓 Test de niveau</b><span class="small">${nv ? 'Fait. Les étapes acquises sont validées ; vous pouvez le refaire.' : 'Quatre volets courts : on valide ce que vous savez déjà, et on vous dit par où commencer.'}</span><div class="acts"><button class="btn${nv ? ' sec' : ''}" data-t2="niveau">${nv ? 'Refaire le test' : 'Passer le test de niveau'}</button></div></div>` : ''}
+  ${conf ? `<div class="nivc${nv ? ' done' : ''}"><b>🎓 Test de niveau</b><span class="small">${nv ? 'Fait. Les étapes acquises sont validées ; vous pouvez le refaire.' : 'Trois niveaux courts par domaine : on valide ce que vous savez déjà, et on vous dit par où commencer.'}</span><div class="acts"><button class="btn${nv ? ' sec' : ''}" data-t2="niveau">${nv ? 'Refaire le test' : 'Passer le test de niveau'}</button></div></div>` : ''}
   ${medalRow(T2_PATH, false)}${t2ErrCard()}${stepsHtml(T2_PATH, false, openStep(T2_PATH, false))}</div>`;
 };
 kidPath = function () { const g = kAge() === 'grand'; const P = KID_PATH.filter(s => g || !s.grand); return `<div class="card t2path kpath"><h2>🪜 ${g ? 'Ton parcours d\'entraînement' : 'Mes petits défis'}</h2><p class="small">${g ? 'Dans l\'ordre, de la plus facile à la plus difficile. Chaque réponse est expliquée !' : 'Un défi à la fois. Si tu te trompes, on t\'explique pourquoi !'}</p>${medalRow(P, true)}${g ? t2ErrCard() : ''}${stepsHtml(P, true, openStep(P, true))}</div>`; };
@@ -27175,7 +27175,10 @@ const BIL = [
   ['v5', 'La 4e couleur forcing', ['ch4c'], ['t2:ch4c', 'l:ch4c']], ['v6', 'Contre leurs barrages', ['xbar'], ['t2:xbar', 'l:e1']], ['v7', 'Le contre du répondant (Spoutnik)', ['redint', 'xsp'], ['t2:xsp', 't2:redint', 'l:e2']], ['v8', 'Le splinter', ['chspl'], ['t2:chspl', 'l:chspl']],
   ['v9', 'Le Roudi', ['roudi2'], ['t2:roudi2', 'l:chroudi']], ['v10', 'Michaels et 2SA bicolore', ['bicor'], ['t2:bicor', 'l:chbico']], ['v11', 'Le Multi-Landy', ['mland'], ['t2:mland', 'l:chmland']], ['v12', 'Le contre de soutien', ['csout'], ['t2:csout', 'l:chcsout']],
   ['v13', 'Le Drury', ['drury'], ['t2:drury', 'l:chdrury']], ['v14', 'Le 2SA Truscott', ['trusc'], ['t2:trusc', 'l:chtrusc']], ['v15', 'Le Lebensohl', ['leb'], ['t2:leb', 'l:chleb']], ['v16', 'Le Puppet Stayman', ['puppet'], ['t2:puppet', 'l:chpuppet']]] }];
-BIL.forEach(D => { D.L = D.L.map(([id, t, src, ok]) => ({ id, t, src, ok, D })); });
+// v450 — trois niveaux par domaine, du plus simple au plus difficile
+const BIL_LV = { e1: 1, e3: 1, e4: 1, e5: 1, e2: 2, e6: 2, e8: 2, e9: 2, e7: 3, e10: 3, e11: 3, c1: 1, c2: 1, c3: 1, c4: 2, c5: 2, c6: 2, c7: 3, c8: 3, c9: 3, c10: 3, d2: 1, d3: 1, d4: 1, d1: 2, d5: 2, d6: 2, d7: 3, d8: 3, d9: 3, v1: 1, v2: 1, v6: 1, v7: 1, v3: 2, v4: 2, v5: 2, v8: 2, v9: 2, v10: 3, v11: 3, v12: 3, v13: 3, v14: 3, v15: 3, v16: 3 };
+const BIL_LN = { 1: 'L\'essentiel', 2: 'La pratique', 3: 'La finesse' };
+BIL.forEach(D => { D.L = D.L.map(([id, t, src, ok]) => ({ id, t, src, ok, D, lv: BIL_LV[id] })); });
 const BIL_ALL = BIL.flatMap(D => D.L), BIL_BY = {}; BIL_ALL.forEach(S => S.ok.forEach(k => (BIL_BY[k] = BIL_BY[k] || []).push(S)));
 const BIL_IC = { a: '✅', c: '🟡', n: '○' }, BIL_TX = { a: 'acquis', c: 'à consolider', n: 'à apprendre' };
 const bilST = () => { ST.bil = ST.bil || { sk: {}, dom: {}, run: null, sel: null }; return ST.bil; };
@@ -27185,6 +27188,16 @@ const bilKnown = it => { const L = BIL_BY[it.join(':')]; if (!L) return false; c
 const progKnown = X => bilDone() && X.ex.every(id => !BIL_BY['t2:' + id] || itOk(['t2', id])) && X.ex.some(id => BIL_BY['t2:' + id]) && itOk([X.card.k, X.card.id]);
 const progTodo = X => !progR(X.id).bilan && !progKnown(X);
 const bilDone = () => Object.keys(bilST().dom).length > 0;
+// B.lv[domaine][niveau] : date du résultat. Un test passé avant la v450 couvrait les trois niveaux d'un coup.
+const bilLv = d => { const B = bilST(); B.lv = B.lv || {}; if (!B.lv[d]) { B.lv[d] = {}; if (B.dom[d]) [1, 2, 3].forEach(l => { B.lv[d][l] = B.dom[d]; }); } return B.lv[d]; };
+const bilDt = S => bilLv(S.D.id)[S.lv] || 0;
+const bilPts = (d, l) => bilD(d).L.filter(S => S.lv === l && (!S.D.conv || (bilST().sel || []).includes(S.id)));
+const bilLevs = d => [1, 2, 3].filter(l => bilPts(d, l).length);
+const bilKey = R => R.d + (R.lv ? ':' + R.lv : '');
+const bilCnt = (d, l) => { const c = { a: 0, c: 0, n: 0 }, L = bilPts(d, l); L.forEach(S => { c[bilST().sk[S.id] || 'n']++; }); c.t = L.length; c.p = L.length ? (c.a + c.c / 2) / L.length : 0; return c; };
+// le niveau conseillé : le premier qui n'est pas fait ; on attend si le précédent n'est pas assez solide
+const bilNextLv = d => bilLevs(d).find(l => !bilLv(d)[l]) || 0;
+const bilAvis = (d, l) => { const c = bilCnt(d, l); return c.p >= .75 ? 2 : c.p >= .5 ? 1 : 0; };
 // ---------- une question ----------
 let BQ = null, BPRE = null;
 async function bilMake(src) {
@@ -27198,11 +27211,22 @@ async function bilDraw(S, n, seen) { for (let k = 0; k < 14; k++) { const src = 
 // ---------- le déroulement ----------
 const bilRun = () => bilST().run;
 const bilD = id => BIL.find(D => D.id === id);
-const bilList = R => { const D = bilD(R.d); return D.conv ? D.L.filter(S => (bilST().sel || []).includes(S.id)) : D.L; };
-function bilStart(d) { ACUR = null; PCUR = null; const D = bilD(d), B = bilST(); if (B.run && B.run.d === d) return bilNext(); if (D.conv && !BSEL) { BSEL = new Set(B.sel || []); return bilConv(); } BSEL = null; B.run = { d, i: 0, r: [], res: {}, seen: [], rev: [], n: 0 }; save(); bilNext(); }
+const bilList = R => { const D = bilD(R.d); const L = D.conv ? D.L.filter(S => (bilST().sel || []).includes(S.id)) : D.L; return R.lv ? L.filter(S => S.lv === R.lv) : L; };
+function bilStart(v) { ACUR = null; PCUR = null; BSEL = null; const B = bilST(), [d, l0] = String(v).split(':'), D = bilD(d);
+  if (B.run && bilKey(B.run) === String(v)) return bilNext(); if (B.pz && B.pz[v]) { bilPause(); B.run = B.pz[v]; delete B.pz[v]; save(); return bilNext(); }
+  if (D.conv && !B.sel) { BSEL = new Set(); return bilConv(); }
+  const l = +l0 || bilNextLv(d) || bilLevs(d)[0]; if (!l) return bilHome(); bilIntro(d, l); }
+// un niveau commencé n'est jamais perdu : on le retrouve là où on l'a laissé
+function bilPause() { const B = bilST(); if (B.run && B.run.n) { B.pz = B.pz || {}; B.pz[bilKey(B.run)] = B.run; } B.run = null; }
+// avant chaque niveau : ce qui sera testé, et quand voir les corrections
+function bilIntro(d, l) { BTOK++; BQ = null; const D = bilD(d), L = bilPts(d, l), fb = bilST().fb, o = (k, ic, t, x) => `<button class="card pbtop bilfb" data-bil="run" data-v="${d}:${l}:${k}"><span class="pbic">${ic}</span><span><b>${t}</b><small>${x}</small></span>${fb === k ? '<i class="bilfbl">votre dernier choix</i>' : ''}</button>`;
+  show(`${topBar(`${D.ic} ${D.t}`, `Niveau ${l} · ${BIL_LN[l]}`, 'bil')}<div class="wrap bil"><div class="card"><h2>Niveau ${l} : ${BIL_LN[l]}</h2><p>${L.length > 1 ? `${L.length} points` : 'Un point'}, environ ${Math.ceil(L.length * 2.4)} questions :</p><ul class="billi">${L.map(S => `<li>${S.t}</li>`).join('')}</ul></div>
+   <h2 class="bilq">Quand voulez-vous voir les corrections ?</h2>${o('now', '💬', 'Après chaque réponse', 'Juste ou non, et pourquoi. On apprend en avançant.')}${o('end', '📖', 'À la fin du niveau', 'On répond sans s\'arrêter. Tout est expliqué ensuite.')}
+   <p class="small" style="text-align:center">Dans les deux cas, le résultat reste juste : un point raté une première fois n'est jamais compté comme acquis, même si la correction vous a aidé ensuite.</p></div>`); window.scrollTo(0, 0); }
+function bilGo(d, l, k) { const B = bilST(); B.fb = k; bilPause(); if (B.pz) delete B.pz[d + ':' + l]; B.run = { d, lv: l, i: 0, r: [], res: {}, seen: [], rev: [], n: 0, ok: 0 }; save(); bilNext(); window.scrollTo(0, 0); }
 let BSEL = null, BTOK = 0;
 function bilConv() { const D = bilD('V');
-  show(`${topBar('🎓 Les conventions', 'Que jouez-vous ?', 'bil')}<div class="wrap bil"><div class="card"><h2>Cochez celles que vous jouez</h2><p>Nous ne testerons que celles-là. Les autres resteront à découvrir dans le parcours : ce n'est pas une faute de ne pas les jouer.</p>${D.L.map(S => `<button class="ppit bilck ${BSEL.has(S.id) ? 'on' : ''}" data-bil="ck" data-v="${S.id}" aria-pressed="${BSEL.has(S.id)}"><span>${BSEL.has(S.id) ? '☑' : '☐'}</span><b>${S.t}</b></button>`).join('')}<div class="acts"><button class="btn" data-bil="ckgo">${BSEL.size ? `Tester ${BSEL.size > 1 ? `ces ${BSEL.size} conventions` : 'cette convention'} ›` : 'Je n\'en joue aucune ›'}</button></div></div></div>`); }
+  show(`${topBar('🎓 Les conventions', 'Que jouez-vous ?', 'bil')}<div class="wrap bil"><div class="card"><h2>Cochez celles que vous jouez</h2><p>Nous ne testerons que celles-là. Les autres resteront à découvrir dans le parcours : ce n'est pas une faute de ne pas les jouer.</p>${D.L.map(S => `<button class="ppit bilck ${BSEL.has(S.id) ? 'on' : ''}" data-bil="ck" data-v="${S.id}" aria-pressed="${BSEL.has(S.id)}"><span>${BSEL.has(S.id) ? '☑' : '☐'}</span><b>${S.t}</b></button>`).join('')}<div class="acts"><button class="btn" data-bil="ckgo">${BSEL.size ? `Valider ${BSEL.size > 1 ? `ces ${BSEL.size} conventions` : 'cette convention'} ›` : 'Je n\'en joue aucune ›'}</button></div></div></div>`); }
 async function bilNext() {
   const R = bilRun(); if (!R) return bilHome(); const L = bilList(R), S = L[R.i]; if (!S) return bilEnd(); const tok = ++BTOK; BQ = null;
   if (!BPRE || BPRE.id !== S.id || BPRE.n !== R.r.length) BPRE = { id: S.id, n: R.r.length, p: bilDraw(S, R.r.length, R.seen) };
@@ -27211,27 +27235,37 @@ async function bilNext() {
   BQ = q; CONF.hes = false; bilPaint(); }
 function bilPaint() {
   const R = bilRun(), q = BQ, L = bilList(R), D = bilD(R.d), pct = Math.round(100 * R.i / L.length);
-  show(`${topBar(`🎓 ${D.t}`, `Point ${R.i + 1} sur ${L.length} · question ${R.n + 1}`, 'bil')}<div class="wrap bil t2"><div class="prgb"><i style="width:${pct}%"></i></div><div class="card"><div class="t2p">${colorize(q.p)}</div>${confBar()}
+  show(`${topBar(`${D.ic} ${D.t}`, `${R.lv ? `Niveau ${R.lv} · ` : ''}point ${R.i + 1} sur ${L.length}`, 'bil')}<div class="wrap bil t2"><div class="prgb"><i style="width:${pct}%"></i></div><div class="card"><div class="t2p">${colorize(q.p)}</div>${confBar()}
    <button class="btn sec bilnsp" data-bil="nsp"><span class="ni">🎯</span><span><b>Je ne sais pas</b><small>Une vraie réponse : cette leçon entrera dans votre parcours.</small></span></button><p class="bilor bbhint">ou, si vous savez</p>
-   ${q.bb ? bidGrid(q.bb.legal, 'data-bilbid') : `<div class="t2o">${q.o.map((o, i) => `<button class="btn sec" data-bil="a" data-v="${i}">${colorize(o.t)}</button>`).join('')}</div>`}</div><p class="small" style="text-align:center">Pas de correction pendant le test : tout sera expliqué à la fin.</p></div>`);
+   ${q.bb ? bidGrid(q.bb.legal, 'data-bilbid') : `<div class="t2o">${q.o.map((o, i) => `<button class="btn sec" data-bil="a" data-v="${i}">${colorize(o.t)}</button>`).join('')}</div>`}</div><div class="bilfoot">${bilFoot()}</div></div>`);
   app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); });
 }
+const bilFoot = () => bilST().fb === 'now' ? '<p class="small">💬 Correction après chaque réponse.</p><button class="btn sec small" data-bil="fb" data-v="end">Plutôt à la fin</button>' : '<p class="small">📖 Tout sera expliqué à la fin.</p><button class="btn sec small" data-bil="fb" data-v="now">Voir la correction après chaque réponse</button>';
+// la correction immédiate
+function bilFeed(q, S, o, ok, t, g, nsp, v) { const R = bilRun(), D = S.D, cap = x => String(x || '').replace(/^Non\s*:\s*(\S)/, (m, c) => c.toUpperCase()), yw = g.why || q.good || '', code = nsp ? null : optBid(t) || optBid(g.t), p = q.bb && !nsp && optBid(o ? o.t : t) ? bbCell(q.p, optBid(o ? o.t : t), ok) : q.p, last = !bilList(R)[R.i];
+  show(`${topBar(`${D.ic} ${D.t}`, `${R.lv ? `Niveau ${R.lv} · ` : ''}${S.t}`, 'bil')}<div class="wrap bil t2"><div class="prgb"><i style="width:${Math.round(100 * R.i / bilList(R).length)}%"></i></div><div class="card"><div class="t2p">${colorize(p)}</div></div>
+   ${ok ? `<div class="card win"><h2>✅ Juste : ${colorize(g.t)}</h2><p>${colorize(yw)}</p></div>` : `<div class="card lose" data-pv="0"><h2>${nsp ? '🎯 La bonne réponse' : `❌ Votre choix : ${colorize(t)}`}</h2>${!nsp && o && o.why && o.why !== yw ? `<p><b>Pourquoi ce n'est pas bon :</b> ${colorize(cap(o.why))}</p>` : ''}<p><b>${nsp ? 'Il fallait dire' : 'Il fallait'} : ${colorize(g.t)}.</b></p><div>${colorize(yw)}</div></div>`}
+   ${v ? `<p class="bilv">${BIL_IC[v]} <b>${S.t}</b> : ${BIL_TX[v]}</p>` : ''}<div class="acts"><button class="btn big" data-bil="nx">${last ? 'Voir mon évaluation ›' : 'Question suivante ›'}</button></div></div>`);
+  app.querySelectorAll('[data-hand]').forEach(d => { if (!d.firstChild) d.innerHTML = drawHand(H7(d.dataset.hand)); }); const c = app.querySelector('.card.win,.card.lose'); if (c) { const y = c.getBoundingClientRect().top + window.scrollY - innerHeight * .38; window.scrollTo(0, Math.max(0, y)); }
+  // la question suivante se prépare pendant la lecture
+  const N = bilList(R)[R.i]; if (N) BPRE = { id: N.id, n: R.r.length, p: bilDraw(N, R.r.length, R.seen) }; }
 // deux réussites : acquis · une réussite sur deux : une troisième question départage · « Je ne sais pas » d'emblée : à apprendre
 function bilVerdict(r) { const ok = r.filter(x => x > 0).length, sure = r.filter(x => x === 2).length, ko = r.length - ok;
   if (r[0] === -1) return 'n'; if (r.length < 2) return null; if (r.length === 2) return ok === 2 ? (sure ? 'a' : 'c') : ok === 0 ? 'n' : null; return ok >= 2 ? 'c' : 'n'; }
 function bilAnswer(code, i) {
   const R = bilRun(), q = BQ; if (!R || !q) return; BQ = null; const S = bilList(R)[R.i]; let o = code === 'nsp' ? null : i != null ? q.o[i] : q.o.find(x => optBid(x.t) === code), t = code === 'nsp' ? 'Je ne sais pas' : i != null ? q.o[i].t : B(code); const ok = !!(o && o.ok), g = q.o.find(x => x.ok);
-  R.r.push(code === 'nsp' ? -1 : ok ? (CONF.hes ? 1 : 2) : 0); R.n++; R.seen.push(q.key);
+  R.r.push(code === 'nsp' ? -1 : ok ? (CONF.hes ? 1 : 2) : 0); R.n++; if (ok) R.ok = (R.ok || 0) + 1; R.seen.push(q.key);
   if (!ok) R.rev.push({ s: S.id, p: q.p, t, g: g.t, w: (o && !o.ok && o.why) || '', y: g.why || q.good || '', o: q.bb || q.o.every(x => x.why) ? q.o.map(x => [x.t, x.ok ? 1 : 0, x.why]) : null, src: q.src, nsp: code === 'nsp' ? 1 : 0 });
   const v = bilVerdict(R.r); if (v) { R.res[S.id] = v; R.r = []; R.i++; const D = bilD(R.d), L = bilList(R); if (!D.conv && R.i >= 3 && L.slice(R.i - 3, R.i).every(x => R.res[x.id] === 'n')) R.i = L.length; }
-  save(); bilNext(); }
+  save(); if (bilST().fb === 'now') return bilFeed(q, S, o, ok, t, g, code === 'nsp', v); bilNext(); window.scrollTo(0, 0); }
 function bilEnd() {
-  const B = bilST(), R = B.run, D = bilD(R.d); D.L.forEach(S => { B.sk[S.id] = R.res[S.id] || 'n'; }); B.dom[D.id] = Date.now(); B.run = null; B.last = { d: D.id, rev: R.rev.slice(0, 40), n: R.n, res: R.res };
+  const B = bilST(), R = B.run, D = bilD(R.d), now = Date.now(), T = R.lv ? bilList(R) : D.L, LV = bilLv(D.id); T.forEach(S => { B.sk[S.id] = R.res[S.id] || 'n'; }); (R.lv ? [R.lv] : [1, 2, 3]).forEach(l => { LV[l] = now; }); B.dom[D.id] = now; B.run = null;
+  B.lasts = B.lasts || {}; if (!R.lv) [1, 2, 3].forEach(l => { delete B.lasts[D.id + ':' + l]; }); B.last = { d: D.id, lv: R.lv || 0, rev: R.rev.slice(0, 20), n: R.n, ok: R.n - R.rev.length, res: R.res }; B.lasts[bilKey(R)] = B.last; { const K = Object.keys(B.lasts); K.slice(0, -5).forEach(k => { B.lasts[k].rev = []; }); }
   // une erreur sur un point presque acquis part dans le carnet ; ce qui n'est pas encore appris attendra sa leçon
   try { R.rev.forEach(x => { if (R.res[x.s] === 'c' && !x.nsp && x.o && !x.src.includes(':')) errAddQ({ p: x.p, o: x.o.map(y => ({ t: y[0], ok: !!y[1], why: y[2] })) }, x.src); }); } catch (e) { }
   // les étapes de l'ancien entraînement suivent le même résultat
   const K = B.sk, all = (...a) => a.every(k => K[k] === 'a'); ST.niv = {}; [['c1'], ['c2', 'c3', 'c4'], ['d2', 'd3'], ['d4', 'd5', 'd7'], ['e1', 'e3', 'e4', 'e5', 'e6', 'e8', 'e9'], ['e10', 'e11'], ['v2', 'v4'], ['c8']].forEach((a, k) => { if (all(...a)) ST.niv[k] = 1; }); ST.nivDone = 1;
-  const f = PALL.find(X => !xDone(X)); if (f) parcST().cur = f.k; const p = PROG.find(progTodo); if (p) progST().cur = p.id; save(); bilRes(D.id); }
+  const f = PALL.find(X => !xDone(X)); if (f) parcST().cur = f.k; const p = PROG.find(progTodo); if (p) progST().cur = p.id; save(); bilRes(D.id + (R.lv ? ':' + R.lv : '')); window.scrollTo(0, 0); }
 const bilCount = d => { const c = { a: 0, c: 0, n: 0 }; bilD(d).L.forEach(S => { c[bilST().sk[S.id] || 'n']++; }); return c; };
 const bilRow = S => { const v = bilST().sk[S.id] || 'n'; return `<div class="bilr v${v}"><span>${BIL_IC[v]}</span><b>${S.t}</b><small>${BIL_TX[v]}</small></div>`; };
 function bilStartAt() {
@@ -27241,33 +27275,39 @@ function bilStartAt() {
   const X = parcCur(), ok = PALL.filter(xDone).length, I = pItems(X), todo = PPART4.filter(p => p[0] !== 'l' && !partOk(X, p[0])).map(p => p[2].toLowerCase()), hid = [...new Set(PALL.flatMap(Y => ['l', 'e', 'c', 'd'].flatMap(p => pItems(Y)[p])).map(i => i.join(':')))].filter(k => bilKnown(k.split(':'))).length;
   return `<div class="card phero"><div class="label">Votre point de départ</div><b class="pht">${X.k} · ${X.t}</b><p>${todo.length && todo.length < 3 ? `Dans cette leçon, il vous reste seulement à ${todo.join(' et à ')}.` : 'Cette leçon est à voir en entier.'}</p><p class="small"><b>${ok}</b> leçon${ok > 1 ? 's' : ''} sur ${PALL.length} déjà acquise${ok > 1 ? 's' : ''}, et <b>${hid}</b> lecture${hid > 1 ? 's' : ''} ou exercice${hid > 1 ? 's' : ''} que l'application ne vous redemandera pas.</p><button class="btn big pgo" data-parc="les" data-v="${X.k}">▶ Commencer ici</button></div>${deb ? `<div class="card"><p>Les toutes premières bases manquent encore. Le chemin des débutants les explique depuis le début, pas à pas.</p><button class="btn sec" data-bil="prof" data-v="adulte">Passer au chemin débutant</button></div>` : ''}`;
 }
-function bilRes(d) {
-  ACUR = null; const B = bilST(), D = bilD(d), c = bilCount(d), l = B.last && B.last.d === d ? B.last : null, nx = BIL.find(x => !B.dom[x.id]);
-  show(`${topBar(`🎓 ${D.t}`, 'Le résultat', 'bil')}<div class="wrap bil"><div class="card"><h2>${D.ic} ${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre</h2>${D.L.map(bilRow).join('')}<p class="small">✅ Deux réussites : on n'y revient plus. 🟡 Presque : les exercices, sans la leçon. ○ Pas encore : la leçon, puis les exercices.</p>${l && l.rev.some(x => x.nsp) ? `<p>🎯 Vous avez répondu <b>« Je ne sais pas » ${l.rev.filter(x => x.nsp).length} fois</b> : autant de leçons bien ciblées.</p>` : ''}</div>
-   ${nx ? `<div class="card"><p><b>Pour un point de départ précis</b>, faites aussi « ${nx.t} », maintenant ou un autre jour.</p><button class="btn" data-bil="go" data-v="${nx.id}">${nx.ic} ${nx.t} ›</button></div>` : ''}${bilStartAt()}
-   ${l && l.rev.length ? `<details class="card"><summary><b>📖 Les corrections (${l.rev.length})</b></summary>${l.rev.map(x => `<div class="bilc"><div class="label">${BIL_ALL.find(S => S.id === x.s).t}</div><div class="t2p">${colorize(x.p)}</div><p>${x.nsp ? 'Vous ne saviez pas.' : `Votre réponse : <b>${colorize(x.t)}</b>.`} Il fallait : <b>${colorize(x.g)}</b>.</p>${x.w && x.w !== x.y ? `<p class="small">${colorize(x.w)}</p>` : ''}<p>${colorize(x.y)}</p></div>`).join('')}</details>` : ''}
-   <div class="acts"><button class="btn sec" data-bil="home">Tous les volets</button></div></div>`);
+const bilCor = l => l && l.rev && l.rev.length ? `<details class="card"${bilST().fb === 'now' ? '' : ' open'}><summary><b>📖 Les corrections (${l.rev.length})</b></summary>${l.rev.map(x => `<div class="bilc"><div class="label">${BIL_ALL.find(S => S.id === x.s).t}</div><div class="t2p">${colorize(x.p)}</div><p>${x.nsp ? 'Vous ne saviez pas.' : `Votre réponse : <b>${colorize(x.t)}</b>.`} Il fallait : <b>${colorize(x.g)}</b>.</p>${x.w && x.w !== x.y ? `<p class="small">${colorize(x.w)}</p>` : ''}<p>${colorize(x.y)}</p></div>`).join('')}</details>` : '';
+function bilRes(v) {
+  ACUR = null; BTOK++; const B = bilST(), [d, l0] = String(v).split(':'), D = bilD(d), lv = +l0 || 0, l = (B.lasts || {})[v] || (B.last && B.last.d === d && (B.last.lv || 0) === lv ? B.last : null), LL = lv ? [lv] : bilLevs(d), c = LL.map(k => bilCnt(d, k)).reduce((a, x) => ({ a: a.a + x.a, c: a.c + x.c, n: a.n + x.n }), { a: 0, c: 0, n: 0 });
+  const pts = LL.flatMap(k => bilPts(d, k)), mq = pts.filter(S => (B.sk[S.id] || 'n') !== 'a').sort((x, y) => (B.sk[x.id] === 'n' ? 0 : 1) - (B.sk[y.id] === 'n' ? 0 : 1)), up = lv && bilLevs(d).find(k => k > lv), upd = up && bilLv(d)[up], av = lv ? bilAvis(d, lv) : 2;
+  const les = []; mq.forEach(S => { const h = xpLes(S); if (h && !les.includes(h) && les.length < 3) les.push(h); }); const go = (t, sec) => `<button class="btn ${sec ? 'sec' : 'big'}" data-bil="go" data-v="${d}:${up}">${t}</button>`, nx = BIL.find(x => x.id !== d && !x.conv && bilNextLv(x.id) && !bilLv(x.id)[1]);
+  const reco = !lv ? '' : up && !upd ? `<div class="card bilreco r${av}"><div class="label">Notre recommandation</div>${av === 2 ? `<p><b>✔︎ Tentez le niveau ${up}.</b> Vos bases sont solides${mq.length ? `. Il vous restera à revoir : ${mq.map(S => `« ${S.t} »`).join(', ')}` : ''}.</p><div class="acts">${go(`Niveau ${up} : ${BIL_LN[up]} ›`)}<button class="btn sec" data-bil="home">Plus tard</button></div>` : av === 1 ? `<p><b>Vous pouvez tenter le niveau ${up}</b>, mais il sera plus profitable après un tour par ${les.length > 1 ? 'ces leçons' : 'cette leçon'} :</p>${les.join('')}<div class="acts">${go(`Tenter le niveau ${up} quand même ›`, 1)}<button class="btn sec" data-bil="home">Plus tard</button></div>` : `<p><b>Mieux vaut attendre pour le niveau ${up}.</b> Il s'appuie sur ce qui manque encore ici. Commencez par ${les.length > 1 ? 'ces leçons' : 'cette leçon'}, puis refaites ce niveau :</p>${les.join('')}<div class="acts">${go(`Tenter le niveau ${up} quand même ›`, 1)}<button class="btn sec" data-bil="home">Plus tard</button></div>`}<p class="small">C'est un conseil : vous décidez.</p></div>`
+    : `<div class="card bilreco r2"><div class="label">Notre recommandation</div><p>${mq.length ? `<b>À travailler maintenant :</b> ${mq.map(S => `« ${S.t} »`).join(', ')}.` : `<b>Niveau ${lv} entièrement acquis, bravo !</b>`}</p>${les.join('')}${nx ? `<div class="acts"><button class="btn" data-bil="go" data-v="${nx.id}:1">${nx.ic} ${nx.t}, niveau 1 ›</button></div>` : ''}</div>`;
+  show(`${topBar(`${D.ic} ${D.t}`, lv ? `Niveau ${lv} · votre évaluation` : 'Le résultat', 'bil')}<div class="wrap bil"><div class="card"><h2>${lv ? `Niveau ${lv} : ${BIL_LN[lv]}` : D.t}</h2><div class="bil3"><span class="va"><b>${c.a}</b>acquis</span><span class="vc"><b>${c.c}</b>à consolider</span><span class="vn"><b>${c.n}</b>à apprendre</span></div>${l && l.n ? `<p>${l.ok} réponse${l.ok > 1 ? 's' : ''} juste${l.ok > 1 ? 's' : ''} sur ${l.n}.</p>` : ''}${pts.map(bilRow).join('')}<p class="small">✅ Deux réussites : on n'y revient plus.<br>🟡 Presque : les exercices, sans la leçon.<br>○ Pas encore : la leçon, puis les exercices.</p></div>
+   ${reco}${bilCor(l)}${bilStartAt()}<div class="acts"><button class="btn sec" data-bil="home">Tous les niveaux</button></div></div>`);
   app.querySelectorAll('[data-hand]').forEach(x => { if (!x.firstChild) x.innerHTML = drawHand(H7(x.dataset.hand)); });
 }
 function bilHome() {
   BTOK++; BQ = null; BSEL = null; ACUR = null; PCUR = null; const B = bilST(), any = bilDone();
-  show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre volets courts, à faire d'affilée ou un par jour. Le test <b>s'adapte</b> : il s'arrête dès qu'un domaine devient trop difficile, et deux bonnes réponses suffisent à valider un point.</p><p>🎯 <b>« Je ne sais pas » est une vraie réponse.</b> C'est elle qui rend votre parcours juste. Une réponse au hasard, si elle tombe bien, vous ferait sauter une leçon dont vous avez besoin.</p></div>
-   ${BIL.map(D => { const on = B.run && B.run.d === D.id, dn = B.dom[D.id], c = bilCount(D.id); return `<div class="card pp4 ${dn ? 'done' : ''}"><div class="pp4h"><span>${D.ic}</span><div><b>${D.t}</b><small>${on ? `En cours : ${B.run.n} question${B.run.n > 1 ? 's' : ''} faite${B.run.n > 1 ? 's' : ''}` : dn ? `${c.a} acquis · ${c.c} à consolider · ${c.n} à apprendre` : D.conv ? 'Seulement celles que vous jouez' : `${D.L.length} points, du plus simple au plus difficile`}</small></div></div><div class="acts"><button class="btn ${dn && !on ? 'sec' : ''}" data-bil="go" data-v="${D.id}">${on ? '▶ Reprendre' : dn ? 'Refaire' : '▶ Commencer'}</button>${dn ? `<button class="btn sec" data-bil="res" data-v="${D.id}">Le résultat</button>` : ''}</div></div>`; }).join('')}
+  show(`${topBar('🎓 Le test de niveau', 'Savoir où commencer', 'menu')}<div class="wrap bil"><div class="card"><h2>Ne plus réviser ce que vous savez déjà</h2><p>Quatre domaines, et <b>trois niveaux courts</b> dans chacun. Après chaque niveau, vous recevez votre évaluation et un conseil : tenter le suivant, ou consolider d'abord. <b>C'est vous qui décidez.</b></p><p>🎯 <b>« Je ne sais pas » est une vraie réponse.</b> C'est elle qui rend votre parcours juste. Une réponse au hasard, si elle tombe bien, vous ferait sauter une leçon dont vous avez besoin.</p></div>
+   ${BIL.map(D => { const LV = bilLv(D.id), LL = bilLevs(D.id), nx = bilNextLv(D.id), R0 = k => B.run && bilKey(B.run) === k ? B.run : (B.pz || {})[k], old = R0(D.id), some = [1, 2, 3].some(l => LV[l] || R0(D.id + ':' + l)) || old;
+     const row = l => { const k = D.id + ':' + l, r = R0(k), dn = LV[l], c = bilCnt(D.id, l), rec = !r && !dn && l === nx && !old, wait = rec && l > 1 && LV[LL[LL.indexOf(l) - 1]] && bilAvis(D.id, LL[LL.indexOf(l) - 1]) === 0;
+       return `<div class="bilniv ${dn ? 'lvok' : ''} ${rec && !wait ? 'rec' : ''}"><i>${l}</i><div><b>${BIL_LN[l]}</b><small>${r ? `En cours : ${r.n} question${r.n > 1 ? 's' : ''} faite${r.n > 1 ? 's' : ''}` : dn ? [['a', 'acquis'], ['c', 'à consolider'], ['n', 'à apprendre']].filter(x => c[x[0]]).map(x => `${BIL_IC[x[0]]} ${c[x[0]]} ${x[1]}`).join(' · ') : `${c.t} point${c.t > 1 ? 's' : ''}, environ ${Math.ceil(c.t * 2.4)} questions${wait ? '<br>Conseillé plus tard' : ''}`}</small></div><span>${dn && !r ? `<button class="btn small" data-bil="res" data-v="${k}">Voir</button><button class="btn sec small" data-bil="go" data-v="${k}" aria-label="Refaire le niveau ${l}">↺</button>` : `<button class="btn small ${r || (rec && !wait) ? '' : 'sec'}" data-bil="go" data-v="${k}">${r ? 'Reprendre' : 'Commencer'}</button>`}</span></div>`; };
+     return `<div class="card pp4"><div class="pp4h"><span>${D.ic}</span><div><b>${D.t}</b>${D.conv ? '<small>Seulement celles que vous jouez</small>' : ''}</div></div>${old ? `<div class="bilniv rec"><i>▶</i><div><b>Test commencé</b><small>${old.n} question${old.n > 1 ? 's' : ''} faite${old.n > 1 ? 's' : ''}, les trois niveaux d'affilée</small></div><span><button class="btn small" data-bil="go" data-v="${D.id}">Reprendre</button></span></div>` : ''}${D.conv && !B.sel ? `<div class="acts"><button class="btn sec" data-bil="sel">Choisir mes conventions ›</button></div>` : LL.map(row).join('') || '<p class="small">Vous n\'en jouez aucune : rien à tester.</p>'}${D.conv && B.sel ? '<div class="acts"><button class="btn sec small" data-bil="sel">Changer mes conventions</button></div>' : ''}${some ? `<div class="acts"><button class="btn sec small" data-brz="ask" data-v="${D.id}">Remettre ce domaine à zéro</button></div>` : ''}</div>`; }).join('')}
    ${any ? bilStartAt() + '<div class="acts"><button class="btn sec" data-bil="copy">📋 Copier le bilan pour l’envoyer</button><button class="btn sec" data-bil="zero">Effacer le test</button></div><p class="small" id="bilmsg"></p>' : ''}</div>`); }
-const bilText = () => `Bridge : mon test de niveau du ${new Date().toLocaleDateString('fr-BE')}\n\n` + BIL.filter(D => bilST().dom[D.id]).map(D => `${D.t}\n` + ['a', 'c', 'n'].map(v => { const L = D.L.filter(S => (bilST().sk[S.id] || 'n') === v); return L.length ? `${BIL_IC[v]} ${BIL_TX[v][0].toUpperCase() + BIL_TX[v].slice(1)} : ${L.map(S => S.t).join(' ; ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
+const bilText = () => `Bridge : mon test de niveau du ${new Date().toLocaleDateString('fr-BE')}\n\n` + BIL.flatMap(D => bilLevs(D.id).filter(l => bilLv(D.id)[l]).map(l => [D, l])).map(([D, l]) => `${D.t}, niveau ${l}\n` + ['a', 'c', 'n'].map(v => { const L = bilPts(D.id, l).filter(S => (bilST().sk[S.id] || 'n') === v); return L.length ? `${BIL_IC[v]} ${BIL_TX[v][0].toUpperCase() + BIL_TX[v].slice(1)} : ${L.map(S => S.t).join(' ; ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
 let BZ = 0;
 document.addEventListener('click', e => { const t = e.target.closest('[data-bil],[data-bilbid]'); if (!t || t.disabled) return; e.stopPropagation(); e.preventDefault(); if (t.dataset.bilbid) return bilAnswer(t.dataset.bilbid); const a = t.dataset.bil, v = t.dataset.v;
-  if (a === 'home') return bilHome(); if (a === 'go') return bilStart(v); if (a === 'res') return bilRes(v); if (a === 'a') return bilAnswer('a', +v); if (a === 'nsp') return bilAnswer('nsp');
-  if (a === 'ck') { BSEL.has(v) ? BSEL.delete(v) : BSEL.add(v); const y = window.scrollY; bilConv(); window.scrollTo(0, y); return; } if (a === 'ckgo') { bilST().sel = [...BSEL]; save(); return bilStart('V'); }
+  if (a === 'home') return bilHome(); if (a === 'go') return bilStart(v); if (a === 'res') { bilRes(v); window.scrollTo(0, 0); return; } if (a === 'run') { const [d, l, k] = v.split(':'); return bilGo(d, +l, k); } if (a === 'nx') { bilNext(); window.scrollTo(0, 0); return; } if (a === 'sel') { BSEL = new Set(bilST().sel || []); bilConv(); window.scrollTo(0, 0); return; } if (a === 'fb') { bilST().fb = v; save(); const f = app.querySelector('.bilfoot'); if (f) f.innerHTML = bilFoot(); return; } if (a === 'a') return bilAnswer('a', +v); if (a === 'nsp') return bilAnswer('nsp');
+  if (a === 'ck') { BSEL.has(v) ? BSEL.delete(v) : BSEL.add(v); const y = window.scrollY; bilConv(); window.scrollTo(0, y); return; } if (a === 'ckgo') { const B = bilST(); B.sel = [...BSEL]; BSEL = null; if (!B.sel.length) { B.dom.V = B.dom.V || Date.now(); [1, 2, 3].forEach(l => { bilLv('V')[l] = Date.now(); }); } save(); if (B.sel.length && bilNextLv('V')) return bilStart('V:' + bilNextLv('V')); return bilHome(); }
   if (a === 'prof') { ST.prof = v; save(); TAB = 'chemin'; return menu(); }
   if (a === 'copy') { const m = document.getElementById('bilmsg'), T = bilText(); const no = () => { m.innerHTML = `<textarea class="duoin" rows="12" style="width:100%">${escA(T)}</textarea>`; }; try { navigator.clipboard.writeText(T).then(() => { m.textContent = '✅ Copié : collez-le dans un message.'; }, no); } catch (x) { no(); } return; }
   if (a === 'zero') { if (!BZ) { BZ = 1; t.textContent = 'Toucher encore pour effacer'; setTimeout(() => { BZ = 0; }, 4000); return; } BZ = 0; ST.bil = null; ST.niv = {}; ST.nivDone = 0; save(); return bilHome(); } }, true);
 document.addEventListener('click', e => { const t = e.target.closest('.top [data-nav="bil"]'); if (!t) return; e.stopImmediatePropagation(); e.preventDefault(); bilHome(); }, true);
 { const _s = t2Start; t2Start = function (id) { return id === 'niveau' ? bilHome() : _s.apply(this, arguments); }; }
-T2_BATS.niveau.d = 'Quatre volets adaptatifs : ce qui est su, ce qui reste à apprendre';
+T2_BATS.niveau.d = 'Quatre domaines, trois niveaux courts : ce qui est su, ce qui reste à apprendre';
 // ---------- les portes d'entrée ----------
 { const _mn = menu; menu = function () { const r = _mn.apply(this, arguments); try { if (tone() !== 'adulte') return r; const c = app.querySelector('[data-tabv="chemin"]'); if (!c || c.querySelector('[data-bil]')) return r; const B = bilST(), n = Object.keys(B.dom).length, adv = progAdv();
-  const h = `<button class="card pbtop" data-bil="home"><span class="pbic">🎓</span><span><b>${n ? 'Mon test de niveau' : adv ? 'Commencer au bon endroit' : 'Vous savez déjà jouer un peu ?'}</b><small>${B.run ? 'Un volet est en cours : reprenez où vous étiez.' : n === 4 ? 'Terminé : le parcours ne propose que ce qui vous manque.' : n ? `${n} volet${n > 1 ? 's' : ''} sur 4 : complétez-le pour un parcours plus précis.` : 'Le test de niveau repère ce que vous savez : le parcours ne vous le redemandera pas.'}</small></span></button>`;
+  const h = `<button class="card pbtop" data-bil="home"><span class="pbic">🎓</span><span><b>${n ? 'Mon test de niveau' : adv ? 'Commencer au bon endroit' : 'Vous savez déjà jouer un peu ?'}</b><small>${B.run ? 'Un niveau est en cours : reprenez où vous étiez.' : n ? BIL.filter(D => !D.conv).map(D => `${D.t.replace(/^(Les |Le jeu du |La )/, '').replace(/^./, c => c.toUpperCase())} : ${[1, 2, 3].filter(l => bilLv(D.id)[l]).length}/3`).join(' · ') : 'Le test de niveau repère ce que vous savez : le parcours ne vous le redemandera pas.'}</small></span></button>`;
   const a = c.querySelector('.ptab0'); if (adv && a) a.insertAdjacentHTML(n === 4 ? 'afterend' : 'beforebegin', h); else c.insertAdjacentHTML('beforeend', h); } catch (e) { console.log('v339', e); } return r; }; }
 // dans la leçon : ce qui a été validé par le test est signalé
 { const _pl = parcLes; parcLes = function () { const r = _pl.apply(this, arguments); try { if (ACUR) { const I = pItems(ACUR); app.querySelectorAll('.ppit[data-parc="it"]').forEach(b => { const [p, j] = b.dataset.v.split(':'); if (bilKnown(I[p][+j])) { b.classList.add('bilk'); b.querySelector('small').textContent = 'su au test'; } }); } } catch (e) { } return r; }; }
@@ -27286,7 +27326,7 @@ const marST = () => { if (!ST.mar) ST.mar = { d: {}, c: {}, fr: {}, lost: {}, t:
 const marOn = () => tone() === 'adulte' && ST.prof !== 'enseignant';
 const marB = src => src.includes(':') ? src : 't2:' + src;
 // quand ce point a-t-il été acquis pour la dernière fois ? (test, exercices réussis à 80 %, ou leçon validée du chemin débutant)
-function marEv(S) { const M = marST(), B = bilST(), dt = B.dom[S.D.id] || 0, v = B.sk[S.id], T = S.src.map(x => M.t[marB(x)]);
+function marEv(S) { const M = marST(), B = bilST(), dt = bilDt(S), v = B.sk[S.id], T = S.src.map(x => M.t[marB(x)]);
   const e = Math.max(v === 'a' ? dt : 0, T.every(x => x && x.s >= 80) ? Math.max(...T.map(x => x.d)) : 0, M.les[S.id] || 0, (M.leg || {})[S.id] || 0); return e > Math.max(v && v !== 'a' ? dt : 0, M.lost[S.id] || 0) ? e : 0; }
 function marSync() {
   const M = marST(), now = Date.now(), B = bilST();
@@ -27315,7 +27355,7 @@ const marRes = (src, pct) => { try { if (xpOn() && /^(plan|mini):/.test(src)) xp
 { const _e = miniEnd; miniEnd = function () { const k = MS && MS.type, p = MS ? Math.round(100 * MS.ok / MS.n) : 0, r = _e.apply(this, arguments); try { marAct(); if (k) marRes('mini:' + k, p >= 75 ? 100 : p); save(); } catch (e) { } return r; }; }
 { const _a = pSerAnswer; pSerAnswer = function () { try { marAct(); } catch (e) { } return _a.apply(this, arguments); }; }
 { const _a = bilAnswer; bilAnswer = function () { try { marAct(); } catch (e) { } return _a.apply(this, arguments); }; }
-{ const _e = bilEnd; bilEnd = function () { const d = bilST().run && bilST().run.d, r = _e.apply(this, arguments); try { if (d) { bilD(d).L.forEach(S => { if (bilST().sk[S.id] === 'a') marOk(S.id); }); marState(); save(); } } catch (e) { } return r; }; }
+{ const _e = bilEnd; bilEnd = function () { const d = bilST().run && bilST().run.d, r = _e.apply(this, arguments); try { if (d) { const la = bilST().last || {}; bilD(d).L.forEach(S => { if (bilST().sk[S.id] === 'a' && (!la.lv || S.lv === la.lv)) marOk(S.id); }); marState(); save(); } } catch (e) { } return r; }; }
 // ---------- une question sur un point précis (pour confirmer, rafraîchir ou remettre à flot) ----------
 const MAR_ALT = { c4: ['cdit'], c6: ['coupe'], c9: ['inverse', 'elim'], c10: ['av'] };
 function marQ(S, tag) { const L = shuffle(S.src.filter(x => !x.startsWith('plan:')).concat(MAR_ALT[S.id] || [])); for (const src of L) { for (let k = 0; k < 4; k++) { let q = null; try { if (src.startsWith('mini:')) { const m = MINI[src.slice(5)].gen(); if (m && m.kind === 'mcq') q = { p: (m.hand ? handBlock(m.hand) : '') + (m.html || '') + m.prompt, o: m.opts.map((t, i) => [t, i === m.a ? 1 : 0, m.expl]) }; } else { const x = progQ(src); if (x && x.o.some(o => o.ok)) q = { p: x.p, o: x.o.map(o => [o.t, o.ok ? 1 : 0, o.why]) }; } } catch (e) { } if (q) return Object.assign(q, tag, { src }); } } return null; }
@@ -27421,7 +27461,7 @@ const lesT = id => { const c = cFind(id)[1]; return c ? c.t : ''; };
 function daySteps() {
   const S = dayST(), M = marState(), B = bilST(), adv = progAdv(), out = []; let can = adv; try { can = adv || pRevPool().length || errDue().length; } catch (e) { }
   if (M.quai) out.push({ k: 'flot', ic: '🛟', t: 'La remise à flot', d: 'Dix questions pour retrouver votre grade', ok: false });
-  if (adv && !ST.opt.nobil && (!bilDone() || B.run)) { out.push({ k: 'bil', ic: '🎓', t: 'Le test de niveau', d: B.run ? 'Un volet est commencé : reprenez où vous étiez' : 'Pour ne plus réviser ce que vous savez déjà', ok: false }); return out; }
+  if (adv && !ST.opt.nobil && (!bilDone() || B.run)) { out.push({ k: 'bil', ic: '🎓', t: 'Le test de niveau', d: B.run ? 'Un niveau est commencé : reprenez où vous étiez' : 'Pour ne plus réviser ce que vous savez déjà', ok: false }); return out; }
   const jr = jourST().day === pToday(); if (can || jr) { const e = errDue().length, c = marDue().length, li = [e ? `${e} erreur${e > 1 ? 's' : ''} à revoir` : '', c ? `${Math.min(4, c)} point${Math.min(4, c) > 1 ? 's' : ''} à confirmer` : '', (ST.cnt || 0) > 0 ? 'un peu de calcul' : ''].filter(Boolean); out.push({ k: 'rev', ic: '🔁', t: 'Mes 10 minutes', d: jr ? `${jourST().last} bonne${jourST().last > 1 ? 's' : ''} réponse${jourST().last > 1 ? 's' : ''}` : li.length ? `Dix questions, dont ${li.join(', ')}` : 'Dix questions mélangées, choisies pour vous', ok: jr }); }
   const rl = (ST.relire || [])[0], done = S.les || dayN() >= S.s0 + 2; if (done && !S.les) S.les = 1;
   if (S.lu && S.les) out.push({ k: 'lire', v: S.lu, ic: '📖', t: `Relu : ${lesT(S.lu)}`, d: 'La règle est revue : elle reviendra en exercice', ok: true });
@@ -28339,11 +28379,11 @@ new MutationObserver(() => { try { ctFix(); } catch (e) { console.log('v358', e)
 //  v359 — LE TEST DE NIVEAU : RECOMMENCER UN VOLET, OU TOUT REMETTRE À ZÉRO
 // ====================================================================
 let BRZ = null; // la demande à confirmer : l'identifiant d'un volet, ou '*'
-const brName = v => v === '*' ? 'tout le test' : `le volet « ${bilD(v).t} »`;
+const brName = v => v === '*' ? 'tout le test' : `le domaine « ${bilD(v).t} »`;
 function brReset(v) {
   const B = bilST(); ST.bilOld = JSON.stringify({ bil: ST.bil, niv: ST.niv || {}, nd: ST.nivDone || 0, best: marST().best || 0 });
   if (v === '*') { ST.bil = null; ST.niv = {}; ST.nivDone = 0; marST().best = 0; }
-  else { bilD(v).L.forEach(S => { delete B.sk[S.id]; }); delete B.dom[v]; if (B.run && B.run.d === v) B.run = null; if (B.last && B.last.d === v) delete B.last; }
+  else { bilD(v).L.forEach(S => { delete B.sk[S.id]; }); delete B.dom[v]; if (B.lv) delete B.lv[v]; ['pz', 'lasts'].forEach(o => { if (B[o]) Object.keys(B[o]).forEach(k => { if (k.split(':')[0] === v) delete B[o][k]; }); }); if (B.run && B.run.d === v) B.run = null; if (B.last && B.last.d === v) delete B.last; }
   BSEL = null; try { marState(); } catch (e) { } save();
 }
 function brUndo() { try { const o = JSON.parse(ST.bilOld); ST.bil = o.bil; ST.niv = o.niv; ST.nivDone = o.nd; marST().best = o.best; delete ST.bilOld; try { marState(); } catch (e) { } save(); } catch (e) { } }
@@ -28351,14 +28391,13 @@ function brUndo() { try { const o = JSON.parse(ST.bilOld); ST.bil = o.bil; ST.ni
 { const _h = bilHome; bilHome = function () { const r = _h.apply(this, arguments); try {
   const w = app.querySelector('.wrap.bil'), B = bilST(), any = bilDone() || B.run; if (!w) return r;
   const old = w.querySelector('[data-bil="zero"]'); if (old) old.remove();
-  if (B.run) { const g = w.querySelector(`[data-bil="go"][data-v="${B.run.d}"]`); if (g) g.insertAdjacentHTML('afterend', `<button class="btn sec" data-brz="ask" data-v="${B.run.d}">↺ Recommencer ce volet</button>`); }
-  if (BRZ) { const one = BRZ !== '*', c = `<div class="card brz" role="alertdialog" aria-label="Confirmer"><h2>Effacer ${brName(BRZ)} ?</h2><p><b>Effacé :</b> ${one ? 'les réponses et le résultat de ce volet' : 'les réponses et les résultats des quatre volets, et votre meilleur grade'}. Votre grade sera recalculé.</p><p><b>Gardé :</b> vos leçons lues, vos exercices réussis et votre carnet d'erreurs.</p><div class="acts"><button class="btn" data-brz="yes" data-v="${BRZ}">↺ Oui, effacer</button><button class="btn sec" data-brz="no">Non, garder</button></div></div>`; w.insertAdjacentHTML('afterbegin', c); }
+  if (BRZ) { const one = BRZ !== '*', c = `<div class="card brz" role="alertdialog" aria-label="Confirmer"><h2>Effacer ${brName(BRZ)} ?</h2><p><b>Effacé :</b> ${one ? 'les réponses et les résultats des trois niveaux de ce domaine' : 'les réponses et les résultats des quatre domaines, et votre meilleur grade'}. Votre grade sera recalculé.</p><p><b>Gardé :</b> vos leçons lues, vos exercices réussis et votre carnet d'erreurs.</p><div class="acts"><button class="btn" data-brz="yes" data-v="${BRZ}">↺ Oui, effacer</button><button class="btn sec" data-brz="no">Non, garder</button></div></div>`; w.insertAdjacentHTML('afterbegin', c); }
   else if (ST.bilOld) w.insertAdjacentHTML('afterbegin', '<div class="card brz"><p><b>✅ C\'est effacé.</b> Vous pouvez recommencer.</p><div class="acts"><button class="btn sec" data-brz="undo">↩ Annuler, retrouver mes résultats</button></div></div>');
-  if (any && !BRZ) w.insertAdjacentHTML('beforeend', '<div class="card"><h2>↺ Repartir de zéro</h2><p>Pour refaire les quatre volets depuis le début.</p><div class="acts"><button class="btn sec" data-brz="ask" data-v="*">Remettre tout le test à zéro</button></div></div>');
+  if (any && !BRZ) w.insertAdjacentHTML('beforeend', '<div class="card"><h2>↺ Repartir de zéro</h2><p>Pour refaire les quatre domaines depuis le début.</p><div class="acts"><button class="btn sec" data-brz="ask" data-v="*">Remettre tout le test à zéro</button></div></div>');
 } catch (e) { console.log('v359', e); } return r; }; }
 document.addEventListener('click', e => { const t = e.target.closest('[data-brz]'); if (!t) { if (BRZ && !e.target.closest('.brz')) BRZ = null; return; } e.stopPropagation(); e.preventDefault(); const a = t.dataset.brz, v = t.dataset.v;
   if (a === 'ask') BRZ = v; else { BRZ = null; if (a === 'yes') brReset(v); if (a === 'undo') brUndo(); } bilHome(); window.scrollTo(0, 0); }, true);
-try { SR_TOP.push({ k: 'test de niveau recommencer remettre a zero reset effacer refaire', t: 'Refaire le test de niveau', a: 'Dans « Mon test de niveau » : « Recommencer ce volet », ou tout en bas « Remettre tout le test à zéro ».', th: [], ex: [['t2', 'niveau']] }); } catch (e) { }
+try { SR_TOP.push({ k: 'test de niveau recommencer remettre a zero reset effacer refaire', t: 'Refaire le test de niveau', a: 'Dans « Mon test de niveau » : « ↺ » pour un niveau, « Remettre ce domaine à zéro », ou tout en bas « Remettre tout le test à zéro ».', th: [], ex: [['t2', 'niveau']] }); } catch (e) { }
 
 
 // ====================================================================
@@ -28372,9 +28411,9 @@ const xpOn = () => tone() === 'adulte' && ST.prof !== 'enseignant';
 const xpErr = h => h.filter(x => x === 0).length;
 // ce que dit le test de niveau, tant que les exercices n'ont rien dit de plus récent
 function xpTest(S) {
-  const B = bilST(), dt = B.dom[S.D.id]; if (!dt) return null; const v = B.sk[S.id]; if (v === 'a') return { st: 'ok', d: dt }; if (v === 'c') return { st: 'weak', d: dt };
+  const B = bilST(), dt = bilDt(S), v = B.sk[S.id]; if (!dt || v === undefined) return null; if (v === 'a') return { st: 'ok', d: dt }; if (v === 'c') return { st: 'weak', d: dt };
   if (S.D.conv && !(B.sel || []).includes(S.id)) return { st: 'closed', d: dt };
-  return { st: S.D.L.filter(x => (B.sk[x.id] || 'n') === 'n' && (!S.D.conv || (B.sel || []).includes(x.id))).indexOf(S) < 2 ? 'weak' : 'closed', d: dt };
+  return { st: S.D.L.filter(x => B.sk[x.id] === 'n' && (!S.D.conv || (B.sel || []).includes(x.id))).indexOf(S) < 2 ? 'weak' : 'closed', d: dt };
 }
 function xpState(S) {
   const m = xpST().s[S.id], T = xpTest(S); if (T && (!m || T.d > m.t)) return T.st; if (m) return m.w ? 'weak' : m.h.length >= 2 ? 'ok' : 'unk';
@@ -31629,6 +31668,16 @@ function bbTrue(p, bb, opts) { if (!bb || !bb.legal) return bb; const L = bbLega
 { const _ab = autoBB; autoBB = function (p, opts) { return bbTrue(p, _ab.apply(this, arguments), opts); }; }
 { const _r = t2Render; t2Render = function () { try { if (T2 && T2.q && T2.q.bb && !T2.done) bbTrue(T2.q.p, T2.q.bb, T2.q.o); } catch (e) { } return _r.apply(this, arguments); }; }
 { const _b = bilPaint; bilPaint = function () { try { if (BQ && BQ.bb) bbTrue(BQ.p, BQ.bb, BQ.o); } catch (e) { } return _b.apply(this, arguments); }; }
+
+{ const st = document.createElement('style'); st.textContent = `
+.billi{margin:6px 0 0;padding-left:22px;line-height:1.6}.bilq{margin:18px 4px 10px;font-size:20px}.bilfb{display:flex;width:100%;text-align:left;align-items:center;gap:12px;position:relative;margin-bottom:10px}.bilfb small{display:block;font-size:15px;line-height:1.4;color:var(--ink);opacity:.85}.bilfb b{font-size:18px}.bilfbl{position:absolute;top:8px;right:12px;font-size:12px;font-style:normal;color:var(--feltx,var(--felt));font-weight:700}
+.bilniv{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.bilniv>i{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(127,140,133,.2);color:var(--ink)}.bilniv.lvok>i{background:#0f5f46;color:#fff}.bilniv.rec>i{background:#f2c14a;color:#1c1503}
+.bilniv>div{flex:1;min-width:0}.bilniv b{display:block;font-size:17px}.bilniv small{display:block;font-size:14.5px;line-height:1.4;color:var(--ink);opacity:.85}.bilniv>span{display:flex;gap:6px;flex:none}.bilniv .btn{margin:0;white-space:nowrap}
+.bil3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.bil3 span{border-radius:12px;padding:10px 4px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:rgba(127,140,133,.15)}.bil3 b{display:block;font-size:28px;line-height:1.1}.bil3 .va{background:rgba(46,157,91,.2)}.bil3 .vc{background:rgba(226,172,40,.26)}
+.bilreco{border:2px solid #d8b25a}.bilreco.r2{border-color:#2e9d5b}.bilreco .t2b{display:block;width:100%;margin:8px 0;text-align:left}.bilfoot{text-align:center;margin-top:10px}.bilfoot p{margin:0 0 6px;color:var(--ink)}.bilv{text-align:center;font-size:17px;margin:10px 0}.bilr b{font-size:17px}.bilr small{opacity:1}
+table.auc td.q.aok,table.auc td.q.ako{background:none}.wrap.bil .card.win,.wrap.bil .card.win h2,.wrap.bil .card.win p{text-align:left}
+.wrap.bil .card.win h2,.wrap.bil .card.lose h2{margin-top:0}
+`; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
