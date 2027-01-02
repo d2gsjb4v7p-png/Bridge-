@@ -7645,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v457';
+const APP_V = 'v458';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -29965,7 +29965,7 @@ const BISOU = (() => {
   function tick(now) { run = 0; if (!S || !S.p.isConnected || document.hidden || calmX()) return; run = requestAnimationFrame(tick); if (now - last < 30) return; last = now; if (S.vu === false) { return; } const q = ((now - T0) / 1000 - FIRST), s = q < 0 ? -1 : q % LOOP; if (s < 0 || s > DUR) return show(false);
     const G = geo(); if (!G) return show(false); const c = S.c.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S.c.width, S.c.height); c.setTransform(G.d, 0, 0, G.d, 0, 0); const al = P(s, 0, .45, DUR - .45, DUR); c.globalAlpha = 1; if (paint(c, G, s)) { S.c.style.opacity = al; if (al > .98) show(true); else if (S.on) { S.on = false; S.p.classList.remove('bisou'); } } }
   const go = () => { if (!run && S && !calmX()) run = requestAnimationFrame(tick); };
-  function scan() { const p = document.querySelector('.agepage[data-w="adult"] .por2.porsel'); if (!p || p._bs) return; const h = p.querySelectorAll('.hubi'); if (h.length !== 2) return; p._bs = 1; const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.className = 'bisouc'; p.appendChild(c); Object.keys(A).forEach(pic); if (!T0) T0 = performance.now(); S = { p, h, c }; if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (S && S.p === e.target) { const v = e.intersectionRatio > .5; if (v && S.vu !== true) { const q = (performance.now() - T0) / 1000 - FIRST; if (q > 0 && q % LOOP < DUR && S.vu === false) T0 = performance.now(); } S.vu = v; } }), { threshold: [0, .5, .51, 1] }).observe(p); go(); }
+  function scan() { const p = document.querySelector('.agepage[data-w="adult"] .por2.porsel'); if (!p || p._bs) return; const h = p.querySelectorAll('.hubi'); if (h.length !== 2) return; p._bs = 1; const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.className = 'bisouc'; c.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;opacity:0'; p.appendChild(c); Object.keys(A).forEach(pic); if (!T0) T0 = performance.now(); S = { p, h, c }; if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (S && S.p === e.target) { const v = e.intersectionRatio > .5; if (v && S.vu !== true) { const q = (performance.now() - T0) / 1000 - FIRST; if (q > 0 && q % LOOP < DUR && S.vu === false) T0 = performance.now(); } S.vu = v; } }), { threshold: [0, .5, .51, 1] }).observe(p); go(); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   return { scan, paint, pic, get S() { return S; }, at(t) { T0 = performance.now() - (FIRST + t) * 1000; } };
 })();
