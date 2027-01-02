@@ -7645,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v455';
+const APP_V = 'v456';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31980,6 +31980,66 @@ const tpbTxt = h => h.replace(/Vous avez (♠[^:<]*?♣[^:<]*?)\s*:\s*(\d+\s?H)(
 `; document.head.appendChild(st); }
 try { (T2_BATS.redint.bank || []).forEach(q => { q.p = q.p.replace(/(♠[\uFE0E\uFE0F]?\s)R 5(\s·\s♥[\uFE0E\uFE0F]?\sA D V 8 6 4)/, '$1R 5 4$2'); }); } catch (e) { }
 tpbScan();
+
+// ====================================================================
+//  v456 — LE JEU DE LA CARTE SUR LE MÊME TAPIS : le mort en colonnes, l'entame posée, votre main en éventail, le contrat en grand.
+// ====================================================================
+const TPP_CW = W => Math.round(Math.min(104, Math.max(50, W * .19)));
+function tpbFanH(H, W0, hot) {
+  const C = []; ['S', 'H', 'C', 'D'].forEach((s, k) => (H[s] || []).forEach(r => C.push([s, r, k]))); const n = C.length; if (!n) return '';
+  const br = new Set(C.map(c => c[2])).size - 1, gap = W0 > 480 ? 10 : 5, cw = TPP_CW(W0), st = Math.min(cw * .66, (W0 - cw - br * gap - 6) / Math.max(1, n - 1)), ch = Math.round(cw * 1.42), fs = Math.min(st * 1.04, cw * .42), my = Math.pow((n - 1) / 2, 2) * .38; let x = (W0 - (st * (n - 1) + br * gap + cw)) / 2, p = null;
+  return `<div class="tbfan" style="height:${Math.round(ch + my + 4)}px" role="img" aria-label="Votre main">${C.map(([s, r, k], i) => { if (p !== null && k !== p) x += gap; p = k; const d = i - (n - 1) / 2, h = `<span class="tbc c${s}${hot && hot.has(s + r) ? ' hot' : ''}" style="left:${x.toFixed(1)}px;width:${cw}px;height:${ch}px;font-size:${fs.toFixed(1)}px;transform:translateY(${(d * d * .38).toFixed(1)}px) rotate(${d.toFixed(1)}deg)"><span><b${r === 10 ? ' class="t"' : ''}>${rk(r)}</b><i>${TP_SYM[s]}</i></span>${i === n - 1 ? `<em>${TP_SYM[s]}</em>` : ''}</span>`; x += st; return h; }).join('')}</div>`; }
+// le mort étalé : une colonne par couleur, l'atout à gauche du mort
+function tppDummy(H, W0, side, hot, tr) {
+  const cw = TPP_CW(W0), ch = Math.round(cw * 1.42), ord = tr ? { S: ['S', 'H', 'C', 'D'], H: ['H', 'S', 'D', 'C'], D: ['D', 'S', 'H', 'C'], C: ['C', 'H', 'S', 'D'] }[tr] : ['S', 'H', 'C', 'D'], fs = Math.round(cw * (side ? .34 : .385)), pit = side ? Math.round(cw * .76) : cw + (W0 > 480 ? 14 : 8), dy = Math.round(fs * 1.28), mx = Math.max(1, ...ord.map(s => (H[s] || []).length));
+  return `<div class="tpd${side ? ' side' : ''}" style="width:${pit * 3 + cw}px;height:${ch + (mx - 1) * dy}px" role="img" aria-label="Le mort">${ord.map((s, i) => (H[s] || []).length ? H[s].map((r, k) => `<span class="tbc c${s}${hot && hot.has(s + r) ? ' hot' : ''}" style="left:${i * pit}px;top:${k * dy}px;width:${cw}px;height:${ch}px;font-size:${fs}px"><span class="h"><b${r === 10 ? ' class="t"' : ''}>${rk(r)}</b><i>${TP_SYM[s]}</i></span></span>`).join('') : `<span class="tpv" style="left:${i * pit}px;width:${side ? pit : cw}px">${TP_SYM[s]}<br>—</span>`).join('')}</div>`; }
+const tppCard = (c, W0) => { const cw = TPP_CW(W0), s = c[0], r = c[1]; return `<span class="tbc one c${s}" style="width:${cw}px;height:${Math.round(cw * 1.42)}px;font-size:${Math.round(cw * .42)}px"><span><b${r === 10 ? ' class="t"' : ''}>${rk(r)}</b><i>${TP_SYM[s]}</i></span><em>${TP_SYM[s]}</em></span>`; };
+// o : H (mains visibles), dum, decl, lead [joueur, carte], ctr (contrat), sub, role, cap (légendes), hot, tr
+function tppMake(o, before, hide, always) {
+  const el = document.createElement('div'); el.className = 'tpbox tpp'; const tu = PTU(), pa = { N: 'S', S: 'N', E: 'O', O: 'E' }, W4 = { N: 'n', O: 'o', E: 'e', S: 's' };
+  const who = s => { let av = ''; try { av = seatAv(s); } catch (e) { } const r = s === 'S' ? (tu ? 'toi' : 'vous') : s === o.dum ? 'le mort' : s === o.decl ? 'le déclarant' : s === 'N' ? (tu ? 'ton partenaire' : 'votre partenaire') : ''; return `<span class="tbw"><i class="tbp">${av}</i><span><b>${SEATNAME[s]}</b>${r || (o.cap || {})[s] ? `<small>${[r, (o.cap || {})[s]].filter(Boolean).join(' · ')}</small>` : ''}</span></span>`; };
+  el.innerHTML = `<div class="card felt mtap tpb tppm">${o.ctr ? `<div class="tpc">${o.ctr}${o.sub ? `<small>${o.sub}</small>` : ''}</div>` : ''}${o.note ? `<div class="tpn">${o.note}</div>` : ''}<div class="tbh"></div></div><button type="button" class="tpbsw" data-tpbsw="1"></button>`;
+  before.before(el); el._h = hide; el._all = always; el._fill = W => { const ld = s => o.lead && o.lead[0] === s ? `<div class="tplead"><small>${s === 'S' ? (tu ? 'ton entame' : 'votre entame') : 'son entame'}</small>${tppCard(o.lead[1], W)}</div>` : '', D = s => o.H[s] ? tppDummy(o.H[s], W, s === 'E' || s === 'O', o.hot, o.tr) : '';
+    return `<div class="tbn">${who('N')}${D('N')}${ld('N')}</div><div class="tpm d${o.H.O ? 'O' : o.H.E ? 'E' : ''}"><div class="tbe">${who('O')}${D('O')}${ld('O')}</div><div class="tbe">${who('E')}${D('E')}${ld('E')}</div></div><div class="tbs">${who('S')}${ld('S')}</div>${o.H.S ? tpbFanH(o.H.S, W, o.hot) : ''}`; };
+  tpbSet(el); return el; }
+tpbSet = function (el) { const on = el._all || tpbOn(), F = el.querySelector('.tbh'); el.classList.toggle('off', !on); (el._h || []).forEach(x => x.classList.toggle('tpbh', on)); const b = el.querySelector('.tpbsw'); if (el._all) b.hidden = true; b.textContent = on ? '☰ Voir en tableau' : '🃏 Voir sur le tapis';
+  if (on && (el._hd || el._fill)) { const W = F.clientWidth; if (W > 150 && W !== el._w) { el._w = W; F.innerHTML = el._fill ? el._fill(W) : tpbFan(el._hd, W); } } };
+const tppRows = hd => { const rows = [...hd.querySelectorAll('.mrow')]; if (rows.length !== 4) return null; const H = {}; rows.forEach((r, i) => { H[SU[i]] = [...r.querySelectorAll('.mc b')].map(b => { const t = b.textContent.trim(); return TPB_RK[t] || +t; }); }); return H; };
+const tppTxt = t => String(t || '').replace(/[\uFE0E\uFE0F]/g, '').replace(/\u00a0/g, ' '), tppCd = t => { let m = /(10|[2-9ARDV])\s?([♠♥♦♣])/.exec(t) || null; if (m) return [{ '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }[m[2]], TPB_RK[m[1]] || +m[1]]; m = /([♠♥♦♣])\s?(10|[2-9ARDV])/.exec(t); if (m) return [{ '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }[m[1]], TPB_RK[m[2]] || +m[2]]; m = /(As|Roi|Dame|Valet|10|[2-9]) (?:de |d')(pique|cœur|carreau|trèfle)/.exec(t); return m ? [{ pique: 'S', 'cœur': 'H', carreau: 'D', 'trèfle': 'C' }[m[2]], { As: 14, Roi: 13, Dame: 12, Valet: 11 }[m[1]] || +m[1]] : null; };
+const tppTr = t => { const m = /\b([1-7])\s?(SA|♠|♥|♦|♣)/.exec(t); return m ? { lv: +m[1], st: { SA: 'N', '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }[m[2]], x: m[2] } : null; }, tppBig = (c, s) => `<b>${colorize(c.lv + (c.st === 'N' ? 'SA' : SYM[c.st]))}</b> par ${s === 'S' ? `Sud <span>(${PTU() ? 'toi' : 'vous'})</span>` : SEATNAME[s]}`;
+// A. « Le mort » et « Votre main » en rangées de cartes
+function tppHands() {
+  app.querySelectorAll('.mhand:not([data-tpp])').forEach(h0 => { const w = h0.closest('.wrap'), box = h0.closest('.t2p') || h0.closest('.card'); if (h0.dataset.tpp || !w || !box || h0.closest(TPB_NO) || box.querySelector('td.q')) return;
+    const L = [...box.querySelectorAll('.mhand')].filter(h => !h.closest(TPB_NO)); if (!L.length || L.length > 2) return;
+    const I = L.map(h => { const u = h.closest('.hand,.qhandc') || (h.parentElement.hasAttribute('data-hand') ? h.parentElement : h), lb = u.previousElementSibling, t = lb && lb.children.length < 6 && /label|small|lbl/.test(lb.className) ? tppTxt(lb.textContent) : ''; return { h, u, lb, t, m: /^\s*(Le )?mort/i.test(t), s: /^\s*(Votre main|Ta main|Vous|Toi)/i.test(t) }; });
+    const M = I.find(x => x.m), S = I.find(x => x.s); if (!M || (L.length === 2 && !S)) return; const Hm = tppRows(M.h), Hs = S && tppRows(S.h); if (!Hm || (S && !Hs)) return; L.forEach(h => { h.dataset.tpp = '1'; });
+    const dum = /Ouest/.test(M.t) ? 'O' : /\bEst\b/.test(M.t) ? 'E' : 'N', decl = { N: 'S', O: 'E', E: 'O' }[dum], H = { [dum]: Hm }; if (Hs) H.S = Hs; const cap = {}, hc = (x, s) => { const m = /(\d+) ?H\b/.exec(x.t); if (m) cap[s] = m[1] + '\u00a0H'; }; hc(M, dum); if (S) hc(S, 'S');
+    const hide = []; I.forEach(x => { const g = x.u.closest('.t2h,.two,.chhd') || null; if (g) { if (!hide.includes(g)) hide.push(g); } else { if (x.lb) hide.push(x.lb); hide.push(x.u); } const p = x.u.nextElementSibling; if (!g && p && p.classList.contains('hcp')) hide.push(p); });
+    let ctr = '', sub = '', lead = null, tr = null; const sit = box.querySelector('.sit'), pr = hide[0].previousElementSibling, src = sit || (pr && /^Contrat/.test(tppTxt(pr.textContent)) ? pr : null), all = tppTxt(box.textContent);
+    if (src && /Contrat/.test(tppTxt(src.textContent))) { const t = tppTxt(src.textContent), c = tppTr(t); if (c) { ctr = tppBig(c, decl); tr = c.st === 'N' ? null : c.st; const n = /(\d+) levées/.exec(t), pe = /en perdre (\d+)/.exec(t); sub = `Il faut <b>${n ? n[1] : c.lv + 6} levées</b>${pe ? ` · ${PTU() ? 'tu peux' : 'vous pouvez'} en perdre ${pe[1]}` : ''}`; const k = t.match(/(?:Entame d'Ouest|Ouest entame)[^♠♥♦♣]*[♠♥♦♣]?[^.]*/); if (k) { const cd = tppCd(k[0].replace(/^.*?(:|entame)/, '')); if (cd) lead = ['O', cd]; } hide.push(src); } }
+    else { const m = /(?:jouez|joues|contre) ([1-7]\s?(?:SA|♠|♥|♦|♣))/.exec(all), c = m && tppTr(m[1]); if (c) { ctr = tppBig(c, decl); tr = c.st === 'N' ? null : c.st; if (decl === 'S') sub = `Il faut <b>${c.lv + 6} levées</b>`; } }
+    if (!ctr) { const A = [...box.querySelectorAll('table.auc td')].map(x => tppTr(tppTxt(x.textContent))).filter(Boolean).pop(); if (A) { ctr = tppBig(A, decl); tr = A.st === 'N' ? null : A.st; } }
+    tppMake({ H, dum, decl, lead, ctr, sub, cap, tr }, hide[0], hide); }); }
+// B. les petits tapis à lire (sans carte à toucher, sans animation)
+function tppMats() {
+  app.querySelectorAll('.mtap.mtapH:not([data-tpp])').forEach(t => { t.dataset.tpp = '1'; if (!t.closest('.wrap') || t.closest('.ctap,details,.lv,.th,.slide,.modal') || t.classList.contains('mtanim')) return; const H = {}, hot = new Set(); let lead = null, dum = null, decl = null, bad = false;
+    ['N', 'O', 'E', 'S'].forEach(s => { const m = t.querySelector('.mts-' + s); if (!m) { bad = true; return; } const r = (m.querySelector('.mtl b') || {}).textContent || ''; if (/mort/.test(r)) dum = s; if (/déclarant/.test(r)) decl = s; const ld = m.querySelector('.mtlead .mtc'); if (ld) { const c = tppCd(tppTxt(ld.textContent)); if (c) lead = [s, c]; }
+      const th = m.querySelector('.mth'); if (!th) return; const h = { S: [], H: [], D: [], C: [] }; th.querySelectorAll('.mtc').forEach(x => { const c = tppCd(tppTxt(x.textContent)); if (!c) { bad = true; return; } h[c[0]].push(c[1]); if (x.classList.contains('hot')) hot.add(c[0] + c[1]); }); H[s] = h; });
+    if (bad || (H.E && H.O) || (!H.S && !H.N && !H.E && !H.O)) return; const ct = t.querySelector('.mtctr'), nt = t.querySelector('.mtnote'), x = ct ? tppTxt(ct.textContent) : '', c = tppTr(x); if (!decl && dum) decl = { N: 'S', S: 'N', O: 'E', E: 'O' }[dum]; if (!dum && decl) dum = { N: 'S', S: 'N', O: 'E', E: 'O' }[decl];
+    const rest = x.replace(/^\s*Contrat\s*:\s*/, '').split('·').map(y => y.trim()).filter(y => y && !/^[1-7]\s?(SA|♠|♥|♦|♣)$/.test(y) && !/^joué par/.test(y)).join(' · ');
+    tppMake({ H, dum, decl, lead, hot, tr: c && c.st !== 'N' ? c.st : null, ctr: c && decl ? tppBig(c, decl) : ct ? ct.innerHTML : '', sub: c && decl ? colorize(rest) : '', note: nt ? nt.innerHTML : '' }, t, [t], true); }); }
+{ const _s = tpbScan, f = () => { _s(); try { tppMats(); tppHands(); } catch (e) { console.log('v456', e); } }; new MutationObserver(f).observe(app, { childList: true, subtree: true }); f(); }
+{ const st = document.createElement('style'); st.textContent = `
+.tpc{display:inline-block;margin:4px auto 10px;padding:7px 18px 8px;border-radius:14px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1.5px #e9cf8a;color:#fff;font-size:20px;line-height:1.3;max-width:88%}.tpc b{font-weight:800}.tpc>b{font-size:31px;vertical-align:-2px;background:#fffdf6;color:#14211b;border-radius:9px;padding:0 9px;margin-right:5px;display:inline-block;line-height:1.25}.tpc small{display:block;margin-top:5px;font-size:18px;color:#ffe9a8}
+.tpbsw[hidden]{display:none}.tpn{font-size:17px;margin:0 6px 8px;color:#fff}.tpd{position:relative;margin:2px auto 0}.tbc>span.h{flex-direction:row;gap:1px;top:3px;left:4px}.tbc>span.h i{font-size:.95em;margin:0}.tpv{position:absolute;top:0;text-align:center;font-size:20px;line-height:1.2;color:#ffe9a8}.tbc.hot{box-shadow:0 0 0 3px #ffd25a}
+.tpm{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start;margin:10px 0}.tpm.dO{grid-template-columns:auto 1fr}.tpm.dE{grid-template-columns:1fr auto}.tplead{text-align:center}.tplead small{display:block;font-size:15px;color:#ffe9a8;margin-bottom:3px;font-weight:700}.tbc.one{position:relative;display:inline-block;transform:none}.tppm .tbs{margin:2px 0 8px}
+.tbc.one i{display:none}.tppm .tbe:has(.tplead) .tbw{flex-direction:row}.card .sit{font-size:18px;line-height:1.5;color:var(--ink);opacity:1}
+table.auc{font-size:24px}table.auc th{font-size:17px}@media (max-width:350px){table.auc{font-size:20px}table.auc th{font-size:15px}}
+.mtap .mtctr{display:table;margin:2px auto 10px;padding:6px 14px;border-radius:12px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1.5px #e9cf8a;font-size:20px;line-height:1.35}.mtap .mtl{font-size:15px}.mtap .mtnote{font-size:17px}
+.ctap:not(.eptap) .mtc.sm{min-width:30px;height:42px;font-size:20px;border-radius:5px}.ctap:not(.eptap) .mtc.sm i{font-size:15px}.ctap:not(.eptap) .mts.me .mtc.sm{min-width:45px;height:62px;font-size:27px}.ctap:not(.eptap) .mts.me .mtc.sm i{font-size:20px}.ctap:not(.eptap) .mtapH .mtO .mth,.ctap:not(.eptap) .mtapH .mtE .mth{max-width:180px}.mtap.mtanim .mtgH{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "o e" "m m" "s s";gap:10px 4px}.mtap.mtanim .mtgH>.mtt{grid-area:m!important;justify-self:center}.mtap.mtanim .mtm,.mtap.mtanim .mtgH>.mtO,.mtap.mtanim .mtgH>.mtE{justify-self:center}.mtap .mtx{font-size:14px}.mtap .mtc.sm{font-family:var(--f-body);font-weight:800}
+.mtanim .mtc.sm{min-width:30px;height:42px;font-size:20px}.mtanim .mtc.sm i{font-size:15px}
+@media (min-width:700px){.tpc{font-size:24px}.tpc>b{font-size:38px}.tpc small{font-size:21px}}
+`; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
