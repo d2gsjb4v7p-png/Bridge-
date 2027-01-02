@@ -7645,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v459';
+const APP_V = 'v460';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -16671,7 +16671,7 @@ const SR_TOP = [
   { k: 'stayman 2 trefle sur 1sa majeure 4 cartes', t: 'Le Stayman', th: [['cch', 'd2']], ex: [['case', 'stayman'], ['casc', 'stayman'], ['dq', 'stayman']] },
   { k: 'texas transfert', t: 'Le Texas', th: [['cch', 'd2'], ['cch', 'd3']], ex: [['case', 'texas'], ['casc', 'texas']] },
   { k: 'blackwood cles 4sa dame atout rois', t: 'Le Blackwood 5 clés', a: 'Réponses à 4SA : <b>5♣</b> 0 ou 3 clés · <b>5♦</b> 1 ou 4 · <b>5♥</b> 2 sans la Dame d\'atout · <b>5♠</b> 2 avec la Dame. Il manque 2 clés : stop à 5 ; 1 clé : petit chelem ; aucune : on cherche le grand (question à la Dame, puis 5SA pour les Rois).', th: [['cch', 'e3']], ex: [['case', 'bw'], ['case', 'bwcap'], ['case', 'dame'], ['t2', 'bwr'], ['t2', 'bwd'], ['t2', 'bwq'], ['dq', 'bw']] },
-  { k: 'spoutnik contre negatif', t: 'Le contre Spoutnik', a: 'Votre partenaire a ouvert, l\'adversaire intervient au palier 1 : votre contre n\'est <b>pas punitif</b>. Il dit « j\'ai 4 cartes dans la majeure que personne n\'a nommée, et au moins 8 points ». Avec 5 cartes, on nomme la couleur.', th: [['chap', 'spoutnik'], ['cch', 'd6']], ex: [['t2', 'redint']] },
+  { k: 'spoutnik contre negatif', t: 'Le contre Spoutnik', a: 'Votre partenaire a ouvert, l\'adversaire intervient au palier 1 : votre contre n\'est <b>pas punitif</b>. Il dit « j\'ai 4 cartes dans la majeure que personne n\'a nommée, et au moins 6 points ». Avec 5 cartes, on nomme la couleur si on a la force de le faire.', th: [['chap', 'spoutnik'], ['cch', 'd6']], ex: [['t2', 'redint']] },
   { k: 'reveil contre reouverture', t: 'Le contre de réveil', a: 'L\'adversaire est intervenu, tout le monde a passé, et l\'ouvreur est <b>court</b> dans leur couleur : il contre pour réveiller. Son partenaire, qui avait peut-être de beaux atouts sans pouvoir contrer (à cause du Spoutnik), passe pour <b>punir</b>.', th: [['cch', 'e1']], ex: [['t2', 'redint']] },
   { k: 'adversaire intervient intervention apres ouverture partenaire ouvert gene genes', t: 'Votre partenaire a ouvert, l\'adversaire intervient', a: 'Avec le <b>fit</b> : soutenez comme d\'habitude (le <b>cue-bid</b> de leur couleur = fit et 11 points et plus). Avec 4 cartes dans la majeure non nommée : le <b>contre Spoutnik</b>, si votre système le joue (dans le système du cours, le contre reste punitif). Avec 8-11 H et un arrêt chez eux : <b>1SA</b>. Sinon, votre couleur (« enchère libre »), ou passe.', th: [['chap', 'spoutnik'], ['chap', 'intervenir']], ex: [['t2', 'redint'], ['case', 'cuebid']] },
   { k: 'contre appel', th: [['cch', 'd6']], ex: [['case', 'contre'], ['casc', 'contre'], ['case', 'repcontre'], ['casc', 'repcontre']] },
@@ -32215,6 +32215,14 @@ const ASPERGE = (() => {
 })();
 new MutationObserver(() => { try { ASPERGE.scan(); } catch (e) { console.log('v459', e); } }).observe(app, { childList: true, subtree: true }); try { ASPERGE.scan(); } catch (e) { }
 { const st = document.createElement('style'); st.textContent = '.hub.asperge{z-index:5}.hub.asperge .hubi>img,.hub.asperge .hubi>canvas{visibility:hidden!important}.por1 .porhe{position:relative}.por1:has(.aspc){position:relative;z-index:6}.agedoor.adult:has(.aspc){overflow:visible}'; document.head.appendChild(st); }
+
+
+// ====================================================================
+//  v460 — SPOUTNIK 1 remplace la punaise en tête de sa fiche
+// ====================================================================
+const SPOUTNIK = '<svg class="sptk" viewBox="0 0 76 48" aria-hidden="true"><defs><radialGradient id="sptg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e3e9ef"/><stop offset=".68" stop-color="#97a3b0"/><stop offset="1" stop-color="#4b5663"/></radialGradient><linearGradient id="spta" x1="1" x2="0"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#b9c5d0"/></linearGradient></defs><g fill="none" stroke="url(#spta)" stroke-linecap="round" stroke-width="2"><path d="M46 12L4 3.5M44 18L2 20M46 25L5 36M52 30L17 46"/></g><circle cx="56" cy="19" r="16.5" fill="url(#sptg)"/><path d="M46.5 5.6Q53 19 50.5 34.6" fill="none" stroke="#56616e" stroke-width="1.5"/><path d="M49 5Q55.5 19 53 35.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/><g fill="#5d6976"><circle cx="46" cy="12" r="2.1"/><circle cx="43.6" cy="18" r="2.1"/><circle cx="46" cy="25" r="2.1"/><circle cx="51.6" cy="29.8" r="2.1"/></g><ellipse cx="60" cy="10.5" rx="4.6" ry="2.5" fill="#fff" fill-opacity=".9" transform="rotate(20 60 10.5)"/></svg>';
+{ const _c = chapter; chapter = function (id) { const r = _c.apply(this, arguments); try { const h = id === 'spoutnik' && app.querySelector('.top h1'); if (h && !h.querySelector('.sptk')) { const n = [...h.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = n.nodeValue.replace(/^[📌📎]\s*/u, ''); h.insertAdjacentHTML('afterbegin', SPOUTNIK); } } catch (e) { console.log('v460', e); } return r; }; }
+{ const st = document.createElement('style'); st.textContent = '.top h1:has(.sptk){text-wrap:wrap}.sptk{display:inline-block;width:2em;height:1.26em;vertical-align:-.26em;margin-right:.3em;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}'; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
