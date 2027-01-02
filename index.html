@@ -7645,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v454';
+const APP_V = 'v455';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31915,6 +31915,71 @@ function nduTile() { const S = nduST(), T = nduRun(), nx = nduNext(); return `<b
 .bilsw+.prgb{margin-bottom:14px}
 .bilcor{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 0 10px;padding:4px;border-radius:14px;background:rgba(127,140,133,.2)}.bilcor button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.bilcor button.on{background:#14503d;color:#fff;font-weight:700;box-shadow:0 0 0 1.5px #d9a94a}
 `; document.head.appendChild(st); }
+
+// ====================================================================
+//  v455 — LES ENCHÈRES SUR LE TAPIS : chaque annonce devant son joueur, la main en éventail, le tapis de chaque univers.
+//  Le tableau d'enchères et la main d'origine restent dans la page, cachés : un bouton passe d'une présentation à l'autre.
+// ====================================================================
+const TPB_S = ['N', 'E', 'S', 'O'], TPB_NM = { Nord: 'N', Est: 'E', Sud: 'S', Ouest: 'O' }, TPB_RK = { A: 14, R: 13, D: 12, V: 11 }, tpbOn = () => !(ST.opt && ST.opt.tapis === 0);
+const TPB_NO = 'details,.lv,.card.win,.card.lose,.bilc,.th,.slide,.modal,.mcourse,.mtap';
+function tpbBid(td) { const t = td.textContent.replace(/[\uFE0E\uFE0F\s]/g, ''), ok = td.classList.contains('aok'), ko = td.classList.contains('ako'), r = ok ? ' ok' : ko ? ' ko' : ''; if (!t) return '';
+  if (t === '?') return '<span class="tbb q">?</span>'; if (/^passe$/i.test(t)) return `<span class="tbb p${r}">Passe</span>`; if (/^(contre|X)$/i.test(t)) return `<span class="tbb x${r}">Contre</span>`; if (/^(surcontre|XX)$/i.test(t)) return `<span class="tbb xx${r}">Sur&shy;contre</span>`;
+  const m = /^([1-7])(SA|♠|♥|♦|♣)$/.exec(t); if (!m) return `<span class="tbb${r}">${td.innerHTML}</span>`; const s = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }[m[2]] || 'N'; return `<span class="tbb b${s}${r}"><b>${m[1]}</b>${s === 'N' ? '<em>SA</em>' : `<i>${m[2]}</i>`}</span>`; }
+function tpbFan(hd, W0) {
+  const rows = [...hd.querySelectorAll('.mrow')]; if (rows.length !== 4) return ''; const H = {}; rows.forEach((r, i) => { H[SU[i]] = [...r.querySelectorAll('.mc b')].map(b => { const t = b.textContent.trim(); return TPB_RK[t] || +t; }); });
+  const C = []; ['S', 'H', 'C', 'D'].forEach((s, k) => H[s].forEach(r => C.push([s, r, k]))); const n = C.length; if (!n) return '';
+  const av = W0, br = new Set(C.map(c => c[2])).size - 1, gap = av > 480 ? 10 : 5, cw = Math.round(Math.min(104, Math.max(50, av * .19))), st = Math.min(cw * .66, (av - cw - br * gap - 6) / Math.max(1, n - 1)), ch = Math.round(cw * 1.42), fs = Math.min(st * 1.04, cw * .42), my = Math.pow((n - 1) / 2, 2) * .38; let x = (av - (st * (n - 1) + br * gap + cw)) / 2, p = null;
+  return `<div class="tbfan" style="height:${Math.round(ch + my + 4)}px" role="img" aria-label="Votre main">${C.map(([s, r, k], i) => { if (p !== null && k !== p) x += gap; p = k; const d = i - (n - 1) / 2, h = `<span class="tbc c${s}" style="left:${x.toFixed(1)}px;width:${cw}px;height:${ch}px;font-size:${fs.toFixed(1)}px;transform:translateY(${(d * d * .38).toFixed(1)}px) rotate(${(d * 1).toFixed(1)}deg)"><span><b${r === 10 ? ' class="t"' : ''}>${rk(r)}</b><i>${TP_SYM[s]}</i></span>${i === n - 1 ? `<em>${TP_SYM[s]}</em>` : ''}</span>`; x += st; return h; }).join('')}</div>`; }
+function tpbMake(tb) {
+  const w = tb.closest('.wrap'); if (!w || tb.closest(TPB_NO) || !tb.querySelector('td.q')) return; const ths = [...tb.querySelectorAll('th')]; if (ths.length !== 4) return;
+  const seat = ths.map(t => TPB_NM[(/Nord|Est|Sud|Ouest/.exec(t.textContent) || [])[0]]), mi = ths.findIndex(t => t.classList.contains('me')); if (seat.some(s => !s) || mi < 0) return;
+  // la main du joueur : la seule de la question
+  const card = tb.closest('.card') || w, vis = r => [...r.querySelectorAll('.mhand')].filter(h => !h.closest(TPB_NO)); let L = vis(card); if (!L.length) L = vis(w); if (L.length > 1) return; const hd = L[0];
+  tb.dataset.tpb = '1'; const me = seat[mi], by = { N: [], E: [], S: [], O: [] }; let don = null; tb.querySelectorAll('tr').forEach(tr => [...tr.querySelectorAll('td')].forEach((td, i) => { const b = tpbBid(td); if (b) { if (!don && !tb.dataset.part) don = seat[i]; by[seat[i]].push(b); } }));
+  const at = k => TPB_S[(TPB_S.indexOf(me) + k) % 4], tu = PTU(), pos = { s: at(0), o: at(1), n: at(2), e: at(3) };
+  const who = k => { const s = pos[k]; let av = ''; try { av = seatAv(s); } catch (e) { } return `<span class="tbw"><i class="tbp">${av}</i><span><b>${SEATNAME[s]}</b>${k === 's' ? `<small>${tu ? 'toi' : 'vous'}</small>` : k === 'n' ? `<small>${tu ? 'ton' : 'votre'} partenaire</small>` : ''}</span></span>`; };
+  const box = k => `<div class="tbk ${by[pos[k]].length > 3 ? 'many' : ''}">${by[pos[k]].join('')}</div>`;
+  let inf = ''; const hide = [tb]; if (hd) { const c = hd.closest('.chhd'), h = hd.closest('.hand,.qhandc') || hd; if (c) { const s = c.querySelector('.small'); inf = s ? (s.textContent.match(/\d+\s?HL?D?(?![\wÀ-ÿ]).*$/) || [''])[0] : ''; hide.push(c); } else { hide.push(h); const lb = h.previousElementSibling, pt = h.nextElementSibling; if (lb && /^(label|t2lbl)/.test(lb.className) && /main/i.test(lb.textContent)) { const m = lb.textContent.match(/\d+\s?HL?D?(?![\wÀ-ÿ]).*$/); if (m) inf = m[0]; hide.push(lb); } if (pt && pt.classList.contains('hcp')) { inf = pt.textContent; hide.push(pt); } } }
+  const tl = tb.previousElementSibling; if (tl && tl.classList.contains('label') && /^les enchères/i.test(tl.textContent)) hide.push(tl);
+  const el = document.createElement('div'); el.className = 'tpbox'; el.innerHTML = `<div class="card felt mtap tpb"><div class="tbn">${who('n')}${box('n')}</div><div class="tbm"><div class="tbe">${who('o')}${box('o')}</div><div class="tbr" aria-hidden="true">${['n', 'o', 'e', 's'].map(k => `<span class="r${k}${don === pos[k] ? ' d' : ''}">${pos[k]}</span>`).join('')}</div><div class="tbe">${who('e')}${box('e')}</div></div><div class="tbs">${box('s')}${who('s')}</div><div class="tbh"></div>${inf ? `<div class="tbi">${inf}</div>` : ''}</div><button type="button" class="tpbsw" data-tpbsw="1"></button>`;
+  tb.before(el); el._h = hide; el._hd = hd; tpbSet(el); }
+function tpbSet(el) { const on = tpbOn(), t = el.querySelector('.tpb'), F = el.querySelector('.tbh'); el.classList.toggle('off', !on); (el._h || []).forEach(x => x.classList.toggle('tpbh', on)); el.querySelector('.tpbsw').textContent = on ? '☰ Voir en tableau' : '🃏 Voir sur le tapis';
+  if (on && el._hd) { const cs = getComputedStyle(F), W = F.clientWidth; if (W > 150 && W !== el._w) { el._w = W; F.innerHTML = tpbFan(el._hd, W); } } }
+function tpbScan() { try { app.querySelectorAll('table.auc:not([data-tpb])').forEach(tpbMake); } catch (e) { console.log('v455', e); } }
+new MutationObserver(tpbScan).observe(app, { childList: true, subtree: true });
+addEventListener('resize', () => { try { app.querySelectorAll('.tpbox').forEach(tpbSet); } catch (e) { } });
+document.addEventListener('click', e => { const t = e.target.closest('[data-tpbsw]'); if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); ST.opt.tapis = tpbOn() ? 0 : 1; save(); app.querySelectorAll('.tpbox').forEach(tpbSet); }, true);
+// les situations racontées (« Votre partenaire ouvre 1♦, vous répondez 1♥, il redemande 1♠ ») reçoivent aussi leur tableau, donc leur tapis
+function tpbSeq(p) {
+  if (/class="auc/.test(p) || !/data-hand=|class="mhand|qhandc/.test(p)) return null; const cut = p.search(/<div class="(?:chhd|t2h1)|<span class="qhandc|Vous avez ♠/), T = (cut < 0 ? p : p.slice(0, cut)).replace(/<span class="chtag[^>]*>.*?<\/span>/g, '').replace(/[\uFE0E\uFE0F]/g, '');
+  const B0 = [...T.matchAll(/<b>\s*(?:([1-7])\s?(?:<span[^>]*>)*\s*(SA|♠|♥|♦|♣)(?:<\/span>)*|(contre|passe))\s*<\/b>/g)]; if (!B0.length) return null; const cod = m => m[3] ? (m[3] === 'passe' ? 'P' : 'X') : m[1] + OB_SU[m[2]];
+  if (/demande les clés/.test(T) && B0.length === 1) return { d: 'N', c: [cod(B0[0]), 'P'], part: 1 };
+  const E = []; let pos = 0, last = null; for (const m of B0) { const s = T.slice(pos, m.index).replace(/<[^>]+>/g, ' '), R = [...s.matchAll(/(votre partenaire|adversaire de droite|nord|\bil\b|vous|ouest|\best\b)(?=\s*$|\s+(?:ouvr|rép|redemand|dit|dites|nomm|interv|contr|sout|pass|annonc|revient|conclu|saut))/gi)]; if (!R.length) return null; const w = R[R.length - 1][1].toLowerCase(), st = w === 'vous' ? 'S' : w === 'ouest' ? 'O' : w === 'est' || w === 'adversaire de droite' ? 'E' : 'N'; E.push([st, cod(m)]); last = st; pos = m.index + m[0].length; }
+  const S4 = ['N', 'E', 'S', 'O'], c = [E[0][1]]; let k = S4.indexOf(E[0][0]), hi = bidIdx(E[0][1]); if (c[0] === 'P' || c[0] === 'X') return null;
+  for (const [s, b] of E.slice(1)) { let g = 0; while (S4[(k + 1) % 4] !== s && g++ < 4) { c.push('P'); k++; } k++; if (/^\d/.test(b)) { if (bidIdx(b) <= hi) return null; hi = bidIdx(b); } c.push(b); }
+  while (S4[(k + 1) % 4] !== 'S') { c.push('P'); k++; } return c.slice(-3).every(x => x === 'P') ? null : { d: E[0][0], c }; }
+// la main écrite en toutes lettres devient une vraie main
+const tpbTxt = h => h.replace(/Vous avez (♠[^:<]*?♣[^:<]*?)\s*:\s*(\d+\s?H)([^.<]*)\.\s*/, (m, t, v, x) => { const H = {}; t.replace(/[\uFE0E\uFE0F]/g, '').replace(/\([^)]*\)/g, '').split(/(?=[♠♥♦♣])/).forEach(y => { const k = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' }[y[0]]; if (k) H[k] = y.slice(1).split(/[\s·]+/).map(c => TPB_RK[c] || +c).filter(c => c >= 2 && c <= 14); }); return SU.reduce((a, k) => a + (H[k] || []).length, 0) === 13 ? `<div class="chhd"><div class="small">Votre main · ${v}${x}</div><div>${drawHand(H)}</div></div>` : m; });
+{ const _e = t2Enhance; t2Enhance = function (p) { try { if (!/class="auc|class="mhand|data-hand/.test(p)) p = tpbTxt(p); } catch (e) { } let h = _e.call(this, p); try { const q = tpbSeq(h); if (!q) return h; let t = aucSimple(q.d, q.c, 'S', true); if (q.part) t = t.replace('<table class="auc"', '<table class="auc" data-part="1"'); const i = h.search(/<div class="(?:chhd|t2h1)|<span class="qhandc/); return i < 0 ? h : h.slice(0, i) + colorize(t) + h.slice(i); } catch (e) { return h; } }; }
+{ const st = document.createElement('style'); st.textContent = `
+.tpbh{display:none!important}.tpbox{margin:10px 0 12px}.t2p>.tpbox:first-child,.card>.tpbox:first-child{margin-top:0}.card>.tpbox,.t2p>.tpbox{margin-left:-14px;margin-right:-14px}.tpbox.off .card.felt.mtap.tpb{display:none!important}
+.tpbsw{display:block;margin:6px 4px 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.tpbox.off .tpbsw{margin:0 4px 8px auto}
+.card.felt.mtap.tpb{display:block!important;margin:0!important;padding:16px 9px 12px!important;min-height:0!important;overflow:hidden;color:#fff;text-align:center;max-width:720px;margin:0 auto!important}
+.tbw{display:inline-flex;align-items:center;gap:7px;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.6);color:#fff;line-height:1.15}.tbw b{display:block;font-size:17px;font-weight:800}.tbw small{display:block;font-size:14px;color:#ffe9a8}.tbp{font-style:normal;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.28);box-shadow:0 0 0 2px rgba(233,207,138,.8);display:grid;place-items:center;overflow:hidden;font-size:26px}.tbp img{width:42px!important;height:42px!important;margin:0!important;vertical-align:top;object-fit:contain}
+.tbn,.tbs{display:flex;flex-direction:column;align-items:center;gap:7px}.tbm{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:4px;margin:4px 0}.tbe{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}.tbe .tbw{flex-direction:column;text-align:center;gap:3px}.tbe .tbk{flex-wrap:wrap;max-width:132px}
+.tbk{display:flex;justify-content:center;gap:5px;min-height:42px}.tbn .tbk.many .tbb,.tbs .tbk.many .tbb{min-width:44px;height:38px;font-size:20px}.tbe .tbk.many{gap:3px}.tbe .tbk.many .tbb{min-width:44px;height:34px;font-size:18px}
+.tbb{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:54px;height:42px;padding:0 6px;border-radius:9px;background:#fffdf6;border:2px solid #b9ae93;color:#14211b;font-size:24px;font-weight:800;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.4);font-family:var(--f-body)}.tbb i{font-style:normal;font-family:BSuits,Georgia,serif;font-size:1.02em}.tbb em{font-style:normal;font-size:.72em}
+.tbb.bS{background:#dfe3ea;border-color:#10141c;color:#0b0b0b}.tbb.bH{background:#ffdcdc;border-color:#a50d1c;color:#a50d1c}.tbb.bD{background:#ffe7cc;border-color:#d06a00;color:#c45f00}.tbb.bC{background:#e9ecef;border-color:#565b60;color:#4c5157}.tbb.bN{background:#d8ecff;border-color:#1a4c8f;color:#1a4c8f}
+.tbb.p,.tbb.x,.tbb.xx{color:#fff;font-size:15px!important;padding:0 7px}.tbb.p{background:#1f8a4f;border-color:#0d5a31}.tbb.x{background:#c3283a;border-color:#7d1320}.tbb.xx{background:#1c6fa8;border-color:#0e4269}
+.tbb.q{background:#f2c14a;border-color:#fff1c4;color:#1c1503;font-size:25px;box-shadow:0 0 0 4px rgba(242,193,74,.35),0 2px 5px rgba(0,0,0,.4)}.tbb.ok{outline:4px solid #4be08f;outline-offset:1px}.tbb.ko{outline:4px solid #ff6a5c;outline-offset:1px;text-decoration:line-through;text-decoration-thickness:3px}
+.tbr{position:relative;width:74px;height:74px;margin-top:8px;border-radius:14px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px rgba(233,207,138,.45)}.tbr span{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#f3e6bd}.tbr .d{background:#f2c14a;color:#1c1503}.tbr .rn{left:25px;top:2px}.tbr .rs{left:25px;bottom:2px}.tbr .ro{left:2px;top:25px}.tbr .re{right:2px;top:25px}
+.tbs{margin-top:2px}.tbh{margin-top:10px}.tbfan{position:relative;width:100%}.tbc{position:absolute;top:0;box-sizing:border-box;border:1px solid #8f8a7c;border-radius:8px;background:linear-gradient(160deg,#fffefb,#f6f0e0);box-shadow:-2px 1px 4px rgba(0,0,0,.3);transform-origin:50% 100%;line-height:1;text-align:left}.tbc>span{position:absolute;left:2px;top:4px;display:flex;flex-direction:column;align-items:center;min-width:.9em}.tbc b{font-weight:800;font-family:var(--f-body);letter-spacing:-.04em}.tbc b.t{letter-spacing:-.13em;transform:scaleX(.86);margin:0 -.1em}.tbc i,.tbc em{font-style:normal;font-family:BSuits,Georgia,serif}.tbc i{font-size:1.02em;margin-top:1px}.tbc em{position:absolute;right:7px;bottom:6px;font-size:1.7em}
+.tbc.cS{color:#0b0b0b}.tbc.cH{color:#a50d1c}.tbc.cD{color:#d06a00}.tbc.cC{color:#565b60}.tbi{margin-top:8px;font-size:17px;font-weight:700;color:#ffe9a8;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@media (min-width:700px){.card.felt.mtap.tpb{padding:24px 30px 18px!important}.tbb{min-width:66px;height:50px;font-size:29px}.tbb.p,.tbb.x,.tbb.xx{font-size:18px!important}.tbw b{font-size:20px}.tbw small{font-size:16px}.tbe .tbk{max-width:230px}}
+@media print{.tpbox{display:none!important}.tpbh{display:revert!important}}
+`; document.head.appendChild(st); }
+try { (T2_BATS.redint.bank || []).forEach(q => { q.p = q.p.replace(/(♠[\uFE0E\uFE0F]?\s)R 5(\s·\s♥[\uFE0E\uFE0F]?\sA D V 8 6 4)/, '$1R 5 4$2'); }); } catch (e) { }
+tpbScan();
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
