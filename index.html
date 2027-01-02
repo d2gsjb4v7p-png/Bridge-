@@ -7642,7 +7642,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v447';
+const APP_V = 'v448';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31591,6 +31591,26 @@ const SG_MINI = { italLire: 'signL', italFaire: 'signF' };
 const V446_RULE = '<b>Impaire</b> (3, 5, 7, 9) : « j\'aime cette couleur ».<br><b>Paire</b> : « je n\'aime pas ». Je retire la couleur jouée et la couleur jetée : il en reste deux.<br><b>Petite paire</b> (2, 4) → la moins chère des deux.<br><b>Grosse paire</b> (8, 10) → la plus chère.';
 { const _x = xpRule; xpRule = function () { const k = XP && XP.cur && XP.cur.src; if (k === 'signL' || k === 'signF') return `<details class="xprule" open><summary>📌 La règle à retenir</summary><p>${V446_RULE}</p></details>`; return _x.apply(this, arguments); }; }
 SR_TOP.unshift({ k: 'defausse italienne sur le tapis lire faire signal defausser', t: 'La défausse italienne, sur le tapis', a: 'Impaire : j\'aime. Petite paire : la moins chère des deux autres. Grosse paire : la plus chère.', th: [['cch', 'e8i']], ex: [['t2', 'signL'], ['t2', 'signF']] });
+
+// ====================================================================
+//  v448 — LISIBILITÉ DES QUESTIONS : tableau d'enchères plus grand, textes foncés au lieu de gris
+// ====================================================================
+{ const st = document.createElement('style'); st.textContent = `
+table.auc{table-layout:auto;font-size:21px;max-width:460px;border-collapse:separate;border-spacing:0}
+table.auc th{width:25%;font-size:16px;font-weight:800;color:var(--ink);padding:8px 2px;line-height:1.15;vertical-align:middle;background:rgba(127,140,133,.15);border-bottom:2px solid rgba(127,140,133,.5)}
+table.auc th:first-child{border-radius:10px 0 0 0}table.auc th:last-child{border-radius:0 10px 0 0}
+table.auc th.me{background:#0f5f46;color:#fff;border-bottom-color:#0f5f46}
+table.auc td{padding:8px 2px;font-weight:800;color:var(--ink);overflow-wrap:normal}
+table.auc td.q{color:#1c1503;background:radial-gradient(circle at 50% 50%,#f2c14a 0 17px,transparent 18px);font-weight:900}
+.t2p p.small,.t2p .chhd .small,.t2p .t2lbl,.t2 .card>.label,.t2p .label{font-size:17px;line-height:1.4;color:var(--ink);opacity:1}
+.t2p .chhd .small,.t2p .t2lbl{font-weight:800}
+.t2p{font-size:18px}
+.top .sub{font-size:13px;opacity:1;font-weight:600}
+.t2 .bbhint{font-size:16px;color:var(--ink)}
+.wrap.bil.t2>:first-child:not(.card){margin-bottom:12px}
+@media (max-width:350px){table.auc{font-size:18px}table.auc th{font-size:14px}}
+@media (min-width:700px){table.auc{font-size:23px}table.auc th{font-size:18px}}
+`; document.head.appendChild(st); }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
