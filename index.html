@@ -3420,6 +3420,8 @@ const C_CAPI = {
 // ====================================================================
 function shapeNeed(x) { return isMaj(x) ? `4 ${NOMS[other(x)]}` : '3 + 4 cartes en majeures'; }
 function hasXShape(h, x) { if (isMaj(x)) return n(h, other(x)) >= 4; return n(h, 'S') >= 3 && n(h, 'H') >= 3 && n(h, 'S') + n(h, 'H') >= 7; }
+// v449 — mineure longue, mais aussi la forme idéale du contre (4 cartes dans l'autre majeure, courte chez eux) : les deux se défendent
+function ovcAmb(h, x, s) { return isMaj(x) && !isMaj(s) && hcp(h) >= 12 && n(h, other(x)) >= 4 && n(h, x) <= 1 && ['C', 'D'].every(t => n(h, t) >= 3); }
 function overcall(h, x) {
   const v = hcp(h);
   const stop = arret(h[x]), reg = regular(h);
@@ -3434,6 +3436,7 @@ function overcall(h, x) {
     else near = near || { s, lvl };
   }
   if (cands.length > 1 || ok.length > 1) return null;
+  if (ok.length === 1 && ovcAmb(h, x, ok[0].s)) return null;
   if (ok.length === 1) return { bid: ok[0].lvl + ok[0].s, key: 'c' + ok[0].lvl, s: ok[0].s };
   if (amb) return null;
   if (v >= 12 && hasXShape(h, x)) return { bid: 'X', key: 'X' };
@@ -7642,7 +7645,7 @@ Object.assign(QZ_SETS, {
   ethique: { t: 'Éthique et mental', items: ETH_Q, back: 'jeux', chap: 'qualites' },
 });
 
-const APP_V = 'v448';
+const APP_V = 'v449';
 'use strict';
 // ====================================================================
 //  MOT DE PASSE · CARNET D'ERREURS · REVOIR SES DONNES · DIPLÔMES · IMPRESSION
@@ -31611,6 +31614,21 @@ table.auc td.q{color:#1c1503;background:radial-gradient(circle at 50% 50%,#f2c14
 @media (max-width:350px){table.auc{font-size:18px}table.auc th{font-size:14px}}
 @media (min-width:700px){table.auc{font-size:23px}table.auc th{font-size:18px}}
 `; document.head.appendChild(st); }
+
+// ====================================================================
+//  v449 — LA BOÎTE À ENCHÈRES SUIT LES RÈGLES DU JEU : on relit le tableau d'enchères affiché.
+//  Contre : toujours possible sur l'enchère d'un adversaire ; surcontre : sur un contre adverse.
+// ====================================================================
+function bbLegal(p) {
+  const m = String(p || '').match(/<table class="auc">[\s\S]*?<\/table>/); if (!m) return null; const d = document.createElement('div'); d.innerHTML = m[0];
+  const T = [...d.querySelectorAll('td')].map(x => x.textContent.replace(/[︎️\s]/g, '')), i = T.indexOf('?'), W = [...d.querySelectorAll('th')]; if (i < 0 || i % 4 !== 2 || !W[2] || !/^Sud/.test(W[2].textContent)) return null;
+  let a = 0; while (a < i && !T[a]) a++; const calls = T.slice(a, i).map(t => optBid(t)); if (calls.some(c => !c)) return null;
+  try { return legalFromCalls(SEATS[a % 4], calls, 'S'); } catch (e) { return null; }
+}
+function bbTrue(p, bb, opts) { if (!bb || !bb.legal) return bb; const L = bbLegal(p); if (L && !(opts || []).some(o => { const c = optBid(o.t); return c && !L.includes(c); })) bb.legal = L; return bb; }
+{ const _ab = autoBB; autoBB = function (p, opts) { return bbTrue(p, _ab.apply(this, arguments), opts); }; }
+{ const _r = t2Render; t2Render = function () { try { if (T2 && T2.q && T2.q.bb && !T2.done) bbTrue(T2.q.p, T2.q.bb, T2.q.o); } catch (e) { } return _r.apply(this, arguments); }; }
+{ const _b = bilPaint; bilPaint = function () { try { if (BQ && BQ.bb) bbTrue(BQ.p, BQ.bb, BQ.o); } catch (e) { } return _b.apply(this, arguments); }; }
 
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }</script>
